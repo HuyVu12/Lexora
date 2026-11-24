@@ -78,7 +78,7 @@ class RerankerTests(unittest.TestCase):
         self.assertEqual(lines, ["PROGRESS 3/6 rerank"])
 
     def test_spec_is_checked(self):
-        for bad in ({"model": "other"}, {"device": "tpu"}, {"top_n": 0}, {"revision": ""}, {"fp16": True}):
+        for bad in ({"model": "other"}, {"device": "tpu"}, {"top_n": 0}, {"revision": ""}, {"revision": "RESOLVE_AT_RUN_TIME"},{"fp16": True}):
             with self.assertRaises(ValueError, msg=bad):
                 spec(**bad)
         with self.assertRaisesRegex(ValueError, "instruction"):

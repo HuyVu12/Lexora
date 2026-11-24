@@ -24,7 +24,8 @@ from legal_ai.common.io import canonical, digest
 RERANK_VERSION = "rerank-v1"
 MODELS = ("bge-reranker-v2-m3", "qwen3-reranker-0.6b")
 DEVICES = ("cpu", "cuda")
-CHUNK = 64  # pairs scored and stored per step
+RESOLVE_AT_RUN_TIME = "RESOLVE_AT_RUN_TIME"  # Placeholder of a config whose revision the remote kit fills in after download
+CHUNK = 64 # pairs scored and stored per step
 BGE_MAX_LENGTH = 512
 QWEN_MAX_LENGTH = 8192
 QWEN_PREFIX = ("<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and the "
@@ -50,8 +51,8 @@ def check_spec(spec):
         raise ValueError(f"rerank device must be one of {DEVICES}")
     if not isinstance(spec["top_n"], int) or spec["top_n"] < 1:
         raise ValueError("rerank top_n must be a positive integer")
-    if not spec["revision"]:
-        raise ValueError("rerank revision is empty: pin the model revision in the config")
+    if not spec["revision"] or spec["revision"] == RESOLVE_AT_RUN_TIME:
+        raise ValueError("rerank revision is not pinned: write the model's commit SHA into the config")
     if spec["model"] == "qwen3-reranker-0.6b" and not spec.get("instruction"):
         raise ValueError("the qwen3 reranker needs shared.rerank.instruction")
     if spec.get("fp16") and spec["device"] != "cuda":
