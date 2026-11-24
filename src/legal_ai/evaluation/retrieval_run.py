@@ -147,6 +147,13 @@ def build_records(condition, documents, units, texts, units_path=None):
 FLAT = Packer("P0")
 
 
+def rerank_text(record):
+    """What the reranker reads for a record, for every condition: the text the generator reads (`generator_text`, else
+    `index_text`: DK1 the chunk, DK2-DK4 the unit with title, path and lead-in, DK3/DK4 with the claim lines), without
+    the packing layout or a status note."""
+    return record.get("generator_text") or record["index_text"]
+
+
 def within_budget(top, budget, packer=FLAT):
     """The records the answer run would hand the generator within `budget` (the first is always kept)."""
     return [b["record"] for b in packer.pack(top, budget)["blocks"]]
@@ -377,7 +384,7 @@ def filter_valid(ranked, records, validity, level, as_of):
     return kept, notes, dropped
 
 
-def run(bundle, questions_path, condition_path, shared_path, output, embedder=None):
+def run(bundle, questions_path, condition_path, shared_path, output, embedder=None, reranker=None):
     output = Path(output)
     if output.exists() and any(output.iterdir()):
         raise ValueError("output must be empty: use a new run directory")
@@ -397,6 +404,12 @@ def run(bundle, questions_path, condition_path, shared_path, output, embedder=No
     budgets = sorted(shared.get("token_budgets", TOKEN_BUDGETS))
     targets = sorted(shared.get("recall_targets", RECALL_TARGETS))
     packing = condition_mode(condition["condition"], shared.get("context_packing"))
+    if shared.get("rerank"):  # rerank-v1: a shared block, the same for every condition.
+        if reranker is None:
+            raise ValueError("shared.rerank needs a reranker (the embeddings extra and the local model)")
+        reranker.expect(len(questions) * shared["rerank"]["top_n"])
+    elif reranker is not None:
+        raise ValueError("a reranker was given but shared has no rerank block")
     rule = check_adaptive(shared["adaptive_budget"]) if shared.get("adaptive_budget") else None
     chain = legal_chain.check_config(condition["graph"]["chain"]) if condition.get("graph", {}).get("chain") else None
     graph = (kb_graph.check_config(condition["graph"]) if condition.get("graph") and not chain else condition.get("graph"))
@@ -527,6 +540,9 @@ def run(bundle, questions_path, condition_path, shared_path, output, embedder=No
             notes = {i: "\n".join(n for n in (notes.get(i), status_notes.get(i)) if n) for i in kept if notes.get(i) or status_notes.get(i)}
             if packer.adds_siblings:  # P2/P3 siblings pass the same validity rule as ranked records.
                 question_packer = packer.bind(lambda record, day=as_of: validity.record_filter.admit_record(record, day))
+        rerank_scores = {}
+        if reranker is not None:  # After fusion, expansion and the status filter, before packing: the head is rescored.
+            ranked, rerank_scores = reranker.rank(text, ranked, [rerank_text(records[i]) for i, _ in ranked[:reranker.spec["top_n"]]])
         top = [records[i] | {"status_note": notes[i]} if i in notes else records[i] for i, _ in ranked]
         gold = question["relevant_unit_ids"]
         row = {"question_id": question["question_id"], "family_id": question.get("family_id"), "split": question.get("split"),
@@ -537,6 +553,7 @@ def run(bundle, questions_path, condition_path, shared_path, output, embedder=No
                            **({"via_role": roles[i]} if i in roles else {}),
                            **({"via_amendment": {"from": records[amended_via[i]["from"]]["record_id"], "edge_id": amended_via[i]["edge_id"],
                                                  "role": amended_via[i]["role"]}} if i in amended_via else {}),
+                           **({"rerank_score": round(rerank_scores[i], 9)} if i in rerank_scores else {}),
                            **({"status_note": notes[i]} if i in notes else {})} for n, (i, score) in enumerate(ranked, 1)],
                **({"validity": {"as_of": as_of, "as_of_source": "question" if question.get("as_of") else "default", "dropped": dropped,
                                 **({"unused_claims": unused_claims} if unused_claims is not None else {})}}
@@ -579,6 +596,8 @@ def run(bundle, questions_path, condition_path, shared_path, output, embedder=No
                    **({"amendment_relations": {"version": amendment_graph.AMENDMENT_GRAPH_VERSION, "edges_sha256": amend_sha,
                                                "date_check": amend_dated, **amend_report}} if amend_links is not None else {})}
                   if graph else None),
+        **({"rerank": {**reranker.describe(), "scored_text": "generator_text, else index_text (the text the generator reads before packing)",
+                       "pairs_scored": reranker.scored, "cache_hits": reranker.hits}} if reranker is not None else {}),
         "method": method, "dense": ({**embedder.describe(), "texts_sha256": dense.texts_sha256} if dense else None),
         "network": False, "model_calls": 0,
         "environment": {"python": platform.python_version(), "platform": platform.platform(), "git": _git_state(root)},
