@@ -26,8 +26,8 @@ class DeviceChoiceTests(unittest.TestCase):
     def test_unknown_device_is_refused_before_loading_anything(self):
         with tempfile.TemporaryDirectory() as temp:
             with self.assertRaisesRegex(ValueError, "embedding device"):
-                LocalEmbedder(temp, "m", "r", device="cuda")
-        self.assertEqual(DEVICES, ("cpu", "openvino-gpu", "openvino-cpu"))
+                LocalEmbedder(temp, "m", "r", device="tpu")
+        self.assertEqual(DEVICES, ("cpu", "cuda", "openvino-gpu", "openvino-cpu"))
 
 
 @unittest.skipIf(numpy is None, "numpy (embeddings extra) not installed")

@@ -321,7 +321,7 @@ def main():
     command.add_argument("--questions", default="tests/fixtures/pilot-questions.json")
     command.add_argument("--shared", default="configs/pilot.json")
     command.add_argument("--output", required=True, help="new, empty directory, e.g. experiments/runs/<run-id>")
-    command.add_argument("--embed-device", default="cpu", choices=["cpu", "openvino-gpu", "openvino-cpu"],
+    command.add_argument("--embed-device", default="cpu", choices=["cpu", "cuda", "openvino-gpu", "openvino-cpu"],
                          help="where the pinned embedding model runs for dense/hybrid (openvino-* needs the openvino package); "
                               "recorded in the manifest, vectors stay cache-compatible")
     command = commands.add_parser("retrieval-rescore", help="add the evidence-coverage-v1 metrics to an existing retrieval run (metrics-evidence.json), without re-ranking; offline")
@@ -693,7 +693,7 @@ def main():
                 from legal_ai.retrieval.embeddings import LocalEmbedder
                 model = shared["embedding_model"]
                 embedder = LocalEmbedder(model["path"], model["name"], model["revision"], model.get("max_seq_length", 1024), cache=model.get("cache"),
-                                         device=args.embed_device)
+                                         device=args.embed_device, query_prompt=model.get("query_prompt"))
             reranker = None
             if shared.get("rerank"):
                 from legal_ai.retrieval import rerank

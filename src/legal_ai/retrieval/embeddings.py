@@ -9,6 +9,12 @@ weights. It needs the `embeddings` extra (numpy comes with it); the rest of Lexo
 pooling and L2 normalization as the model's sentence-transformers config says). The OpenVINO path needs the optional
 `openvino` package (approved 23/11/2026 to use the laptop's Intel Iris Xe GPU); on a 64-text sample its vectors matched
 the PyTorch CPU vectors to cosine 1.000000, so the device is recorded in the run manifest but is not part of the cache key.
+"cuda" runs the same sentence-transformers path on an NVIDIA GPU (FP32, used on the Lightning T4 for the 25/11/2026
+embedding comparison).
+
+`query_prompt` (optional) is prepended to every query, never to records, for models whose card asks for an
+instruction on the query side (Qwen3-Embedding: "Instruct: <task>\nQuery:"). The prompt is part of the encoded text,
+so cached query vectors of different prompts never mix; record vectors and the cache key are unchanged.
 
 With a `cache` file (SQLite under the git-ignored `models/`), vectors are stored per model, revision, weights,
 sequence length and SHA-256 of the exact text, so a record shared by several runs (another question set, a
@@ -26,24 +32,26 @@ import sys
 from legal_ai.common.io import canonical, digest
 
 DENSE_VERSION = "dense-v1"
-DEVICES = ("cpu", "openvino-gpu", "openvino-cpu")
+DEVICES = ("cpu", "cuda", "openvino-gpu", "openvino-cpu")
 ENCODE_CHUNK = 256  # texts per encode-and-store step of a cached encode
 
 
 class LocalEmbedder:
-    def __init__(self, path, name, revision, max_seq_length=1024, batch_size=16, cache=None, device="cpu"):
+    query_prompt = None  # set per instance; a class default keeps stand-ins built with __new__ working
+
+    def __init__(self, path, name, revision, max_seq_length=1024, batch_size=16, cache=None, device="cpu", query_prompt=None):
         if device not in DEVICES:
             raise ValueError(f"embedding device must be one of {DEVICES}")
         folder = Path(path)
         if not (folder / "config.json").exists():
             raise ValueError(f"embedding model not found in {folder}; download {name}@{revision} first")
         self.name, self.revision, self.batch_size, self.device = name, revision, batch_size, device
-        self.max_seq_length = max_seq_length
+        self.max_seq_length, self.query_prompt = max_seq_length, query_prompt or None
         weights = sorted(folder.glob("*.bin")) + sorted(folder.glob("*.safetensors"))
         self.weights_sha256 = {w.name: _file_digest(w) for w in weights}
-        if device == "cpu":
+        if device in ("cpu", "cuda"):
             from sentence_transformers import SentenceTransformer  # Optional extra; imported only for dense runs.
-            self.model = SentenceTransformer(str(folder), device="cpu")
+            self.model = SentenceTransformer(str(folder), device=device)
             self.model.max_seq_length = max_seq_length
             self.openvino = None
         else:
@@ -60,7 +68,11 @@ class LocalEmbedder:
     def describe(self):
         return {"dense_version": DENSE_VERSION, "model": self.name, "revision": self.revision, "device": self.device,
                 "max_seq_length": self.max_seq_length, "normalized": True, "weights_sha256": self.weights_sha256,
-                **({"openvino": self.openvino.describe()} if self.openvino else {})}
+                **({"openvino": self.openvino.describe()} if self.openvino else {}),
+                **({"query_prompt": self.query_prompt} if self.query_prompt else {})}
+
+    def query_text(self, query):
+        return (self.query_prompt or "") + query
 
     def _encode(self, texts):
         if self.openvino:
@@ -170,7 +182,7 @@ class DenseIndex:
         self.texts_sha256 = digest("\n".join(digest(t) for t in texts))
 
     def rank(self, query):
-        vector = self.numpy.asarray(self.embedder.encode([query]), dtype="float32")[0]
+        vector = self.numpy.asarray(self.embedder.encode([getattr(self.embedder, "query_text", str)(query)]), dtype="float32")[0]
         scores = self.matrix @ vector
         order = sorted(range(len(scores)), key=lambda i: (-float(scores[i]), i))
         return [(i, float(scores[i])) for i in order]

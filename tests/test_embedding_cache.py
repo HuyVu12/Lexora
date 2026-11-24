@@ -42,6 +42,21 @@ class EmbeddingCacheTests(unittest.TestCase):
             other_model.encode(["ab"])
             self.assertEqual(other_model.seen, [["ab"]], "vectors of another model, revision or length are never reused")
 
+    def test_query_prompt_goes_only_on_the_query_and_never_shares_its_cached_vector(self):
+        from legal_ai.retrieval.embeddings import DenseIndex
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp) / "vectors.sqlite"
+            plain = self.embedder(cache)
+            plain.query_prompt = None
+            DenseIndex(plain, ["aa", "bbbb"]).rank("q")
+            self.assertEqual(plain.seen, [["aa", "bbbb"], ["q"]])
+            prompted = self.embedder(cache)
+            prompted.query_prompt = "Instruct: t\nQuery:"
+            index = DenseIndex(prompted, ["aa", "bbbb"])
+            index.rank("q")
+            self.assertEqual(prompted.seen, [["Instruct: t\nQuery:q"]], "records come from the cache; the prompted query is a new text")
+            self.assertEqual(prompted.query_text("x"), "Instruct: t\nQuery:x")
+
     def test_long_encode_is_stored_per_chunk_and_reports_progress(self):
         import contextlib
         import io
