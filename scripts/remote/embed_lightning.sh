@@ -9,6 +9,7 @@
 # offline. 72 runs: 3 models x {hybrid, dense} x cases, conflict, complex x DK1-DK4 on all dev questions, no rerank,
 # embeddings on cuda in FP32. The first run of a new model encodes the corpus records (cached per 256 texts in
 # models/<model>-vectors.sqlite, so an interruption loses at most one chunk). Finished runs are skipped on a re-run.
+# MODELS="..." limits the models (BGE-M3 needs no GPU: its record vectors are cached, so it can run on a laptop).
 # Prints "PROGRESS k/72 ..." (plus the embedder's "PROGRESS a/b encode") and ends with "SUMMARY {json}".
 set -euo pipefail
 
@@ -20,7 +21,7 @@ OUT=experiments/runs/embed-2026-11-25
 BUNDLE=data/normalized/experiment-scope-v3-v48feefc6d53b
 LABELS=experiments/label-review-2026-11-15
 CONFIGS=configs/experiments/embed-compare
-MODELS="bge-m3 vietnamese-embedding-v2 qwen3-embedding-0.6b"; MODES="hybrid dense"; SETS="cases conflict complex"; DKS="1 2 3 4"
+MODELS="${MODELS:-bge-m3 vietnamese-embedding-v2 qwen3-embedding-0.6b}"; MODES="hybrid dense"; SETS="cases conflict complex"; DKS="1 2 3 4"
 mkdir -p "$OUT"
 
 echo "PROGRESS 0/72 download"
@@ -30,7 +31,7 @@ import torch
 print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else '-')
 assert torch.cuda.is_available()"
 
-total=72; finished=0; started=$(date +%s)
+total=$(( $(echo $MODELS | wc -w) * 24 )); finished=0; started=$(date +%s)
 for model in $MODELS; do
   for mode in $MODES; do
     shared="$CONFIGS/$model-$mode.json"
@@ -49,4 +50,8 @@ for model in $MODELS; do
     done
   done
 done
-"$PYTHON" scripts/remote/compare_embed.py --runs "$OUT" --output "$OUT/comparison.json" --summary
+if [ "$MODELS" = "bge-m3 vietnamese-embedding-v2 qwen3-embedding-0.6b" ]; then
+  "$PYTHON" scripts/remote/compare_embed.py --runs "$OUT" --output "$OUT/comparison.json" --summary
+else
+  echo "SUMMARY {\"models\": \"$MODELS\", \"compare\": \"run compare_embed.py where all three models are\"}"
+fi
