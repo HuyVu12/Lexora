@@ -694,7 +694,12 @@ def main():
                 model = shared["embedding_model"]
                 embedder = LocalEmbedder(model["path"], model["name"], model["revision"], model.get("max_seq_length", 1024), cache=model.get("cache"),
                                          device=args.embed_device)
-            print(json.dumps(run(args.bundle, args.questions, args.condition, args.shared, args.output, embedder), ensure_ascii=False, indent=2))
+            reranker = None
+            if shared.get("rerank"):
+                from legal_ai.retrieval import rerank
+                spec = rerank.check_spec(shared["rerank"])
+                reranker = rerank.Reranker(spec, rerank.load_scorer(spec))
+            print(json.dumps(run(args.bundle, args.questions, args.condition, args.shared, args.output, embedder, reranker), ensure_ascii=False, indent=2))
         elif args.command == "retrieval-rescore":
             from legal_ai.evaluation.retrieval_run import rescore_evidence
             for folder in args.run_dir:

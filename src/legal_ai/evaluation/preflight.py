@@ -37,6 +37,15 @@ def _load(folder):
     return json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
 
 
+def rerank_key(manifest):
+    """The rerank setting that must match across conditions (None without rerank). Device, batch size and cache path
+    only change speed, so they stay out; model, revision, precision, instruction and top_n decide the scores."""
+    block = manifest.get("rerank")
+    if not block:
+        return None
+    return {k: block.get(k) for k in ("version", "model", "revision", "instruction", "fp16", "top_n", "model_key")}
+
+
 def _same(values):
     return len({json.dumps(v, sort_keys=True, ensure_ascii=False) for v in values}) <= 1
 
@@ -110,7 +119,8 @@ def check(retrieval_dirs, answer_dirs=()):
 
     shared = [{k: m["retrieval"].get(k) for k in SHARED_KEYS} | {"top_k": m["shared"].get("top_k"), "context_packing": m["shared"].get("context_packing"),
                                                                  "subqueries": (m.get("subqueries") or {}).get("sha256"),
-                                                                 "query_slots": (m.get("query_slots") or {}).get("sha256")} for _, m in runs]
+                                                                 "query_slots": (m.get("query_slots") or {}).get("sha256"),
+                                                                 "rerank": rerank_key(m)} for _, m in runs]
     add("same retrieval settings", "pass" if _same(shared) else "fail", "" if _same(shared) else dict(zip(conditions, shared)))
     # DK1 always packs flat; DK2-DK4 must hand the generator their records the same way (`pack-article-v1`).
     packing = [(c, (m.get("context_packing") or {}).get("mode", "P0")) for (_, m), c in zip(runs, conditions) if c != "DK1"]
