@@ -324,6 +324,10 @@ def main():
     command.add_argument("--embed-device", default="cpu", choices=["cpu", "cuda", "openvino-gpu", "openvino-cpu"],
                          help="where the pinned embedding model runs for dense/hybrid (openvino-* needs the openvino package); "
                               "recorded in the manifest, vectors stay cache-compatible")
+    command.add_argument("--embedding-max-calls", type=int, default=0,
+                         help="call budget when shared.embedding_model.provider is 9router (one call per batch of up to 64 texts)")
+    command.add_argument("--approve-router", action="store_true",
+                         help="explicit approval of the 9Router embedding endpoint, model and data (needed when the provider is 9router)")
     command = commands.add_parser("retrieval-rescore", help="add the evidence-coverage-v1 metrics to an existing retrieval run (metrics-evidence.json), without re-ranking; offline")
     command.add_argument("run_dir", nargs="+", help="retrieval run directories")
     command = commands.add_parser("graph-build", help="build a local knowledge graph and evidence viewer")
@@ -692,8 +696,19 @@ def main():
             if shared["retrieval"].get("method") in ("dense", "hybrid"):
                 from legal_ai.retrieval.embeddings import LocalEmbedder
                 model = shared["embedding_model"]
-                embedder = LocalEmbedder(model["path"], model["name"], model["revision"], model.get("max_seq_length", 1024), cache=model.get("cache"),
-                                         device=args.embed_device, query_prompt=model.get("query_prompt"))
+                if model.get("provider") == "9router":
+                    if not args.approve_router or args.embedding_max_calls <= 0:
+                        parser.error("a 9router embedding model needs --approve-router and --embedding-max-calls N")
+                    from legal_ai.providers.router import RouterEmbeddings, read_settings
+                    from legal_ai.retrieval.embeddings import RouterEmbedder
+                    settings = read_settings(Path.cwd() / ".env")
+                    name = settings[model["name"]] if model["name"].startswith("MODEL_") and settings.get(model["name"]) else model["name"]
+                    provider = RouterEmbeddings(settings, model=name, approved_route=True, max_calls=args.embedding_max_calls,
+                                                dimensions=model["dimensions"], timeout=model.get("timeout", 60))
+                    embedder = RouterEmbedder(provider, name, model["dimensions"], cache=model.get("cache"), max_chars=model.get("max_chars", 6000))
+                else:
+                    embedder = LocalEmbedder(model["path"], model["name"], model["revision"], model.get("max_seq_length", 1024), cache=model.get("cache"),
+                                             device=args.embed_device, query_prompt=model.get("query_prompt"))
             reranker = None
             if shared.get("rerank"):
                 from legal_ai.retrieval import rerank

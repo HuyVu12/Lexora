@@ -110,6 +110,42 @@ class LocalEmbedder:
         return numpy.stack([found[k] for k in keys])
 
 
+class RouterEmbedder(LocalEmbedder):
+    """The same cached encode over an approved 9Router embedding model (OpenAI-compatible /v1/embeddings).
+
+    Used to measure the API model the web app's semantic search calls (gemini-embedding-001, comparison declared
+    25/11/2026) with exactly the run-retrieval pipeline of the local models. `provider` is a `RouterEmbeddings` built
+    from Lexora's .env with an explicit approval and a call budget (one call per batch of up to 64 texts, no retry).
+    Texts longer than `max_chars` are cut to their first `max_chars` characters before embedding (the local models
+    truncate at max_seq_length tokens likewise); the cut text is what the cache keys, so the cache never mixes lengths.
+    Vectors come back L2-normalized at the requested dimensions. There are no weights to hash; the manifest records the
+    model name, dimensions and the cut instead.
+    """
+
+    def __init__(self, provider, name, dimensions, cache=None, max_chars=6000):
+        self.provider, self.name, self.revision = provider, name, "api"
+        self.dimensions, self.max_chars, self.device = dimensions, max_chars, "9router"
+        self.max_seq_length, self.weights_sha256, self.openvino, self.model = None, {}, None, None
+        self.cache = Path(cache) if cache else None
+        self.cache_key = digest(canonical(["9router", name, dimensions, max_chars]))
+        if self.cache:
+            self.cache.parent.mkdir(parents=True, exist_ok=True)
+            with closing(sqlite3.connect(self.cache)) as db, db:
+                db.execute("CREATE TABLE IF NOT EXISTS vectors (model_key TEXT NOT NULL, text_sha TEXT NOT NULL, vector BLOB NOT NULL, "
+                           "PRIMARY KEY (model_key, text_sha))")
+
+    def describe(self):
+        return {"dense_version": DENSE_VERSION, "model": self.name, "provider": "9router", "dimensions": self.dimensions,
+                "max_chars": self.max_chars, "normalized": True, "calls": getattr(self.provider, "calls", None)}
+
+    def encode(self, texts):
+        return super().encode([t[:self.max_chars] for t in texts])
+
+    def _encode(self, texts):
+        import numpy
+        return numpy.asarray(self.provider.embed(list(texts)), dtype="float32")
+
+
 class OpenVinoEncoder:
     """The model's Transformer + CLS pooling + L2 normalization on OpenVINO, converted from the same weights.
 
