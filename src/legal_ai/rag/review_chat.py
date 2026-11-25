@@ -22,6 +22,14 @@ MAX_CONTEXT_CHARS = 10_000
 MAX_SESSION_KBS = 5
 # Calibrated on gemini-embedding-001 (768 dims): related legal sentences ~0.8, unrelated ~0.6.
 DENSE_MIN_SIMILARITY = 0.72
+# BAAI/bge-m3 similarities are compressed: on the dev questions of the 25/11/2026 runs the top-10 passages score
+# 0.55-0.72 (gold median 0.64, non-gold 0.62), so 0.72 would drop almost everything. 0.60 keeps 75% of gold hits
+# in the top 10 and drops 28% of the non-gold ones; the relative margin below does the rest of the filtering.
+DENSE_MIN_SIMILARITY_BY_MODEL = {"BAAI/bge-m3": 0.60}
+
+
+def dense_floor(model):
+    return DENSE_MIN_SIMILARITY_BY_MODEL.get(model, DENSE_MIN_SIMILARITY)
 # In hybrid mode a passage, even a keyword match, is dropped when it is clearly less similar
 # than the best passage; two shared words such as "thử việc" are not enough on their own.
 DENSE_RELATIVE_MARGIN = 0.10
@@ -218,8 +226,8 @@ def retrieve(passages, question, top_k=3):
     return select(passages, [(index, {"score": round(score, 6)}) for score, index in ranked], top_k)
 
 
-def hybrid_retrieve(passages, question, similarities, top_k=3):
-    fused = fuse(lexical_scores(passages, question), similarities, min_similarity=DENSE_MIN_SIMILARITY)
+def hybrid_retrieve(passages, question, similarities, top_k=3, model=None):
+    fused = fuse(lexical_scores(passages, question), similarities, min_similarity=dense_floor(model))
     if fused:
         best = max(row["similarity"] for _, row in fused)
         fused = [(index, row) for index, row in fused if row["similarity"] >= best - DENSE_RELATIVE_MARGIN]
@@ -511,7 +519,7 @@ class ChatService:
             similarities = self.dense.similarities(passages, question.strip()) if passages else []
         except ProviderError as exc:
             return retrieve(passages, question), {"mode": "lexical", "reason": "embedding_error", "error_code": exc.code}
-        return hybrid_retrieve(passages, question, similarities), {"mode": "hybrid", "model": self.dense.model}
+        return hybrid_retrieve(passages, question, similarities, model=self.dense.model), {"mode": "hybrid", "model": self.dense.model}
 
     def ask(self, session_id, question, mode="extractive", allow_public_transfer=False, semantic=False):
         if not isinstance(question, str) or not 1 <= len(question.strip()) <= 1500:
