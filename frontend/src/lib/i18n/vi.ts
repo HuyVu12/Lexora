@@ -326,6 +326,7 @@ const vi = {
 	'chat.source.graph': 'Mở sơ đồ kho',
 	'chat.meta.lexical': 'Trích nguyên văn, tìm theo từ khóa',
 	'chat.meta.hybrid': 'Trích nguyên văn, tìm theo từ khóa và ý nghĩa',
+	'chat.meta.warming': 'Trích nguyên văn, tìm theo từ khóa; tìm theo ý nghĩa đang được chuẩn bị cho kho này, hãy hỏi lại sau ít phút',
 	'chat.new': 'Cuộc trò chuyện mới',
 	'chat.noKb': 'Chưa có kho nào được công bố.',
 	'chat.norms': '{n} quy phạm',

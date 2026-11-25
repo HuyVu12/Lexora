@@ -205,7 +205,7 @@ export interface Turn {
 	created_at?: string;
 	question: string;
 	mode?: string;
-	retrieval?: { mode: string };
+	retrieval?: { mode: string; reason?: string };
 	status: string;
 	error_code?: string | null;
 	statements: { text: string; citation_ids: string[] }[];

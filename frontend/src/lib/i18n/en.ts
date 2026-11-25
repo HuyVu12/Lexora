@@ -328,6 +328,7 @@ const en: Record<MessageKey, string> = {
 	'chat.source.graph': 'Open the base graph',
 	'chat.meta.lexical': 'Exact quotes, keyword search',
 	'chat.meta.hybrid': 'Exact quotes, keyword and meaning search',
+	'chat.meta.warming': 'Exact quotes, keyword search; meaning search is being prepared for this base, ask again in a few minutes',
 	'chat.new': 'New conversation',
 	'chat.noKb': 'No knowledge base has been published yet.',
 	'chat.norms': '{n} norms',
