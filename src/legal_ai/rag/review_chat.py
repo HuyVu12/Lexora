@@ -282,6 +282,7 @@ class ChatService:
         self.store, self.provider = store, provider
         self.dense = DenseIndex(store, embedder) if embedder is not None else None
         self._lock = threading.Lock()
+        self._warm_lock, self._warming, self._warm_thread = threading.Lock(), False, None
         # Approved passages per (revision, KB), checked once: revisions are immutable, so the integrity checks of
         # `approved_passages` hold for as long as the ID exists. Entries are shared; callers copy before changing.
         self._approved = BoundedCache(PASSAGE_CACHE_SIZE)
@@ -515,11 +516,39 @@ class ChatService:
             return retrieve(passages, question), {"mode": "lexical", "reason": "embedding_disabled"}
         if any(kb["data_class"] != "public" for kb in kbs):
             return retrieve(passages, question), {"mode": "lexical", "reason": "private_kb"}
+        if not passages:
+            return hybrid_retrieve(passages, question, [], model=self.dense.model), {"mode": "hybrid", "model": self.dense.model}
+        # Passage vectors come only from the cache here. Missing ones are embedded by one background thread, so a
+        # question never waits minutes for a whole KB (BGE-M3 on a 4-core CPU Studio needs seconds per batch) and the
+        # chat lock is never held over that work; until they are ready the answer is lexical.
+        vectors, missing = self.dense.cached([passage_text(p) for p in passages])
+        if missing:
+            self._warm(missing)
+            return retrieve(passages, question), {"mode": "lexical", "reason": "embedding_warming", "pending": len(missing)}
         try:
-            similarities = self.dense.similarities(passages, question.strip()) if passages else []
+            similarities = self.dense.similarities_from(vectors, question.strip())
         except ProviderError as exc:
             return retrieve(passages, question), {"mode": "lexical", "reason": "embedding_error", "error_code": exc.code}
         return hybrid_retrieve(passages, question, similarities, model=self.dense.model), {"mode": "hybrid", "model": self.dense.model}
+
+    def _warm(self, texts):
+        """Embed texts into the cache in a background thread; at most one warm-up runs at a time."""
+        with self._warm_lock:
+            if self._warming:
+                return
+            self._warming = True
+
+        def work():
+            try:
+                self.dense.vectors(texts)
+            except ProviderError:
+                pass  # The service is off or refused: the next semantic question starts a new warm-up.
+            finally:
+                with self._warm_lock:
+                    self._warming = False
+
+        self._warm_thread = threading.Thread(target=work, name="lexora-embed-warm", daemon=True)
+        self._warm_thread.start()
 
     def ask(self, session_id, question, mode="extractive", allow_public_transfer=False, semantic=False):
         if not isinstance(question, str) or not 1 <= len(question.strip()) <= 1500:
@@ -535,7 +564,9 @@ class ChatService:
                         "bindings": [{k: b[k] for k in ("kb_id", "kb_name", "revision_id")} for b in session["bindings"]],
                         "question": question.strip(), "citations": citations, "statements": [], "legal_status": "unknown",
                         "status": "sources_found" if citations else "insufficient_evidence",
-                        "note": ("Tra cứu đoạn đã duyệt theo từ khóa và ngữ nghĩa" if retrieval["mode"] == "hybrid" else "Tra cứu đoạn đã duyệt theo từ khóa")
+                        "note": ("Tra cứu đoạn đã duyệt theo từ khóa và ngữ nghĩa" if retrieval["mode"] == "hybrid"
+                                 else "Tra cứu đoạn đã duyệt theo từ khóa (tìm theo ngữ nghĩa đang được chuẩn bị, hãy hỏi lại sau ít phút)"
+                                 if retrieval.get("reason") == "embedding_warming" else "Tra cứu đoạn đã duyệt theo từ khóa")
                                 + "; chưa phải câu trả lời tổng hợp. Hãy đối chiếu nguyên văn, không suy ra hiệu lực hiện hành."}
             if mode == "llm":
                 if self.provider is None:
