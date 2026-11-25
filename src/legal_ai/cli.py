@@ -705,7 +705,8 @@ def main():
                     name = settings[model["name"]] if model["name"].startswith("MODEL_") and settings.get(model["name"]) else model["name"]
                     provider = RouterEmbeddings(settings, model=name, approved_route=True, max_calls=args.embedding_max_calls,
                                                 dimensions=model["dimensions"], timeout=model.get("timeout", 60))
-                    embedder = RouterEmbedder(provider, name, model["dimensions"], cache=model.get("cache"), max_chars=model.get("max_chars", 6000))
+                    embedder = RouterEmbedder(provider, name, model["dimensions"], cache=model.get("cache"), max_chars=model.get("max_chars", 6000),
+                                             min_interval=model.get("min_interval_s", 0))
                 else:
                     embedder = LocalEmbedder(model["path"], model["name"], model["revision"], model.get("max_seq_length", 1024), cache=model.get("cache"),
                                              device=args.embed_device, query_prompt=model.get("query_prompt"))

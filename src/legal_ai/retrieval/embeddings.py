@@ -119,11 +119,14 @@ class RouterEmbedder(LocalEmbedder):
     Texts longer than `max_chars` are cut to their first `max_chars` characters before embedding (the local models
     truncate at max_seq_length tokens likewise); the cut text is what the cache keys, so the cache never mixes lengths.
     Vectors come back L2-normalized at the requested dimensions. There are no weights to hash; the manifest records the
-    model name, dimensions and the cut instead.
+    model name, dimensions and the cut instead. `min_interval` (seconds) spaces the calls so a provider's per-minute
+    limit is not hit (9Router answered HTTP 429 after about four 64-text calls in one minute on 25/11/2026); it never
+    retries a refused call.
     """
 
-    def __init__(self, provider, name, dimensions, cache=None, max_chars=6000):
+    def __init__(self, provider, name, dimensions, cache=None, max_chars=6000, min_interval=0.0):
         self.provider, self.name, self.revision = provider, name, "api"
+        self.min_interval, self._last_call = float(min_interval), 0.0
         self.dimensions, self.max_chars, self.device = dimensions, max_chars, "9router"
         self.max_seq_length, self.weights_sha256, self.openvino, self.model = None, {}, None, None
         self.cache = Path(cache) if cache else None
@@ -142,8 +145,17 @@ class RouterEmbedder(LocalEmbedder):
         return super().encode([t[:self.max_chars] for t in texts])
 
     def _encode(self, texts):
+        import time
         import numpy
-        return numpy.asarray(self.provider.embed(list(texts)), dtype="float32")
+        texts, vectors = list(texts), []
+        batch = getattr(self.provider, "MAX_BATCH", 64)
+        for at in range(0, len(texts), batch):
+            wait = self._last_call + self.min_interval - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            self._last_call = time.monotonic()
+            vectors.extend(self.provider.embed(texts[at:at + batch]))
+        return numpy.asarray(vectors, dtype="float32")
 
 
 class OpenVinoEncoder:
