@@ -88,8 +88,11 @@ def lightning_embedder(args, parser):
     env = read_settings(Path.cwd() / ".env")
     if not env.get("LIGHTNING_EMBED_URL") or not env.get("LIGHTNING_EMBED_KEY"):
         parser.error("--embedding-endpoint lightning needs LIGHTNING_EMBED_URL and LIGHTNING_EMBED_KEY in Lexora's .env")
+    class LightningEmbeddings(RouterEmbeddings):
+        MAX_BATCH = 16  # 64 long passages took over 60 s on the 4-core CPU Studio (25/11/2026); 16 take a few seconds
+
     try:
-        return RouterEmbeddings({"9ROUTER_URL": env["LIGHTNING_EMBED_URL"], "9ROUTER_KEY": env["LIGHTNING_EMBED_KEY"]},
+        return LightningEmbeddings({"9ROUTER_URL": env["LIGHTNING_EMBED_URL"], "9ROUTER_KEY": env["LIGHTNING_EMBED_KEY"]},
                                 model=LIGHTNING_MODEL, approved_route=True, max_calls=args.embedding_max_calls,
                                 dimensions=LIGHTNING_DIMENSIONS, timeout=60)
     except ValueError as exc:
