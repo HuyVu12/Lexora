@@ -18,7 +18,8 @@
     "name": "MODEL_EMB_GEMINI_1",
     "dimensions": 768,
     "max_chars": 6000,
-    "cache": "models/gemini-embedding-001-768-vectors.sqlite"
+    "cache": "models/gemini-embedding-001-768-vectors.sqlite",
+    "min_interval_s": 20
   },
   "context_packing": "P3",
   "note": "Product embedding check declared 25/11/2026 (docs/decisions.md): the web app's 9Router model gemini/gemini-embedding-001 (alias MODEL_EMB_GEMINI_1 in Lexora's .env) at 768 dimensions, otherwise identical to embed-compare/bge-m3-dense.json.",
