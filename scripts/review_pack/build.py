@@ -6,6 +6,8 @@ Usage (workspace root):
 Writes `review.html` (with the model suggestions) and `review-blind.html` (suggestions removed from the embedded
 data, not just hidden) as single self-contained files: data in a JSON script tag, no network, no external assets.
 The format of the data files is in `experiments/review-pack-2026-11-24/README.md`.
+Notes in `notes/<task>.json` (written by `gold_notes.py`) are embedded in `review.html` only: they discuss the drafts,
+so the blind page never carries them.
 """
 
 import argparse
@@ -72,7 +74,24 @@ def embed(value):
     return text
 
 
-def page(tasks, mode):
+def load_notes(notes_dir, tasks):
+    """{task: notes} for every `notes/<task>.json` whose task exists; the item IDs they name must exist too."""
+    found = {}
+    for path in sorted(Path(notes_dir).glob("*.json")) if Path(notes_dir).is_dir() else []:
+        notes = json.loads(path.read_text(encoding="utf-8"))
+        task = notes.get("task") or path.stem
+        if task not in tasks:
+            continue
+        known = {i["id"] for i in tasks[task]["items"]}
+        named = set(notes.get("items", {})) | {i for d in notes.get("decisions", []) for i in d["items"]}
+        unknown = sorted(named - known)
+        if unknown:
+            raise ValueError(f"{path.name}: mã mục không có trong dữ liệu: {unknown[:3]}")
+        found[task] = notes
+    return found
+
+
+def page(tasks, mode, notes=None):
     template = (HERE / "page.html").read_text(encoding="utf-8")
     shown = tasks if mode == "suggestions" else strip_suggestions(tasks)
     for task in shown.values():
@@ -81,7 +100,7 @@ def page(tasks, mode):
             item.pop("export", None)
         task["short"] = SHORT.get(task["task"], task["title"])
     pack = {"pack": PACK_ID, "mode": mode, "order": list(shown), "tasks": shown, "modalities": list(MODALITIES),
-            "slots": list(LLM_SLOTS), "slot_names": SLOT_NAMES}
+            "slots": list(LLM_SLOTS), "slot_names": SLOT_NAMES, "notes": (notes or {}) if mode == "suggestions" else {}}
     if "__PACK_DATA__" not in template:
         raise ValueError("page.html thiếu chỗ chèn dữ liệu")
     return template.replace("__PACK_DATA__", embed(pack))
@@ -91,11 +110,12 @@ def build(data_dir=None, output_dir=None):
     data_dir = Path(data_dir or PACK_DIR / "data")
     output_dir = Path(output_dir or PACK_DIR)
     tasks = load_tasks(data_dir)
+    notes = load_notes(data_dir.parent / "notes", tasks)
     output_dir.mkdir(parents=True, exist_ok=True)
     written = []
     for name, mode in (("review.html", "suggestions"), ("review-blind.html", "blind")):
         path = output_dir / name
-        path.write_text(page(copy.deepcopy(tasks), mode), encoding="utf-8")
+        path.write_text(page(copy.deepcopy(tasks), mode, notes), encoding="utf-8")
         written.append(path)
     return written
 

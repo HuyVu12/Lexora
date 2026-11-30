@@ -89,6 +89,47 @@ async function main() {
     assert.equal(await ev(`Object.values(state.data.gold.items).filter(s => s.done).length`), 0, 'invalid row cannot be done');
     await key('n', 'n'); // focus is on a button/body, not typing
   }
+  if (tasks.includes('gold')) {
+    // Claude's notes: present on review.html only; a convention prefills its group, a fix edits one sentence, export carries the choices.
+    await open('#reviewer=Notes&theme=light&tab=gold');
+    const hasNotes = await ev('!!(PACK.notes && PACK.notes.gold)');
+    assert.equal(hasNotes, !(await ev('BLIND')), 'notes only on the suggestions page');
+    assert.equal(await ev('!!document.getElementById("qd")'), hasNotes, 'decision panel follows the notes');
+    if (hasNotes) {
+      assert.equal(await ev('document.querySelectorAll("#qd details.dec").length'), await ev('PACK.notes.gold.decisions.length'));
+      await shot('gold-notes-panel');
+      const e67 = await ev('PACK.tasks.gold.items[66].id');
+      await ev('document.getElementById("qd-E").open = true; document.getElementById("qdE0").click()');
+      await sleep(100);
+      await shot('gold-notes-decision');
+      const n67 = await ev(`JSON.stringify(state.data.gold.items[${JSON.stringify(e67)}])`);
+      const st67 = JSON.parse(n67);
+      assert.equal(st67.norms.length, 1); assert.equal(st67.norms[0].slots.conditions, await ev('PACK.tasks.gold.items[66].sentence'));
+      assert.equal(Object.keys(st67.norms[0].slots).length, 1, 'conditions only'); assert.equal(st67.done, false, 'prefilled, not done');
+      assert.ok(st67.note.startsWith('Theo QĐ-E:'), 'note records the convention');
+      const st65 = JSON.parse(await ev('JSON.stringify(state.data.gold.items[PACK.tasks.gold.items[64].id])'));
+      assert.ok(st65.norms[0].slots.exceptions && st65.norms[0].slots.conditions !== await ev('PACK.tasks.gold.items[64].sentence'), 'a conditions-only draft keeps its exception');
+      const id38 = await ev('PACK.tasks.gold.items[37].id');
+      await ev(`go(${JSON.stringify(id38)})`);
+      await shot('gold-notes-item');
+      for (const theme of ['light', 'dark']) {
+        await open(`#reviewer=Notes&theme=${theme}&tab=gold&item=${encodeURIComponent(id38)}`);
+        assert.equal(await ev('document.documentElement.scrollWidth > innerWidth + 1'), false, `overflow with notes ${theme}`);
+        await shot(`gold-notes-item-${theme}`);
+      }
+      await ev('[...document.querySelectorAll(".fixes button")][0].click()');
+      await sleep(100);
+      const s38 = JSON.parse(await ev(`JSON.stringify(state.data.gold.items[${JSON.stringify(id38)}])`));
+      assert.equal(s38.norms[0].slots.action, 'tiến hành lập'); assert.equal(s38.norms[0].slots.object, 'biên bản vi phạm');
+      assert.equal(await ev('document.querySelectorAll(".slots .bad").length'), 0, 'a fix never writes a non-verbatim value');
+      await ev('document.getElementById("accept").click()');
+      const exported = JSON.parse(await ev(`(() => { const real = URL.createObjectURL; URL.createObjectURL = b => { b.text().then(t => window.__exp2 = t); return 'blob:x'; }; document.getElementById('export').click(); URL.createObjectURL = real; return new Promise(r => setTimeout(() => r(window.__exp2), 200)); })()`));
+      assert.equal(exported.conventions.E.value, 'conditions_only');
+      const row = exported.items.find(r => r.id === id38);
+      assert.ok(row && row.changed_from_suggestion === true && row.note.includes('Đã áp sửa:'), 'fixed sentence exported as changed, with its note');
+      console.log('notes ok:', JSON.stringify(exported.conventions), row.note);
+    }
+  }
   assert.deepEqual(errors, [], 'console errors: ' + errors.join('\n'));
   ws.close(); chrome.kill();
   console.log('ok');

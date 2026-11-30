@@ -10,7 +10,7 @@
 
 | Tab | Số mục | Cần chú ý |
 |---|---|---|
-| Gold quy phạm | 101 câu | 47 câu tin cậy thấp (lọc "Độ tin cậy thấp"); mỗi ô phải là cụm chép nguyên văn từ câu, ô sai sẽ đỏ; câu chỉ hướng dẫn cách ghi hay định nghĩa thì có thể là không có quy phạm |
+| Gold quy phạm | 101 câu | 47 câu tin cậy thấp (lọc "Độ tin cậy thấp"), trang có sẵn khung "Năm quyết định chung" và ghi chú từng câu (bản đọc ngoài trang: `GHI-CHU-GOLD-TIN-CAY-THAP.md`); mỗi ô phải là cụm chép nguyên văn từ câu, ô sai sẽ đỏ; câu chỉ hướng dẫn cách ghi hay định nghĩa thì có thể là không có quy phạm |
 | Hiệu lực | 84 dòng | Model gợi ý "đúng" cả 84 dòng: đừng bấm hàng loạt; xem kỹ hl-a05, hl-b01, hl-d05 (có thể thiếu đơn vị) |
 | Liên kết | 35 câu | l26-l29 dựa trên quy định đã hết hiệu lực từ 07/08/2025 (NĐ 219/2025); l04, l09, l12, l16, l25, l34 có thể thiếu đơn vị; l05, l23 có thể không cần B; l14 tin cậy thấp |
 | Sửa đổi | 100 cạnh | 95 gợi ý đúng; xem kỹ dòng 3, 53, 79, 80, 90 |
