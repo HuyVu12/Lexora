@@ -62,6 +62,18 @@
         "value": "source serif 4",
         "createdAt": "2026-11-08T10:19:04.593Z",
         "reason": "agent: same family as DESIGN.md 'Source Serif 4 Variable'; the Google Fonts build is named without 'Variable'"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "vietnam pro\",system-ui,sans-serif",
+        "createdAt": "2026-12-05T05:33:43.976Z",
+        "reason": "Claude: parser fragment of \"Be Vietnam Pro\", which DESIGN.md typography.body declares"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "serif 4\",georgia,serif",
+        "createdAt": "2026-12-05T05:33:44.421Z",
+        "reason": "Claude: parser fragment of \"Source Serif 4\", which DESIGN.md typography.title declares"
       }
     ]
   }
