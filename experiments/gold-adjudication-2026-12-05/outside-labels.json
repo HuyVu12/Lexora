@@ -1,0 +1,78 @@
+{
+  "written": "05/12/2026",
+  "by": "Claude Code (claude-opus-5-5), Vũ chọn cách này ngày 05/12",
+  "rule": "Áp QĐ-C và #48 như trong mẫu: câu nêu công thức, mức hoặc ngưỡng cụ thể là quy phạm (Chưa rõ loại; vật được tính vào Đối tượng khi câu có động từ bị động, vào Chủ thể khi câu dạng \"X là Y\" như #48 và #99; công thức, kể cả phép trừ \"trừ đi\", vào Định lượng). Câu dẫn \"được tính như sau\" và câu \"bao gồm/gồm\" giữ không có quy phạm, theo các câu Điều 54 hai người đã cùng gán không có quy phạm. Danh sách Điều 18 khoản 3, 4 chỉ gồm cụm danh từ nên giữ không có quy phạm theo ranh giới QĐ-A (#4-#6). Điều 71 khoản 3 sửa theo F3 như #45.",
+  "keep": [
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3/point-a@3178-4155",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3/point-b@4160-4666",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-4/point-a@5708-6070",
+    "145-2020-nd-cp/chapter-vi/section-2/article-56/clause-1@16015-16115",
+    "145-2020-nd-cp/chapter-vi/section-2/article-56/clause-2@16264-16363",
+    "145-2020-nd-cp/chapter-vi/section-2/article-57/clause-1/point-b@16799-16960",
+    "293-2025-nd-cp/article-3/clause-1@31-169",
+    "45-2019-qh14/chapter-iii/section-1/article-13/clause-1@3112-3303"
+  ],
+  "labels": {
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3/point-c@4671-4908": [
+      {"modality": "unknown", "slots": {"action": "tính", "object": "Thời gian làm việc để tính trợ cấp thôi việc, trợ cấp mất việc làm của người lao động", "quantities": "theo năm (đủ 12 tháng)"}},
+      {"modality": "unknown", "slots": {"action": "tính", "object": "Thời gian làm việc để tính trợ cấp thôi việc, trợ cấp mất việc làm của người lao động", "conditions": "trường hợp có tháng lẻ ít hơn hoặc bằng 06 tháng", "quantities": "bằng 1/2 năm"}},
+      {"modality": "unknown", "slots": {"action": "tính", "object": "Thời gian làm việc để tính trợ cấp thôi việc, trợ cấp mất việc làm của người lao động", "conditions": "trên 06 tháng", "quantities": "bằng 01 năm làm việc"}}
+    ],
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-4/point-b@6075-6817": [
+      {"modality": "unknown", "slots": {"actor": "thời gian thực tế làm việc cho người sử dụng lao động", "conditions": "Trường hợp người lao động làm việc cho người sử dụng lao động theo nhiều hợp đồng lao động kế tiếp nhau theo quy định tại khoản 2 Điều 20 của Bộ luật Lao động mà khi chấm dứt từng hợp đồng lao động chưa được chi trả trợ cấp thôi việc, trợ cấp mất việc làm", "quantities": "tổng thời gian làm việc theo các hợp đồng lao động trừ thời gian làm việc thực tế theo hợp đồng lao động bị tuyên bố vô hiệu toàn bộ do toàn bộ nội dung của hợp đồng lao động vi phạm pháp luật hoặc công việc đã giao kết trong hợp đồng lao động là công việc mà pháp luật cấm, hợp đồng lao động mà người lao động bị xử lý kỷ luật lao động sa thải, hợp đồng lao động mà người lao động đơn phương chấm dứt trái pháp luật (nếu có)"}}
+    ],
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-4/point-c@6822-7299": [
+      {"modality": "obligation", "modality_cue": "có trách nhiệm", "slots": {"actor": "người sử dụng lao động", "action": "xác định", "object": "thời gian người lao động đã làm việc thực tế cho người sử dụng lao động", "conditions": "Trường hợp người lao động tiếp tục làm việc tại doanh nghiệp, hợp tác xã theo phương án sử dụng lao động quy định tại khoản 1 Điều 44 của Bộ luật Lao động sau khi chia, tách, hợp nhất, sáp nhập; bán, cho thuê, chuyển đổi loại hình doanh nghiệp; chuyển nhượng quyền sở hữu, quyền sử dụng tài sản"}}
+    ],
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-4/point-c@7301-7771": [
+      {"modality": "unknown", "slots": {"actor": "thời gian người lao động đã làm việc thực tế cho người sử dụng lao động được tính trả trợ cấp thôi việc", "conditions": "Trường hợp hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật Lao động", "quantities": "tổng thời gian làm việc thực tế theo các hợp đồng lao động cho người sử dụng lao động trước và sau khi chia, tách, hợp nhất, sáp nhập; bán, cho thuê, chuyển đổi loại hình doanh nghiệp; chuyển nhượng quyền sở hữu, quyền sử dụng tài sản"}}
+    ],
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-4/point-c@7773-8210": [
+      {"modality": "unknown", "slots": {"actor": "thời gian người lao động đã làm việc thực tế cho người sử dụng lao động được tính trả trợ cấp mất việc làm", "conditions": "Trường hợp hợp đồng lao động chấm dứt theo quy định tại khoản 11 Điều 34 của Bộ luật Lao động", "quantities": "tổng thời gian làm việc thực tế theo các hợp đồng lao động cho người sử dụng lao động sau khi chia, tách, hợp nhất, sáp nhập; bán, cho thuê, chuyển đổi loại hình doanh nghiệp; chuyển nhượng quyền sở hữu, quyền sử dụng tài sản"}}
+    ],
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-4/point-c@8212-8541": [
+      {"modality": "unknown", "slots": {"actor": "Thời gian người lao động đã làm việc thực tế cho người sử dụng lao động được tính trả trợ cấp thôi việc", "quantities": "thời gian làm việc thực tế theo các hợp đồng lao động cho người sử dụng lao động trước khi chia, tách, hợp nhất, sáp nhập; bán, cho thuê, chuyển đổi loại hình doanh nghiệp; chuyển nhượng quyền sở hữu, quyền sử dụng tài sản"}}
+    ],
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-5/point-a@9020-9195": [
+      {"modality": "unknown", "slots": {"actor": "Tiền lương để tính trợ cấp thôi việc, trợ cấp mất việc làm", "quantities": "tiền lương bình quân của 06 tháng liền kề theo hợp đồng lao động trước khi người lao động thôi việc, mất việc làm"}}
+    ],
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-5/point-b@9200-9536": [
+      {"modality": "unknown", "slots": {"actor": "tiền lương để tính trợ cấp thôi việc, trợ cấp mất việc làm", "conditions": "Trường hợp người lao động làm việc cho người sử dụng lao động theo nhiều hợp đồng lao động kế tiếp nhau theo quy định tại khoản 2 Điều 20 của Bộ luật Lao động", "quantities": "tiền lương bình quân của 06 tháng liền kề theo hợp đồng lao động trước khi chấm dứt hợp đồng lao động cuối cùng"}}
+    ],
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-6@9901-10079": [
+      {"modality": "unknown", "slots": {"action": "hạch toán vào chi phí sản xuất, kinh doanh hoặc kinh phí hoạt động của người sử dụng lao động", "object": "Kinh phí chi trả trợ cấp thôi việc, trợ cấp mất việc làm đối với người lao động"}}
+    ],
+    "145-2020-nd-cp/chapter-vi/section-2/article-57/clause-1/point-b@16962-17466": [
+      {"modality": "unknown", "slots": {"action": "tính", "object": "Tiền lương giờ vào ban ngày của ngày làm việc bình thường", "conditions": "đối với trường hợp người lao động không làm thêm giờ vào ban ngày của ngày đó (trước khi làm thêm giờ vào ban đêm)", "quantities": "ít nhất bằng 100% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường"}},
+      {"modality": "unknown", "slots": {"action": "tính", "object": "Tiền lương giờ vào ban ngày của ngày làm việc bình thường", "conditions": "đối với trường hợp người lao động có làm thêm giờ vào ban ngày của ngày đó (trước khi làm thêm giờ vào ban đêm)", "quantities": "ít nhất bằng 150% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường"}}
+    ],
+    "145-2020-nd-cp/chapter-vi/section-2/article-57/clause-1/point-b@17468-17636": [
+      {"modality": "unknown", "slots": {"action": "tính", "object": "Tiền lương giờ vào ban ngày của ngày nghỉ hằng tuần", "quantities": "ít nhất bằng 200% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường"}}
+    ],
+    "145-2020-nd-cp/chapter-vi/section-2/article-57/clause-1/point-b@17638-17830": [
+      {"modality": "unknown", "slots": {"action": "tính", "object": "Tiền lương giờ vào ban ngày của ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương", "quantities": "ít nhất bằng 300% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường"}}
+    ],
+    "145-2020-nd-cp/chapter-vi/section-2/article-57/clause-2/point-a@18129-18604": [
+      {"modality": "unknown", "slots": {"action": "tính", "object": "Đơn giá tiền lương sản phẩm vào ban ngày của ngày làm việc bình thường", "conditions": "đối với trường hợp người lao động không làm thêm giờ vào ban ngày của ngày đó (trước khi làm thêm giờ vào ban đêm)", "quantities": "ít nhất bằng 100% so với đơn giá tiền lương sản phẩm của ngày làm việc bình thường"}},
+      {"modality": "unknown", "slots": {"action": "tính", "object": "Đơn giá tiền lương sản phẩm vào ban ngày của ngày làm việc bình thường", "conditions": "đối với trường hợp người lao động có làm thêm giờ vào ban ngày của ngày đó (trước khi làm thêm giờ vào ban đêm)", "quantities": "ít nhất bằng 150% so với đơn giá tiền lương sản phẩm của ngày làm việc bình thường"}}
+    ],
+    "145-2020-nd-cp/chapter-vi/section-2/article-57/clause-2/point-b@18609-18767": [
+      {"modality": "unknown", "slots": {"action": "tính", "object": "Đơn giá tiền lương sản phẩm vào ban ngày của ngày nghỉ hằng tuần", "quantities": "ít nhất bằng 200% so với đơn giá tiền lương sản phẩm của ngày làm việc bình thường"}}
+    ],
+    "145-2020-nd-cp/chapter-vi/section-2/article-57/clause-2/point-c@18772-18949": [
+      {"modality": "unknown", "slots": {"action": "tính", "object": "Đơn giá tiền lương sản phẩm vào ban ngày của ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương", "quantities": "ít nhất 300% so với đơn giá tiền lương sản phẩm của ngày làm việc bình thường"}}
+    ],
+    "45-2019-qh14/chapter-iii/section-3/article-47/clause-2@33502-33847": [
+      {"modality": "unknown", "slots": {"actor": "Thời gian làm việc để tính trợ cấp mất việc làm", "quantities": "tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp và thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc, trợ cấp mất việc làm"}}
+    ],
+    "45-2019-qh14/chapter-iii/section-3/article-47/clause-3@33852-33997": [
+      {"modality": "unknown", "slots": {"actor": "Tiền lương để tính trợ cấp mất việc làm", "quantities": "tiền lương bình quân của 06 tháng liền kề theo hợp đồng lao động trước khi người lao động mất việc làm"}}
+    ],
+    "145-2020-nd-cp/chapter-viii/article-71/clause-3@28911-29232": [
+      {"modality": "obligation", "modality_cue": "phải", "slots": {"action": "lập thành biên bản", "object": "Nội dung cuộc họp xử lý bồi thường thiệt hại"}},
+      {"modality": "obligation", "slots": {"action": "thông qua", "deadlines": "trước khi kết thúc cuộc họp", "object": "Nội dung cuộc họp xử lý bồi thường thiệt hại"}},
+      {"modality": "obligation", "slots": {"action": "có chữ ký của người tham dự cuộc họp theo quy định tại điểm a khoản 2 Điều này", "object": "Nội dung cuộc họp xử lý bồi thường thiệt hại"}},
+      {"modality": "unknown", "slots": {"action": "nêu rõ", "actor": "người ghi biên bản", "conditions": "trường hợp có người không ký vào biên bản", "object": "họ tên, lý do không ký (nếu có)"}}
+    ]
+  }
+}

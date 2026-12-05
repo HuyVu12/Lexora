@@ -13,7 +13,8 @@ def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def main():
+def plan():
+    """Page data: every disagreeing row with both labels and its proposed final label, plus the out-of-sample lists."""
     compare = load(HERE / "server-compare.json")
     review = load(ROOT / "experiments/review-pack-2026-11-24/results/review-gold-huyvu.json")
     prop = load(HERE / "proposals.json")
@@ -56,8 +57,14 @@ def main():
                for rule in prop["similar_labelled"] for i in compare["items"]
                if i["status"] == "single" and re.search(rule["match"], i["unit_id"])]
 
-    data = {"set_id": compare["set_id"], "plan": compare["plan"], "written": prop["written"], "by": prop["by"],
+    return {"set_id": compare["set_id"], "plan": compare["plan"], "written": prop["written"], "by": prop["by"],
             "basis": prop["basis"], "groups": groups, "outside": outside, "similar": similar}
+
+
+def main():
+    data = plan()
+    groups, seen = data["groups"], [r for g in data["groups"] for r in g["rows"]]
+    outside, similar = data["outside"], data["similar"]
     page = (HERE / "template.html").read_text(encoding="utf-8")
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     (HERE / "index.html").write_text(page.replace("/*DATA*/null", blob), encoding="utf-8")
