@@ -19,6 +19,8 @@ Pháp luật lao động Việt Nam: dự kiến 8-12 văn bản; gold extractio
 | Lưu trữ | Tệp SQLite của workspace | Kho tri thức (`kb-store-v1`), tài khoản, corpus (`corpus-store-v1`), bộ câu hỏi (`questions-store-v1`); danh mục văn bản là tệp SQLite riêng (`catalog-v1`) |
 | Model | `src/legal_ai/providers/` | Claude Code (`claude -p`, Opus 5.5) hoặc 9Router; mỗi provider một model, ngân sách gọi, không thử lại, ghi nhật ký |
 
+Ba tầng ontology, domain và dữ liệu cùng các khái niệm chung (thành phần và loại quy phạm, loại sửa đổi, trạng thái hiệu lực): `docs/ontology.md`.
+
 ## Luồng sản phẩm: kho tri thức
 
 1. Nguồn: danh mục cục bộ hoặc link vbpl.vn (bản chụp JSON bất biến kèm SHA-256), tệp TXT/HTML/DOCX/PDF, hoặc văn bản dán.
