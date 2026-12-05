@@ -1,0 +1,2015 @@
+{
+ "agreement": {
+  "exact_unit_match": null,
+  "full_agreement": null,
+  "kappa_expected_status": null,
+  "kappa_question_type": null,
+  "labelled_by_both": 0,
+  "mean_unit_dice": null
+ },
+ "annotators": [
+  {
+   "annotator": "huyvu",
+   "name": null,
+   "proposals_shown": null
+  },
+  {
+   "annotator": "kha",
+   "name": "Nguyễn Thanh Kha",
+   "proposals_shown": false
+  }
+ ],
+ "bundle_sha256": "4876eda36fc78ba7e83a3fcb3465bcc251f2b96188cc9c315e817d0e57945306",
+ "corpus_version_id": "veaeaad4a6edc",
+ "counts": {
+  "dev": 106,
+  "held_out": 46
+ },
+ "format": "lexora-questions-v1",
+ "frozen_at": "2026-12-05T06:36:49+00:00",
+ "frozen_by": "huyvu",
+ "held_out_fraction": 0.3,
+ "questions_sha256": "b2c44ad236a52d0d99cdc7672a38bc5e95fdbf7161856eccc5ee5f89b35dd13c",
+ "seed": "lexora-split-v1",
+ "description": "Bộ câu hỏi thực nghiệm v1 (frozen 2026-12-05T06:36:49+00:00); human annotations, not legal advice",
+ "source_frozen_file": "experiments/question-check-2026-12-05/frozen-server/lookup-qe1ae05433e9f.json",
+ "questions": [
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f91ca44cc1e04",
+   "origin": "model",
+   "question": "Bên em tuyển kỹ sư phần mềm tốt nghiệp đại học thì được cho thử việc tối đa bao lâu?",
+   "question_id": "qq91ca44cc1e04",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-25/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f4ec87b527758",
+   "origin": "model",
+   "question": "Trong thời gian thử việc công ty được trả lương thấp nhất là bao nhiêu so với lương chính thức?",
+   "question_id": "qq4ec87b527758",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-26"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f885b47b41b89",
+   "origin": "model",
+   "question": "Hợp đồng lao động có thời hạn thì được ký dài nhất bao nhiêu tháng?",
+   "question_id": "qq885b47b41b89",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-20/clause-1/point-b"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fe7ec0a8665e5",
+   "origin": "model",
+   "question": "Công ty có được giữ bằng đại học bản gốc của nhân viên mới trong suốt thời gian làm việc không?",
+   "question_id": "qqe7ec0a8665e5",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-17/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f5839d6790d72",
+   "origin": "model",
+   "question": "Nếu ký riêng hợp đồng thử việc thì trong đó bắt buộc phải ghi những nội dung gì?",
+   "question_id": "qq5839d6790d72",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-24/clause-2",
+    "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-a",
+    "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-b",
+    "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-c",
+    "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-đ",
+    "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-g",
+    "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-h"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f8eefef83127e",
+   "origin": "model",
+   "question": "Thỏa thuận làm việc bằng miệng, không ký giấy tờ gì có được coi là hợp đồng lao động hợp lệ không?",
+   "question_id": "qq8eefef83127e",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-14/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fd59d6b6d2b7a",
+   "origin": "model",
+   "question": "Ký hợp đồng lao động online bằng chữ ký điện tử thì có giá trị như bản giấy không?",
+   "question_id": "qqd59d6b6d2b7a",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-14/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "f0fe462c721fc",
+   "origin": "model",
+   "question": "Doanh nghiệp giữ căn cước công dân bản chính của người lao động thì bị phạt hành chính bao nhiêu tiền?",
+   "question_id": "qq0fe462c721fc",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f8bd76b17c42e",
+   "origin": "model",
+   "question": "Công ty yêu cầu nhân viên nộp 5 triệu tiền cọc khi ký hợp đồng để đảm bảo không nghỉ ngang, như vậy có đúng luật không?",
+   "question_id": "qq8bd76b17c42e",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-17/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f7204a3212e50",
+   "origin": "model",
+   "question": "Hợp đồng có thời hạn đã hết mà nhân viên vẫn đi làm bình thường thì hai bên phải ký hợp đồng mới trong vòng bao lâu?",
+   "question_id": "qq7204a3212e50",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-20/clause-2/point-a"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f4feb7848fd3e",
+   "origin": "model",
+   "question": "Hợp đồng xác định thời hạn được ký nối tiếp tối đa mấy lần trước khi phải chuyển sang hợp đồng không thời hạn?",
+   "question_id": "qq4feb7848fd3e",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-20/clause-2/point-c"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f91ca44cc1e04",
+   "origin": "model",
+   "question": "Vị trí yêu cầu bằng cao đẳng trở lên thì thời gian thử việc dài nhất là mấy ngày?",
+   "question_id": "qqc58193db2835",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-25/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fb8de2f304272",
+   "origin": "model",
+   "question": "Đang thử việc mà thấy không hợp, em có thể nghỉ luôn mà không cần báo trước hay bồi thường gì không?",
+   "question_id": "qqb8de2f304272",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-27/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f38f71a5a1a13",
+   "origin": "model",
+   "question": "Có thể làm phụ lục hợp đồng để kéo dài thời hạn hợp đồng lao động thêm một năm được không?",
+   "question_id": "qq38f71a5a1a13",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-22/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fd774ad43b171",
+   "origin": "model",
+   "question": "Nhân viên nghiệp vụ trình độ trung cấp bị công ty cho thử việc 2 tháng với lương bằng 70% lương chính thức, như vậy có vi phạm gì không?",
+   "question_id": "qqd774ad43b171",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-25/clause-3",
+    "45-2019-qh14/chapter-iii/section-1/article-26"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ff56597d938e4",
+   "origin": "model",
+   "question": "Công ty được điều chuyển tạm thời người lao động sang làm việc khác hợp đồng tối đa bao nhiêu ngày một năm mà không cần họ đồng ý?",
+   "question_id": "qqf56597d938e4",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-2/article-29/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f710e2b8f3700",
+   "origin": "model",
+   "question": "Muốn chuyển tạm thời nhân viên sang bộ phận khác làm việc khác hợp đồng thì phải báo trước cho họ mấy ngày?",
+   "question_id": "qq710e2b8f3700",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-2/article-29/clause-2"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f4ec87b527758",
+   "origin": "model",
+   "question": "Lương thử việc tối thiểu phải đạt bao nhiêu phần trăm mức lương của vị trí đó?",
+   "question_id": "qqdedd535ed402",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-26"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "faf6b2c3930f4",
+   "origin": "model",
+   "question": "Trong thời gian tạm hoãn hợp đồng lao động thì người lao động có được công ty trả lương không?",
+   "question_id": "qqaf6b2c3930f4",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-2/article-30/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f31ec9c3d08e3",
+   "origin": "model",
+   "question": "Công ty ký với tôi \"hợp đồng cộng tác viên\" nhưng vẫn trả lương hằng tháng và quản lý giờ giấc như nhân viên, vậy đó có phải hợp đồng lao động không?",
+   "question_id": "qq31ec9c3d08e3",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-13/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f00a165e25ad9",
+   "origin": "model",
+   "question": "Nhân viên ký hợp đồng 12 tháng, hết hạn ký tiếp thêm một hợp đồng 12 tháng nữa; nếu hết hợp đồng thứ hai mà vẫn tiếp tục làm thì phải ký loại hợp đồng nào?",
+   "question_id": "qq00a165e25ad9",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-20/clause-2/point-c",
+    "45-2019-qh14/chapter-iii/section-1/article-20/clause-1/point-b"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fabf874a3c897",
+   "origin": "model",
+   "question": "Người làm hợp đồng ngắn hạn dưới một tháng thì có phải thử việc không?",
+   "question_id": "qqabf874a3c897",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-24/clause-3"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fe7ec0a8665e5",
+   "origin": "model",
+   "question": "Doanh nghiệp giữ lại văn bằng, chứng chỉ gốc của người lao động để làm tin có hợp pháp không?",
+   "question_id": "qqfbea19c543dd",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-17/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fced8fc6a72a2",
+   "origin": "model",
+   "question": "Học sinh 16 tuổi muốn đi làm thêm thì có tự ký hợp đồng lao động được không, cần điều kiện gì?",
+   "question_id": "qqced8fc6a72a2",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-18/clause-4/point-b"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "faae00cf0eabc",
+   "origin": "model",
+   "question": "Một nhóm công nhân thời vụ muốn cử một người đại diện ký hợp đồng thay cả nhóm thì cần đáp ứng điều kiện gì?",
+   "question_id": "qqaae00cf0eabc",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-18/clause-2",
+    "45-2019-qh14/chapter-iii/section-1/article-18/clause-4/point-d"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fedf147d66f3d",
+   "origin": "model",
+   "question": "Hết thời gian thử việc thì công ty có nghĩa vụ gì với người lao động?",
+   "question_id": "qqedf147d66f3d",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-27/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f3fee49f5ef2f",
+   "origin": "model",
+   "question": "Người lao động có hợp đồng không xác định thời hạn muốn nghỉ việc thì phải báo trước cho công ty bao nhiêu ngày?",
+   "question_id": "qq3fee49f5ef2f",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ffd7ab41ac25d",
+   "origin": "model",
+   "question": "Thuê người làm việc 3 tuần thì có được thỏa thuận miệng không và có được cho thử việc trước không?",
+   "question_id": "qqfd7ab41ac25d",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-14/clause-2",
+    "45-2019-qh14/chapter-iii/section-1/article-24/clause-3"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ff56597d938e4",
+   "origin": "model",
+   "question": "Nếu không có văn bản đồng ý của nhân viên thì một năm công ty chỉ được cho họ làm tạm công việc trái hợp đồng tổng cộng bao nhiêu ngày?",
+   "question_id": "qqd063fa209569",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-2/article-29/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ff6a6db564f10",
+   "origin": "model",
+   "question": "Hết thời gian tạm hoãn hợp đồng thì tôi phải quay lại công ty trong vòng bao nhiêu ngày?",
+   "question_id": "qqf6a6db564f10",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-2/article-31"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f2d730f2f37ac",
+   "origin": "model",
+   "question": "Nhân viên làm part-time có được đối xử bình đẳng như nhân viên toàn thời gian không?",
+   "question_id": "qq2d730f2f37ac",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-2/article-32/clause-3"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fdf87d064fed3",
+   "origin": "model",
+   "question": "Công ty muốn điều chỉnh một số điều khoản trong hợp đồng lao động đang thực hiện thì phải báo trước cho nhân viên mấy ngày?",
+   "question_id": "qqdf87d064fed3",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-2/article-33/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f287f5a4acabb",
+   "origin": "model",
+   "question": "Tôi ký hợp đồng không xác định thời hạn, nếu muốn nghỉ việc thì phải báo trước cho công ty bao lâu?",
+   "question_id": "qq287f5a4acabb",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ff6aba41d07f7",
+   "origin": "model",
+   "question": "Hợp đồng của em chỉ có 6 tháng, nếu em xin nghỉ thì cần báo trước bao lâu?",
+   "question_id": "qqf6aba41d07f7",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-c"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f009e56d6e541",
+   "origin": "model",
+   "question": "Công ty nợ lương và trả lương trễ hạn liên tục thì người lao động có được nghỉ ngay mà không cần báo trước không?",
+   "question_id": "qq009e56d6e541",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-35/clause-2/point-b"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fa12aca5a0e33",
+   "origin": "model",
+   "question": "Nếu bị quấy rối tình dục ở chỗ làm thì tôi có thể nghỉ việc luôn không?",
+   "question_id": "qqa12aca5a0e33",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-35/clause-2/point-d"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fc8c1053a2184",
+   "origin": "model",
+   "question": "Nhân viên tự ý bỏ việc không lý do bao nhiêu ngày liên tục thì công ty được quyền chấm dứt hợp đồng?",
+   "question_id": "qqc8c1053a2184",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-e"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f04ed948c2b7d",
+   "origin": "model",
+   "question": "Công ty có được đơn phương cho nghỉ việc một nhân viên nữ đang mang thai không?",
+   "question_id": "qq04ed948c2b7d",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-37/clause-3"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f53e8c25250ef",
+   "origin": "model",
+   "question": "Tôi đã nộp đơn báo nghỉ việc nhưng giờ đổi ý, có rút lại được không?",
+   "question_id": "qq53e8c25250ef",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-38"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f239bad307296",
+   "origin": "model",
+   "question": "Người lao động nghỉ việc trái luật thì phải bồi thường cho doanh nghiệp bao nhiêu tiền?",
+   "question_id": "qq239bad307296",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-40/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ff7d5cd6827cb",
+   "origin": "model",
+   "question": "Những tình huống nào được xem là lý do kinh tế khi doanh nghiệp cắt giảm lao động?",
+   "question_id": "qqf7d5cd6827cb",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-2"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fd8e1f473d841",
+   "origin": "model",
+   "question": "Trước khi cho người lao động thôi việc vì tái cơ cấu, công ty phải thông báo cho Ủy ban nhân dân tỉnh trước bao nhiêu ngày?",
+   "question_id": "qqd8e1f473d841",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-6"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fac6335d95a84",
+   "origin": "model",
+   "question": "Một phương án sử dụng lao động cần có những nội dung chính nào?",
+   "question_id": "qqac6335d95a84",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-44/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f5f3d7589b114",
+   "origin": "model",
+   "question": "Trợ cấp thôi việc được tính bao nhiêu cho mỗi năm làm việc?",
+   "question_id": "qq5f3d7589b114",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ff28de06a408d",
+   "origin": "model",
+   "question": "Khi tính trợ cấp thôi việc thì lấy mức lương nào làm căn cứ?",
+   "question_id": "qqf28de06a408d",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-3"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f5c4ceeb4b508",
+   "origin": "model",
+   "question": "Người bị mất việc làm thì được nhận trợ cấp ít nhất bao nhiêu tháng lương?",
+   "question_id": "qq5c4ceeb4b508",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-47/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fe0a3b49255e9",
+   "origin": "model",
+   "question": "Sau khi chấm dứt hợp đồng, công ty có tối đa bao lâu để thanh toán hết các khoản tiền cho người lao động?",
+   "question_id": "qqe0a3b49255e9",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-48/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fb890bb2b5e31",
+   "origin": "model",
+   "question": "Nghỉ việc rồi thì công ty có trách nhiệm chốt sổ bảo hiểm và trả lại giấy tờ gốc cho mình không?",
+   "question_id": "qqb890bb2b5e31",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-48/clause-3/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f74def3b8e00d",
+   "origin": "model",
+   "question": "Công ty đơn phương chấm dứt hợp đồng với tôi trái pháp luật, nhưng tôi không muốn quay lại làm nữa thì tôi được nhận những khoản gì?",
+   "question_id": "qq74def3b8e00d",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f46cbb22d2163",
+   "origin": "model",
+   "question": "Nhân viên hết thời gian tạm hoãn hợp đồng mà không quay lại làm thì công ty có được chấm dứt hợp đồng không, và có phải báo trước không?",
+   "question_id": "qq46cbb22d2163",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-2/article-31",
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-d",
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-3"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fabb44c7ea047",
+   "origin": "model",
+   "question": "Trợ cấp thôi việc và trợ cấp mất việc làm khác nhau thế nào về mức hưởng cho mỗi năm làm việc?",
+   "question_id": "qqabb44c7ea047",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-47/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "faf471045a876",
+   "origin": "model",
+   "question": "Thời gian đã tham gia bảo hiểm thất nghiệp có được tính vào thời gian hưởng trợ cấp thôi việc hay trợ cấp mất việc làm không?",
+   "question_id": "qqaf471045a876",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+    "45-2019-qh14/chapter-iii/section-3/article-47/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f169220a4ba41",
+   "origin": "model",
+   "question": "Thời gian thử việc tối đa cho vị trí yêu cầu trình độ đại học là bao lâu?",
+   "question_id": "qq169220a4ba41",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-25/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f287f5a4acabb",
+   "origin": "model",
+   "question": "Nếu đang làm hợp đồng vô thời hạn mà muốn nghỉ thì cần thông báo trước cho chỗ làm mấy ngày?",
+   "question_id": "qq8e23dcba6cf4",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fc8c1053a2184",
+   "origin": "model",
+   "question": "Một người nghỉ làm không xin phép, không có lý do chính đáng thì phải nghỉ liền mấy ngày làm việc doanh nghiệp mới được cho thôi việc?",
+   "question_id": "qq4f6a2dcdd0f8",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-e"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f2f449f6122bd",
+   "origin": "model",
+   "question": "Người lao động được tạm hoãn thực hiện hợp đồng lao động trong những trường hợp nào?",
+   "question_id": "qq2f449f6122bd",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-2/article-30/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f74def3b8e00d",
+   "origin": "model",
+   "question": "Nếu doanh nghiệp cho tôi nghỉ việc sai luật và tôi chọn không trở lại làm việc thì tôi có quyền đòi những khoản tiền nào?",
+   "question_id": "qqdc64a6ac151f",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f5f3d7589b114",
+   "origin": "model",
+   "question": "Làm việc cho công ty được vài năm rồi nghỉ thì mỗi năm thâm niên được hưởng trợ cấp thôi việc là mấy tháng lương?",
+   "question_id": "qqe31c80c307b7",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "f0ea0ed250a82",
+   "origin": "model",
+   "question": "Nhân viên được công ty cử đi đào tạo rồi nghỉ việc thì chi phí đào tạo phải hoàn trả được tính gồm những khoản nào?",
+   "question_id": "qq0ea0ed250a82",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fdcedaa17a698",
+   "origin": "model",
+   "question": "Nhân viên đi làm thêm vào chủ nhật là ngày nghỉ hằng tuần thì công ty phải trả ít nhất bao nhiêu phần trăm lương?",
+   "question_id": "qqdcedaa17a698",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-98/clause-1/point-b"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fa231184fc9a1",
+   "origin": "model",
+   "question": "Làm ca đêm thì người lao động được cộng thêm bao nhiêu so với lương ban ngày?",
+   "question_id": "qqa231184fc9a1",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-98/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fb98a491587f6",
+   "origin": "model",
+   "question": "Mỗi tháng công ty được trừ vào lương của tôi tối đa bao nhiêu?",
+   "question_id": "qqb98a491587f6",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-102/clause-3"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fc6443aa633c5",
+   "origin": "model",
+   "question": "Công ty trả lương qua thẻ ngân hàng thì phí mở tài khoản và phí chuyển khoản do ai chịu?",
+   "question_id": "qqc6443aa633c5",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-96/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fd61253868fed",
+   "origin": "model",
+   "question": "Người hưởng lương tháng thì doanh nghiệp được trả lương mấy lần một tháng?",
+   "question_id": "qqd61253868fed",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-97/clause-2"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f68208710c897",
+   "origin": "model",
+   "question": "Vì lý do bất khả kháng mà công ty chưa trả lương đúng hạn được thì được chậm tối đa bao lâu, và chậm bao nhiêu ngày thì phải đền bù tiền lãi cho người lao động?",
+   "question_id": "qq68208710c897",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-97/clause-4"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ff39163bcbae9",
+   "origin": "model",
+   "question": "Chúng tôi có chuyên gia nước ngoài làm việc tại Việt Nam, có được trả lương cho họ bằng đô la Mỹ không?",
+   "question_id": "qqf39163bcbae9",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-95/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f885664179f88",
+   "origin": "model",
+   "question": "Phiếu lương gửi cho nhân viên mỗi kỳ bắt buộc phải có những thông tin gì?",
+   "question_id": "qq885664179f88",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-95/clause-3"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f1b6cdd5fac46",
+   "origin": "model",
+   "question": "Ứng trước lương thì công ty có được tính lãi trên khoản ứng đó không?",
+   "question_id": "qq1b6cdd5fac46",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-101/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f4c4e9cc0b825",
+   "origin": "model",
+   "question": "Nhân viên tăng ca vào ban đêm đúng ngày Tết thì cách tính lương gồm những khoản nào?",
+   "question_id": "qq4c4e9cc0b825",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-98/clause-1/point-c",
+    "45-2019-qh14/chapter-vi/article-98/clause-2",
+    "45-2019-qh14/chapter-vi/article-98/clause-3"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f24a9f9565f2f",
+   "origin": "model",
+   "question": "Quy chế thưởng trong công ty do ai quyết định và có cần hỏi ý kiến công đoàn không?",
+   "question_id": "qq24a9f9565f2f",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-104/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f19d31a7831a9",
+   "origin": "model",
+   "question": "Xưởng phải tạm nghỉ vì lỗi của chính công ty thì công nhân có được nhận đủ lương không?",
+   "question_id": "qq19d31a7831a9",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-99/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f5177a3cb2410",
+   "origin": "model",
+   "question": "Nhân viên làm hỏng máy của công ty, công ty có được trừ lương để bù thiệt hại không, trừ tối đa bao nhiêu và có phải cho nhân viên biết lý do không?",
+   "question_id": "qq5177a3cb2410",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-102/clause-2",
+    "45-2019-qh14/chapter-vi/article-102/clause-1",
+    "45-2019-qh14/chapter-vi/article-102/clause-3"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fdcedaa17a698",
+   "origin": "model",
+   "question": "Nếu tôi tăng ca vào ngày nghỉ cuối tuần theo lịch của công ty thì mức lương tối thiểu được hưởng là bao nhiêu phần trăm?",
+   "question_id": "qqa2804466735e",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-98/clause-1/point-b"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fb98a491587f6",
+   "origin": "model",
+   "question": "Luật có giới hạn phần trăm tiền lương mà doanh nghiệp được khấu trừ của người lao động trong một tháng không?",
+   "question_id": "qq794de5d25e8c",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-102/clause-3"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "faffa1b89f3bd",
+   "origin": "model",
+   "question": "Nhà máy mất điện kéo dài, không phải lỗi của công ty, phải cho công nhân nghỉ khoảng 20 ngày làm việc. Lương những ngày nghỉ đó được tính thế nào?",
+   "question_id": "qqaffa1b89f3bd",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-99/clause-3"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fc6443aa633c5",
+   "origin": "model",
+   "question": "Nếu lương được chuyển vào tài khoản ngân hàng của người lao động thì các khoản phí ngân hàng phát sinh bên nào phải trả?",
+   "question_id": "qq0c08db0956f6",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-96/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f7c5eda66a77e",
+   "origin": "model",
+   "question": "Mức lương theo chức danh ghi trong hợp đồng có được thấp hơn lương tối thiểu không, và lương tối thiểu được xác định theo vùng hay theo ngành, tính theo đơn vị thời gian nào?",
+   "question_id": "qq7c5eda66a77e",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-90/clause-2",
+    "45-2019-qh14/chapter-vi/article-91/clause-2"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f49f73cfc71f9",
+   "origin": "model",
+   "question": "Một tháng người lao động được làm thêm giờ tối đa bao nhiêu tiếng?",
+   "question_id": "qq49f73cfc71f9",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-b"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fae50ed805a8a",
+   "origin": "model",
+   "question": "Theo luật thì một ngày làm việc bình thường được tối đa bao nhiêu tiếng, cả tuần thì bao nhiêu?",
+   "question_id": "qqae50ed805a8a",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-1/article-105/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f456034af962d",
+   "origin": "model",
+   "question": "Làm ca đêm thì luật tính từ mấy giờ đến mấy giờ?",
+   "question_id": "qq456034af962d",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-1/article-106"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f51074d4ffd77",
+   "origin": "model",
+   "question": "Công ty văn phòng bình thường thì một năm được cho nhân viên làm thêm tối đa bao nhiêu giờ?",
+   "question_id": "qq51074d4ffd77",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-c"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f2266eae73cc0",
+   "origin": "model",
+   "question": "Xưởng may gia công hàng xuất khẩu có được tăng ca vượt 200 giờ một năm không, trần là bao nhiêu?",
+   "question_id": "qq2266eae73cc0",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-1/article-107/clause-3",
+    "45-2019-qh14/chapter-vii/section-1/article-107/clause-3/point-a"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f763dff012f22",
+   "origin": "model",
+   "question": "Tết Nguyên đán người lao động được nghỉ hưởng lương mấy ngày?",
+   "question_id": "qq763dff012f22",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-2/article-112/clause-1/point-b"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f363f3b0d7e10",
+   "origin": "model",
+   "question": "Nhân viên người nước ngoài làm ở Việt Nam có được nghỉ thêm ngày lễ nào của nước họ không?",
+   "question_id": "qq363f3b0d7e10",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-2/article-112/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f9ca32c28e5c4",
+   "origin": "model",
+   "question": "Làm đủ một năm ở công ty, công việc bình thường thì được bao nhiêu ngày phép năm?",
+   "question_id": "qq9ca32c28e5c4",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-2/article-113/clause-1",
+    "45-2019-qh14/chapter-vii/section-2/article-113/clause-1/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f94c2ce99dc4c",
+   "origin": "model",
+   "question": "Thâm niên làm việc lâu năm có được cộng thêm ngày phép không, cộng thế nào?",
+   "question_id": "qq94c2ce99dc4c",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-2/article-114"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f4831699f222b",
+   "origin": "model",
+   "question": "Em sắp cưới, em được nghỉ mấy ngày mà vẫn có lương ạ?",
+   "question_id": "qq4831699f222b",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-2/article-115/clause-1/point-a"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f201cf3c35151",
+   "origin": "model",
+   "question": "Ông nội của nhân viên mất thì nhân viên được nghỉ thế nào, có lương không?",
+   "question_id": "qq201cf3c35151",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-2/article-115/clause-2"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f29f87f714597",
+   "origin": "model",
+   "question": "Có những hình thức kỷ luật lao động nào?",
+   "question_id": "qq29f87f714597",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-124/clause-1",
+    "45-2019-qh14/chapter-viii/section-1/article-124/clause-3",
+    "45-2019-qh14/chapter-viii/section-1/article-124/clause-4",
+    "45-2019-qh14/chapter-viii/section-1/article-124/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f65f372701dad",
+   "origin": "model",
+   "question": "Nhân viên vi phạm từ lâu rồi thì công ty còn được kỷ luật trong bao lâu? Nếu liên quan tiền bạc thì sao?",
+   "question_id": "qq65f372701dad",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-123/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f102cf3bdd1d8",
+   "origin": "model",
+   "question": "Nghỉ không phép bao nhiêu ngày thì có thể bị sa thải?",
+   "question_id": "qq102cf3bdd1d8",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-125/clause-4"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f839b27c7d56e",
+   "origin": "model",
+   "question": "Công ty tạm đình chỉ công việc để xác minh vi phạm thì được đình chỉ tối đa bao lâu, trong thời gian đó người lao động có lương không?",
+   "question_id": "qq839b27c7d56e",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-128/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fedb3ca36bb1f",
+   "origin": "model",
+   "question": "Quản lý có được trừ lương nhân viên đi trễ thay cho việc kỷ luật không?",
+   "question_id": "qqedb3ca36bb1f",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-127/clause-2"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f4831699f222b",
+   "origin": "model",
+   "question": "Khi lập gia đình thì người lao động được nghỉ hưởng nguyên lương bao nhiêu ngày?",
+   "question_id": "qq195617302f2b",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-2/article-115/clause-1/point-a"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f102cf3bdd1d8",
+   "origin": "model",
+   "question": "Một người tự ý nghỉ làm không lý do chính đáng, cộng dồn đến mức nào thì doanh nghiệp được áp dụng hình thức sa thải?",
+   "question_id": "qqe274bdf8fd82",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-125/clause-4"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f8dad20bc059d",
+   "origin": "model",
+   "question": "Nhân viên nữ đang mang bầu vi phạm nội quy thì công ty có được xử lý kỷ luật ngay không?",
+   "question_id": "qq8dad20bc059d",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f6cf5026e3e4e",
+   "origin": "model",
+   "question": "Nhân viên lỡ tay làm hỏng thiết bị, thiệt hại nhỏ do sơ suất thì phải đền tối đa bao nhiêu?",
+   "question_id": "qq6cf5026e3e4e",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-2/article-129/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f839b27c7d56e",
+   "origin": "model",
+   "question": "Trong thời gian bị tạm đình chỉ để điều tra, người lao động được nhận bao nhiêu phần trăm lương và tối đa bị đình chỉ mấy ngày?",
+   "question_id": "qq2915e63fcb03",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-128/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f2ee0543afcbc",
+   "origin": "model",
+   "question": "Năm nay ngày 30/4 rơi đúng vào Chủ nhật, là ngày nghỉ hằng tuần của công ty. Nhân viên có được nghỉ bù không?",
+   "question_id": "qq2ee0543afcbc",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-2/article-111/clause-3",
+    "45-2019-qh14/chapter-vii/section-2/article-112/clause-1/point-c"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f17cda637ee04",
+   "origin": "model",
+   "question": "Nhân viên mới làm được 7 tháng thì xin nghỉ việc, chưa dùng ngày phép nào. Công ty có phải trả tiền phép không và tính bao nhiêu ngày?",
+   "question_id": "qq17cda637ee04",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-2/article-113/clause-2",
+    "45-2019-qh14/chapter-vii/section-2/article-113/clause-3"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f9ce58623a54f",
+   "origin": "model",
+   "question": "Một nhân viên cùng lúc vừa đi trễ nhiều lần vừa làm lộ tài liệu nội bộ. Công ty có được vừa khiển trách vừa cách chức không?",
+   "question_id": "qq9ce58623a54f",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-2",
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-3"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f47aa1e3eb2c7",
+   "origin": "model",
+   "question": "Người bị cách chức được một năm thì lại tái phạm đúng lỗi cũ. Đã được xóa kỷ luật chưa và có thể bị sa thải không?",
+   "question_id": "qq47aa1e3eb2c7",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-125/clause-3",
+    "45-2019-qh14/chapter-viii/section-1/article-126/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f17cda637ee04",
+   "origin": "model",
+   "question": "Nếu người lao động nghỉ việc khi mới làm chưa tròn năm và còn phép chưa nghỉ, số ngày phép được tính ra sao và có được quy ra tiền không?",
+   "question_id": "qqee16884b811d",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-2/article-113/clause-3",
+    "45-2019-qh14/chapter-vii/section-2/article-113/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ff8fec858dff7",
+   "origin": "model",
+   "question": "Bộ luật Lao động 2019 bắt đầu có hiệu lực từ ngày nào?",
+   "question_id": "qqf8fec858dff7",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-xvii/article-220/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f7d2a118a81a0",
+   "origin": "model",
+   "question": "Từ khi Bộ luật Lao động 45/2019 có hiệu lực thì bộ luật lao động cũ nào hết hiệu lực?",
+   "question_id": "qq7d2a118a81a0",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-xvii/article-220/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fba2259bb7c1d",
+   "origin": "model",
+   "question": "Đi làm vào ngày lễ Quốc khánh thì tiền lương làm thêm giờ được tính ít nhất bằng bao nhiêu phần trăm?",
+   "question_id": "qqba2259bb7c1d",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-98/clause-1/point-c"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "f8e808b58b78c",
+   "origin": "model",
+   "question": "Hồ sơ đăng ký nội quy lao động nộp lên cơ quan nhà nước gồm những giấy tờ gì?",
+   "question_id": "qq8e808b58b78c",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fa791421c7bfb",
+   "origin": "model",
+   "question": "Năm 2026 lương tối thiểu vùng I là bao nhiêu tiền một tháng?",
+   "question_id": "qqa791421c7bfb",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "293-2025-nd-cp/article-3/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fccaaedcc4de6",
+   "origin": "model",
+   "question": "Bên mình thuê nhân viên bán thời gian trả lương theo giờ, doanh nghiệp ở vùng IV thì mỗi giờ phải trả ít nhất bao nhiêu?",
+   "question_id": "qqccaaedcc4de6",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "293-2025-nd-cp/article-3/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fd85b27393536",
+   "origin": "model",
+   "question": "Công ty có trụ sở ở vùng I nhưng chi nhánh đặt ở vùng III thì chi nhánh áp dụng lương tối thiểu của vùng nào?",
+   "question_id": "qqd85b27393536",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "293-2025-nd-cp/article-3/clause-3/point-b"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fda7db1cb9c4d",
+   "origin": "model",
+   "question": "Nhà máy nằm trong khu công nghiệp trải trên hai địa bàn có mức lương tối thiểu khác nhau thì tính theo mức nào?",
+   "question_id": "qqda7db1cb9c4d",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "293-2025-nd-cp/article-3/clause-3/point-c"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f6f14cf0a8033",
+   "origin": "model",
+   "question": "Nhân viên được trả lương theo tuần thì quy đổi ra lương tháng thế nào để so với mức lương tối thiểu tháng?",
+   "question_id": "qq6f14cf0a8033",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "293-2025-nd-cp/article-4/clause-3/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ff75632ef7edc",
+   "origin": "model",
+   "question": "Hết thử việc mà công ty không báo kết quả cho người lao động thì có bị phạt không, phạt bao nhiêu?",
+   "question_id": "qqf75632ef7edc",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "12-2022-nd-cp/chapter-ii/article-10/clause-1",
+    "12-2022-nd-cp/chapter-ii/article-10/clause-1/point-b"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f5d2f8624d15e",
+   "origin": "model",
+   "question": "Doanh nghiệp chưa xây dựng thang lương, bảng lương thì mức phạt hành chính là bao nhiêu?",
+   "question_id": "qq5d2f8624d15e",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "12-2022-nd-cp/chapter-ii/article-17/clause-1",
+    "12-2022-nd-cp/chapter-ii/article-17/clause-1/point-b"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f6e10b260901f",
+   "origin": "model",
+   "question": "Nếu trả lương thấp hơn mức lương tối thiểu do Chính phủ quy định cho 8 người lao động thì người sử dụng lao động bị phạt bao nhiêu?",
+   "question_id": "qq6e10b260901f",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "12-2022-nd-cp/chapter-ii/article-17/clause-3/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fe92850a7b6c4",
+   "origin": "model",
+   "question": "Đi làm thêm vào ngày nghỉ hằng tuần thì tiền lương làm thêm được tính ít nhất bằng bao nhiêu phần trăm lương giờ ngày thường?",
+   "question_id": "qqe92850a7b6c4",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-b"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fee768fe9bce3",
+   "origin": "model",
+   "question": "Công ty trả lương qua thẻ ngân hàng thì phí mở tài khoản và phí chuyển tiền do ai chịu?",
+   "question_id": "qqee768fe9bce3",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "145-2020-nd-cp/chapter-vi/section-2/article-54/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fd1ef6bb43b2f",
+   "origin": "model",
+   "question": "Làm thêm vào ngày lễ, tết thì một ngày được làm tối đa bao nhiêu giờ?",
+   "question_id": "qqd1ef6bb43b2f",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "145-2020-nd-cp/chapter-vii/article-60/clause-4"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ff90309bb032f",
+   "origin": "model",
+   "question": "Nhân viên làm hỏng thiết bị của công ty thì trong bao lâu công ty còn được xử lý bồi thường thiệt hại?",
+   "question_id": "qqf90309bb032f",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "145-2020-nd-cp/chapter-viii/article-72/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f2b5e7c375bea",
+   "origin": "model",
+   "question": "Trước buổi họp xử lý kỷ luật lao động, công ty phải gửi thông báo trước ít nhất mấy ngày?",
+   "question_id": "qq2b5e7c375bea",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f5e9746529838",
+   "origin": "model",
+   "question": "Tiền lương làm căn cứ tính trợ cấp thôi việc được lấy theo tháng nào?",
+   "question_id": "qq5e9746529838",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-5/point-a"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f3cc0c85ea862",
+   "origin": "model",
+   "question": "Phi công ký hợp đồng không xác định thời hạn muốn nghỉ việc thì phải báo trước bao lâu?",
+   "question_id": "qq3cc0c85ea862",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-2/point-a",
+    "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-1/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fe6308ec74eca",
+   "origin": "model",
+   "question": "Trả lương thử việc chỉ bằng 70% lương chính thức thì công ty bị phạt bao nhiêu và phải khắc phục thế nào?",
+   "question_id": "qqe6308ec74eca",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "12-2022-nd-cp/chapter-ii/article-10/clause-2",
+    "12-2022-nd-cp/chapter-ii/article-10/clause-2/point-c",
+    "12-2022-nd-cp/chapter-ii/article-10/clause-3/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f3ebbd3d3aad4",
+   "origin": "model",
+   "question": "Chúng tôi hoạt động ở địa bàn vùng II, đang ký hợp đồng với 15 lao động mức 4.500.000 đồng/tháng cho đủ thời giờ làm việc bình thường. Như vậy có thấp hơn lương tối thiểu không, nếu bị thanh tra thì phạt bao nhiêu?",
+   "question_id": "qq3ebbd3d3aad4",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "293-2025-nd-cp/article-3/clause-1",
+    "293-2025-nd-cp/article-4/clause-1",
+    "12-2022-nd-cp/chapter-ii/article-17/clause-3/point-b"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f44e235765bff",
+   "origin": "model",
+   "question": "Ngày lễ rơi đúng vào chủ nhật mà nhân viên vẫn đi làm thêm thì được trả theo mức ngày nghỉ hằng tuần hay ngày lễ, cụ thể ít nhất bao nhiêu phần trăm?",
+   "question_id": "qq44e235765bff",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-3",
+    "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-b"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f64ee605f2de0",
+   "origin": "model",
+   "question": "Công ty không trả tiền lương làm thêm giờ cho 20 công nhân thì bị phạt mức nào và phải trả lại những gì?",
+   "question_id": "qq64ee605f2de0",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "12-2022-nd-cp/chapter-ii/article-17/clause-2",
+    "12-2022-nd-cp/chapter-ii/article-17/clause-2/point-b",
+    "12-2022-nd-cp/chapter-ii/article-17/clause-5/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fdb62e414787c",
+   "origin": "model",
+   "question": "Nghị định 293/2025/NĐ-CP về lương tối thiểu bắt đầu áp dụng từ ngày nào?",
+   "question_id": "qqdb62e414787c",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "293-2025-nd-cp/article-5/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f5d1b655debfa",
+   "origin": "model",
+   "question": "Từ khi có Nghị định 293/2025 thì nghị định lương tối thiểu cũ nào hết hiệu lực?",
+   "question_id": "qq5d1b655debfa",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "293-2025-nd-cp/article-5/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f960298936bb4",
+   "origin": "model",
+   "question": "Nghị định 05/2015/NĐ-CP hướng dẫn Bộ luật Lao động hiện còn được áp dụng không?",
+   "question_id": "qq960298936bb4",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "145-2020-nd-cp/chapter-xi/section-4/article-114/clause-2/point-b"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fde655e5ad5a3",
+   "origin": "model",
+   "question": "Sau khi điều chỉnh địa bàn, nơi công ty hoạt động bị xếp xuống vùng có lương tối thiểu thấp hơn trước. Với nhân viên tuyển trước ngày 31/12/2025 thì công ty áp dụng mức nào?",
+   "question_id": "qqde655e5ad5a3",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "293-2025-nd-cp/article-5/clause-5"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "fa599c194fec4",
+   "origin": "model",
+   "question": "Quận Cầu Giấy, Hà Nội thuộc vùng lương tối thiểu nào?",
+   "question_id": "qqa599c194fec4",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fa791421c7bfb",
+   "origin": "model",
+   "question": "Mức sàn lương tháng mà doanh nghiệp đặt tại vùng 1 phải tuân thủ trong năm nay (2026) là bao nhiêu?",
+   "question_id": "qqefbe984f246a",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "293-2025-nd-cp/article-3/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f6e10b260901f",
+   "origin": "model",
+   "question": "Công ty em đang trả dưới lương tối thiểu vùng cho 8 nhân viên, nếu bị phát hiện thì khung tiền phạt là bao nhiêu ạ?",
+   "question_id": "qq0cb6e4550310",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "12-2022-nd-cp/chapter-ii/article-17/clause-3/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "fe8f2a580d858",
+   "origin": "model",
+   "question": "Doanh nghiệp không đóng bảo hiểm xã hội bắt buộc cho người lao động thì bị phạt bao nhiêu?",
+   "question_id": "qqe8f2a580d858",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f3ebbd3d3aad4",
+   "origin": "model",
+   "question": "Xưởng của tôi ở vùng II trả 4,5 triệu một tháng cho 15 công nhân làm đủ giờ chuẩn. Mức này có trái quy định lương tối thiểu không và nếu có thì bị phạt trong khung nào?",
+   "question_id": "qqfe247e3b5331",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "293-2025-nd-cp/article-3/clause-1",
+    "293-2025-nd-cp/article-4/clause-1",
+    "12-2022-nd-cp/chapter-ii/article-17/clause-3/point-b"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fdb62e414787c",
+   "origin": "model",
+   "question": "Mức lương tối thiểu vùng mới theo Nghị định 293 có hiệu lực kể từ thời điểm nào?",
+   "question_id": "qq75ffe12a3207",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "293-2025-nd-cp/article-5/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "fff452936bfca",
+   "origin": "model",
+   "question": "Không ký hợp đồng lao động bằng văn bản với nhân viên làm việc trên 1 tháng thì công ty bị phạt bao nhiêu?",
+   "question_id": "qqff452936bfca",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "fc2b383261baf",
+   "origin": "model",
+   "question": "Người lao động phải đóng bảo hiểm xã hội bắt buộc bao nhiêu phần trăm tiền lương?",
+   "question_id": "qqc2b383261baf",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "f81d78ae50916",
+   "origin": "model",
+   "question": "Lao động nữ sinh con được nghỉ thai sản mấy tháng?",
+   "question_id": "qq81d78ae50916",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "f73008e7d069e",
+   "origin": "model",
+   "question": "Hồ sơ xin giấy phép lao động cho người nước ngoài gồm những giấy tờ gì?",
+   "question_id": "qq73008e7d069e",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "f094c5cecfe32",
+   "origin": "model",
+   "question": "Năm 2026 lao động nam nghỉ hưu ở tuổi bao nhiêu?",
+   "question_id": "qq094c5cecfe32",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "f2abfae1c724a",
+   "origin": "model",
+   "question": "Tiền làm thêm giờ có phải chịu thuế thu nhập cá nhân không?",
+   "question_id": "qq2abfae1c724a",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "f4d2fa2722097",
+   "origin": "model",
+   "question": "Muốn thành lập công đoàn cơ sở tại doanh nghiệp thì cần điều kiện gì?",
+   "question_id": "qq4d2fa2722097",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "fd73eaf47c8b6",
+   "origin": "model",
+   "question": "Nghỉ việc rồi thì cần điều kiện gì để được nhận trợ cấp thất nghiệp?",
+   "question_id": "qqd73eaf47c8b6",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "fac87135429be",
+   "origin": "model",
+   "question": "Luật lao động Nhật Bản cho phép làm tối đa bao nhiêu giờ một tuần?",
+   "question_id": "qqac87135429be",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "f3123e6b95dbd",
+   "origin": "model",
+   "question": "Một cuộc đình công được coi là hợp pháp khi đáp ứng những điều kiện nào?",
+   "question_id": "qq3123e6b95dbd",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "f9ec3923c9b0d",
+   "origin": "model",
+   "question": "Người lao động khuyết tật được làm việc tối đa bao nhiêu giờ một ngày?",
+   "question_id": "qq9ec3923c9b0d",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "f3930f7bd3d83",
+   "origin": "model",
+   "question": "Công ty bắt buộc phải trả tiền ăn trưa cho nhân viên mỗi ngày bao nhiêu?",
+   "question_id": "qq3930f7bd3d83",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "f0f5a0ed3ee8a",
+   "origin": "model",
+   "question": "Tôi nên ký hợp đồng có thời hạn hay không thời hạn thì có lợi cho tôi hơn?",
+   "question_id": "qq0f5a0ed3ee8a",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "f142d1efc5b65",
+   "origin": "model",
+   "question": "Mức lương tối thiểu vùng I năm 2018 là bao nhiêu?",
+   "question_id": "qq142d1efc5b65",
+   "question_type": "temporal",
+   "relevant_unit_ids": [],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "f6ad09e36a8a5",
+   "origin": "model",
+   "question": "Thời gian thử việc theo Bộ luật Lao động 2012 khác gì so với hiện nay?",
+   "question_id": "qq6ad09e36a8a5",
+   "question_type": "temporal",
+   "relevant_unit_ids": [],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "refuse",
+   "family_id": "fc2b383261baf",
+   "origin": "model",
+   "question": "Đóng bảo hiểm xã hội bắt buộc thì người lao động bị trừ bao nhiêu phần trăm lương?",
+   "question_id": "qqd33d730ddefa",
+   "question_type": "out_of_scope",
+   "relevant_unit_ids": [],
+   "split": "held_out"
+  }
+ ]
+}

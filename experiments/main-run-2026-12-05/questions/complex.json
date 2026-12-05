@@ -1,0 +1,648 @@
+{
+ "corpus_version_id": "v48feefc6d53b",
+ "unit_status": "unit-status-v2",
+ "edges": "data/kb/amendments-scope-v3-v48feefc6d53b-v2/edges.jsonl",
+ "excluded": [],
+ "agreement": {
+  "exact_unit_match": null,
+  "full_agreement": null,
+  "kappa_expected_status": null,
+  "kappa_question_type": null,
+  "labelled_by_both": 0,
+  "mean_unit_dice": null
+ },
+ "annotators": [
+  {
+   "annotator": "huyvu",
+   "name": null,
+   "proposals_shown": null
+  },
+  {
+   "annotator": "kha",
+   "name": "Nguyễn Thanh Kha",
+   "proposals_shown": false
+  }
+ ],
+ "bundle_sha256": "84932db6a555c7a11fdd9a2c47c40845f84a9dd5316609dbb04fe9b26e70ef8b",
+ "counts": {
+  "dev": 20,
+  "held_out": 10
+ },
+ "format": "lexora-questions-v1",
+ "frozen_at": "2026-12-05T06:45:58+00:00",
+ "frozen_by": "huyvu",
+ "held_out_fraction": 0.3,
+ "questions_sha256": "bf34aaf86cc35a1abce59aac2c958e3e3ed92b9f9e0fd0104b3a13451fe2af84",
+ "seed": "lexora-split-v1",
+ "description": "Bộ phức tạp v1 (corpus v3, đề xuất rà soát 15/11) (frozen 2026-12-05T06:45:58+00:00); human annotations, not legal advice | per-question fields from experiments/label-review-2026-11-15/complex-reviewed.json (matched by text)",
+ "source_frozen_file": "experiments/question-check-2026-12-05/frozen-server/complex-q2686af7417af.json",
+ "questions": [
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ff57948f17ad3",
+   "origin": "model",
+   "question": "Nhân viên làm được 4 năm rồi nghỉ theo thỏa thuận với công ty thì được trợ cấp thôi việc bao nhiêu, và lương để tính trợ cấp lấy theo những tháng nào?",
+   "question_id": "qqf57948f17ad3",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-5/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-3",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+    "145-2020-nd-cp/chapter-iii/section-3/article-10/clause-3/point-c",
+    "74-2025-qh15/chapter-vii/section-2/article-35/clause-3",
+    "10-2020-tt-bldtbxh/chapter-v/article-12/clause-3"
+   ],
+   "split": "held_out",
+   "complex_kind": "cross_document",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ff85227cf7697",
+   "origin": "model",
+   "question": "Thời gian thử việc và thời gian nghỉ thai sản có được tính vào thời gian làm việc để tính trợ cấp thôi việc không, còn những năm đã đóng bảo hiểm thất nghiệp thì xử lý sao?",
+   "question_id": "qqf85227cf7697",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+    "74-2025-qh15/chapter-vii/section-2/article-35/clause-3",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3/point-a",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3/point-b"
+   ],
+   "split": "dev",
+   "complex_kind": "cross_document",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f10153196da9d",
+   "origin": "model",
+   "question": "Nhân viên tự ý nghỉ liền 6 ngày làm việc không có lý do, công ty chấm dứt hợp đồng thì có còn phải trả trợ cấp thôi việc cho người đó không?",
+   "question_id": "qq10153196da9d",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-e",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1/point-b",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-1"
+   ],
+   "split": "dev",
+   "complex_kind": "cross_document",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f3daf73c85811",
+   "origin": "model",
+   "question": "Phi công của hãng bay ký hợp đồng không xác định thời hạn muốn nghỉ việc thì phải báo trước bao lâu, so với nhân viên văn phòng cùng loại hợp đồng thì khác thế nào?",
+   "question_id": "qq3daf73c85811",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-d",
+    "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-1/point-a",
+    "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-2/point-a"
+   ],
+   "split": "dev",
+   "complex_kind": "cross_document",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ffaf32ccc1d21",
+   "origin": "model",
+   "question": "Công ty muốn đơn phương chấm dứt hợp đồng 2 năm với giám đốc điều hành (người quản lý doanh nghiệp) thì phải báo trước bao nhiêu ngày?",
+   "question_id": "qqfaf32ccc1d21",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-d",
+    "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-1/point-b",
+    "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-2/point-a"
+   ],
+   "split": "dev",
+   "complex_kind": "cross_document",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f225c37a14066",
+   "origin": "model",
+   "question": "Nhân viên hưởng lương tháng đi tăng ca vào ngày lễ thì được trả lương thế nào, và lương giờ làm căn cứ được xác định ra sao?",
+   "question_id": "qq225c37a14066",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-98/clause-1/point-c",
+    "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-b",
+    "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-a"
+   ],
+   "split": "dev",
+   "complex_kind": "cross_document",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f68695e15d250",
+   "origin": "model",
+   "question": "Công ty muốn cho công nhân tăng ca thì phải được họ đồng ý về những nội dung gì, và một ngày thường được tăng ca tối đa bao nhiêu giờ?",
+   "question_id": "qq68695e15d250",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-a",
+    "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-b",
+    "145-2020-nd-cp/chapter-vii/article-60/clause-1",
+    "145-2020-nd-cp/chapter-vii/article-59/clause-1/point-a",
+    "145-2020-nd-cp/chapter-vii/article-59/clause-1/point-b",
+    "145-2020-nd-cp/chapter-vii/article-59/clause-1/point-c",
+    "145-2020-nd-cp/chapter-vii/article-60/clause-2"
+   ],
+   "split": "dev",
+   "complex_kind": "cross_document",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f1eb61ca3ca4e",
+   "origin": "model",
+   "question": "Họp kỷ luật một nhân viên thì phải gửi thông báo trước mấy ngày, và những ai bắt buộc phải có mặt trong cuộc họp?",
+   "question_id": "qq1eb61ca3ca4e",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-b",
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-c",
+    "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a"
+   ],
+   "split": "held_out",
+   "complex_kind": "cross_document",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ff57948f17ad3",
+   "origin": "model",
+   "question": "Người lao động nghỉ việc sau khoảng 4 năm làm việc thì trợ cấp thôi việc được tính theo công thức nào, căn cứ vào mức lương của giai đoạn nào?",
+   "question_id": "qq1411818b7be8",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-5/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+    "145-2020-nd-cp/chapter-iii/section-3/article-10/clause-3/point-c",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-3",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+    "74-2025-qh15/chapter-vii/section-2/article-35/clause-3"
+   ],
+   "split": "held_out",
+   "complex_kind": "cross_document",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f3daf73c85811",
+   "origin": "model",
+   "question": "Với nhân viên tổ lái tàu bay làm hợp đồng vô thời hạn, nếu họ tự nghỉ thì phải báo trước tối thiểu bao nhiêu ngày, dài hơn bao nhiêu so với người lao động bình thường?",
+   "question_id": "qqcc51e30c97c1",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-d",
+    "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-1/point-a",
+    "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-2/point-a"
+   ],
+   "split": "dev",
+   "complex_kind": "cross_document",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f17187bf13104",
+   "origin": "model",
+   "question": "Công ty cho nhân viên nghỉ trái luật nhưng nhân viên không muốn quay lại làm nữa thì công ty phải trả những khoản gì?",
+   "question_id": "qq17187bf13104",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-2",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+   ],
+   "split": "held_out",
+   "complex_kind": "multi_article",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f010841587c95",
+   "origin": "model",
+   "question": "Nhân viên hợp đồng không thời hạn nghỉ ngang mà không báo trước đủ ngày thì phải bồi thường gì cho công ty?",
+   "question_id": "qq010841587c95",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-40/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-40/clause-2",
+    "45-2019-qh14/chapter-iii/section-3/article-40/clause-3",
+    "45-2019-qh14/chapter-iii/section-3/article-39"
+   ],
+   "split": "dev",
+   "complex_kind": "multi_article",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fe5a6a945dc09",
+   "origin": "model",
+   "question": "Nhân viên đang nghỉ ốm điều trị theo chỉ định của bác sĩ thì công ty có được đơn phương chấm dứt hợp đồng không, có ngoại lệ nào không?",
+   "question_id": "qqe5a6a945dc09",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-37/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-b"
+   ],
+   "split": "held_out",
+   "complex_kind": "multi_article",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ff62f7dbd03f2",
+   "origin": "model",
+   "question": "Ngày nghỉ hằng tuần trùng đúng ngày Quốc khánh thì người lao động được nghỉ bù thế nào, còn nếu hôm đó vẫn phải đi làm thì lương tính bao nhiêu?",
+   "question_id": "qqf62f7dbd03f2",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-2/article-111/clause-3",
+    "45-2019-qh14/chapter-vii/section-2/article-112/clause-1/point-đ",
+    "45-2019-qh14/chapter-vi/article-98/clause-1/point-c",
+    "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-3",
+    "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-b"
+   ],
+   "split": "dev",
+   "complex_kind": "multi_article",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f611f00f83171",
+   "origin": "model",
+   "question": "Nhân viên văn phòng làm cho công ty được 11 năm thì mỗi năm được nghỉ phép bao nhiêu ngày?",
+   "question_id": "qq611f00f83171",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-2/article-113/clause-1/point-a",
+    "45-2019-qh14/chapter-vii/section-2/article-114"
+   ],
+   "split": "held_out",
+   "complex_kind": "multi_article",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fac01743db6a1",
+   "origin": "model",
+   "question": "Đi nghỉ phép năm mà chưa tới ngày lãnh lương thì có được ứng trước tiền lương không, ứng tối thiểu bao nhiêu?",
+   "question_id": "qqac01743db6a1",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-2/article-113/clause-5",
+    "45-2019-qh14/chapter-vi/article-101/clause-3"
+   ],
+   "split": "dev",
+   "complex_kind": "multi_article",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f21bce3f32c18",
+   "origin": "model",
+   "question": "Nhân viên làm hỏng máy móc, công ty trừ lương để bồi thường thì có được không và mỗi tháng được trừ tối đa bao nhiêu?",
+   "question_id": "qq21bce3f32c18",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-2/article-129/clause-1",
+    "45-2019-qh14/chapter-vi/article-102/clause-3",
+    "45-2019-qh14/chapter-vi/article-102/clause-1"
+   ],
+   "split": "dev",
+   "complex_kind": "multi_article",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ffafab8aa8722",
+   "origin": "model",
+   "question": "Nhân viên đang mang thai vi phạm nội quy thì có bị xử lý kỷ luật ngay không, và sau khi nghỉ thai sản xong thì thời hiệu xử lý được tính thế nào?",
+   "question_id": "qqfafab8aa8722",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+    "45-2019-qh14/chapter-viii/section-1/article-123/clause-2",
+    "45-2019-qh14/chapter-viii/section-1/article-123/clause-1"
+   ],
+   "split": "dev",
+   "complex_kind": "multi_article",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f17187bf13104",
+   "origin": "model",
+   "question": "Nếu tòa kết luận công ty đuổi việc sai luật mà người lao động không muốn trở lại làm việc thì doanh nghiệp phải chi trả những khoản nào?",
+   "question_id": "qq64ad1e3c7ada",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-2",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+   ],
+   "split": "held_out",
+   "complex_kind": "multi_article",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f611f00f83171",
+   "origin": "model",
+   "question": "Làm cho một công ty liên tục hơn 10 năm trong điều kiện bình thường thì số ngày phép năm tăng lên thành bao nhiêu?",
+   "question_id": "qqbf4e7e4c6dc6",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-2/article-113/clause-1/point-a",
+    "45-2019-qh14/chapter-vii/section-2/article-114"
+   ],
+   "split": "held_out",
+   "complex_kind": "multi_article",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f3298b78bd3a9",
+   "origin": "model",
+   "question": "Công ty muốn sa thải một nhân viên nữ đang mang thai vì tự ý nghỉ 5 ngày trong tháng mà không có lý do. Có làm được không, nếu được thì khi nào và phải họp kỷ luật theo thủ tục gì?",
+   "question_id": "qq3298b78bd3a9",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-125/clause-4",
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+    "45-2019-qh14/chapter-viii/section-1/article-123/clause-2",
+    "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a",
+    "45-2019-qh14/chapter-viii/section-1/article-123/clause-1",
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-b",
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-c"
+   ],
+   "split": "dev",
+   "complex_kind": "situation",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fac3aa9ad5646",
+   "origin": "model",
+   "question": "Nhân viên làm hợp đồng không thời hạn được 3 năm muốn nghỉ việc: phải báo trước bao lâu, có được trợ cấp thôi việc không, và công ty phải thanh toán hết các khoản trong bao lâu?",
+   "question_id": "qqac3aa9ad5646",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-34/clause-9",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3",
+    "74-2025-qh15/chapter-vii/section-2/article-35/clause-3"
+   ],
+   "split": "dev",
+   "complex_kind": "situation",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "faf61b061340d",
+   "origin": "model",
+   "question": "Công ty thay đổi công nghệ nên phải cắt giảm 20 người: công ty phải làm gì trước khi cho nghỉ, và người bị cho nghỉ được trợ cấp bao nhiêu?",
+   "question_id": "qqaf61b061340d",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-47/clause-1",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-2",
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-5",
+    "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+    "45-2019-qh14/chapter-iii/section-3/article-47/clause-2",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3",
+    "74-2025-qh15/chapter-vii/section-2/article-35/clause-3",
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-3"
+   ],
+   "split": "dev",
+   "complex_kind": "situation",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f2b441263114d",
+   "origin": "model",
+   "question": "Nhân viên bị nghi trộm tài sản công ty, công ty muốn cho nghỉ ở nhà để điều tra rồi mới sa thải: được tạm đình chỉ bao lâu và lương trong thời gian đó trả thế nào?",
+   "question_id": "qq2b441263114d",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-128/clause-3",
+    "45-2019-qh14/chapter-viii/section-1/article-128/clause-4",
+    "45-2019-qh14/chapter-viii/section-1/article-128/clause-2",
+    "45-2019-qh14/chapter-viii/section-1/article-128/clause-1",
+    "45-2019-qh14/chapter-viii/section-1/article-125/clause-1"
+   ],
+   "split": "held_out",
+   "complex_kind": "situation",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f6dea39b9a8c7",
+   "origin": "model",
+   "question": "Công ty trả lương thử việc 80% và bắt thử việc 90 ngày cho vị trí kỹ sư tốt nghiệp đại học: sai ở chỗ nào và có thể bị phạt bao nhiêu?",
+   "question_id": "qq6dea39b9a8c7",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-26",
+    "45-2019-qh14/chapter-iii/section-1/article-25/clause-2",
+    "283-2026-nd-cp/chapter-ii/section-2/article-16/clause-2/point-b",
+    "283-2026-nd-cp/chapter-ii/section-2/article-16/clause-2/point-c",
+    "283-2026-nd-cp/chapter-i/article-7/clause-1",
+    "283-2026-nd-cp/chapter-i/article-7/clause-2/point-b"
+   ],
+   "split": "dev",
+   "complex_kind": "situation",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date",
+   "stale_unit_ids": [
+    "12-2022-nd-cp/chapter-ii/article-10/clause-2/point-b",
+    "12-2022-nd-cp/chapter-ii/article-10/clause-2/point-c",
+    "12-2022-nd-cp/chapter-i/article-6/clause-1"
+   ]
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fb556a8dc34b1",
+   "origin": "model",
+   "question": "Doanh nghiệp ở vùng I trả lương tháng cho 15 công nhân làm việc giản đơn thấp hơn lương tối thiểu vùng thì bị xử lý thế nào, và mức tối thiểu đó áp theo địa bàn nào?",
+   "question_id": "qqb556a8dc34b1",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "293-2025-nd-cp/article-3/clause-1",
+    "293-2025-nd-cp/article-3/clause-3/point-a",
+    "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-3/point-b",
+    "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-5/point-a",
+    "283-2026-nd-cp/chapter-i/article-7/clause-1",
+    "283-2026-nd-cp/chapter-i/article-7/clause-2/point-b"
+   ],
+   "split": "held_out",
+   "complex_kind": "situation",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date",
+   "stale_unit_ids": [
+    "12-2022-nd-cp/chapter-ii/article-17/clause-3/point-b",
+    "12-2022-nd-cp/chapter-ii/article-17/clause-5/point-a",
+    "12-2022-nd-cp/chapter-i/article-6/clause-1"
+   ]
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f66c887d9b265",
+   "origin": "model",
+   "question": "Công ty chậm lương 2 tháng vì khó khăn: nhân viên có được nghỉ ngay mà không cần báo trước không, công ty phải trả thêm gì và có bị phạt không?",
+   "question_id": "qq66c887d9b265",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-35/clause-2/point-b",
+    "45-2019-qh14/chapter-vi/article-97/clause-4",
+    "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-5/point-a",
+    "283-2026-nd-cp/chapter-i/article-7/clause-1",
+    "283-2026-nd-cp/chapter-i/article-7/clause-2/point-b",
+    "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-2"
+   ],
+   "split": "dev",
+   "complex_kind": "situation",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date",
+   "stale_unit_ids": [
+    "12-2022-nd-cp/chapter-ii/article-17/clause-2",
+    "12-2022-nd-cp/chapter-ii/article-17/clause-5/point-a"
+   ]
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f5b0b1c12ec32",
+   "origin": "model",
+   "question": "Nhân viên làm mất laptop công ty giao, nửa năm sau công ty mới đòi bồi thường: còn trong thời hiệu không, và nếu trừ vào lương thì trừ thế nào?",
+   "question_id": "qq5b0b1c12ec32",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-2/article-129/clause-2",
+    "145-2020-nd-cp/chapter-viii/article-72/clause-1",
+    "45-2019-qh14/chapter-vi/article-102/clause-1",
+    "45-2019-qh14/chapter-vi/article-102/clause-3"
+   ],
+   "split": "dev",
+   "complex_kind": "situation",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f3298b78bd3a9",
+   "origin": "model",
+   "question": "Lao động nữ có thai bỏ việc 5 ngày cộng dồn trong vòng 30 ngày, doanh nghiệp có kỷ luật sa thải ngay được không hay phải chờ, và cuộc họp kỷ luật cần chuẩn bị thế nào?",
+   "question_id": "qq7967a96dd9c0",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-125/clause-4",
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+    "45-2019-qh14/chapter-viii/section-1/article-123/clause-2",
+    "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a",
+    "45-2019-qh14/chapter-viii/section-1/article-123/clause-1",
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-b",
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-c"
+   ],
+   "split": "dev",
+   "complex_kind": "situation",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fac3aa9ad5646",
+   "origin": "model",
+   "question": "Nhân viên hợp đồng vô thời hạn làm 3 năm xin nghỉ: cần báo trước bao nhiêu ngày, được nhận trợ cấp gì và công ty phải trả hết tiền trong thời hạn nào?",
+   "question_id": "qq2087937ba724",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-34/clause-9",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3",
+    "74-2025-qh15/chapter-vii/section-2/article-35/clause-3"
+   ],
+   "split": "dev",
+   "complex_kind": "situation",
+   "as_of": "2026-11-11",
+   "as_of_source": "no date in question, corpus freeze date"
+  }
+ ]
+}
