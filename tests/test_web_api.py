@@ -231,6 +231,32 @@ class WebApiTests(unittest.TestCase):
         (runs / "kb-a" / "report.json").write_text(json.dumps({"dk3_claims": 7, "dk4_claims": 3}), encoding="utf-8")
         self.assertEqual(vu.get("/api/experiments/kb").json()["runs"][0]["dk3_claims"], 7, "a changed run file is read again")
 
+    def test_main_run_view_trims_the_results_and_the_generation_noise(self):
+        from legal_ai.ops import report
+        runs = Path(self.temp.name) / "runs"
+        self.app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build, experiments_dir=runs)
+        vu = self.client("phapche", "review password 1")
+        self.assertIsNone(vu.get("/api/experiments/main").json()["main"])
+        conditions = ("DK1", "DK2", "DK3", "DK4")
+        pair = {"pair": "DK1:DK2", "family": "main", "difference": 0.5, "ci95": [0.1, 0.9], "p_value": 0.01, "p_holm": 0.04, "wins": 1}
+        (runs / report.MAIN_RUN).mkdir(parents=True)
+        (runs / report.MAIN_RUN / "results.json").write_text(json.dumps({
+            "note": "T19", "held_out": {"lookup": 2},
+            "tables": {"lookup": {"judge.correctness": {"DK1": 0.5, "DK2": 1.0, "DK3": 1.0, "DK4": 1.0, "scored": {c: 2 for c in conditions}}}},
+            "paired": {"lookup": {"judge.correctness": {"comparisons": [pair, {**pair, "pair": "DK1:DK3", "family": "exploratory"}]}}}}), encoding="utf-8")
+        view = vu.get("/api/experiments/main").json()["main"]
+        [metric] = view["scopes"][0]["metrics"]
+        self.assertEqual((view["scopes"][0]["id"], metric["values"]["DK2"], view["noise"]), ("lookup", 1.0, None))
+        self.assertEqual(metric["pairs"], [{k: pair[k] for k in ("pair", "difference", "ci95", "p_value", "p_holm")}], "main pairs only")
+        (runs / report.MAIN_NOISE).mkdir()
+        by_label = {c: {"mean_first": 0.5, "mean_second": 1.0, "changed": 1} for c in conditions}
+        (runs / report.MAIN_NOISE / "noise.json").write_text(json.dumps({"scopes": {"lookup": {"judge.correctness": {
+            "noise": {"noise": {"generation": {"by_label": by_label}}},
+            "mean_of_two": {"runs": {c: {"mean": 0.75} for c in conditions}, "comparisons": [pair]}}}}}), encoding="utf-8")
+        [noise] = vu.get("/api/experiments/main").json()["main"]["noise"]["scopes"]["lookup"]
+        self.assertEqual((noise["first"]["DK1"], noise["second"]["DK4"], noise["changed"]["DK3"], noise["mean"]["DK2"]), (0.5, 1.0, 1, 0.75))
+        self.assertEqual(self.client("nhansu", "reader password 1").get("/api/experiments/main").status_code, 403, "readers do not see results")
+
     def test_chats_are_private_to_their_account(self):
         published = self.publish(self.client("phapche", "review password 1"))
         reader = self.client("nhansu", "reader password 1")

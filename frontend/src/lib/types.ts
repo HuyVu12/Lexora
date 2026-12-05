@@ -595,6 +595,36 @@ export interface KbInjection {
 	by_type: Record<string, { injected: number; detection_rate: number | null; expected_detectable: boolean }>;
 }
 
+export type Conditions<T> = Record<'DK1' | 'DK2' | 'DK3' | 'DK4', T>;
+export interface MainRunPair {
+	pair: string;
+	difference: number;
+	ci95: [number, number];
+	p_value: number;
+	p_holm: number;
+}
+export interface MainRunMetric {
+	id: string;
+	values: Conditions<number | null>;
+	scored: Conditions<number>;
+	pairs: MainRunPair[];
+}
+export interface MainRunNoise {
+	id: string;
+	first: Conditions<number>;
+	second: Conditions<number>;
+	changed: Conditions<number>;
+	mean: Conditions<number>;
+	pairs: MainRunPair[];
+}
+export interface MainRunView {
+	run: string;
+	note: string;
+	held_out: Record<string, number>;
+	scopes: { id: string; metrics: MainRunMetric[] }[];
+	noise: { run: string; scopes: Record<string, MainRunNoise[]> } | null;
+}
+
 export interface KbRunSummary {
 	run: string;
 	run_id: string;

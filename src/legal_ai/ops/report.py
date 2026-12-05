@@ -79,6 +79,39 @@ def experiment_runs(folder):
     return runs
 
 
+# shortcut: the thesis has one main run (T19); read its folder names from a manifest if a second one comes
+MAIN_RUN, MAIN_NOISE = "answers-main-2026-12-05", "answers-main-rep2-2026-12-05"
+
+
+def _pairs(comparisons):
+    return [{key: c[key] for key in ("pair", "difference", "ci95", "p_value", "p_holm")} for c in comparisons if c.get("family") == "main"]
+
+
+def main_run(folder):
+    """The main run's DK1-DK4 table per scope (means, scored questions, the four main pairs with Holm p) and its
+    generation noise, trimmed from results.json and noise.json for the Results page; None before the run exists."""
+    folder = Path(folder)
+    path = folder / MAIN_RUN / "results.json"
+    if not path.exists():
+        return None
+    results = json.loads(path.read_text(encoding="utf-8"))
+    conditions = ("DK1", "DK2", "DK3", "DK4")
+    scopes = [{"id": scope, "metrics": [{"id": metric, "values": {c: table.get(c) for c in conditions}, "scored": table.get("scored", {}),
+                                          "pairs": _pairs(results["paired"].get(scope, {}).get(metric, {}).get("comparisons", []))}
+                                         for metric, table in tables.items()]}
+              for scope, tables in results["tables"].items()]
+    view = {"run": MAIN_RUN, "note": results.get("note", ""), "held_out": results.get("held_out", {}), "scopes": scopes, "noise": None}
+    noise_path = folder / MAIN_NOISE / "noise.json"
+    if noise_path.exists():
+        noise = json.loads(noise_path.read_text(encoding="utf-8"))
+        view["noise"] = {"run": MAIN_NOISE, "scopes": {scope: [
+            {"id": metric, "first": {c: g["by_label"][c]["mean_first"] for c in conditions}, "second": {c: g["by_label"][c]["mean_second"] for c in conditions},
+             "changed": {c: g["by_label"][c]["changed"] for c in conditions}, "mean": {c: v["mean_of_two"]["runs"][c]["mean"] for c in conditions},
+             "pairs": _pairs(v["mean_of_two"]["comparisons"])}
+            for metric, v in metrics.items() for g in [v["noise"]["noise"]["generation"]]] for scope, metrics in noise["scopes"].items()}}
+    return view
+
+
 def audits(folder):
     """Progress of rejection-audit sheets: items and labelled rows of every CSV next to an audit key."""
     found = []

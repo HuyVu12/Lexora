@@ -10,6 +10,8 @@
 	import PageGuide from '#lib/components/PageGuide.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Term from '#lib/components/Term.svelte';
+	import Tabs from '#lib/components/Tabs.svelte';
+	import MainRun from '#lib/components/results/MainRun.svelte';
 	import { api } from '#lib/api.js';
 	import { t, formatDate } from '#lib/i18n/index.svelte.js';
 	import { session, canSeeResults } from '#lib/session.svelte.js';
@@ -17,6 +19,7 @@
 
 	let data = $state<Results | null>(last);
 	let error = $state('');
+	let tab = $state<'main' | 'kb'>('main');
 
 	$effect(() => {
 		if (canSeeResults(session.account))
@@ -58,7 +61,9 @@
 			<div>
 				<h1 class="title">{t('results.title')}</h1>
 				<p class="facts">
-					{#if data}
+					{#if tab === 'main'}
+						<span>{t('results.facts.main')}</span>
+					{:else if data}
 						<span><strong>{data.runs.length}</strong> {t('results.facts.runs', { n: data.runs.length })}</span>
 					{:else}
 						<span><Skeleton width="90px" height="12px" /></span>
@@ -68,7 +73,15 @@
 		</header>
 		<PageGuide name="results" steps={2} />
 
-		{#if error}
+		<Tabs bind:value={tab} label={t('results.tabs')} idPrefix="results-tab" controls="results-panel" tabs={[
+			{ id: 'main', label: t('results.tab.main') },
+			{ id: 'kb', label: t('results.tab.kb') }
+		]} />
+
+		<div class="tab-panel" id="results-panel" role="tabpanel" aria-labelledby="results-tab-{tab}">
+		{#if tab === 'main'}
+			<MainRun />
+		{:else if error}
 			<p class="notice error" role="alert">{error}</p>
 		{:else if !data}
 			<section class="panel" aria-busy="true">
@@ -227,10 +240,19 @@
 				<p class="small muted">{t('results.source', { v: data.validator_version })} <code>{data.folder}</code>. {t('results.refresh')} <code>python -m legal_ai.cli kb-compare</code></p>
 			</section>
 		{/if}
+		</div>
 	{/if}
 </div>
 
 <style>
+	.tab-panel {
+		display: grid;
+		gap: 16px;
+		margin-top: 16px;
+	}
+	.tab-panel > * {
+		min-width: 0;
+	}
 	.ghost {
 		display: grid;
 		gap: 12px;
