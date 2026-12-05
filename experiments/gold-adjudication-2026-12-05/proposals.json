@@ -1,0 +1,269 @@
+{
+  "written": "05/12/2026",
+  "by": "Claude Code (claude-opus-5-5)",
+  "basis": "Hướng dẫn gán gold (docs/guides/huong-dan-gan-nhan-gold.md), nhãn của hai người lấy từ trang Đối soát của máy chủ ngày 05/12, ghi chú của Vũ trong review-gold-huyvu.json. Không đọc kết quả của máy trích xuất.",
+  "groups": [
+    {
+      "id": "A",
+      "kind": "convention",
+      "title": "QĐ-A. Câu \"cách ghi\" của Thông tư 10/2020 Điều 3 có quy phạm không?",
+      "rows": [
+        1,
+        2,
+        3,
+        8,
+        10,
+        17
+      ],
+      "proposal": "Có quy phạm (Chưa rõ loại) khi câu có động từ chỉ cách ghi (\"ghi\", \"ghi theo\", \"lấy theo\"); câu chỉ là cụm danh từ liệt kê thông tin (#4-#6, hai người đã cùng gán không có quy phạm) thì không.",
+      "why": "Câu nói hợp đồng phải ghi gì và ghi theo nguồn nào là một quy tắc có người làm (bên lập hợp đồng), chỉ là câu không nêu tên người đó; hướng dẫn chỉ loại các câu \"mô tả, giải thích, không có ai phải hay được làm gì\".",
+      "against": "Kha: đây là hướng dẫn trình bày hợp đồng, giống mô tả hơn quy tắc; hướng dẫn gói review 24/11 có câu \"câu chỉ hướng dẫn cách ghi có thể là không có quy phạm\".",
+      "outside": "Thông tư 10/2020 chỉ có Điều 3 trong gold v1 và cả Điều nằm trong mẫu, nên quyết định này không kéo theo câu ngoài mẫu.",
+      "short": "QĐ-A cách ghi"
+    },
+    {
+      "id": "C",
+      "kind": "convention",
+      "title": "QĐ-C. Câu công thức \"... được xác định bằng ...\" có quy phạm không?",
+      "rows": [
+        28,
+        30,
+        31,
+        33,
+        36
+      ],
+      "proposal": "Có quy phạm, Chưa rõ loại; \"được\" ở đây là bị động, không phải từ tình thái; vật được tính (\"tiền lương tuần\") vào Đối tượng, công thức vào Định lượng.",
+      "why": "Công thức ràng buộc người trả lương: tính sai là trả sai luật. Hướng dẫn đã coi \"ít nhất bằng 150%\" là quy phạm (Ví dụ 3) và có ô Định lượng cho đúng loại câu này. Câu không định nghĩa một khái niệm.",
+      "against": "Kha: câu chỉ nêu cách tính, không ai phải làm gì, giống giải thích.",
+      "outside": "Kéo theo nhiều nhất: 25 câu ngoài mẫu Kha đã gán không có quy phạm cùng dạng (Nghị định 145/2020 Điều 8, 56, 57; Bộ luật Lao động Điều 47). Nếu chốt QĐ-C, Kha sửa các câu đó trong nhãn của mình (danh sách cuối trang).",
+      "short": "QĐ-C công thức"
+    },
+    {
+      "id": "E",
+      "kind": "convention",
+      "title": "QĐ-E. Các trường hợp chấm dứt hợp đồng (Bộ luật Lao động Điều 34) có quy phạm không?",
+      "rows": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "proposal": "Có quy phạm, Chưa rõ loại, mỗi câu chỉ có ô Điều kiện (và Ngoại lệ ở #65).",
+      "why": "Hướng dẫn viết sẵn cho đúng dạng này: \"Khoản liệt kê nhiều điều kiện: mỗi điểm là một dòng riêng, thường chỉ có Điều kiện\" và Ví dụ 6 (điểm không có chủ thể, chỉ có Điều kiện và Ngoại lệ). Câu dẫn của Điều 34 nêu hệ quả pháp lý: hợp đồng chấm dứt.",
+      "against": "Kha: mỗi khoản chỉ là một tình huống, không có ai làm gì.",
+      "outside": "Dạng tương tự ngoài mẫu: Bộ luật Lao động Điều 18 khoản 3 và 4 (8 điểm liệt kê người được giao kết hợp đồng), Kha đang gán không có quy phạm.",
+      "short": "QĐ-E Điều 34"
+    },
+    {
+      "id": "48",
+      "kind": "convention",
+      "title": "Câu #48: \"Độ tuổi lao động tối thiểu ... là đủ 15 tuổi, trừ ...\"",
+      "rows": [
+        48
+      ],
+      "proposal": "Có quy phạm, ghi như câu #99 mà hai người đã gán giống nhau: Chủ thể là cụm đầu câu, Định lượng \"đủ 15 tuổi\", Ngoại lệ \"trừ trường hợp ...\".",
+      "why": "Câu đặt ngưỡng tuổi kèm ngoại lệ chứ không định nghĩa khái niệm. #99 (\"Thời hiệu xử lý kỷ luật lao động là 06 tháng ...\") cùng dạng \"X là ngưỡng\" và cả hai đã gán có quy phạm, nên chốt #48 khác đi thì gold tự mâu thuẫn.",
+      "against": "Kha: câu có dạng \"X là Y\" giống định nghĩa.",
+      "outside": "Bộ luật Lao động Điều 47 khoản 2, 3 và Nghị định 145/2020 Điều 8 khoản 5 có dạng \"X là ...\" để tính trợ cấp, đã gộp vào danh sách của QĐ-C.",
+      "short": "#48 ngưỡng tuổi"
+    },
+    {
+      "id": "F1",
+      "kind": "fill",
+      "title": "Chủ thể ngầm và hành vi thứ hai trong cùng câu",
+      "rows": [
+        38,
+        39,
+        40,
+        46,
+        49
+      ],
+      "proposal": "Điền Chủ thể khi chủ thể của động từ chính nằm trong chính câu (kể cả trong vế điều kiện); hành vi thứ hai của cùng chủ thể là quy phạm riêng, mang cùng Chủ thể và Điều kiện.",
+      "why": "Hướng dẫn: \"Một chủ thể có hai hành vi khác nhau thì tách thành hai quy phạm\". Chủ thể và Hành vi là hai ô quyết định khớp ở mức quy phạm, để trống thì máy điền đúng vẫn bị tính sai.",
+      "short": "Chủ thể, hành vi thứ hai"
+    },
+    {
+      "id": "F2",
+      "kind": "fill",
+      "title": "Ranh giới Hành vi và Đối tượng",
+      "rows": [
+        41,
+        43,
+        44,
+        64,
+        80,
+        82,
+        94
+      ],
+      "proposal": "Đối tượng là cụm danh từ cuối cùng mà hành vi tác động lên; mọi động từ (kể cả chuỗi \"xem xét để tiếp tục giao kết\", \"tiến hành họp xử lý kỷ luật lao động\") ở lại Hành vi; bỏ phó từ đứng trước động từ (\"vẫn\").",
+      "why": "Hướng dẫn: Hành vi \"không kèm đối tượng\", Đối tượng là \"cụm danh từ sau động từ\". Theo một quy tắc duy nhất này thì có câu chọn bản Kha (#41, #80), có câu chọn bản Vũ.",
+      "against": "Cùng một quy tắc, #41 ngược với ghi chú của Vũ (Vũ coi \"tham dự cuộc họp\" là một cụm động từ). Nếu nhóm muốn giữ cách của Vũ, chọn bản Vũ cho #41 và ghi quy ước ngược lại.",
+      "short": "Hành vi / Đối tượng"
+    },
+    {
+      "id": "F3",
+      "kind": "fill",
+      "title": "Câu bị động: vật bị tác động là Đối tượng, không phải Chủ thể",
+      "rows": [
+        45,
+        61,
+        97
+      ],
+      "proposal": "Trong câu bị động (\"nội dung cuộc họp phải được lập thành biên bản\"), vật bị tác động vào Đối tượng, Chủ thể để trống hoặc là người hưởng (#97); không đưa \"được\" bị động vào Hành vi.",
+      "why": "Hướng dẫn: Chủ thể là \"ai phải, được hoặc không được làm\", nên vật không làm được gì. Cách này khớp với QĐ-C (vật được tính vào Đối tượng). Câu \"X là ngưỡng\" (#48, #99) thì khác: không có động từ nên cụm đầu câu vẫn ở Chủ thể.",
+      "against": "Ở #45 quy phạm 3 bản Vũ để cả \"có chữ ký của ...\" trong Hành vi vì ô Đối tượng đã giữ \"Nội dung cuộc họp\"; đây là chỗ hai quy tắc F2 và F3 va nhau, chấp nhận được.",
+      "short": "Câu bị động"
+    },
+    {
+      "id": "F4",
+      "kind": "fill",
+      "title": "Chọn ô Thời hạn, Định lượng, Điều kiện",
+      "rows": [
+        86,
+        95,
+        96
+      ],
+      "proposal": "Số ngày hoặc mức vào Định lượng; mốc ngày để làm vào Thời hạn và giữ giới từ (\"vào ngày làm việc kế tiếp\"); \"vào nội quy lao động\" là cách thức đứng liền sau động từ nên ở trong Hành vi, không phải Điều kiện.",
+      "why": "Bảng các ô của hướng dẫn; #96 hai người đã cùng chọn Thời hạn, nên #95 theo đó để nhất quán.",
+      "short": "Thời hạn, Định lượng"
+    },
+    {
+      "id": "F5",
+      "kind": "fill",
+      "title": "Tính quy phạm khi câu không có từ tình thái",
+      "rows": [
+        18,
+        19,
+        92
+      ],
+      "proposal": "Không có từ tình thái (kể cả câu dẫn) thì Chưa rõ loại; \"theo quy định tại Điều ...\" là dẫn chiếu, không phải Điều kiện; \"không phải báo trước\" giữ nguyên phủ định trong Hành vi.",
+      "why": "Hướng dẫn: \"tính quy phạm đi theo từ tình thái\" và \"câu có từ phủ định đổi nghĩa (không phải, không cần) thì giữ phủ định trong ô chứa nó\". Bảng từ tình thái không có \"không phải\", nên #92 là Chưa rõ loại.",
+      "against": "#92 về nghĩa là miễn nghĩa vụ, gần Được phép như Kha gán; nếu nhóm chọn Được phép thì vẫn phải giữ \"không phải\" trong Hành vi, nghĩa là Sửa rồi chốt.",
+      "short": "Tính quy phạm"
+    },
+    {
+      "id": "F6",
+      "kind": "fill",
+      "title": "Lỗi chép",
+      "rows": [
+        84
+      ],
+      "proposal": "Chốt bản Vũ.",
+      "why": "Bản Kha thiếu chữ \"N\" đầu câu (\"gười lao động\"), còn lại giống hệt.",
+      "short": "Lỗi chép"
+    }
+  ],
+  "rows": {
+    "41": {
+      "choice": "kha",
+      "reason": "Đối tượng \"cuộc họp\" là cụm danh từ sau \"tham dự\"."
+    },
+    "43": {
+      "choice": "huyvu",
+      "reason": "\"xử lý kỷ luật lao động\" là cụm động từ, không phải Đối tượng."
+    },
+    "44": {
+      "choice": "huyvu",
+      "reason": "Như #43, và bỏ phó từ \"vẫn\"."
+    },
+    "64": {
+      "choice": "edit",
+      "base": "huyvu",
+      "replace": {
+        "4": {
+          "action": "bảo đảm",
+          "object": "an toàn, vệ sinh lao động"
+        }
+      },
+      "reason": "Lấy bản Vũ, riêng quy phạm 5 tách Đối tượng \"an toàn, vệ sinh lao động\" như bản Kha; quy phạm 2 giữ bản Vũ vì \"với người lao động làm việc trọn thời gian\" là phép so sánh, không phải Bên nhận."
+    },
+    "80": {
+      "choice": "kha",
+      "reason": "Đối tượng của \"tham khảo ý kiến\" là \"tổ chức đại diện người lao động tại cơ sở\"; \"Quy chế\" đã là Đối tượng của quy phạm 1."
+    },
+    "82": {
+      "choice": "huyvu",
+      "reason": "\"để tiếp tục giao kết hợp đồng lao động\" không phải cụm danh từ; Đối tượng là \"hợp đồng lao động\"."
+    },
+    "94": {
+      "choice": "huyvu",
+      "reason": "Khác nhau chỉ ở chữ \"được\"; khớp lỏng vẫn tính trúng, chọn cụm ngắn nhất."
+    },
+    "38": {
+      "choice": "huyvu",
+      "reason": "Quy phạm 2 cần Chủ thể và Điều kiện như quy phạm 1; Bên nhận bỏ giới từ \"đến\"."
+    },
+    "40": {
+      "choice": "huyvu",
+      "reason": "\"Ít nhất 05 ngày làm việc trước ...\" là Thời hạn; \"bảo đảm ...\" là hành vi thứ hai; Đối tượng bỏ giới từ \"về\"."
+    },
+    "45": {
+      "choice": "huyvu"
+    },
+    "61": {
+      "choice": "huyvu",
+      "reason": "Bản Kha để \"Tiền lương\" ở Chủ thể; Định lượng \"ít nhất phải bằng 85% ...\" là đoạn liền mạch của câu (hướng dẫn ghi \"ít nhất bằng 85%\" nhưng câu có chữ \"phải\" ở giữa)."
+    },
+    "97": {
+      "choice": "huyvu",
+      "reason": "Người hưởng là người lao động; số ngày nghỉ là Đối tượng."
+    },
+    "18": {
+      "choice": "huyvu"
+    },
+    "19": {
+      "choice": "huyvu"
+    },
+    "92": {
+      "choice": "huyvu"
+    }
+  },
+  "outside": [
+    {
+      "match": "^293-2025-nd-cp/(.*/)?article-3/clause-1",
+      "not_text": "^Quy định",
+      "verdict": "keep",
+      "label": "Ô bảng lương tối thiểu vùng, giữ không có quy phạm"
+    },
+    {
+      "text": "được xác định theo điểm|được quy định tại Phụ lục|thực hiện theo quy định của Bộ luật Dân sự",
+      "verdict": "keep",
+      "label": "Chỉ dẫn chiếu, giữ không có quy phạm"
+    },
+    {
+      "text": "^(Hợp đồng lao động là|Thời gian làm thêm giờ là|Tái phạm là|Trường hợp được coi là)",
+      "verdict": "keep",
+      "label": "Định nghĩa, giữ không có quy phạm"
+    },
+    {
+      "match": "^45-2019-qh14/(.*/)?article-21/",
+      "verdict": "keep",
+      "label": "Chỉ cụm danh từ (như #4-#6 của QĐ-A), giữ không có quy phạm"
+    },
+    {
+      "match": "^45-2019-qh14/(.*/)?article-18/clause-[34]/",
+      "verdict": "E",
+      "label": "Danh sách trường hợp như QĐ-E"
+    },
+    {
+      "verdict": "C",
+      "label": "Cách tính hoặc ngưỡng như QĐ-C và #48"
+    }
+  ],
+  "similar_labelled": [
+    {
+      "match": "^145-2020-nd-cp/(.*/)?article-71/clause-3",
+      "label": "Cùng câu mẫu với #45 (biên bản họp bồi thường thiệt hại); Kha gán như bản Kha của #45, nên sửa theo F3 nếu chốt F3."
+    }
+  ]
+}
