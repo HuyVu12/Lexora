@@ -1,17 +1,17 @@
 # Graph Report - Lexora  (2026-12-05)
 
 ## Corpus Check
-- 678 files · ~2,053,945 words
+- 626 files · ~2,005,270 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 37 file(s) not represented in the graph (top: .jsonl 16, .csv 13, (none) 5)
+- Unclassified: 36 file(s) not represented in the graph (top: .jsonl 16, .csv 13, (none) 5)
 
 ## Summary
-- 6073 nodes · 12970 edges · 351 communities (247 shown, 104 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 432 edges (avg confidence: 0.89)
+- 6171 nodes · 13143 edges · 341 communities (235 shown, 106 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 430 edges (avg confidence: 0.89)
 - Token cost: 111,268 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6fc93927`
+- Built from commit: `2525a6f0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,7 +31,7 @@
 - answer_run / answer grading / outcome_judge (no silent drops)
 - lib/types.ts
 - corpus-store-v1 (frozen corpus versions with bundle hash)
-- threading
+- orchestrate.py
 - json
 - write_json
 - test_sources.py
@@ -48,7 +48,7 @@
 - files.py
 - review_chat.py
 - t
-- audit/[id]/+page.svelte
+- MainRun.svelte
 - CorpusStore
 - gold/[id]/+page.svelte
 - import/+page.svelte
@@ -62,12 +62,12 @@
 - Norm-centered graph view (source left, norm center, slots right)
 - create_app
 - Đồ thị tri thức cho tình huống phức tạp và văn bản chồng chéo (10/11/2026)
-- budget_report.py
+- kb_run.py
 - answer_grading.py
 - amendment_check.py
 - tours/index.ts
 - Overview.svelte
-- graph/+page.svelte
+- build_checks.py
 - drafts/[id]/+page.svelte
 - stats.py
 - Chương 4. Thực nghiệm và đánh giá
@@ -79,7 +79,7 @@
 - Components
 - Clock
 - ChatService
-- import_review.py
+- primary_anchor
 - Worst-Case Catalog
 - index.svelte.ts
 - OpsStore
@@ -98,14 +98,14 @@
 - Reranker
 - KbKeys
 - huong-dan-gan-nhan.md
-- EmbedService
+- embed_server.py
 - Animation Audit Playbook
 - embed_terms
 - Validity
 - Chương 2. Cơ sở lý thuyết và nghiên cứu liên quan
 - tour.svelte.ts
 - kb_run.py
-- enumeration.py
+- norm_query.py
 - Write Swift
 - Knowledge graph — bản pilot để review
 - GuideButton.svelte
@@ -119,7 +119,7 @@
 - agent_watch.py
 - F-KB-01 — Kho tri thức pháp lý riêng cho luật sư
 - ProviderError
-- template
+- Kết quả RQ1-RQ3 để khóa (05/12/2026)
 - main
 - TreePackingTests
 - report
@@ -131,41 +131,41 @@
 - Glossary
 - Working With Sonner
 - .comparison
-- 7. Các gói việc
+- question-drafts-validity-v1/build.py
 - Cải thiện ĐK2-ĐK4: kết quả chạy thử (22-23/11/2026)
-- audit/[id]/compare/+page.svelte
+- OpsMonitorTests
 - NormTests
 - WebApiTests
 - Local
 - label-review-2026-11-15/merge.py
-- re
+- test_ontology.py
 - Finding Animation Opportunities
 - SourceLibrary
 - 1. Đã làm
 - score_top
 - gold/[id]/+page.svelte
 - outline
-- fixture
-- validate_generation
+- import_review.py
+- results-lock-2026-12-05/build.py
 - .claim
 - Removing Animations
-- Bộ câu hỏi hiệu lực v1 (nháp do model soạn, 15/11/2026)
+- unit_text
 - Kế hoạch nghiên cứu từ 11/11 đến 20/12/2026
 - DailyBars.svelte
-- KeysRunTests
+- ._set
 - OptionBTests
 - 1. Đã làm
 - Guides
 - TopBar.svelte
 - json_response
-- router.py
+- re
 - relation_run.py
 - AmendingUnitTests
-- toast.svelte.ts
-- FakeEmbedder
+- results/+page.svelte
+- Catalog
 - rejection_audit.py
 - expand
-- MaterializeTests
+- index_keys
 - Animation Performance
 - Demo tuần 02–08/11: upload → thực thể/KB → confirm → hỏi đáp
 - Bổ sung từ kế hoạch 11/11 và các quyết định 15/11/2026
@@ -175,10 +175,10 @@
 - DenseIndex
 - Expo Animation Recipes
 - features/README.md
-- Catalog
+- build_catalog
 - Kế hoạch triển khai đến 20/12/2026
 - Kết quả
-- build_scope
+- MeteredProvider
 - Rà soát nhãn bằng model trên corpus v3 (15/11/2026)
 - amend_build.py
 - Product
@@ -186,10 +186,10 @@
 - check_page.cjs
 - check_graph_viewer.cjs
 - check_entity_graph_viewer.cjs
-- within_budget
+- Bộ câu hỏi hiệu lực v1 (nháp do model soạn, 15/11/2026)
 - test_parser.py
 - The list
-- vbpl_api.py
+- AuditStoreTests
 - huong-dan-kiem-tra-quy-pham.md
 - Tiến độ và kế hoạch, 16/11/2026
 - WP5. Truy vấn theo trường của quy phạm: ĐK3-q và ĐK4-q (16-24/11)
@@ -198,15 +198,14 @@
 - Element
 - embed_lightning.sh
 - BoundedCache
-- preflight.py
+- _BlockText
 - Building Animations in Expo
 - Recall theo ngân sách token và đóng gói theo Điều (chạy thử, 11/11/2026)
 - Chương 1. Tổng quan
 - Bảng kiểm cạnh sửa đổi của corpus v3 (tạo lại 16/11/2026)
 - Element
-- answer_run.py
+- NormQueryTests
 - GoldTests
-- norm
 - LegalChainTests
 - TopArticlePackingTests
 - BootstrapTests
@@ -217,16 +216,16 @@
 - Hướng dẫn gán nhãn bộ câu hỏi
 - Runbook demo Lexora
 - Corpus nghiên cứu và gán nhãn bộ câu hỏi
-- score_top
+- rescore_evidence
 - SnapshotTests
-- .publish
+- build-complex.py
 - GapAndManualClaimTests
 - Repository Guidelines
 - Component Building Principles
-- pairs.py
+- tokens
 - Giám sát hệ thống: vai trò `dev` và trang Giám sát
 - Lượt chính T19: kết quả trên tập held-out
-- 10. Kế hoạch báo cáo
+- @sveltejs/kit
 - Lexora — Kế hoạch kiến trúc và kỹ thuật chi tiết
 - Bộ tình huống tranh chấp lao động thực tế v1
 - Rà soát nhãn bằng model (12/11/2026)
@@ -242,8 +241,8 @@
 - Bộ câu hỏi nháp: quy định đan xen giữa nhiều văn bản (conflict-v1)
 - Nhập bộ hiệu lực và bộ cần liên kết lên máy chủ gán nhãn (24/11/2026)
 - term-tip.js
-- ProposalTests
-- .get
+- GraphIndex
+- Paragraphs
 - read_jsonl
 - setState
 - The Animation Decision Framework
@@ -253,15 +252,15 @@
 - Kiến trúc Lexora
 - Hướng dẫn gán nhãn bộ tình huống v1
 - So sánh model trích xuất kho tri thức (ĐK3/ĐK4)
-- QuestionTests
+- 9. Index và embedding sau công bố
 - Ontology của Lexora (`ontology-v1`)
 - devDependencies
 - Lexora: tra cứu pháp luật lao động có kiểm chứng
 - agreement_sample
-- Gói triển khai local để review — 02/11/2026
+- demo_setup.py
 - Graph thực thể–quan hệ với quy phạm làm trung tâm
 - NeighborSelectTests
-- WP4. Hiệu lực và sửa đổi ở mức đơn vị (13-21/11)
+- closing_commit
 - BuildTests
 - VbplSnapshotTests
 - CSS Transform Mastery
@@ -271,31 +270,31 @@
 - Triển khai Lexora trên VM GCP (vlexora.duckdns.org)
 - Hướng dẫn gán nhãn bộ câu hỏi thực nghiệm v1
 - Nguồn local đã ghim và chat theo revision được duyệt
-- Guideline bổ sung cho pilot hợp đồng/thử việc
+- 16. Kế hoạch demo tuần này (07-08/11)
 - 10. Chọn model và vận hành trong Lightning Free
 - 13. Đánh giá chất lượng và độ tin cậy
 - 4. Dữ liệu và corpus
 - 9. Quy trình hỏi đáp, làm rõ và dẫn nguồn
-- csv
+- review_pack/convert.py
 - Hướng dẫn duyệt nhãn 24/11/2026
 - scripts
 - rerank_lightning.sh
 - gold_notes.py
-- noise.py
+- errors.py
 - EmbeddingCacheTests
 - OpenVinoEncodeTests
 - .parse
 - Workflow
 - Core Philosophy
 - Debugging Animations
-- Chạy ứng dụng local
-- Hợp đồng dữ liệu v0 — dự thảo cần chốt 03/11
+- Meter.svelte
+- NoRedirect
 - Hướng dẫn gán nhãn bộ câu hỏi phức tạp v1
 - 5. Mô hình tri thức: quy phạm có điều kiện và bằng chứng
 - 6. Extraction: rule baseline và LLM
 - 7. Validation nhiều lớp
 - Gói duyệt nhãn 24/11/2026
-- ServiceTests
+- CsvAndAuditTests
 - ClusteredBootstrapTests
 - 12. Giao diện service và cấu hình
 - 14. Kiểm thử, theo dõi và khôi phục
@@ -304,7 +303,6 @@
 - Lexora workspace (SvelteKit app)
 - publish-github.ps1
 - watch_lightning.sh
-- CrossEncoderScorer
 - interim/README.md
 - kb/README.md
 - normalized/README.md
@@ -334,44 +332,36 @@
 - enumeration-draft-v1 (enumeration drafts from adjudicated gold)
 - web README
 - lexora-pilot
-- compare.py
+- datetime
 - run-answers.sh
 - CLAUDE.md
-- ĐK1/ĐK2: truy xuất cố định và theo cấu trúc
-- make_handler
 - CorpusTests
-- GuideTests
 - GoldConvertTests
-- 2. Hiện trạng số liệu
-- pack
-- CliTests
 - check
-- load_scorer
-- EvidenceMetricsTests
 
 ## God Nodes (most connected - your core abstractions)
-1. `digest()` - 187 edges
-2. `create_app()` - 165 edges
-3. `canonical()` - 138 edges
-4. `read_jsonl()` - 111 edges
-5. `main()` - 99 edges
-6. `t()` - 99 edges
-7. `run()` - 92 edges
-8. `write_json()` - 92 edges
-9. `ReviewStore` - 82 edges
-10. `bundle()` - 65 edges
+1. `digest()` - 190 edges
+2. `create_app()` - 164 edges
+3. `canonical()` - 141 edges
+4. `read_jsonl()` - 115 edges
+5. `main()` - 104 edges
+6. `t()` - 101 edges
+7. `write_json()` - 94 edges
+8. `run()` - 92 edges
+9. `ReviewStore` - 81 edges
+10. `api()` - 65 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Đã làm` --references--> `BM25`  [INFERRED]
-  docs/planning/dk1-dk2-retrieval-2026-11-07.md → src/legal_ai/retrieval/bm25.py
 - `9.1 Đơn vị index` --references--> `approved_passages()`  [INFERRED]
   docs/features/knowledge-base-workflow.md → src/legal_ai/rag/review_chat.py
 - `Điều bị chặn khi trích Điều vào corpus v3` --references--> `excerpt()`  [INFERRED]
   experiments/amendment-check-v3/README.md → src/legal_ai/ingestion/excerpt.py
-- `5.6. Việc cần làm` --references--> `compact_claim()`  [INFERRED]
-  docs/planning/research-plan-2026-11-11.md → src/legal_ai/indexing/records.py
 - `Where It Runs` --references--> `animate()`  [INFERRED]
   .agents/skills/animation-performance/SKILL.md → frontend/src/lib/motion.ts
+- `Nhập nhãn cho `huyvu`` --references--> `audit_labels()`  [INFERRED]
+  experiments/review-pack-2026-11-24/work/audit-format.md → scripts/review_pack/convert.py
+- `Architecture` --references--> `ChatService`  [INFERRED]
+  CLAUDE.md → src/legal_ai/rag/review_chat.py
 
 ## Import Cycles
 - None detected.
@@ -381,15 +371,19 @@
 - **DK3 to DK4 norm KB flow (extraction, inheritance, validation)** — legal_ai_extraction_readme_norm_rules_v2, legal_ai_extraction_readme_norm_llm_v1, legal_ai_extraction_readme_claims_inherit_v1, legal_ai_validation_readme_kb_validator_v3_v4 [INFERRED 0.85]
 - **Validity pipeline (amendment edges, unit status, record filter)** — legal_ai_kb_readme_amendment_rules_v2, legal_ai_kb_readme_unit_status_v2, legal_ai_kb_readme_amendment_check_v1, legal_ai_evaluation_readme_validity_filter [INFERRED 0.85]
 
-## Communities (351 total, 104 thin omitted)
+## Communities (341 total, 106 thin omitted)
 
 ### Community 0 - "extraction_gold.py"
-Cohesion: 0.13
-Nodes (18): agreement(), claim_predictions(), inherited_report(), _inherited_slots(), _key(), lenient_match(), _match_norms(), _match_values() (+10 more)
+Cohesion: 0.14
+Nodes (17): agreement(), claim_predictions(), inherited_report(), _inherited_slots(), _key(), lenient_match(), _match_norms(), _match_values() (+9 more)
 
 ### Community 2 - "claims-inherit-v1 (lead-in slot inheritance)"
 Cohesion: 0.50
 Nodes (4): kb-keys-gen-run-v1 (model-written retrieval keys, kb-model-keys-v1), claims-inherit-v1 (lead-in slot inheritance), kb-keys-v1 / kb-keys-v2 (index-only search keys), kb-validator-v3 / kb-validator-v4 (DK3 to DK4 claim validation)
+
+### Community 4 - "pathlib"
+Cohesion: 0.05
+Nodes (6): evidence_payload(), CliTests, vbpl_snapshot(), claim(), bundle(), EvidenceMetricsTests
 
 ### Community 5 - "app.py"
 Cohesion: 0.06
@@ -400,87 +394,90 @@ Cohesion: 0.50
 Nodes (4): Lọc hiệu lực theo ngày as_of (validity block), amendment-check-v1 (two-person CSV check, Cohen's kappa), amendment-rules-v2 (amendment/repeal/expiry edges anchored to quotes), unit-status-v2 (per-unit validity at a date)
 
 ### Community 7 - "#lib"
-Cohesion: 0.03
-Nodes (114): activity, ApiError, { name, size = 18, label }, PATHS, {
-		width = '100%',
-		height = '14px',
-		lines = 1,
-		radius = '4px',
-		gap = '10px',
-		last = '62%'
-	}, { current }, steps, animate() (+106 more)
+Cohesion: 0.02
+Nodes (115): activity, ApiError, cache, cachedAppState(), loadAppState(), owner(), { name, size = 18, label }, PATHS (+107 more)
 
 ### Community 8 - "index.svelte.ts"
 Cohesion: 0.03
-Nodes (59): allRecent, any, byFeature, byStatus, { data }, days, error(), featureColors (+51 more)
+Nodes (66): allRuns, { data }, KINDS, mixed, repeated, runs, sorted, allDrafts (+58 more)
 
 ### Community 10 - "contract.py"
-Cohesion: 0.09
-Nodes (21): build(), rule_candidates(), _heading(), parse(), _quote_balanced(), _quoted_lines(), build_pilot(), legal_html() (+13 more)
+Cohesion: 0.07
+Nodes (31): build(), rule_candidates(), _heading(), parse(), _quote_balanced(), _quoted_lines(), build_pilot(), extract_paragraphs() (+23 more)
 
 ### Community 13 - "lib/types.ts"
 Cohesion: 0.02
-Nodes (90): allIn(), { articles, selected = $bindable([]), max = 60 }, blockedCount, choosable(), filter, groups, toggleGroup(), CATEGORIES (+82 more)
+Nodes (109): chosenList, found, foundList, known, query, Row, rows, searchBox (+101 more)
 
-### Community 15 - "threading"
-Cohesion: 0.07
-Nodes (34): load(), main(), path_of(), save(), cli(), gen_stats(), held_out(), judge_split() (+26 more)
+### Community 15 - "orchestrate.py"
+Cohesion: 0.20
+Nodes (17): cli(), gen_stats(), held_out(), judge_split(), judge_stats(), merged(), phase_gen(), stream() (+9 more)
 
 ### Community 16 - "json"
 Cohesion: 0.03
-Nodes (29): build(), A_8_3(), A_VL(), add(), main(), load(), main(), minimal() (+21 more)
+Nodes (32): main(), minimal(), build(), main(), main(), main(), amended_pairs(), expired_pairs() (+24 more)
 
 ### Community 17 - "write_json"
-Cohesion: 0.07
-Nodes (16): write_json(), materialize(), check(), adaptive_budget(), check_adaptive(), rerank_text(), run(), summarize() (+8 more)
+Cohesion: 0.05
+Nodes (20): write_json(), merge(), check(), option_b_ladder(), rerank_key(), _same(), validation_steps(), rerank_text() (+12 more)
 
 ### Community 18 - "test_sources.py"
-Cohesion: 0.14
-Nodes (4): build_catalog(), _iso(), _translation(), VbplReferenceTests
+Cohesion: 0.13
+Nodes (4): docx(), FileTests, pdf(), VbplReferenceTests
 
 ### Community 19 - "PageGuide.svelte"
-Cohesion: 0.05
-Nodes (39): bodyId, buttonProps, key(), { name, steps: count = 0, note = false }, offered, open, pageName, panel (+31 more)
+Cohesion: 0.04
+Nodes (57): answered, copied, extractive, none, notice, quotes, reveal(), {
+		turn,
+		index,
+		fresh = false,
+		active = null,
+		kbCount,
+		stage = null,
+		oncite,
+		onedit,
+		oncopy
+	} (+49 more)
 
 ### Community 20 - "api"
 Cohesion: 0.04
-Nodes (82): api(), confirmDelete(), save(), save(), act(), notify(), QuestionDraft, accounts (+74 more)
+Nodes (83): api(), confirmDelete(), save(), save(), act(), notify(), QuestionDraft, accounts (+75 more)
 
 ### Community 21 - "write_jsonl"
 Cohesion: 0.10
-Nodes (15): write_jsonl(), write_plan(), make_sheet(), build(), detect(), document_id_of(), _expiry(), _kind() (+7 more)
+Nodes (16): write_jsonl(), write_plan(), metadata(), build(), detect(), document_id_of(), edge_phrases(), _expiry() (+8 more)
 
 ### Community 25 - "ChatView.svelte"
 Cohesion: 0.03
 Nodes (67): finePointer(), { size = 26 }, allPublic, announce, app, applyScope(), asking, canSend (+59 more)
 
 ### Community 27 - "QuestionStore"
-Cohesion: 0.12
-Nodes (3): main(), _now(), QuestionStore
+Cohesion: 0.08
+Nodes (7): dice(), _now(), QuestionStore, ProposalTests, StandIn, machine(), QuestionTests
 
 ### Community 28 - "AccountStore"
-Cohesion: 0.05
-Nodes (17): AccountStore, AuthError, check_password(), closing_commit, hash_password(), main(), now(), session_digest() (+9 more)
+Cohesion: 0.09
+Nodes (12): AccountStore, AuthError, check_password(), hash_password(), main(), now(), session_digest(), stamp() (+4 more)
 
 ### Community 29 - "neighbor_select.py"
-Cohesion: 0.09
-Nodes (20): clean(), load(), merge(), run(), _context(), estimate(), plan(), _ranker() (+12 more)
+Cohesion: 0.12
+Nodes (17): _context(), estimate(), materialize(), plan(), _ranker(), rank(), relation_label(), request() (+9 more)
 
 ### Community 30 - "files.py"
-Cohesion: 0.08
-Nodes (12): _BlockText, _decode(), _docx(), extract_text(), _html(), _lines(), _pdf(), extract_paragraphs() (+4 more)
+Cohesion: 0.28
+Nodes (6): _decode(), _docx(), extract_text(), _html(), _lines(), _pdf()
 
 ### Community 31 - "review_chat.py"
-Cohesion: 0.09
-Nodes (17): fuse(), dense_floor(), gated(), hybrid_retrieve(), lexical_scores(), passage_index(), passage_terms(), passage_text() (+9 more)
+Cohesion: 0.07
+Nodes (20): fuse(), dense_floor(), gated(), hybrid_retrieve(), lexical_scores(), passage_index(), passage_terms(), passage_text() (+12 more)
 
 ### Community 32 - "t"
-Cohesion: 0.04
-Nodes (63): citationNumber(), dismiss(), Group, groupOf(), GROUPS, menuKeys(), plainAnswer(), slideIn() (+55 more)
+Cohesion: 0.05
+Nodes (51): citationNumber(), dismiss(), Group, groupOf(), GROUPS, menuKeys(), plainAnswer(), slideIn() (+43 more)
 
-### Community 33 - "audit/[id]/+page.svelte"
-Cohesion: 0.11
-Nodes (17): { tabs = 2, rows = 9 }, busy, current, done, error, hit, id, index (+9 more)
+### Community 33 - "MainRun.svelte"
+Cohesion: 0.10
+Nodes (20): ci(), CONDITIONS, Data, data, error, fmt(), label(), locale (+12 more)
 
 ### Community 34 - "CorpusStore"
 Cohesion: 0.13
@@ -498,36 +495,32 @@ Nodes (21): {
 
 ### Community 36 - "import/+page.svelte"
 Cohesion: 0.04
-Nodes (44): cache, cachedAppState(), loadAppState(), owner(), {
+Nodes (46): allIn(), { articles, selected = $bindable([]), max = 60 }, blockedCount, choosable(), filter, groups, toggleGroup(), {
 		onpick,
 		canFetch,
 		added = new Set<string>(),
 		busy = false
-	}, query, results, searching (+36 more)
+	} (+38 more)
 
 ### Community 37 - "TourOverlay.svelte"
 Cohesion: 0.05
-Nodes (58): describe(), backTour, blockers, Box, box, canNext, card, cardEl (+50 more)
+Nodes (59): backTour, blockers, Box, box, canNext, card, cardEl, cleanup (+51 more)
 
 ### Community 38 - "argparse"
-Cohesion: 0.14
-Nodes (13): main(), read_only(), rows(), main(), read_only(), rows(), compare(), condition_values() (+5 more)
-
-### Community 39 - "AuditStore"
-Cohesion: 0.13
-Nodes (4): AuditStore, _now(), AuditStoreTests, CsvAndAuditTests
+Cohesion: 0.06
+Nodes (31): claude_root(), clip(), inner_rate(), log_progress(), main(), pid_alive(), read_jobs(), Server (+23 more)
 
 ### Community 41 - "LocalEmbedder"
-Cohesion: 0.08
-Nodes (9): DenseIndex, _file_digest(), LocalEmbedder, OpenVinoEncoder, RouterEmbedder, DeviceChoiceTests, OpenVinoEquivalenceTests, FakeRouter (+1 more)
+Cohesion: 0.10
+Nodes (7): DenseIndex, LocalEmbedder, RouterEmbedder, DeviceChoiceTests, OpenVinoEquivalenceTests, FakeRouter, RouterEmbedderTests
 
 ### Community 42 - "F-KB-02 - Vòng đời kho tri thức: nhập, review, tạo mới hoặc gộp, hỏi đáp nhiều kho"
-Cohesion: 0.04
-Nodes (47): 10.1 Ghim phạm vi, 10.2 Truy xuất và citation, 10. Hỏi đáp trên một hoặc nhiều kho, 11. Quyền truy cập và dữ liệu, 12. API, 13.1 Luồng màn hình, 13.2 Nội dung từng màn hình, 13. Giao diện (+39 more)
+Cohesion: 0.05
+Nodes (38): 10.1 Ghim phạm vi, 10.2 Truy xuất và citation, 10. Hỏi đáp trên một hoặc nhiều kho, 11. Quyền truy cập và dữ liệu, 12. API, 13.1 Luồng màn hình, 13.2 Nội dung từng màn hình, 13. Giao diện (+30 more)
 
 ### Community 43 - "error_injection.py"
-Cohesion: 0.11
-Nodes (10): _alter_quote(), _check_setting(), _corrupted_fields(), _drop_slot(), corrupt(), inject(), run(), _slot() (+2 more)
+Cohesion: 0.10
+Nodes (12): _alter_quote(), _change_number(), _change_visible_number(), _check_setting(), _corrupted_fields(), _drop_slot(), corrupt(), plant() (+4 more)
 
 ### Community 44 - "Norm-centered graph view (source left, norm center, slots right)"
 Cohesion: 0.25
@@ -541,54 +534,54 @@ Nodes (43): create_app(), admin(), audit_score(), audit_sheet(), bad_request(), 
 Cohesion: 0.05
 Nodes (43): 10. So sánh với ĐK1 và ĐK2 (bộ tình huống), 11. Hướng tiếp theo, 1.1 Bốn điều kiện đang được cài đặt thế nào, 1.2 Đồ thị hiện có, 1.3 Đồ thị đang được dùng thế nào, 1. Hiện trạng, 2.1 Ở kết quả, 2.2 Ở thiết kế ĐK3/ĐK4 (+35 more)
 
-### Community 47 - "budget_report.py"
-Cohesion: 0.36
-Nodes (6): _int(), load_runs(), _num(), svg(), tables(), write_report()
+### Community 47 - "kb_run.py"
+Cohesion: 0.16
+Nodes (11): batches(), estimate(), extract(), targets(), _article_of(), build_claims(), extract(), run() (+3 more)
 
 ### Community 48 - "answer_grading.py"
-Cohesion: 0.08
-Nodes (25): call_record(), _collect(), grades(), _item_id(), item_scores(), items(), judge_sheet(), make_sheet() (+17 more)
+Cohesion: 0.05
+Nodes (38): main(), read(), main(), agreement(), call_record(), _collect(), failed_by_condition(), grades() (+30 more)
 
 ### Community 49 - "amendment_check.py"
-Cohesion: 0.08
-Nodes (21): context_of(), main(), quotes_of(), reason(), sha256(), check(), corpus(), load() (+13 more)
+Cohesion: 0.12
+Nodes (12): agreement(), agreement_rows(), _instruction_unit(), make_sheet(), _named(), read_sheet(), rows(), score_rows() (+4 more)
 
 ### Community 50 - "tours/index.ts"
-Cohesion: 0.10
-Nodes (29): dev, monitorTour, users, usersTour, at, auditTour, at, chatTour (+21 more)
+Cohesion: 0.09
+Nodes (32): dev, monitorTour, users, usersTour, at, auditTour, at, chatTour (+24 more)
 
 ### Community 51 - "Overview.svelte"
-Cohesion: 0.05
-Nodes (34): share, tone, { used, limit, label }, alertText(), allChanges, calls, changes, { data, reload, showSystem = false } (+26 more)
-
-### Community 52 - "graph/+page.svelte"
 Cohesion: 0.06
-Nodes (32): KEY_GROUPS, MODALITIES, modalityKey(), modalityTerm(), ROLE_CLASS, SLOT_ORDER, slotKey(), articles (+24 more)
+Nodes (32): alertText(), allChanges, calls, changes, { data, reload, showSystem = false }, days, describe(), draft (+24 more)
+
+### Community 52 - "build_checks.py"
+Cohesion: 0.23
+Nodes (14): amending_instruction(), build_link(), build_validity(), check_task(), counterpart(), doc_dates(), hl(), instruction_phrases() (+6 more)
 
 ### Community 53 - "drafts/[id]/+page.svelte"
-Cohesion: 0.04
-Nodes (49): busy, {
+Cohesion: 0.03
+Nodes (69): busy, {
 		claim,
 		number,
 		units,
 		review
-	}, decide(), editing, field, newModality, note, rows (+41 more)
+	}, decide(), editing, field, newModality, note, rows (+61 more)
 
 ### Community 54 - "stats.py"
-Cohesion: 0.09
-Nodes (21): build_report(), cluster_keys(), compare(), compare_runs(), _file(), holm(), labelled(), _left_out() (+13 more)
+Cohesion: 0.06
+Nodes (30): char_precision(), cites_stale(), _covers(), _merge(), _question_metrics(), question_scores(), verification_load(), _answer_values() (+22 more)
 
 ### Community 55 - "Chương 4. Thực nghiệm và đánh giá"
 Cohesion: 0.06
 Nodes (35): 4.1.1. Nguyên tắc chung, 4.1.2. Bốn điều kiện đối chứng, 4.1.3. Thiết lập dùng chung, 4.1.4. Kiểm soát công bằng, 4.1. Thiết kế thực nghiệm, 4.2.1. Bộ câu hỏi v1, 4.2.2. Bộ câu hỏi phức tạp v1, 4.2.3. Corpus v2 và bộ tình huống v1 (+27 more)
 
 ### Community 56 - "GoldStore"
-Cohesion: 0.16
-Nodes (4): gold_labels(), GoldStore, _now(), row_key()
+Cohesion: 0.18
+Nodes (3): template(), GoldStore, _now()
 
 ### Community 57 - "keys_run.py"
-Cohesion: 0.06
-Nodes (33): canonical(), digest(), _claims(), _derivation(), extract(), materialize(), start(), article_of() (+25 more)
+Cohesion: 0.04
+Nodes (38): canonical(), digest(), chain_edges(), packer_for(), inject(), _claims(), start(), article_of() (+30 more)
 
 ### Community 58 - "Choreographing Motion"
 Cohesion: 0.06
@@ -607,24 +600,20 @@ Cohesion: 0.06
 Nodes (31): Buttons, Cards / Containers, Chips, Citations, Colors, Components, Design System: Lexora, Do: (+23 more)
 
 ### Community 62 - "Clock"
-Cohesion: 0.17
-Nodes (4): Clock, fake_encode(), IdleTests, encode()
+Cohesion: 0.12
+Nodes (5): body(), Clock, IdleTests, ServiceTests, encode()
 
 ### Community 63 - "ChatService"
-Cohesion: 0.09
-Nodes (5): ChatService, default_title(), FakeEmbedder, HybridRetrievalTests, embed()
-
-### Community 64 - "import_review.py"
 Cohesion: 0.08
-Nodes (16): claim_origin(), coverage_gaps(), empty_graph(), entity_suggestions(), evidence_map(), finish_graph(), graph_parts(), is_approved() (+8 more)
+Nodes (8): ChatService, covered(), build(), default_title(), heading(), FakeEmbedder, HybridRetrievalTests, embed()
 
 ### Community 65 - "Worst-Case Catalog"
 Cohesion: 0.06
 Nodes (29): Collections, Emails, URLs, identifiers, Environment, Images and media, Labels, titles, and copy from data, Numbers and money, People and names, States (+21 more)
 
 ### Community 66 - "index.svelte.ts"
-Cohesion: 0.04
-Nodes (48): dialog, {
+Cohesion: 0.05
+Nodes (41): dialog, {
 		open = $bindable(false),
 		title,
 		confirmLabel,
@@ -632,15 +621,15 @@ Nodes (48): dialog, {
 		tone = 'default',
 		cancelLabel = '',
 		children
-	}, titleId, anchor, current, example, hide(), key (+40 more)
+	}, titleId, anchor, current, example, hide(), key (+33 more)
 
 ### Community 67 - "OpsStore"
-Cohesion: 0.07
-Nodes (10): n(), _day(), MeteredProvider, _now(), OpsStore, _percentile(), tokens(), ClaudeCodeProvider (+2 more)
+Cohesion: 0.21
+Nodes (3): _day(), _now(), OpsStore
 
 ### Community 68 - "retrieval/graph.py"
 Cohesion: 0.06
-Nodes (26): candidates(), check_config(), concept_keys(), expand(), cited_records(), expand_v3(), neighbours(), graph_edges() (+18 more)
+Nodes (24): candidates(), check_config(), expand(), cited_records(), expand_v3(), neighbours(), graph_edges(), _prefixes() (+16 more)
 
 ### Community 69 - "tong-quan-du-an.md"
 Cohesion: 0.07
@@ -668,47 +657,51 @@ Nodes (26): Bộ gold v1, Chọn mẫu (một lần cho cả bộ), Các trườ
 
 ### Community 75 - "package.json"
 Cohesion: 0.16
-Nodes (15): dependencies, animejs@^4.5.0, cytoscape@^3.34.4, @fontsource/be-vietnam-pro@^5.3.0, @fontsource-variable/source-serif-4@^5.3.1, imports, #lib, name (+7 more)
+Nodes (14): dependencies, animejs@^4.5.0, cytoscape@^3.34.4, @fontsource/be-vietnam-pro@^5.3.0, @fontsource-variable/source-serif-4@^5.3.1, imports, #lib, name (+6 more)
 
 ### Community 76 - "Index Record Contract"
 Cohesion: 0.67
 Nodes (3): indexing README, index-record-v1 (DK1 fixed chunks, DK2 structural records), kb_unit_records (DK3/DK4, claims_view full/compact/thin)
 
 ### Community 77 - "RouterEmbeddings"
-Cohesion: 0.17
-Nodes (8): read_settings(), main(), add_arguments(), lightning_embedder(), proposer(), providers(), sources(), ExtractionFlagTests
+Cohesion: 0.21
+Nodes (6): main(), add_arguments(), proposer(), providers(), sources(), ExtractionFlagTests
 
 ### Community 78 - "proposals.py"
-Cohesion: 0.13
-Nodes (15): candidates(), draft_questions(), draft_schema(), label_schema(), _parents(), _path(), prompt(), propose_label() (+7 more)
+Cohesion: 0.12
+Nodes (17): _path_label(), unit_path(), candidates(), draft_questions(), draft_schema(), label_schema(), _parents(), _path() (+9 more)
 
 ### Community 79 - "RouterEmbeddings"
-Cohesion: 0.15
-Nodes (4): api_url(), RouterEmbeddings, RouterProvider, _Transport
+Cohesion: 0.09
+Nodes (8): ProviderError, api_url(), RouterEmbeddings, RouterProvider, _Transport, DecomposeTests, Splitter, OutcomeJudge
 
 ### Community 80 - "Reranker"
 Cohesion: 0.09
 Nodes (8): check_spec(), LazyScorer, Reranker, FakeScorer, quiet(), RerankerTests, RunIntegrationTests, spec()
 
 ### Community 81 - "KbKeys"
-Cohesion: 0.09
-Nodes (10): configs/experiments, Thiết kế chính từ 23/11/2026, Điều kiện chính và mở rộng (kế hoạch nghiên cứu 11/11), Đóng băng từ 11/11/2026, index_keys(), index_keys_record(), check_config(), KbKeys (+2 more)
+Cohesion: 0.10
+Nodes (5): check_config(), KbKeys, Fixture, ModelKeysRetrievalTests, StandIn
 
 ### Community 82 - "huong-dan-gan-nhan.md"
 Cohesion: 0.07
 Nodes (26): 1. Vì sao phải gán nhãn, 2. Các khái niệm cần biết, 3. Việc 1: gán nhãn bộ câu hỏi, 4. Việc 2: gán nhãn gold trích xuất, 5. Việc 3: bảng kiểm tra quy phạm bị loại, 6. Thuật ngữ pháp luật, 7. Thuật ngữ kỹ thuật và nghiên cứu, 8. Câu hỏi thường gặp (+18 more)
+
+### Community 83 - "embed_server.py"
+Cohesion: 0.11
+Nodes (12): build_encoder(), EmbedService, log(), main(), make_handler(), do_GET(), do_POST(), _send() (+4 more)
 
 ### Community 84 - "Animation Audit Playbook"
 Cohesion: 0.08
 Nodes (22): 1. Purpose & frequency, 2. Easing & duration, 3. Physicality & origin, 4. Interruptibility, 5. Performance, 6. Accessibility, 7. Cohesion & tokens, 8. Missed opportunities (+14 more)
 
 ### Community 85 - "embed_terms"
-Cohesion: 0.10
-Nodes (9): bilingual(), embed_terms(), glossary_json(), render_viewer(), glossary(), structure(), viewer(), viewer_page() (+1 more)
+Cohesion: 0.12
+Nodes (5): bilingual(), embed_terms(), glossary_json(), glossary(), GlossaryTests
 
 ### Community 86 - "Validity"
-Cohesion: 0.08
-Nodes (20): amending_instruction(), build_link(), build_validity(), check_task(), counterpart(), doc_dates(), hl(), instruction_phrases() (+12 more)
+Cohesion: 0.10
+Nodes (5): edge_scope(), _day(), Validity, RulesV2Tests, StatusTests
 
 ### Community 87 - "Chương 2. Cơ sở lý thuyết và nghiên cứu liên quan"
 Cohesion: 0.08
@@ -716,23 +709,23 @@ Nodes (23): 2.10.1. Đánh giá truy xuất, 2.10.2. Đánh giá trích xuất, 
 
 ### Community 88 - "tour.svelte.ts"
 Cohesion: 0.17
-Nodes (23): press(), next(), nextTour, onKey(), allowed(), closeTour(), finishTour(), goTo() (+15 more)
+Nodes (23): press(), beginTour(), next(), nextTour, onKey(), allowed(), closeTour(), finishTour() (+15 more)
 
 ### Community 89 - "kb_run.py"
-Cohesion: 0.09
-Nodes (23): batches(), estimate(), targets(), _article_of(), build_claims(), extract(), run(), locate() (+15 more)
+Cohesion: 0.16
+Nodes (12): locate(), _duplicate_key(), evidence_spans(), _integrity(), _local(), _modality(), _schema(), evidence_spans() (+4 more)
 
-### Community 90 - "enumeration.py"
-Cohesion: 0.11
-Nodes (13): compact_claim(), drafts(), _filled(), _scope(), _title(), actor_keys(), actor_matches(), filter_ranked() (+5 more)
+### Community 90 - "norm_query.py"
+Cohesion: 0.12
+Nodes (10): load_model_keys(), actor_keys(), actor_matches(), analyze(), clean(), filter_ranked(), fold(), load() (+2 more)
 
 ### Community 91 - "Write Swift"
 Cohesion: 0.09
 Nodes (22): 10. ARC and object lifetime, 11. Testing — Swift Testing by default, 12. Macros, 13. Logging and debugging, 14. Unsafe code and interop, 15. Modern syntax you should be using, 16. Migrating an existing codebase to Swift 6, 1. Model data with value types (+14 more)
 
 ### Community 92 - "Knowledge graph — bản pilot để review"
-Cohesion: 0.13
-Nodes (12): Dữ liệu graph, Knowledge graph — bản pilot để review, Loại node và cạnh, Lưu trữ, Lệnh tái lập, Mở và review, Resolver, Việc tiếp theo theo trọng tâm mới (+4 more)
+Cohesion: 0.09
+Nodes (20): Dữ liệu graph, Knowledge graph — bản pilot để review, Loại node và cạnh, Lưu trữ, Lệnh tái lập, Mở và review, Resolver, Việc tiếp theo theo trọng tâm mới (+12 more)
 
 ### Community 93 - "GuideButton.svelte"
 Cohesion: 0.09
@@ -746,15 +739,15 @@ Nodes (17): at, button, list, menu, offered, {
 	}, seen, toursSeen (+9 more)
 
 ### Community 94 - "graph.ts"
-Cohesion: 0.14
-Nodes (13): allNormsElements(), ellipsis(), EvidencePayload, GEdge, GNode, Graph, GraphIndex, normElements() (+5 more)
+Cohesion: 0.20
+Nodes (10): allNormsElements(), ellipsis(), EvidencePayload, GEdge, GNode, Graph, normElements(), roleClass() (+2 more)
 
 ### Community 95 - "records.py"
-Cohesion: 0.09
-Nodes (20): token_count(), build_records(), rank_depth(), check_records(), _check_texts(), claim_records(), fixed_chunks(), kb_unit_records() (+12 more)
+Cohesion: 0.10
+Nodes (17): token_count(), build_records(), rank_depth(), check_records(), _check_texts(), claim_records(), fixed_chunks(), kb_unit_records() (+9 more)
 
 ### Community 96 - "Packer"
-Cohesion: 0.16
+Cohesion: 0.15
 Nodes (6): _Bound, _cost(), Packer, add(), cost_of(), PackerTests
 
 ### Community 98 - "Apple Design"
@@ -770,8 +763,8 @@ Cohesion: 0.10
 Nodes (19): Behavior contract, Markup, Reference wiring, Rules, Styles, The Picker, Hard Rules, Initial Response (+11 more)
 
 ### Community 101 - "agent_watch.py"
-Cohesion: 0.09
-Nodes (17): claude_root(), clip(), Index, inner_rate(), log_progress(), main(), make_handler(), do_GET() (+9 more)
+Cohesion: 0.14
+Nodes (8): Index, make_handler(), do_GET(), _json(), _send(), parse_ts(), result_text(), Transcript
 
 ### Community 102 - "F-KB-01 — Kho tri thức pháp lý riêng cho luật sư"
 Cohesion: 0.10
@@ -779,34 +772,42 @@ Nodes (21): 10. Quan hệ cần dựng và thuật toán, 11. Trạng thái xử
 
 ### Community 103 - "ProviderError"
 Cohesion: 0.06
-Nodes (12): gate(), run(), schema(), score(), ProviderError, AnswerRunTests, structured(), structured() (+4 more)
+Nodes (11): gate(), run(), schema(), score(), load(), ChatStructured, AnswerRunTests, structured() (+3 more)
 
-### Community 104 - "template"
-Cohesion: 0.40
-Nodes (3): _article(), article_id(), template()
+### Community 104 - "Kết quả RQ1-RQ3 để khóa (05/12/2026)"
+Cohesion: 0.12
+Nodes (15): Ba bộ khó gộp (tình huống, xung đột, phức tạp; scope v3), Bộ hiệu lực (scope v3), Bộ tra cứu (scope v1), Còn mở trước khi khóa, Kết quả RQ1-RQ3 để khóa (05/12/2026), Nhiễu và độ tin cậy của giám khảo, Phân tích lỗi (mục 4.7), RQ1: Chất lượng trích xuất (mục 4.3) (+7 more)
 
 ### Community 105 - "main"
-Cohesion: 0.06
-Nodes (22): main(), agreement(), failed_by_condition(), score_sheet(), plant(), means(), sample_articles(), compare() (+14 more)
+Cohesion: 0.09
+Nodes (18): main(), run(), compare(), kb_runs(), materialize(), start(), start(), fetch_document() (+10 more)
 
 ### Community 106 - "TreePackingTests"
 Cohesion: 0.11
 Nodes (6): check_mode(), condition_mode(), short_title(), SharedConfigTests, TreePackingTests, read()
 
 ### Community 107 - "report"
-Cohesion: 0.13
-Nodes (14): clean_notes(), experiment_runs(), _pct(), render_html(), report_data(), dev_experiments(), dev_notes(), dev_report() (+6 more)
+Cohesion: 0.08
+Nodes (24): _int(), load_runs(), _num(), svg(), tables(), write_report(), audits(), clean_notes() (+16 more)
+
+### Community 108 - "ReviewChatTests"
+Cohesion: 0.08
+Nodes (4): retrieve(), validate_generation(), FakeProvider, ReviewChatTests
 
 ### Community 109 - "StandIn"
-Cohesion: 0.15
-Nodes (5): KbCompareTests, KbRunTests, __init__(), StandIn, PreflightTests
+Cohesion: 0.09
+Nodes (9): KbCompareTests, KbRunTests, __init__(), norm(), StandIn, PreflightTests, ListStandIn, RejectionAuditTests (+1 more)
 
 ### Community 110 - "kb_compare.py"
-Cohesion: 0.20
-Nodes (12): _cost(), _explained(), _injection(), markdown(), _pct(), reason_label(), _reasoning_tokens(), run_signature() (+4 more)
+Cohesion: 0.18
+Nodes (13): _cost(), _explained(), _injection(), markdown(), _pct(), reason_label(), _reasoning_tokens(), run_signature() (+5 more)
+
+### Community 111 - "ReviewStore"
+Cohesion: 0.07
+Nodes (14): claim_origin(), coverage_gaps(), draft_summary(), empty_graph(), entity_suggestions(), evidence_map(), graph_parts(), is_approved() (+6 more)
 
 ### Community 112 - "AiExtractionTests"
-Cohesion: 0.18
+Cohesion: 0.20
 Nodes (4): AiExtractionTests, answer(), FakeExtractor, units_text()
 
 ### Community 113 - "Glossary"
@@ -817,81 +818,73 @@ Nodes (18): Animation Vocabulary, Easing — how speed changes over an animation
 Cohesion: 0.13
 Nodes (18): Functions, Sonner API Reference, `toast()` options, `<Toaster />`, Initial Response, Picking the right call, Recipes, Setup (+10 more)
 
-### Community 115 - ".comparison"
-Cohesion: 0.18
-Nodes (3): Nhật ký quyết định, _norm_set(), provenance()
-
-### Community 116 - "7. Các gói việc"
-Cohesion: 0.22
-Nodes (9): 7. Các gói việc, WP0. Chốt hướng và đóng băng biến thể (11-12/11), WP10. Viết luận văn, demo và bảo vệ (viết rải từ 12/11, dồn 10-20/12), WP1. Nhãn người (12/11 đến 25/11, làm song song mỗi ngày), WP2. Báo cáo lại số liệu đã có và độ nhạy của ĐK1 (12-14/11, offline), WP6. Model mã nguồn mở cho kết quả chính (quyết định trước 24/11), WP7. Thí nghiệm tổng quát hóa ngoài luật lao động (28/11 đến 05/12, ưu tiên thấp nhất), WP8. Nghiên cứu liên quan cho chương 2 (làm rải từ 12/11, xong trước 05/12) (+1 more)
+### Community 116 - "question-drafts-validity-v1/build.py"
+Cohesion: 0.21
+Nodes (10): context_of(), main(), quotes_of(), reason(), sha256(), check(), corpus(), load() (+2 more)
 
 ### Community 117 - "Cải thiện ĐK2-ĐK4: kết quả chạy thử (22-23/11/2026)"
 Cohesion: 0.11
 Nodes (18): 1. Thiết kế chính sau cải thiện, 2. Cách chấm, 3. Kết quả ở 3.000 token, 4. Kho tri thức (RQ1, RQ2), 5. Kết quả âm, 6. Chạy thử sinh và chấm câu trả lời, 7. Rerank và chọn embedding (24-25/11/2026), 8. Việc còn lại (+10 more)
 
-### Community 118 - "audit/[id]/compare/+page.svelte"
-Cohesion: 0.06
-Nodes (27): { back = '', blocks = 2, cols = false, head = true }, AuditCompare, AuditLabel, ParsedUnit, agreedOpen, busy, choice, data (+19 more)
-
-### Community 119 - "NormTests"
-Cohesion: 0.15
-Nodes (7): extract_norms(), validate_record(), RuleCoverageTests, slot_texts(), units_of(), fixture(), NormTests
+### Community 118 - "OpsMonitorTests"
+Cohesion: 0.19
+Nodes (3): ClaudeCodeProvider, OpsMonitorTests, RouterProvider
 
 ### Community 122 - "label-review-2026-11-15/merge.py"
 Cohesion: 0.17
 Nodes (9): Checker, load(), main(), path(), minimal(), run_validators(), short_document(), stale_pairs() (+1 more)
 
-### Community 123 - "re"
-Cohesion: 0.11
-Nodes (14): _change_number(), _change_visible_number(), analyse(), _filled(), inherit(), lead_in(), _subject(), _words() (+6 more)
+### Community 123 - "test_ontology.py"
+Cohesion: 0.22
+Nodes (3): fingerprint(), OntologyTests, plain()
 
 ### Community 124 - "Finding Animation Opportunities"
 Cohesion: 0.12
 Nodes (15): 1. Frequency — how often will a user see this?, 2. Purpose — why does this animate?, 3. Speed — can it stay inside budget?, 4. Function — does motion help or hinder here?, Finding Animation Opportunities, Hard Rules, Initial Response, Operating Posture (+7 more)
 
 ### Community 125 - "SourceLibrary"
-Cohesion: 0.14
-Nodes (10): Bước 2: frontend (chốt 06/11/2026), Bối cảnh, Chưa chốt, Các bước chuyển đổi đề xuất, Công nghệ mục tiêu: hướng tới người dùng thật, Hiện trạng và mục tiêu, Không dùng, Nguyên tắc (+2 more)
+Cohesion: 0.12
+Nodes (12): Phạm vi thực thi, Bước 2: frontend (chốt 06/11/2026), Bối cảnh, Chưa chốt, Các bước chuyển đổi đề xuất, Công nghệ mục tiêu: hướng tới người dùng thật, Hiện trạng và mục tiêu, Không dùng (+4 more)
 
 ### Community 126 - "1. Đã làm"
 Cohesion: 0.12
 Nodes (16): 1.1 Dữ liệu, 1.2 ĐK3/ĐK4: kho tri thức do LLM trích xuất, 1.2b So sánh model trích xuất qua 9Router, 1.2c Lượt trích xuất 9Router đã xong (08/11/2026), 1.3 RQ1: gold set trích xuất, 1.4 RQ2: chèn lỗi có chủ đích, 1.5 RQ3: truy xuất, sinh câu trả lời, chấm điểm, 1.6 Kiểm thử (+8 more)
 
 ### Community 128 - "gold/[id]/+page.svelte"
-Cohesion: 0.08
-Nodes (29): GoldItem, GoldSample, busy, confirmSample, current, done, error, id (+21 more)
+Cohesion: 0.04
+Nodes (49): { tabs = 2, rows = 9 }, rise(), GoldItem, GoldSample, busy, current, done, error (+41 more)
 
 ### Community 129 - "outline"
-Cohesion: 0.13
-Nodes (10): excerpt(), _heading(), outline(), _parsed(), _spans(), _structural(), normalize(), source_span() (+2 more)
+Cohesion: 0.09
+Nodes (17): excerpt(), _heading(), outline(), _parsed(), _spans(), _structural(), document_text(), unwrap() (+9 more)
 
-### Community 130 - "fixture"
-Cohesion: 0.22
-Nodes (6): is_semantic(), claim_label(), make_graph(), detect_references(), fixture(), GraphTests
+### Community 130 - "import_review.py"
+Cohesion: 0.06
+Nodes (17): body_start(), ClaimBuilder, extract_norms(), is_semantic(), leaf_units(), match_sentence(), sentences(), build_graph() (+9 more)
+
+### Community 131 - "results-lock-2026-12-05/build.py"
+Cohesion: 0.38
+Nodes (8): main(), num(), pct(), prf(), rq1(), rq2(), rq3(), row()
 
 ### Community 132 - ".claim"
-Cohesion: 0.14
-Nodes (4): GoldInheritedScoringTests, InheritTests, ValidatorV4Tests, LeadInInjectionTests
+Cohesion: 0.07
+Nodes (14): analyse(), _filled(), inherit(), lead_in(), _subject(), _words(), Fixture, GoldInheritedScoringTests (+6 more)
 
 ### Community 133 - "Removing Animations"
 Cohesion: 0.12
 Nodes (15): Cleanup, Hard Rules, Initial Response, Operating Posture, Part 1 — Removed and reduced, Part 2 — Kept (REQUIRED), Part 3 — Cleanup and verdict, Reducing (+7 more)
 
-### Community 134 - "Bộ câu hỏi hiệu lực v1 (nháp do model soạn, 15/11/2026)"
-Cohesion: 0.09
-Nodes (21): 1. Phân tích tự động, 2. Bảng gán nhãn, 3. Nhãn, 4. Chấm và đối soát, Kiểm tra tay quy phạm bị loại (`rejection-audit-v1`), check_quote(), fail(), unit_text() (+13 more)
+### Community 134 - "unit_text"
+Cohesion: 0.20
+Nodes (9): 1. Phân tích tự động, 2. Bảng gán nhãn, 3. Nhãn, 4. Chấm và đối soát, Kiểm tra tay quy phạm bị loại (`rejection-audit-v1`), check_quote(), fail(), unit_text() (+1 more)
 
 ### Community 135 - "Kế hoạch nghiên cứu từ 11/11 đến 20/12/2026"
-Cohesion: 0.17
-Nodes (11): 11. Rủi ro, 12. Câu hỏi cần quyết trước khi bắt đầu, 13. Định nghĩa hoàn thành, 1. Tóm tắt, 3. Luận điểm sẽ bảo vệ, 4. Giả thuyết khai báo trước, 5. Nguyên tắc phương pháp, 6. Tên các điều kiện (+3 more)
+Cohesion: 0.05
+Nodes (41): 10.1. Thay đổi theo chương, 10.2. Bảng và hình của chương 4, 10.3. Bảng điều chỉnh so với đề cương, 10.4. Tóm tắt gửi giảng viên (ngày 12/11), 10.5. Báo cáo tiến độ, 10.6. Tài liệu trong repo cần cập nhật khi thực hiện, 10.7. Dàn ý bảo vệ, 10. Kế hoạch báo cáo (+33 more)
 
 ### Community 136 - "DailyBars.svelte"
 Cohesion: 0.12
 Nodes (11): barWidth, box, { days, series, label }, every, pad, Series, slot, ticks (+3 more)
-
-### Community 137 - "KeysRunTests"
-Cohesion: 0.21
-Nodes (3): Fixture, KeysRunTests, StandIn
 
 ### Community 139 - "1. Đã làm"
 Cohesion: 0.13
@@ -902,27 +895,27 @@ Cohesion: 0.27
 Nodes (4): _entry(), Guides, _split(), ProjectDocsTests
 
 ### Community 141 - "TopBar.svelte"
-Cohesion: 0.07
-Nodes (23): clearAppState(), account, after, beginTour(), chat, docs, home, importing (+15 more)
+Cohesion: 0.05
+Nodes (32): clearAppState(), text, visibility(), account, after, chat, docs, home (+24 more)
 
 ### Community 142 - "json_response"
 Cohesion: 0.17
 Nodes (13): draft(), extract(), knowledge_base_graph(), render(), launch(), options(), prepare(), prepare_file() (+5 more)
 
-### Community 143 - "router.py"
-Cohesion: 0.08
-Nodes (15): decisions(), main(), load(), main(), plan(), decisions(), main(), build() (+7 more)
+### Community 143 - "re"
+Cohesion: 0.05
+Nodes (23): decisions(), main(), load(), main(), plan(), decisions(), main(), app_items() (+15 more)
 
 ### Community 144 - "relation_run.py"
-Cohesion: 0.12
-Nodes (15): main(), _article_of(), articles(), candidates(), extract(), one(), materialize(), request() (+7 more)
+Cohesion: 0.09
+Nodes (17): Kết quả thăm dò trên 10 câu thí điểm, Việc chặn tiếp theo, ĐK1/ĐK2: truy xuất cố định và theo cấu trúc, Đã làm, _article_of(), articles(), candidates(), extract() (+9 more)
 
 ### Community 145 - "AmendingUnitTests"
-Cohesion: 0.11
-Nodes (6): Chạy thử truy xuất (kiểm tra công cụ, không phải kết quả), pack_with_groups(), filter_valid(), RecordFilter, AmendingUnitTests, RulesV2Tests
+Cohesion: 0.12
+Nodes (5): Chạy thử truy xuất (kiểm tra công cụ, không phải kết quả), pack_with_groups(), filter_valid(), RecordFilter, AmendingUnitTests
 
-### Community 146 - "toast.svelte.ts"
-Cohesion: 0.10
+### Community 146 - "results/+page.svelte"
+Cohesion: 0.09
 Nodes (19): bar, choose(), ink, keys(), place(), Tab, {
 		tabs,
 		value = $bindable(),
@@ -930,26 +923,26 @@ Nodes (19): bar, choose(), ink, keys(), place(), Tab, {
 		idPrefix = 'tab',
 		controls,
 		onchange
-	}, text (+11 more)
+	}, KbRunSummary (+11 more)
 
 ### Community 148 - "rejection_audit.py"
-Cohesion: 0.16
-Nodes (13): agreement(), agreement_labels(), _ancestors(), explain(), explain_claim(), make_sheet(), _norm_text(), read_labels() (+5 more)
+Cohesion: 0.19
+Nodes (11): agreement(), agreement_labels(), _ancestors(), explain_claim(), make_sheet(), _norm_text(), read_labels(), _run() (+3 more)
 
 ### Community 149 - "expand"
 Cohesion: 0.16
 Nodes (9): anchor(), check_config(), describe(), expand(), related(), note(), _prefixes(), relations() (+1 more)
 
-### Community 150 - "MaterializeTests"
-Cohesion: 0.13
-Nodes (4): Fixture, norm(), MaterializeTests, StandIn
+### Community 150 - "index_keys"
+Cohesion: 0.25
+Nodes (6): configs/experiments, Thiết kế chính từ 23/11/2026, Điều kiện chính và mở rộng (kế hoạch nghiên cứu 11/11), Đóng băng từ 11/11/2026, Nhật ký quyết định, index_keys()
 
 ### Community 151 - "Animation Performance"
 Cohesion: 0.15
 Nodes (12): Animation Performance, Hard Rules, Initial Response, Operating Posture, Should You Avoid JS Animation?, The Frame Budget, The Symptom Table, Two Traps That Look Correct (+4 more)
 
 ### Community 152 - "Demo tuần 02–08/11: upload → thực thể/KB → confirm → hỏi đáp"
-Cohesion: 0.15
+Cohesion: 0.17
 Nodes (10): 1. Luồng nghiệm thu, 2. Phạm vi demo khả thi, 3. Đã có và cần bổ sung, 4. Phân công và lịch, 5. Provider cần dùng, 6. Kiểm tra 9Router hiện có, 7. Quota cần cho demo — dự toán, không phải quota được cấp, 8. Các gate phải qua (+2 more)
 
 ### Community 153 - "Bổ sung từ kế hoạch 11/11 và các quyết định 15/11/2026"
@@ -972,9 +965,13 @@ Nodes (3): CachedProvider, ProviderTests, transport()
 Cohesion: 0.17
 Nodes (12): Bottom sheet you can drag to dismiss, Collapsing header on scroll, Expo Animation Recipes, Firing something once at a threshold, Keyboard-synced UI, List entrances, Screen transitions (Expo Router), Setup the recipes assume (+4 more)
 
-### Community 160 - "Catalog"
+### Community 159 - "features/README.md"
 Cohesion: 0.14
-Nodes (4): Catalog, fold(), slug(), CatalogTests
+Nodes (9): Chạy ứng dụng local, Danh mục và vbpl.vn, Tùy chọn AI qua 9Router, Tùy chọn AI qua Claude Code, Dẫn chiếu và hiệu lực, Hợp đồng dữ liệu v0 — dự thảo cần chốt 03/11, Phiên bản, Quy tắc evidence (+1 more)
+
+### Community 160 - "build_catalog"
+Cohesion: 0.19
+Nodes (5): build_catalog(), fold(), _translation(), slug(), CatalogTests
 
 ### Community 161 - "Kế hoạch triển khai đến 20/12/2026"
 Cohesion: 0.17
@@ -983,10 +980,6 @@ Nodes (12): 09/11–27/11: hoàn thành MVP, 10/12–20/12: báo cáo và bảo 
 ### Community 162 - "Kết quả"
 Cohesion: 0.17
 Nodes (11): Giới hạn, Kết quả, Nhận định, So sánh ĐK1-ĐK4 qua ba lớp đo (chạy thử, 10/11/2026), Thiết lập, Tệp và lệnh, Điểm theo điều kiện (giám khảo Sonnet, thang 0-1), ĐK2 so với ĐK1: đạt về truy vết, không khác về độ đúng (+3 more)
-
-### Community 163 - "build_scope"
-Cohesion: 0.16
-Nodes (8): document_text(), unwrap(), article_numbers(), build_scope(), load_scope(), outline_ids(), vbpl_text(), ScopeTests
 
 ### Community 164 - "Rà soát nhãn bằng model trên corpus v3 (15/11/2026)"
 Cohesion: 0.17
@@ -1016,9 +1009,9 @@ Nodes (10): assert, candidate, crossReference, document, fs, graph, html, path (
 Cohesion: 0.17
 Nodes (10): actor, assert, document, fs, graph, html, modal, norm (+2 more)
 
-### Community 171 - "within_budget"
-Cohesion: 0.22
-Nodes (3): extend_tail(), tokens_to_reach(), BudgetCurveTests
+### Community 171 - "Bộ câu hỏi hiệu lực v1 (nháp do model soạn, 15/11/2026)"
+Cohesion: 0.25
+Nodes (7): Bộ câu hỏi hiệu lực v1 (nháp do model soạn, 15/11/2026), Giới hạn, Kiểm tra tự động (`validate.py`, kết quả: đạt, 0 lỗi), Mục đích, Số câu theo nhóm, Tệp, Định dạng của một câu
 
 ### Community 172 - "test_parser.py"
 Cohesion: 0.36
@@ -1028,21 +1021,17 @@ Nodes (4): codes(), ids(), parsed(), ParserTests
 Cohesion: 0.18
 Nodes (10): Charts, Common mismatches to catch, How to use this, Initial Response, Interaction & performance, Motion & visuals, Picking The Right Library, State & styling (+2 more)
 
-### Community 174 - "vbpl_api.py"
-Cohesion: 0.14
-Nodes (8): _date(), fetch_document(), _get(), load_snapshot(), metadata(), NoRedirects, parse_reference(), import_vbpl()
-
 ### Community 175 - "huong-dan-kiem-tra-quy-pham.md"
-Cohesion: 0.18
-Nodes (10): Bảng gồm những gì, Các bước, Cách quyết định, Câu hỏi thường gặp, Màn hình gán nhãn, Năm nhãn, Việc này để làm gì, Ví dụ (+2 more)
+Cohesion: 0.17
+Nodes (11): Bảng gồm những gì, Các bước, Cách quyết định, Câu hỏi thường gặp, Màn hình gán nhãn, Năm nhãn, Việc này để làm gì, Ví dụ (+3 more)
 
 ### Community 176 - "Tiến độ và kế hoạch, 16/11/2026"
-Cohesion: 0.18
+Cohesion: 0.20
 Nodes (10): 1. Tóm tắt, 2. Bài toán và luận điểm, 3. Việc đã làm trong phiên 15-16/11, 4. Quyết định 15-16/11, 5. Hiện trạng nhãn, 6. Kế hoạch đến 20/12, 7. Trạng thái máy chủ và việc cần người làm ngay, 8. Hạn chế đã xác định, cần nêu trong luận văn (+2 more)
 
 ### Community 177 - "WP5. Truy vấn theo trường của quy phạm: ĐK3-q và ĐK4-q (16-24/11)"
-Cohesion: 0.29
-Nodes (7): 5.1. Bộ liệt kê v1, 5.2. Thiết kế ĐK3-q và ĐK4-q, 5.3. Kho quy phạm dùng để so ĐK3-q với ĐK4-q, 5.4. Chỉ số, 5.5. Cổng quyết định ngày 19/11, 5.6. Việc cần làm, WP5. Truy vấn theo trường của quy phạm: ĐK3-q và ĐK4-q (16-24/11)
+Cohesion: 0.18
+Nodes (9): 5.1. Bộ liệt kê v1, 5.2. Thiết kế ĐK3-q và ĐK4-q, 5.3. Kho quy phạm dùng để so ĐK3-q với ĐK4-q, 5.4. Chỉ số, 5.5. Cổng quyết định ngày 19/11, 5.6. Việc cần làm, WP5. Truy vấn theo trường của quy phạm: ĐK3-q và ĐK4-q (16-24/11), compact_claim() (+1 more)
 
 ### Community 179 - "Sparkline.svelte"
 Cohesion: 0.29
@@ -1051,10 +1040,6 @@ Nodes (4): bar, { days, values, label, tone = 'accent' }, slot, top
 ### Community 181 - "embed_lightning.sh"
 Cohesion: 0.20
 Nodes (10): BUNDLE, CONFIGS, LABELS, OUT, PYTHONPATH, PYTHONUNBUFFERED, run_one(), embed_lightning.sh script (+2 more)
-
-### Community 183 - "preflight.py"
-Cohesion: 0.24
-Nodes (5): _load(), option_b_ladder(), rerank_key(), _same(), validation_steps()
 
 ### Community 184 - "Building Animations in Expo"
 Cohesion: 0.20
@@ -1072,21 +1057,9 @@ Nodes (9): 1.1. Lý do chọn đề tài, 1.2. Phát biểu bài toán, 1.3. M�
 Cohesion: 0.20
 Nodes (9): Bảng kiểm cạnh sửa đổi của corpus v3 (tạo lại 16/11/2026), Cách làm cho hai người kiểm, Giới hạn cần nêu trong luận văn, Hết hiệu lực một phần theo nội dung, Mã kết luận, Nguồn, Số cạnh theo loại, Tính kết quả (+1 more)
 
-### Community 189 - "answer_run.py"
-Cohesion: 0.09
-Nodes (13): answers_not_in_questions(), char_precision(), cites_stale(), _covers(), _joined(), latest_answers(), _merge(), _question_metrics() (+5 more)
-
-### Community 191 - "norm"
-Cohesion: 0.25
-Nodes (3): norm(), ListStandIn, ProhibitionStandIn
-
 ### Community 194 - "BootstrapTests"
 Cohesion: 0.22
 Nodes (3): BootstrapTests, ReportTests, run_of()
-
-### Community 195 - "TourTests"
-Cohesion: 0.20
-Nodes (3): keys(), steps(), TourTests
 
 ### Community 196 - "The Build Sequence"
 Cohesion: 0.22
@@ -1101,8 +1074,8 @@ Cohesion: 0.22
 Nodes (3): ClaudeCodeProvider, ProviderError, ClaudeCodeProviderTests
 
 ### Community 199 - "Hướng dẫn gán nhãn bộ câu hỏi"
-Cohesion: 0.22
-Nodes (9): 1. Nguyên tắc chung, 2. Viết câu hỏi, 3. Loại câu hỏi, 4. Hệ thống nên trả lời hay từ chối, 5. Chọn đơn vị liên quan, 6. Ghi chú, 7. Đối soát, 8. Thang chấm câu trả lời (dùng khi chấm ĐK1-ĐK4) (+1 more)
+Cohesion: 0.13
+Nodes (13): 1. Nguyên tắc chung, 2. Viết câu hỏi, 3. Loại câu hỏi, 4. Hệ thống nên trả lời hay từ chối, 5. Chọn đơn vị liên quan, 6. Ghi chú, 7. Đối soát, 8. Thang chấm câu trả lời (dùng khi chấm ĐK1-ĐK4) (+5 more)
 
 ### Community 200 - "Runbook demo Lexora"
 Cohesion: 0.22
@@ -1112,25 +1085,25 @@ Nodes (8): 1. Chuẩn bị (một lần trên mỗi máy), 2. Dựng store demo 
 Cohesion: 0.22
 Nodes (8): Corpus nghiên cứu và gán nhãn bộ câu hỏi, Giới hạn, Lưu ý phương pháp, Model, Mục tiêu, Nguồn văn bản, Nhãn, Quy trình
 
-### Community 202 - "score_top"
-Cohesion: 0.18
-Nodes (7): rows_by_budget(), _covers(), _overlaps(), _recall(), recall_steps(), score_top(), within_budget()
+### Community 202 - "rescore_evidence"
+Cohesion: 0.08
+Nodes (13): means(), rows_by_budget(), _covers(), extend_tail(), _overlaps(), _recall(), recall_steps(), rescore_evidence() (+5 more)
 
 ### Community 203 - "SnapshotTests"
 Cohesion: 0.33
 Nodes (3): OfficialRedirects, snapshot(), SnapshotTests
 
+### Community 204 - "build-complex.py"
+Cohesion: 0.47
+Nodes (4): A_8_3(), A_VL(), add(), main()
+
 ### Community 206 - "Repository Guidelines"
-Cohesion: 0.25
+Cohesion: 0.29
 Nodes (7): Build, Test, and Development Commands, Commit & Pull Request Guidelines, Documentation Style & Naming Conventions, External Systems and Clarification, Project Structure & Module Organization, Repository Guidelines, Validation Guidelines
 
 ### Community 207 - "Component Building Principles"
 Cohesion: 0.25
 Nodes (8): Animate enter states with @starting-style, Buttons must feel responsive, Component Building Principles, Make popovers origin-aware, Never animate from scale(0), Tooltips: skip delay on subsequent hovers, Use blur to mask imperfect transitions, Use CSS transitions over keyframes for interruptible UI
-
-### Community 208 - "pairs.py"
-Cohesion: 0.43
-Nodes (5): amended_pairs(), expired_pairs(), load(), main(), ratio()
 
 ### Community 209 - "Giám sát hệ thống: vai trò `dev` và trang Giám sát"
 Cohesion: 0.25
@@ -1139,10 +1112,6 @@ Nodes (7): 1. Vai trò, 2. Những gì được ghi lại (`ops-store-v1`, cùng
 ### Community 210 - "Lượt chính T19: kết quả trên tập held-out"
 Cohesion: 0.18
 Nodes (10): Bộ hiệu lực (9 câu held-out), Bộ phức tạp (10 câu held-out), Bộ tra cứu (scope v1) (46 câu held-out), Bộ tình huống (9 câu held-out), Bộ xung đột (8 câu held-out), Gộp ba bộ khó (scope v3) (27 câu held-out), Gộp bộ xung đột và bộ tình huống (17 câu held-out), Lượt chính T19: kết quả trên tập held-out (+2 more)
-
-### Community 211 - "10. Kế hoạch báo cáo"
-Cohesion: 0.25
-Nodes (8): 10.1. Thay đổi theo chương, 10.2. Bảng và hình của chương 4, 10.3. Bảng điều chỉnh so với đề cương, 10.4. Tóm tắt gửi giảng viên (ngày 12/11), 10.5. Báo cáo tiến độ, 10.6. Tài liệu trong repo cần cập nhật khi thực hiện, 10.7. Dàn ý bảo vệ, 10. Kế hoạch báo cáo
 
 ### Community 212 - "Lexora — Kế hoạch kiến trúc và kỹ thuật chi tiết"
 Cohesion: 0.25
@@ -1181,8 +1150,8 @@ Cohesion: 0.29
 Nodes (6): 11 câu lệch, Dữ liệu, Ghi chú của Kha, Kết luận, Kết quả, Đồng thuận nhãn của Kha với nhãn AI, bộ câu hỏi thực nghiệm v1 (15/11/2026)
 
 ### Community 223 - "analyze.py"
-Cohesion: 0.40
-Nodes (8): f(), held_out(), load(), main(), pool(), questions(), status_counts(), write_md()
+Cohesion: 0.28
+Nodes (11): f(), held_out(), load(), main(), pool(), questions(), status_counts(), write_md() (+3 more)
 
 ### Community 224 - "Bộ câu hỏi nháp: quy định đan xen giữa nhiều văn bản (conflict-v1)"
 Cohesion: 0.29
@@ -1197,8 +1166,8 @@ Cohesion: 0.52
 Nodes (5): el(), exampleNode(), fill(), place(), show()
 
 ### Community 229 - "read_jsonl"
-Cohesion: 0.08
-Nodes (11): read_jsonl(), chain_edges(), packer_for(), kb_claims(), load_validity(), validity_of_run(), load(), RunTests (+3 more)
+Cohesion: 0.11
+Nodes (7): read_jsonl(), generate(), RunTests, QueryRunTests, Relater, RelationTests, RqEvaluationTests
 
 ### Community 230 - "setState"
 Cohesion: 0.33
@@ -1232,37 +1201,29 @@ Nodes (5): Cách gán nhãn, Cách đặt câu hỏi, Hướng dẫn gán nhãn 
 Cohesion: 0.33
 Nodes (5): Bị loại vì đâu (phân tích tự động), Chèn lỗi có chủ đích (RQ2), Lý do bị loại, Lượt gọi, token và thời gian, So sánh model trích xuất kho tri thức (ĐK3/ĐK4)
 
-### Community 238 - "QuestionTests"
-Cohesion: 0.31
-Nodes (3): dice(), machine(), QuestionTests
+### Community 238 - "9. Index và embedding sau công bố"
+Cohesion: 0.40
+Nodes (5): 9.1 Đơn vị index, 9.2 Quy trình build, 9.3 Truy xuất hybrid, 9.4 Quyết định về embedding, 9. Index và embedding sau công bố
 
 ### Community 239 - "Ontology của Lexora (`ontology-v1`)"
 Cohesion: 0.25
 Nodes (7): Ba tầng, Các chỗ lệch đã rà soát, Khi đổi ontology, Loại quy phạm (modality), Ontology của Lexora (`ontology-v1`), Thành phần quy phạm (slot), Việc làm sau khi bộ gold đóng băng (xong 05/12/2026)
 
 ### Community 240 - "devDependencies"
-Cohesion: 0.12
-Nodes (14): devDependencies, svelte@^5.57.3, svelte-check@^4.7.8, @sveltejs/adapter-static@^4.0.1, @sveltejs/kit@^3.1.1, @sveltejs/vite-plugin-svelte@^7.3.1, typescript@^6.0.3, vite@^8.3.6 (+6 more)
+Cohesion: 0.17
+Nodes (12): devDependencies, svelte@^5.57.3, svelte-check@^4.7.8, @sveltejs/adapter-static@^4.0.1, @sveltejs/vite-plugin-svelte@^7.3.1, typescript@^6.0.3, vite@^8.3.6, svelte-check (+4 more)
 
 ### Community 241 - "Lexora: tra cứu pháp luật lao động có kiểm chứng"
 Cohesion: 0.33
 Nodes (6): Chạy ứng dụng, Cấu trúc, Kiểm thử, Lexora: tra cứu pháp luật lao động có kiểm chứng, Trạng thái (16/11/2026), Tài liệu
 
 ### Community 242 - "agreement_sample"
-Cohesion: 0.33
-Nodes (3): agreement_sample(), sample_allocation(), sample_share()
-
-### Community 243 - "Gói triển khai local để review — 02/11/2026"
 Cohesion: 0.25
-Nodes (8): 1. Review nhanh, 2. Đầu ra theo task, 3. Nguồn đã lưu, 4. Artifact để mở kiểm tra, 5. Tái lập không cần mạng, 6. Các giới hạn cần review, 7. Thông tin còn chờ, Gói triển khai local để review — 02/11/2026
+Nodes (4): agreement_sample(), sample_allocation(), sample_share(), row_key()
 
 ### Community 244 - "Graph thực thể–quan hệ với quy phạm làm trung tâm"
 Cohesion: 0.29
 Nodes (7): Contract và version, Graph thực thể–quan hệ với quy phạm làm trung tâm, Khác với phiên bản trước, Phạm vi và chất lượng hiện có, Review giao diện, Tái lập và kiểm thử, Ví dụ từ snapshot thật
-
-### Community 246 - "WP4. Hiệu lực và sửa đổi ở mức đơn vị (13-21/11)"
-Cohesion: 0.29
-Nodes (7): 4.1. Dữ liệu, 4.2. Cạnh sửa đổi bằng quy tắc, 4.3. Trạng thái đơn vị tại một ngày, 4.4. Dùng trong truy xuất (ĐK2-ĐK4), 4.5. Bộ hiệu lực v1, 4.6. Chỉ số, WP4. Hiệu lực và sửa đổi ở mức đơn vị (13-21/11)
 
 ### Community 249 - "CSS Transform Mastery"
 Cohesion: 0.40
@@ -1289,12 +1250,12 @@ Cohesion: 0.40
 Nodes (4): Hướng dẫn gán nhãn bộ câu hỏi thực nghiệm v1, Lưu ý, Nhãn, Trước khi bắt đầu
 
 ### Community 255 - "Nguồn local đã ghim và chat theo revision được duyệt"
-Cohesion: 0.33
-Nodes (6): API loopback, Chạy, Cổng căn cứ, Kiểm tra, Nguồn local đã ghim và chat theo revision được duyệt, Phạm vi thực thi
-
-### Community 256 - "Guideline bổ sung cho pilot hợp đồng/thử việc"
 Cohesion: 0.40
-Nodes (4): Bộ câu hỏi, Guideline bổ sung cho pilot hợp đồng/thử việc, Gán nhãn nguồn, Rubric đề xuất để review câu trả lời sau khi có generator
+Nodes (5): API loopback, Chạy, Cổng căn cứ, Kiểm tra, Nguồn local đã ghim và chat theo revision được duyệt
+
+### Community 256 - "16. Kế hoạch demo tuần này (07-08/11)"
+Cohesion: 0.50
+Nodes (4): 16.1 Phạm vi demo, 16.2 Lịch, 16.3 Kịch bản nghiệm thu demo, 16. Kế hoạch demo tuần này (07-08/11)
 
 ### Community 257 - "10. Chọn model và vận hành trong Lightning Free"
 Cohesion: 0.40
@@ -1312,9 +1273,9 @@ Nodes (5): 4.1. Thu thập có kiểm soát, 4.2. Chuẩn hóa và source map, 4
 Cohesion: 0.40
 Nodes (5): 9.1. Question understanding, 9.2. Context builder, 9.3. Answer contract v1 đề xuất, 9.4. Output verification và abstention, 9. Quy trình hỏi đáp, làm rõ và dẫn nguồn
 
-### Community 261 - "csv"
-Cohesion: 0.09
-Nodes (15): main(), minimal(), main(), read(), main(), audit_labels(), csv_rows(), main() (+7 more)
+### Community 261 - "review_pack/convert.py"
+Cohesion: 0.15
+Nodes (9): audit_labels(), csv_rows(), gold_labels(), main(), read_json(), _review(), _store_norm(), write_csv() (+1 more)
 
 ### Community 262 - "Hướng dẫn duyệt nhãn 24/11/2026"
 Cohesion: 0.40
@@ -1328,9 +1289,9 @@ Nodes (5): scripts, build, check, dev, preview
 Cohesion: 0.40
 Nodes (4): PYTHONPATH, PYTHONUNBUFFERED, rerank_lightning.sh script, TOKENIZERS_PARALLELISM
 
-### Community 266 - "noise.py"
-Cohesion: 0.43
-Nodes (4): averaged(), main(), module(), runs()
+### Community 266 - "errors.py"
+Cohesion: 0.14
+Nodes (12): analysis(), classify(), failures(), full(), jsonl(), main(), notes(), present() (+4 more)
 
 ### Community 267 - "EmbeddingCacheTests"
 Cohesion: 0.21
@@ -1348,13 +1309,9 @@ Nodes (4): Beauty is leverage, Core Philosophy, Taste is trained, not innate, Un
 Cohesion: 0.50
 Nodes (4): Debugging Animations, Frame-by-frame inspection, Slow motion testing, Test on real devices
 
-### Community 273 - "Chạy ứng dụng local"
+### Community 273 - "Meter.svelte"
 Cohesion: 0.50
-Nodes (4): Chạy ứng dụng local, Danh mục và vbpl.vn, Tùy chọn AI qua 9Router, Tùy chọn AI qua Claude Code
-
-### Community 274 - "Hợp đồng dữ liệu v0 — dự thảo cần chốt 03/11"
-Cohesion: 0.50
-Nodes (4): Dẫn chiếu và hiệu lực, Hợp đồng dữ liệu v0 — dự thảo cần chốt 03/11, Phiên bản, Quy tắc evidence
+Nodes (3): share, tone, { used, limit, label }
 
 ### Community 275 - "Hướng dẫn gán nhãn bộ câu hỏi phức tạp v1"
 Cohesion: 0.50
@@ -1392,9 +1349,9 @@ Nodes (3): 1.1. Kết quả demo cần đạt, 1.2. Phạm vi nội dung, 1. M�
 Cohesion: 0.67
 Nodes (3): 3.1. Stack đề xuất, 3.2. Trách nhiệm module, 3. Kiến trúc tổng thể
 
-### Community 336 - "compare.py"
-Cohesion: 0.60
-Nodes (4): agreement(), article(), main(), same()
+### Community 336 - "datetime"
+Cohesion: 0.07
+Nodes (15): agreement(), article(), main(), same(), load(), main(), minimal(), load() (+7 more)
 
 ### Community 337 - "run-answers.sh"
 Cohesion: 0.40
@@ -1404,37 +1361,25 @@ Nodes (5): ANSWERS_OUT, fail(), PYTHONIOENCODING, PYTHONPATH, run-answers.sh scr
 Cohesion: 0.40
 Nodes (3): Commands, graphify, Project
 
-### Community 339 - "ĐK1/ĐK2: truy xuất cố định và theo cấu trúc"
-Cohesion: 0.40
-Nodes (4): Kết quả thăm dò trên 10 câu thí điểm, Việc chặn tiếp theo, ĐK1/ĐK2: truy xuất cố định và theo cấu trúc, Đã làm
-
-### Community 340 - "make_handler"
-Cohesion: 0.60
-Nodes (4): make_handler(), do_GET(), do_POST(), _send()
-
-### Community 344 - "2. Hiện trạng số liệu"
-Cohesion: 0.50
-Nodes (4): 2.1. Truy xuất hybrid ở cùng ngân sách token, 2.2. Câu trả lời trên bộ tình huống (Haiku, 3.000 token, giám khảo Sonnet), 2.3. Khoảng cách so với đề cương cần đóng, 2. Hiện trạng số liệu
-
 ## Knowledge Gaps
-- **49 isolated node(s):** `ANSWERS_OUT`, `PYTHONPATH`, `PYTHONIOENCODING`, `BUNDLE`, `CONFIGS` (+44 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3033 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **104 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **49 isolated node(s):** `ANSWERS_OUT`, `PYTHONPATH`, `PYTHONIOENCODING`, `PYTHONPATH`, `PYTHONUNBUFFERED` (+44 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3085 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **106 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `digest()` connect `keys_run.py` to `extraction_gold.py`, `outline`, `fixture`, `pathlib`, `csv`, `KeysRunTests`, `contract.py`, `OptionBTests`, `router.py`, `relation_run.py`, `write_json`, `json`, `test_sources.py`, `rejection_audit.py`, `write_jsonl`, `expand`, `MaterializeTests`, `QuestionStore`, `AccountStore`, `neighbor_select.py`, `DenseIndex`, `review_chat.py`, `ProviderTests`, `CorpusStore`, `argparse`, `LocalEmbedder`, `error_injection.py`, `vbpl_api.py`, `answer_grading.py`, `stats.py`, `preflight.py`, `GoldStore`, `answer_run.py`, `import_review.py`, `ProviderError`, `SnapshotTests`, `.publish`, `proposals.py`, `Reranker`, `KbKeys`, `kb_run.py`, `enumeration.py`, `records.py`, `Packer`, `ImportReviewTests`, `read_jsonl`, `ProviderError`, `main`, `ReviewStore`, `agreement_sample`, `WebApiTests`, `re`, `SourceLibrary`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
-- **Are the 5 inferred relationships involving `create_app()` (e.g. with `Architecture` and `Các bước chuyển đổi đề xuất`) actually correct?**
-  _`create_app()` has 5 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `create_app()` connect `create_app` to `outline`, `app.py`, `EmbeddingCacheTests`, `Guides`, `json_response`, `re`, `Catalog`, `QuestionStore`, `AccountStore`, `files.py`, `CorpusStore`, `MeteredProvider`, `AuditStore`, `BoundedCache`, `GoldStore`, `keys_run.py`, `ChatService`, `OpsStore`, `RouterEmbeddings`, `proposals.py`, `embed_terms`, `analyze.py`, `Kết quả RQ1-RQ3 để khóa (05/12/2026)`, `main`, `report`, `kb_compare.py`, `demo_setup.py`, `WebApiTests`, `SourceLibrary`?**
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
+- **Are the 4 inferred relationships involving `digest()` (e.g. with `main()` and `gold_labels()`) actually correct?**
+  _`digest()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `ANSWERS_OUT`, `PYTHONPATH`, `PYTHONIOENCODING` to the rest of the system?**
   _49 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `extraction_gold.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.12688172043010754 - nodes in this community are weakly interconnected._
-- **Why does `create_app()` connect `create_app` to `outline`, `app.py`, `Bộ câu hỏi hiệu lực v1 (nháp do model soạn, 15/11/2026)`, `EmbeddingCacheTests`, `Guides`, `json_response`, `QuestionStore`, `AccountStore`, `files.py`, `Catalog`, `CorpusStore`, `build_scope`, `AuditStore`, `vbpl_api.py`, `BoundedCache`, `GoldStore`, `keys_run.py`, `ChatService`, `OpsStore`, `ProviderError`, `.publish`, `RouterEmbeddings`, `proposals.py`, `embed_terms`, `report`, `kb_compare.py`, `WebApiTests`, `SourceLibrary`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+  _Cohesion score 0.13793103448275862 - nodes in this community are weakly interconnected._
+- **Why does `canonical()` connect `keys_run.py` to `import_review.py`, `pathlib`, `review_pack/convert.py`, `app.py`, `contract.py`, `json`, `write_json`, `relation_run.py`, `rejection_audit.py`, `write_jsonl`, `QuestionStore`, `neighbor_select.py`, `DenseIndex`, `review_chat.py`, `CorpusStore`, `argparse`, `error_injection.py`, `create_app`, `kb_run.py`, `answer_grading.py`, `GoldStore`, `ChatService`, `datetime`, `norm_query.py`, `records.py`, `Packer`, `ImportReviewTests`, `read_jsonl`, `ProviderError`, `main`, `ReviewChatTests`, `ReviewStore`, `.comparison`?**
+  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `create_app()` (e.g. with `Architecture` and `Các bước chuyển đổi đề xuất`) actually correct?**
+  _`create_app()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `pathlib` be split into smaller, more focused modules?**
-  _Cohesion score 0.04554809843400447 - nodes in this community are weakly interconnected._
-- **Why does `canonical()` connect `keys_run.py` to `fixture`, `pathlib`, `csv`, `app.py`, `KeysRunTests`, `contract.py`, `json`, `write_json`, `relation_run.py`, `rejection_audit.py`, `write_jsonl`, `QuestionStore`, `neighbor_select.py`, `DenseIndex`, `review_chat.py`, `CorpusStore`, `argparse`, `LocalEmbedder`, `error_injection.py`, `create_app`, `answer_grading.py`, `preflight.py`, `GoldStore`, `answer_run.py`, `ChatService`, `import_review.py`, `.publish`, `KbKeys`, `kb_run.py`, `enumeration.py`, `records.py`, `Packer`, `ImportReviewTests`, `ProviderError`, `main`, `ReviewChatTests`, `ReviewStore`, `.comparison`, `re`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+  _Cohesion score 0.04626449119793903 - nodes in this community are weakly interconnected._
