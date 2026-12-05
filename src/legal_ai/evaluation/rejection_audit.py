@@ -27,13 +27,14 @@ from pathlib import Path
 import random
 
 from legal_ai.common.io import canonical, digest, read_jsonl, write_json
-from legal_ai.extraction.llm_norms import LLM_SLOTS, locate
+from legal_ai.extraction.llm_norms import locate
+from legal_ai.glossary import GLOSSARY
+from legal_ai.schemas.ontology import LLM_SLOTS
 from legal_ai.research.questions import kappa
 
 AUDIT_VERSION = "rejection-audit-v1"
 LABELS = ("sai", "dien_dat", "dung_ngu_canh", "dung", "khong_ro")
-SLOT_NAMES = {"actor": "Chủ thể", "action": "Hành vi", "object": "Đối tượng", "beneficiary": "Bên thụ hưởng", "recipient": "Bên nhận",
-              "conditions": "Điều kiện", "exceptions": "Ngoại lệ", "deadlines": "Thời hạn", "quantities": "Định lượng", "outcome": "Kết quả"}
+SLOT_NAMES = {name: GLOSSARY[name]["term"] for name in LLM_SLOTS}  # Vietnamese slot names come from the glossary
 MODALITY_NAMES = {"obligation": "nghĩa vụ", "prohibition": "cấm", "permission": "được phép", "entitlement": "quyền", "unknown": "chưa rõ"}
 COLUMNS = ["item_id", "context", "unit_text", "sentence", "norm", "label", "note"]
 

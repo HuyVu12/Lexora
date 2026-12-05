@@ -27,7 +27,7 @@ import threading
 
 from legal_ai.common.io import canonical, digest
 from legal_ai.evaluation import extraction_gold
-from legal_ai.extraction.llm_norms import LLM_SLOTS, MODALITIES
+from legal_ai.schemas.ontology import LLM_MODALITIES as MODALITIES, LLM_SLOTS
 
 STORE_VERSION = "gold-store-v1"
 PACK_FORMAT = "lexora-gold-pack-v1"

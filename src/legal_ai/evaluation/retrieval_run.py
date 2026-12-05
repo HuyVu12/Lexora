@@ -53,6 +53,7 @@ from legal_ai.retrieval import graph as kb_graph
 from legal_ai.retrieval import legal_chain
 from legal_ai.retrieval import norm_query
 from legal_ai.retrieval.bm25 import BM25, tokens
+from legal_ai.schemas.ontology import VERSION as ONTOLOGY_VERSION
 from legal_ai.validation.bundle import validate_bundle
 
 RUN_VERSION = "retrieval-run-v1"
@@ -599,7 +600,7 @@ def run(bundle, questions_path, condition_path, shared_path, output, embedder=No
         **({"rerank": {**reranker.describe(), "scored_text": "generator_text, else index_text (the text the generator reads before packing)",
                        "pairs_scored": reranker.scored, "cache_hits": reranker.hits}} if reranker is not None else {}),
         "method": method, "dense": ({**embedder.describe(), "texts_sha256": dense.texts_sha256} if dense else None),
-        "network": False, "model_calls": 0,
+        "network": False, "model_calls": 0, "ontology_version": ONTOLOGY_VERSION,
         "environment": {"python": platform.python_version(), "platform": platform.platform(), "git": _git_state(root)},
         "limitations": ["Retrieval only: no generation, citation or abstention behavior is scored",
                         "Recall depends on the gold units of the question file; draft questions are not independent gold"],

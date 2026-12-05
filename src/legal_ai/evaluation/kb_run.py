@@ -31,6 +31,7 @@ from legal_ai.extraction import inherit as claims_inherit
 from legal_ai.extraction.llm_norms import LLM_SLOTS, MAX_NORMS_PER_SENTENCE, RUN as PROMPT_RUN, SCHEMA, SYSTEM, parse_json, plan, request_text
 from legal_ai.extraction.norms import leaf_units, sentences
 from legal_ai.providers.pilot import ProviderError
+from legal_ai.schemas.ontology import VERSION as ONTOLOGY_VERSION
 from legal_ai.validation import claims as validator_v3, claims_v4 as validator_v4
 from legal_ai.validation.claims import VALIDATOR_VERSION
 
@@ -244,7 +245,7 @@ def start(bundle, output, model, effort, provider="claude-code", max_tokens=None
     manifest = {"run_version": RUN_VERSION, "run_id": f"kb-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
                 "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "bundle": bundle.as_posix(), "units_sha256": units_sha,
                 "provider": provider, "model": model, "effort": effort, "max_tokens": max_tokens, "prompt": PROMPT_RUN, "system_sha256": digest(SYSTEM),
-                "schema_sha256": digest(canonical(SCHEMA)),
+                "schema_sha256": digest(canonical(SCHEMA)), "ontology_version": ONTOLOGY_VERSION,
                 "limitations": ["Model answers are not reproducible by re-running; raw.jsonl is the record",
                                 "Only norms (obligation, prohibition, entitlement, permission) are extracted; definitions without a modal cue are left out",
                                 "Accepted means passing the automatic validator named in report.json, not a legally verified norm"]}

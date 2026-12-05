@@ -65,16 +65,16 @@ Các chỗ dưới đây có từ trước `ontology-v1`; bản này chỉ gom v
    Có chủ ý: mỗi loại model chọn phải khớp một từ chỉ dấu trong câu (`MODALITY_CUES`), hai loại dự phòng chưa có từ chỉ dấu nào.
 5. Câu hỏi dùng `any` thay cho `unknown`.
    Có chủ ý: đây là bộ lọc của câu hỏi, khác khái niệm với loại của một quy phạm.
-6. Tên tiếng Việt của slot đang chép ở `evaluation/rejection_audit.py`, `scripts/review_pack/build.py`, `glossary.py` và `frontend/src/lib/i18n/`.
-   Chưa gom vì `scripts/review_pack/` đang được dùng để chốt bộ gold.
-7. Manifest của các lần chạy chưa ghi phiên bản ontology.
+6. Tên tiếng Việt của slot từng được chép ở `evaluation/rejection_audit.py`, `scripts/review_pack/build.py`, `glossary.py` và `frontend/src/lib/i18n/`.
+   Từ 05/12/2026 hai tệp Python đầu lấy tên từ `glossary.py`; `frontend/src/lib/i18n/` vẫn giữ bản riêng vì là tầng giao diện song ngữ.
+7. Từ 05/12/2026 manifest của `kb-extract` và `run-retrieval`, và báo cáo của `gold-score`, ghi `ontology_version`.
 
-## Việc để sau khi bộ gold đóng băng
+## Việc làm sau khi bộ gold đóng băng (xong 05/12/2026)
 
-- Ghi `ontology_version` vào manifest của `kb-extract`, `gold-score` và `run-retrieval`.
-- Cho `research/gold.py`, `evaluation/extraction_gold.py` và `scripts/review_pack/build.py` import thẳng từ `schemas/ontology.py` thay vì qua `extraction/llm_norms.py`.
-- Lấy tên tiếng Việt của slot từ `glossary.py` cho mục 6.
-- Ghi vào tài liệu bộ gold rằng nó được gán nhãn theo `LLM_SLOTS` và `LLM_MODALITIES` của `ontology-v1`.
+- `ontology_version` có trong manifest của `kb-extract`, `run-retrieval` và báo cáo của `gold-score`.
+- `research/gold.py`, `evaluation/extraction_gold.py`, `evaluation/rejection_audit.py` và `scripts/review_pack/build.py` import thẳng từ `schemas/ontology.py`.
+- Tên tiếng Việt của slot lấy từ `glossary.py` (mục 6).
+- Hướng dẫn gán nhãn gold ghi rằng bộ gold được gán theo `LLM_SLOTS` và `LLM_MODALITIES` của `ontology-v1`.
 
 ## Khi đổi ontology
 

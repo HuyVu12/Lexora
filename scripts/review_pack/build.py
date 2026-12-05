@@ -19,15 +19,15 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from legal_ai.extraction.llm_norms import LLM_SLOTS, MODALITIES  # noqa: E402
+from legal_ai.glossary import GLOSSARY  # noqa: E402
+from legal_ai.schemas.ontology import LLM_MODALITIES as MODALITIES, LLM_SLOTS  # noqa: E402
 
 PACK_ID = "review-pack-2026-11-24"
 HERE = Path(__file__).resolve().parent
 PACK_DIR = ROOT / "experiments" / PACK_ID
 TASK_ORDER = ("gold", "validity", "link", "amendment", "audit")
 SHORT = {"gold": "Gold quy phạm", "validity": "Hiệu lực", "link": "Liên kết", "amendment": "Sửa đổi", "audit": "Kiểm tra loại bỏ"}
-SLOT_NAMES = {"actor": "Chủ thể", "action": "Hành vi", "object": "Đối tượng", "beneficiary": "Bên thụ hưởng", "recipient": "Bên nhận",
-              "conditions": "Điều kiện", "exceptions": "Ngoại lệ", "deadlines": "Thời hạn", "quantities": "Định lượng", "outcome": "Kết quả"}
+SLOT_NAMES = {name: GLOSSARY[name]["term"] for name in LLM_SLOTS}  # Vietnamese slot names come from the glossary
 
 
 def load_tasks(data_dir):

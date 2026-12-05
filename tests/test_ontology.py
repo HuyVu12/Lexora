@@ -46,6 +46,13 @@ class OntologyTests(unittest.TestCase):
         block = re.search(r"SLOT_ORDER = \[(.*?)\]", source, re.S).group(1)
         self.assertLessEqual(set(re.findall(r"'(\w+)'", block)), o.CLAIM_SLOTS)
 
+    def test_slot_names_and_run_records_follow_the_ontology(self):
+        from legal_ai.evaluation import extraction_gold, kb_run, rejection_audit, retrieval_run
+        from legal_ai.glossary import GLOSSARY
+        self.assertEqual(rejection_audit.SLOT_NAMES, {name: GLOSSARY[name]["term"] for name in o.LLM_SLOTS})
+        for module in (kb_run, retrieval_run, extraction_gold):
+            self.assertEqual(module.ONTOLOGY_VERSION, o.VERSION, module.__name__)
+
     def test_any_change_to_the_concepts_needs_a_new_version(self):
         # Update the pin together with VERSION when the ontology changes on purpose.
         self.assertEqual((o.VERSION, fingerprint()), ("ontology-v1", "e16788c1cc7dfd88"))

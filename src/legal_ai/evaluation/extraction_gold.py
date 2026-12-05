@@ -38,7 +38,8 @@ import re
 
 from legal_ai.common.io import digest
 from legal_ai.extraction.inherit import lead_in
-from legal_ai.extraction.llm_norms import LLM_SLOTS, locate
+from legal_ai.extraction.llm_norms import locate
+from legal_ai.schemas.ontology import LLM_SLOTS, VERSION as ONTOLOGY_VERSION
 from legal_ai.extraction.norms import leaf_units, match_sentence, sentences
 from legal_ai.research.questions import kappa
 
@@ -323,7 +324,7 @@ def score(gold_rows, predicted_rows):
     """Micro P/R/F1 of slots (overall, per slot, qualifiers) and norms, strict and lenient. When the gold rows
     carry `annotation` (a set with an agreement sample), `double_annotated` repeats the report on the rows two
     people labelled, and `annotation` counts the double and single rows."""
-    report = {"gold_version": GOLD_VERSION} | _score(gold_rows, predicted_rows)
+    report = {"gold_version": GOLD_VERSION, "ontology_version": ONTOLOGY_VERSION} | _score(gold_rows, predicted_rows)
     if any("annotation" in row for row in gold_rows):
         double = [row for row in gold_rows if (row.get("annotation") or {}).get("mode") == "double"]
         report["annotation"] = {"double": len(double), "single": len(gold_rows) - len(double)}

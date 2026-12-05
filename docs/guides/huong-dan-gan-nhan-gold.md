@@ -29,6 +29,7 @@ Khái niệm chung (corpus, đơn vị, quy phạm, thuật ngữ) xem ở [Hư�
 | Ai gán gì | Kha gán đủ 40 Điều; Vũ gán độc lập mẫu đồng thuận 12 Điều (101 câu) |
 | Thời gian ước tính | Khoảng 1-2 phút một câu: 5-7 giờ cho cả bộ, 2-3 giờ cho mẫu |
 | Ở đâu | https://vlexora.duckdns.org > Nghiên cứu > Gold |
+| Khái niệm | Gán theo `ontology-v1` (`src/legal_ai/schemas/ontology.py`): 10 ô `LLM_SLOTS` và 5 loại quy phạm `LLM_MODALITIES`; đổi ontology là phiên bản gold mới |
 
 Mỗi dòng cần gán là **một câu** của một đơn vị lá (điểm, khoản không chia điểm, hoặc Điều không chia khoản).
 Câu dẫn của khoản hay Điều chứa danh sách hiện phía trên câu để đọc cùng, nhưng không phải là dòng cần gán.
