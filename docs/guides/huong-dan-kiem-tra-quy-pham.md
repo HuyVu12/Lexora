@@ -3,7 +3,7 @@ title: Hướng dẫn kiểm tra quy phạm bị loại
 summary: Cách gán nhãn bảng 104 quy phạm do model trích xuất trên web: năm nhãn, cách quyết định, ví dụ, đối soát và cách đọc kết quả.
 category: Gán nhãn
 order: 30
-updated: 2026-11-08
+updated: 2026-12-05
 ---
 
 ## Việc này để làm gì
@@ -32,6 +32,17 @@ Bảng **che** thông tin model nào tạo quy phạm và quy phạm có bị lo
 Người gán chỉ thấy luật và quy phạm, để không bị ảnh hưởng bởi quyết định của máy.
 Đừng mở trang Kết quả kiểm tra hay trang Kết quả thực nghiệm trong lúc gán.
 
+## Đề xuất của model
+
+Từ 05/12, mỗi dòng có sẵn một đề xuất của Opus 5.5: một trong năm nhãn kèm lý do ngắn.
+Model chỉ đọc đúng bốn phần bạn thấy, không biết quy phạm có bị loại không.
+Dòng chưa gán được chọn sẵn nhãn của model; bạn đọc lý do, đối chiếu với luật, giữ hoặc đổi nhãn rồi lưu.
+
+- Đề xuất có thể sai; đừng lưu khi chưa tự kiểm lại các ô quy phạm.
+- Khi đổi nhãn, nên ghi chú ngắn vì sao, để lúc đối soát biết model sai ở đâu.
+- Nút **Đối soát với Model** chỉ để xem mức khớp giữa bạn và model; không chốt được nhãn cuối với model, nhãn cuối vẫn do hai người chốt.
+- Vì có đề xuất, báo cáo ghi đây là nhãn người duyệt lại đề xuất của model, không phải gán độc lập hoàn toàn.
+
 ## Màn hình gán nhãn
 
 Bên trái là danh sách 104 dòng; dòng đã gán có nhãn nhỏ bên cạnh.
@@ -49,7 +60,7 @@ Bên phải là dòng đang chọn, gồm bốn phần:
 1. Mở **Nghiên cứu > Kiểm tra quy phạm**, bấm **Mở bảng**.
 2. App tự chọn dòng đầu tiên chưa gán.
 3. Đọc câu dẫn, nguyên văn và quy phạm của model; đối chiếu từng ô với luật.
-4. Chọn một trong năm nhãn (bấm vào ô, hoặc phím **1** đến **5**).
+4. Đọc đề xuất của model, rồi giữ hoặc đổi nhãn (bấm vào ô, hoặc phím **1** đến **5**).
 5. Ghi chú nếu cần, nhất là khi chọn **Không rõ** hoặc khi phân vân.
 6. Bấm **Lưu và sang dòng tiếp** (hoặc **Ctrl+Enter**). App nhảy tới dòng chưa gán kế tiếp.
 
