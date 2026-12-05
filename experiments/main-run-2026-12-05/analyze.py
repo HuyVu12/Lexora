@@ -15,7 +15,7 @@ os.chdir(ROOT)
 sys.path.insert(0, "src")
 from legal_ai.evaluation import stats  # noqa: E402
 
-O = Path("experiments/runs/answers-main-2026-12-05")
+O = Path(os.environ.get("ANSWERS_OUT", "experiments/runs/answers-main-2026-12-05"))
 R = Path("experiments/runs/main-2026-12-05")
 Q = Path("experiments/main-run-2026-12-05/questions")
 SETS = ["cases", "conflict", "complex", "validity", "lookup"]

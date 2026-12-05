@@ -1,0 +1,198 @@
+{
+ "grading_version": "answer-grading-v1",
+ "seed": "lexora-human-grading-v1",
+ "items": {
+  "Af81f9733c3": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-complex-dk1",
+   "condition": "DK1",
+   "question_id": "qq17187bf13104",
+   "set": "complex"
+  },
+  "A4b975ba47b": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-complex-dk1",
+   "condition": "DK1",
+   "question_id": "qqb556a8dc34b1",
+   "set": "complex"
+  },
+  "A6873ae7dd0": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-complex-dk2",
+   "condition": "DK2",
+   "question_id": "qq64ad1e3c7ada",
+   "set": "complex"
+  },
+  "Abbf448f3ad": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-complex-dk2",
+   "condition": "DK2",
+   "question_id": "qq17187bf13104",
+   "set": "complex"
+  },
+  "A322eef8663": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-complex-dk3",
+   "condition": "DK3",
+   "question_id": "qqf57948f17ad3",
+   "set": "complex"
+  },
+  "A89a91f1c25": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-complex-dk3",
+   "condition": "DK3",
+   "question_id": "qq17187bf13104",
+   "set": "complex"
+  },
+  "A661bc889c8": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-complex-dk4",
+   "condition": "DK4",
+   "question_id": "qqb556a8dc34b1",
+   "set": "complex"
+  },
+  "A22a8dc013b": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-complex-dk4",
+   "condition": "DK4",
+   "question_id": "qq1eb61ca3ca4e",
+   "set": "complex"
+  },
+  "A8fc81844f9": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-validity-dk1",
+   "condition": "DK1",
+   "question_id": "qq4bdedced4845",
+   "set": "validity"
+  },
+  "A1991e50945": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-validity-dk1",
+   "condition": "DK1",
+   "question_id": "qq6c0271ca1585",
+   "set": "validity"
+  },
+  "Af48e1a610b": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-validity-dk2",
+   "condition": "DK2",
+   "question_id": "qq6c0271ca1585",
+   "set": "validity"
+  },
+  "A7cf7db4de0": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-validity-dk2",
+   "condition": "DK2",
+   "question_id": "qq66cc7300a26a",
+   "set": "validity"
+  },
+  "Ae3b6aea8f3": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-validity-dk3",
+   "condition": "DK3",
+   "question_id": "qqda063b5c451f",
+   "set": "validity"
+  },
+  "Acb92aa54cd": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-validity-dk3",
+   "condition": "DK3",
+   "question_id": "qq680132e30087",
+   "set": "validity"
+  },
+  "A3b987d25d5": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-validity-dk4",
+   "condition": "DK4",
+   "question_id": "qq66cc7300a26a",
+   "set": "validity"
+  },
+  "A1a0d8d1857": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-validity-dk4",
+   "condition": "DK4",
+   "question_id": "qq6c0271ca1585",
+   "set": "validity"
+  },
+  "Accb742c51a": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk1",
+   "condition": "DK1",
+   "question_id": "qq4ec87b527758",
+   "set": "lookup"
+  },
+  "A350a3406cb": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk1",
+   "condition": "DK1",
+   "question_id": "qq8dad20bc059d",
+   "set": "lookup"
+  },
+  "A71a9674bd2": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk1",
+   "condition": "DK1",
+   "question_id": "qq6cf5026e3e4e",
+   "set": "lookup"
+  },
+  "A4d8f658c67": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk1",
+   "condition": "DK1",
+   "question_id": "qqfd7ab41ac25d",
+   "set": "lookup"
+  },
+  "A9be2b7903e": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk2",
+   "condition": "DK2",
+   "question_id": "qqabb44c7ea047",
+   "set": "lookup"
+  },
+  "Af3fde8d74d": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk2",
+   "condition": "DK2",
+   "question_id": "qqdf87d064fed3",
+   "set": "lookup"
+  },
+  "Acb2a8d6e78": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk2",
+   "condition": "DK2",
+   "question_id": "qqe7ec0a8665e5",
+   "set": "lookup"
+  },
+  "A407235bd6d": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk2",
+   "condition": "DK2",
+   "question_id": "qq65f372701dad",
+   "set": "lookup"
+  },
+  "Af8f43430c9": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk3",
+   "condition": "DK3",
+   "question_id": "qqd61253868fed",
+   "set": "lookup"
+  },
+  "Aa320743baf": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk3",
+   "condition": "DK3",
+   "question_id": "qq4831699f222b",
+   "set": "lookup"
+  },
+  "A2aa6835f20": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk3",
+   "condition": "DK3",
+   "question_id": "qqf7d5cd6827cb",
+   "set": "lookup"
+  },
+  "A7e32ea151b": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk3",
+   "condition": "DK3",
+   "question_id": "qq195617302f2b",
+   "set": "lookup"
+  },
+  "Ab9fd785406": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk4",
+   "condition": "DK4",
+   "question_id": "qqae50ed805a8a",
+   "set": "lookup"
+  },
+  "A4d1b22076e": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk4",
+   "condition": "DK4",
+   "question_id": "qq7c5eda66a77e",
+   "set": "lookup"
+  },
+  "A978350eb1b": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk4",
+   "condition": "DK4",
+   "question_id": "qq2d730f2f37ac",
+   "set": "lookup"
+  },
+  "A007d2042ac": {
+   "answer_dir": "experiments/runs/answers-main-2026-12-05/answers-lookup-dk4",
+   "condition": "DK4",
+   "question_id": "qqfe247e3b5331",
+   "set": "lookup"
+  }
+ }
+}

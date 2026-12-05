@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chấm mẫu câu trả lời</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: one grader, one sitting, one answer at a time
+   IDEA the marked-up statute (Lexora DESIGN.md): the gold units beside each statement and the text it cites
+   PICTURE one answer card with its statements, a sticky progress bar
+   COLOUR Lexora tokens: graphite strip, paper, focus blue for choices, approve green for gold units
+   TYPE Source Serif 4 for statute text and statements, Be Vietnam Pro for controls
+   LAYOUT strip, guide, one card per answer with prev/next; on a phone everything stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141618);--ink:light-dark(#222426,#e6e7e8);--mute:light-dark(#595e63,#a3a8ad);--line:light-dark(#d6d8d8,#33373b);--zone:light-dark(#f2f3f2,#1d2023);--sel:light-dark(#2f5fc4,#7fa2ff);--gold:light-dark(#e3f2e8,#173524);--goldi:light-dark(#1f7342,#7fd3a0);--strip:#2a2d30}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.25;margin:0}
+.band{padding:clamp(18px,3vw,32px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.top{background:var(--strip);color:#fff}
+.top h1{font-size:clamp(26px,4vw,40px)}
+.top p{margin:10px 0 0;max-width:80ch;color:#e7e8e7}
+details.guide{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:16px}
+details.guide summary{cursor:pointer;font-weight:600;min-height:32px}
+details.guide li{margin:4px 0;max-width:90ch}
+.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.name input{font:16px "Be Vietnam Pro",sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+.card{border:1px solid var(--line);border-radius:8px;padding:16px}
+.head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:6px}
+.head h2{font-size:21px}
+.tag{font:600 12px "Be Vietnam Pro",sans-serif;border-radius:4px;padding:2px 8px;background:var(--zone)}
+.q{font:18px/1.65 "Source Serif 4",Georgia,serif;margin:6px 0 12px;max-width:95ch}
+.units{white-space:pre-line;font:15px/1.6 "Source Serif 4",Georgia,serif;max-height:14em;overflow:auto;padding:8px 12px;border-radius:6px}
+.gold{background:var(--gold);border-left:3px solid var(--goldi)}
+.cited{background:var(--zone);border-left:3px solid var(--line)}
+.label{font:600 13px "Be Vietnam Pro",sans-serif;color:var(--mute);margin:10px 0 4px}
+.stmt{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.stmt p{font:16px/1.6 "Source Serif 4",Georgia,serif;margin:0 0 6px;max-width:95ch}
+fieldset{border:0;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+legend{font-weight:600;font-size:14px;margin-bottom:6px;padding:0}
+fieldset label{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+fieldset input{width:18px;height:18px;accent-color:var(--sel)}
+fieldset label:has(input:checked){border-color:var(--sel);background:color-mix(in srgb,var(--sel) 10%,var(--bg))}
+.answer{border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:16px;background:color-mix(in srgb,var(--zone) 50%,var(--bg))}
+textarea{width:100%;min-height:44px;margin-top:8px;font:16px "Be Vietnam Pro",sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.btn{min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:600 14px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.btn.main{background:var(--ink);color:var(--bg)}
+.count{font-weight:600}
+.status{font-size:14px;color:var(--mute)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Chấm mẫu câu trả lời của hệ thống</h1>
+<p id="lead"></p>
+</div></header>
+<main class="band"><div class="wrap">
+<details class="guide" open>
+<summary>Cách chấm (đọc một lần)</summary>
+<ul>
+<li>Chỉ dựa vào nguyên văn hiện trên trang, không dùng hiểu biết pháp luật bên ngoài.</li>
+<li><b>Căn cứ chuẩn</b> (ô xanh) là các đơn vị người gán nhãn chọn; trống nghĩa là câu hỏi cần từ chối.</li>
+<li>Mỗi phát biểu: <b>Được hỗ trợ</b> 2 nếu đoạn trích hỗ trợ đầy đủ (đúng số, điều kiện, ngoại lệ, phủ định), 1 nếu chỉ một phần hoặc bỏ mất điều kiện quan trọng, 0 nếu không hỗ trợ hoặc mâu thuẫn. <b>Trích đúng</b>: Có nếu ít nhất một đoạn trích thật sự chứa căn cứ của phát biểu.</li>
+<li>Cả câu trả lời: <b>Độ đúng</b> 2 đúng và đủ so với căn cứ chuẩn, 1 đúng một phần hoặc thiếu ý quan trọng, 0 sai, suy diễn vượt nguồn, hoặc từ chối dù căn cứ chuẩn đủ để trả lời. Từ chối khi không có căn cứ chuẩn: 2.</li>
+<li>Nếu câu trả lời từ chối, chọn thêm <b>Từ chối hợp lý</b>.</li>
+<li>Bài làm tự lưu trong trình duyệt. Xong thì bấm "Tải tệp kết quả" và gửi tệp cho Claude.</li>
+</ul>
+</details>
+<div class="name"><label for="grader">Tên người chấm</label><input id="grader" autocomplete="off" placeholder="ví dụ: huyvu"></div>
+<div id="card"></div>
+</div></main>
+<div class="bar"><div class="wrap">
+<button class="btn" id="prev" type="button">Câu trước</button>
+<button class="btn" id="next" type="button">Câu sau</button>
+<span class="count" id="count"></span>
+<button class="btn" id="jump" type="button">Tới câu chưa chấm</button>
+<button class="btn main" id="save" type="button">Tải tệp kết quả</button>
+<span class="status" id="status" role="status"></span>
+</div></div>
+<script>
+{
+const D = /*DATA*/null;
+const KEY = "lexora-human-grading-2026-12-05";
+const STATUS = {answered: "Trả lời", partial: "Trả lời một phần", insufficient_evidence: "Từ chối: thiếu căn cứ", out_of_scope: "Từ chối: ngoài phạm vi"};
+const REFUSED = new Set(["insufficient_evidence", "out_of_scope"]);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"})[c]);
+let st = {grader: "", at: 0, grades: {}};
+try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const g = id => (st.grades[id] = st.grades[id] || {statements: {}});
+function done(it) {
+  const x = st.grades[it.item_id];
+  if (!x || x.correctness == null) return false;
+  if (REFUSED.has(it.status) && x.refusal_appropriate == null) return false;
+  return it.statements.every(s => x.statements[s.row] && x.statements[s.row].supported != null && x.statements[s.row].citation_correct != null);
+}
+function radios(name, value, options) {
+  return options.map(([v, t]) => `<label><input type="radio" name="${esc(name)}" value="${v}" ${String(value) === String(v) ? "checked" : ""}>${t}</label>`).join("");
+}
+function render() {
+  const it = D.items[st.at], x = g(it.item_id);
+  const stmts = it.statements.map((s, n) => {
+    const y = x.statements[s.row] || {};
+    return `<div class="stmt"><h3 style="font-size:16px">Phát biểu ${n + 1}</h3><p>${esc(s.statement)}</p>
+      <div class="label">Đoạn được trích</div><div class="units cited">${esc(s.cited_units) || "<i>Không trích đoạn nào</i>"}</div>
+      <fieldset><legend>Được hỗ trợ</legend>${radios(`${s.row}|supported`, y.supported, [[2, "2 đầy đủ"], [1, "1 một phần"], [0, "0 không"]])}</fieldset>
+      <fieldset><legend>Trích đúng</legend>${radios(`${s.row}|citation_correct`, y.citation_correct, [[1, "Có"], [0, "Không"]])}</fieldset></div>`;
+  }).join("");
+  document.getElementById("card").innerHTML = `<article class="card">
+    <div class="head"><h2>Câu ${st.at + 1} / ${D.items.length}</h2><span class="tag">${esc(STATUS[it.status] || it.status)}</span></div>
+    <p class="q">${esc(it.question)}</p>
+    <div class="label">Căn cứ chuẩn</div><div class="units gold">${esc(it.gold_units) || "<i>Trống: câu hỏi cần từ chối</i>"}</div>
+    ${stmts || '<p class="status">Câu trả lời không có phát biểu nào.</p>'}
+    <div class="answer"><fieldset><legend>Độ đúng của cả câu trả lời</legend>${radios("answer|correctness", x.correctness, [[2, "2 đúng và đủ"], [1, "1 một phần"], [0, "0 sai"]])}</fieldset>
+      ${REFUSED.has(it.status) ? `<fieldset><legend>Từ chối hợp lý</legend>${radios("answer|refusal_appropriate", x.refusal_appropriate, [[1, "Có"], [0, "Không"]])}</fieldset>` : ""}
+      <textarea aria-label="Ghi chú" placeholder="Ghi chú (không bắt buộc)">${esc(x.note || "")}</textarea></div></article>`;
+  count();
+}
+function count() {
+  document.getElementById("count").textContent = `${D.items.filter(done).length}/${D.items.length} đã chấm xong`;
+  document.getElementById("prev").disabled = st.at === 0;
+  document.getElementById("next").disabled = st.at === D.items.length - 1;
+}
+const card = document.getElementById("card");
+card.addEventListener("change", e => {
+  if (e.target.type !== "radio") return;
+  const [row, field] = e.target.name.split("|"), x = g(D.items[st.at].item_id), v = Number(e.target.value);
+  if (row === "answer") x[field] = v; else (x.statements[row] = x.statements[row] || {})[field] = v;
+  save(); count();
+});
+card.addEventListener("input", e => { if (e.target.tagName === "TEXTAREA") { g(D.items[st.at].item_id).note = e.target.value; save(); } });
+const go = n => { st.at = Math.max(0, Math.min(D.items.length - 1, n)); save(); render(); window.scrollTo({top: 0}); };
+document.getElementById("prev").onclick = () => go(st.at - 1);
+document.getElementById("next").onclick = () => go(st.at + 1);
+document.getElementById("jump").onclick = () => { const n = D.items.findIndex(i => !done(i)); if (n >= 0) go(n); else document.getElementById("status").textContent = "Đã chấm xong tất cả."; };
+const grader = document.getElementById("grader");
+grader.value = st.grader || "";
+grader.oninput = () => { st.grader = grader.value.trim(); save(); };
+document.getElementById("save").onclick = () => {
+  if (!st.grader) { document.getElementById("status").textContent = "Nhập tên người chấm trước."; grader.focus(); return; }
+  const missing = D.items.filter(i => !done(i)).length;
+  const blob = new Blob([JSON.stringify({format: "human-grading-v1", grader: st.grader, exported_at: new Date().toISOString(), grades: st.grades}, null, 1)], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `human-grading-${st.grader}.json`; a.click();
+  document.getElementById("status").textContent = missing ? `Đã tải; còn ${missing} câu chưa chấm xong.` : "Đã tải tệp kết quả.";
+};
+document.getElementById("lead").textContent = `${D.items.length} câu trả lời do hệ thống sinh, đã xáo thứ tự và che tên điều kiện. Chấm theo đúng rubric giám khảo model đã dùng, để đo mức khớp giữa người và model. Khoảng 1-2 giờ.`;
+render();
+}
+</script>
+</body>
+</html>

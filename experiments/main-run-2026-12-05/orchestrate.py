@@ -6,6 +6,7 @@ for cases and conflict, answer-judge for complex, lookup and validity). Adapted 
   python orchestrate.py <phase> <batch>     phase: gen, score, sheets, judge; batch: hard (cases conflict complex),
                                             lookup or validity (after their reranked retrieval exists)
 
+ANSWERS_OUT and ANSWERS_CAP select another folder and cap (the repeat generation, approved 05/12 with a 12 USD cap).
 Cost cap 15 USD over both batches (estimate ~11 USD from the 23/11 per-answer costs); a watcher kills the children and
 exits 2 when spent plus projected remaining cost exceeds the cap. Progress goes to progress.log.
 """
@@ -20,10 +21,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 os.chdir(ROOT)
-O = Path("experiments/runs/answers-main-2026-12-05")
+O = Path(os.environ.get("ANSWERS_OUT", "experiments/runs/answers-main-2026-12-05"))  # the repeat generation sets its own folder
 R = Path("experiments/runs/main-2026-12-05")
 Q = Path("experiments/main-run-2026-12-05/questions")
-CAP = 15.0
+CAP = float(os.environ.get("ANSWERS_CAP", "15.0"))  # USD over both batches of one generation
 CONFIG = "configs/experiments/answer-main-haiku.json"
 BATCHES = {"hard": ("cases", "conflict", "complex"), "lookup": ("lookup",), "validity": ("validity",)}  # one corpus per sheet
 
