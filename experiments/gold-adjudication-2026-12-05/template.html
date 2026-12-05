@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đối soát gold v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a meeting worksheet two annotators fill in together
+   IDEA the marked-up statute (Lexora DESIGN.md): one exact panel per disagreement, Kha and Vu side by side
+   PICTURE the tally strip of all 48 rows, grouped by convention, coloured by the proposed choice, ticked as they are settled
+   COLOUR Lexora tokens: graphite strip, paper, focus-blue for Vu, attention brown for Kha, graphite for edit, hl-actor yellow marks differing slots
+   TYPE Lexora DESIGN.md: Source Serif 4 for titles and statute text, Be Vietnam Pro for labels
+   LAYOUT graphite title strip, tally across the full width, then group panels; on a phone the two labels stack */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141618);--ink:light-dark(#222426,#e6e7e8);--mute:light-dark(#595e63,#a3a8ad);--line:light-dark(#d6d8d8,#33373b);--zone:light-dark(#e7e8e7,#1d2023);--vu:light-dark(#2f5fc4,#7fa2ff);--kha:light-dark(#8a5300,#e0a14a);--edit:light-dark(#2a2d30,#e6e7e8);--diff:light-dark(#ffe36e,#5a4a00);--strip:#2a2d30}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin:0}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--strip);color:#fff}
+.top h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+.top p{margin:10px 0 0;max-width:75ch;color:#e7e8e7}
+.tally{display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:22px}
+.tg{display:flex;flex-direction:column;gap:6px}
+.tg b{font:600 13px "Be Vietnam Pro",sans-serif;color:var(--mute)}
+.cells{display:flex;flex-wrap:wrap;gap:4px;max-width:330px}
+.cell{width:34px;height:34px;border-radius:4px;display:grid;place-items:center;font:600 12px "Be Vietnam Pro",sans-serif;color:#fff;text-decoration:none;position:relative}
+.cell.huyvu{background:var(--vu)}.cell.kha{background:var(--kha)}.cell.edit{background:var(--edit);color:var(--bg)}
+.cell.done{opacity:.28}
+.cell:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--kha);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.progress{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:14px}
+.bar{flex:1;max-width:320px;height:8px;background:var(--zone);border-radius:4px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--vu);width:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px}
+.panel{background:var(--zone);border-radius:8px;padding:16px 18px}
+.panel h2{font-size:20px;margin-bottom:8px}
+.panel ol,.panel ul{margin:0;padding-left:20px}
+.panel li{margin:4px 0}
+.nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.nav a{flex:none;padding:8px 12px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}
+.group{border-top:3px solid var(--ink);padding-top:18px;margin-top:34px}
+.group h2{font-size:clamp(22px,3vw,28px);text-wrap:balance}
+.gtext{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 14px;margin:14px 0 6px;max-width:980px}
+.gtext dt{font-weight:600;color:var(--mute);font-size:14px;padding-top:1px}
+.gtext dd{margin:0}
+.row{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:14px}
+.rhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.rhead h3{font-size:20px}
+.unit{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.text{margin:8px 0 12px;font:17.5px/1.75 "Source Serif 4",Georgia,serif;max-width:95ch}
+.who{font:600 14px "Be Vietnam Pro",sans-serif;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.who.kha{color:var(--kha)}.who.huyvu{color:var(--vu)}.who.final{color:var(--ink)}
+.pick{font:600 12px "Be Vietnam Pro",sans-serif;border-radius:4px;padding:2px 7px;color:#fff}
+.pick.huyvu{background:var(--vu)}.pick.kha{background:var(--kha)}.pick.edit{background:var(--edit);color:var(--bg)}
+.norm{border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:0 0 10px}
+.norm .m{font-size:13px;color:var(--mute);margin-bottom:2px}
+.norm dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:2px 10px;margin:0;font-size:15px}
+.norm dt{color:var(--mute)}
+.norm dd{margin:0;overflow-wrap:anywhere}
+.d{background:var(--diff);border-radius:2px;box-shadow:0 0 0 2px var(--diff)}
+.none{font-style:italic;color:var(--mute)}
+.verdict{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}
+.verdict p{margin:0;flex:1 1 360px}
+.done-box{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;cursor:pointer;white-space:nowrap}
+.done-box input{width:20px;height:20px;accent-color:var(--vu)}
+.row.is-done{opacity:.55}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.foot{color:var(--mute);font-size:14px}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.three>.fin{grid-column:1/-1}}
+@media(max-width:640px){.grid2,.three{grid-template-columns:minmax(0,1fr)}.gtext{grid-template-columns:minmax(0,1fr)}.gtext dt{padding-top:6px}.cell{width:30px;height:30px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){.bar span{transition:width .3s ease}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Đối soát gold v1: 48 câu hai người gán khác nhau</h1>
+<p id="lead">Đang tải dữ liệu...</p>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div id="tally" class="tally" aria-label="Các câu cần đối soát"></div>
+<div class="legend"><span><i style="background:var(--vu)"></i>Đề xuất chốt bản Vũ</span><span><i style="background:var(--kha)"></i>Đề xuất chốt bản Kha</span><span><i style="background:var(--edit)"></i>Đề xuất sửa rồi chốt</span><span>Ô mờ: đã chốt trong app</span></div>
+<div class="progress"><span id="count">0/48 đã chốt</span><div class="bar"><span id="barfill"></span></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+<div class="panel"><h2>Cách làm trong app</h2><ol>
+<li>Đăng nhập tài khoản <b>kha</b> hoặc <b>huyvu</b> (không dùng admin: app ghi tên người chốt vào từng câu).</li>
+<li>Gold, mở bộ <b id="setid"></b>, thẻ Trao đổi, bấm <b>Đối soát với</b> người còn lại, lọc <b>Cần đối soát</b>.</li>
+<li>Bốn quy ước đầu trang (QĐ-A, QĐ-C, QĐ-E, #48): thống nhất một lần rồi chốt cả nhóm.</li>
+<li>Từng câu: <b>Chốt bản của</b> người được chọn, hoặc <b>Sửa rồi chốt</b> với nhãn trong cột Đề xuất. Đánh dấu ô "Đã chốt" ở trang này để theo dõi.</li>
+<li>Nếu chốt QĐ-C hoặc QĐ-E: Kha sửa các câu ngoài mẫu ở cuối trang trong nhãn của mình.</li>
+<li>Bấm <b>Chốt hàng loạt</b> cho 242 câu còn lại, rồi tải gold cuối (JSONL).</li>
+</ol></div>
+<div class="panel"><h2>Đọc đề xuất thế nào</h2><ul>
+<li>Ô tô vàng là giá trị chỉ có ở một bên.</li>
+<li>Đề xuất do Claude Code soạn theo hướng dẫn gán gold. Bản của Vũ cũng được duyệt qua ghi chú của Claude, nên đề xuất có thể nghiêng về cách Vũ: mỗi nhóm có ghi lý lẽ phía Kha, hai người quyết định.</li>
+<li>Quy ước chốt xong cần ghi vào <code>docs/guides/huong-dan-gan-nhan-gold.md</code> và <code>docs/decisions.md</code>.</li>
+<li>Kappa trước đối soát (0,517 có/không có quy phạm; 0,896 tính quy phạm) đã ghi ngày 30/11, không tính lại sau khi chốt.</li>
+</ul></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<nav class="nav" id="nav" aria-label="Các nhóm"></nav>
+<div id="groups"></div>
+<div class="group" id="ngoai-mau">
+<h2>Câu ngoài mẫu cần Kha xem lại nếu chốt quy ước</h2>
+<p class="text">Ngoài mẫu chỉ có nhãn của Kha, nên quy ước mới phải được áp lại cho các câu cùng dạng; nếu không, gold có cùng một dạng câu mà nơi có quy phạm, nơi không. Gợi ý dưới đây được xếp tự động theo mẫu câu, Kha xem từng câu.</p>
+<div id="outside"></div>
+</div>
+<p class="foot" id="foot"></p>
+</div></section>
+</main>
+<script>
+{
+const D = /*DATA*/null;
+const SLOTS = ["actor","action","object","beneficiary","recipient","counterparty","conditions","exceptions","quantities","deadlines","outcome"];
+const SLOT = {actor:"Chủ thể",action:"Hành vi",object:"Đối tượng",beneficiary:"Bên thụ hưởng",recipient:"Bên nhận",counterparty:"Bên đối ứng",conditions:"Điều kiện",exceptions:"Ngoại lệ",quantities:"Định lượng",deadlines:"Thời hạn",outcome:"Kết quả"};
+const MOD = {obligation:"Nghĩa vụ",prohibition:"Điều cấm",entitlement:"Quyền",permission:"Được phép",unknown:"Chưa rõ loại"};
+const PICK = {huyvu:"Chốt bản Vũ",kha:"Chốt bản Kha",edit:"Sửa rồi chốt"};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]);
+const norm = s => String(s).toLowerCase().replace(/\s+/g, " ").replace(/^[\s.,;:]+|[\s.,;:]+$/g, "");
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{v?localStorage.setItem(k,"1"):localStorage.removeItem(k)}catch(e){}}};
+const doneKey = r => "gold-adj-" + D.set_id + "-" + r.key;
+const shortUnit = u => u.replace(/\/chapter-[^/]+|\/section-[^/]+/g, "").replace("article-", "Điều ").replace("/clause-", " khoản ").replace("/point-", " điểm ");
+
+function values(norms) {
+  const out = {};
+  for (const n of norms || []) for (const [k, v] of Object.entries(n.slots)) (out[k] ||= new Set()).add(norm(v));
+  return out;
+}
+function mods(norms) { return new Set((norms || []).map(n => n.modality)); }
+function normsHTML(norms, other) {
+  if (!norms || !norms.length) return '<p class="none">Không có quy phạm</p>';
+  const ov = values(other), om = mods(other);
+  return norms.map((n, i) => {
+    const m = MOD[n.modality] || n.modality;
+    const cue = n.modality_cue || n.cue;
+    const rows = SLOTS.filter(k => n.slots[k]).map(k =>
+      `<dt>${SLOT[k]}</dt><dd><span class="${ov[k] && ov[k].has(norm(n.slots[k])) ? "" : "d"}">${esc(n.slots[k])}</span></dd>`).join("");
+    return `<div class="norm"><div class="m">Quy phạm ${i + 1} · <span class="${om.has(n.modality) ? "" : "d"}">${esc(m)}</span>${cue ? " · từ tình thái \"" + esc(cue) + "\"" : ""}</div><dl>${rows}</dl></div>`;
+  }).join("");
+}
+function rowHTML(r) {
+  const fin = r.choice === "edit" ? `<div class="fin"><div class="who final">Đề xuất <span class="pick edit">Sửa rồi chốt</span></div>${normsHTML(r.final, r.huyvu)}</div>` : "";
+  const tag = c => r.choice === c ? ` <span class="pick ${c}">${PICK[c]}</span>` : "";
+  return `<article class="row" id="r${r.n}" data-key="${esc(r.key)}">
+    <div class="rhead"><h3>#${r.n}</h3><span class="unit">${esc(shortUnit(r.key.split("@")[0]))}</span></div>
+    <p class="text">${esc(r.text)}</p>
+    <div class="grid2 ${fin ? "three" : ""}">
+      <div><div class="who kha">Kha${tag("kha")}</div>${normsHTML(r.kha, r.huyvu)}</div>
+      <div><div class="who huyvu">Vũ${tag("huyvu")}</div>${normsHTML(r.huyvu, r.kha)}</div>${fin}
+    </div>
+    <div class="verdict"><span class="pick ${r.choice}">${PICK[r.choice]}</span><p>${esc(r.reason || "Theo đề xuất của nhóm.")}</p>
+      <label class="done-box"><input type="checkbox" id="done-${r.n}" data-n="${r.n}">Đã chốt trong app</label></div>
+  </article>`;
+}
+function groupHTML(g) {
+  const items = [["Đề xuất", g.proposal], ["Vì sao", g.why], ["Phía còn lại", g.against], ["Câu ngoài mẫu", g.outside]]
+    .filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+  return `<section class="group" id="g-${esc(g.id)}"><h2>${esc(g.title)}</h2><dl class="gtext">${items}</dl>${g.rows.map(rowHTML).join("")}</section>`;
+}
+
+const rows = D.groups.flatMap(g => g.rows);
+const by = c => rows.filter(r => r.choice === c).length;
+const conv = D.groups.filter(g => g.kind === "convention").flatMap(g => g.rows).length;
+document.getElementById("lead").textContent =
+  `${conv} câu lệch có hay không có quy phạm, đều vì bốn quy ước hướng dẫn chưa viết rõ; ${rows.length - conv} câu cùng có quy phạm nhưng điền ô khác nhau. ` +
+  `Đề xuất: chốt bản Vũ ${by("huyvu")} câu, bản Kha ${by("kha")} câu, sửa rồi chốt ${by("edit")} câu. Bộ ${D.set_id}, dữ liệu lấy từ máy chủ ngày ${D.written}.`;
+document.getElementById("setid").textContent = D.set_id;
+document.getElementById("tally").innerHTML = D.groups.map(g =>
+  `<div class="tg"><b>${esc(g.short)}</b><div class="cells">${g.rows.map(r =>
+    `<a class="cell ${r.choice}" href="#r${r.n}" data-n="${r.n}" title="#${r.n}: ${esc(PICK[r.choice])}">${r.n}</a>`).join("")}</div></div>`).join("");
+document.getElementById("nav").innerHTML = D.groups.map(g =>
+  `<a href="#g-${esc(g.id)}">${esc(g.short)} (${g.rows.length})</a>`).join("") + '<a href="#ngoai-mau">Ngoài mẫu</a>';
+document.getElementById("groups").innerHTML = D.groups.map(groupHTML).join("");
+
+const VERDICT = {C: "Xem lại theo QĐ-C và #48", E: "Xem lại theo QĐ-E", keep: "Gợi ý giữ không có quy phạm"};
+const table = list => `<div class="scroll"><table class="stack"><thead><tr><th>Câu</th><th>Nội dung</th><th>Gợi ý</th></tr></thead><tbody>${list.map(o =>
+  `<tr><td data-l="Câu" class="unit">${esc(shortUnit(o.unit))}</td><td data-l="Nội dung">${esc(o.text)}</td><td data-l="Gợi ý">${esc(o.label)}</td></tr>`).join("")}</tbody></table></div>`;
+const part = v => D.outside.filter(o => o.verdict === v);
+document.getElementById("outside").innerHTML =
+  ["C", "E"].map(v => `<h3 style="margin:18px 0 6px">${VERDICT[v]} (${part(v).length} câu, Kha đang gán không có quy phạm)</h3>${table(part(v))}`).join("") +
+  (D.similar.length ? `<h3 style="margin:18px 0 6px">Câu đã có quy phạm nhưng cùng dạng với một câu trong mẫu</h3>${table(D.similar)}` : "") +
+  `<details style="margin-top:14px"><summary>${VERDICT.keep} (${part("keep").length} câu)</summary>${table(part("keep"))}</details>`;
+document.getElementById("foot").textContent = `Soạn ${D.written} bởi ${D.by}. Căn cứ: ${D.basis}`;
+
+function refresh() {
+  let n = 0;
+  for (const r of rows) {
+    const done = !!store.get(doneKey(r));
+    n += done;
+    document.getElementById("done-" + r.n).checked = done;
+    document.getElementById("r" + r.n).classList.toggle("is-done", done);
+    document.querySelector(`.cell[data-n="${r.n}"]`).classList.toggle("done", done);
+  }
+  document.getElementById("count").textContent = `${n}/${rows.length} đã chốt`;
+  document.getElementById("barfill").style.width = (100 * n / rows.length) + "%";
+}
+document.getElementById("groups").addEventListener("change", e => {
+  const n = e.target.dataset.n;
+  if (!n) return;
+  store.set(doneKey(rows.find(r => String(r.n) === n)), e.target.checked);
+  refresh();
+});
+refresh();
+}
+</script>
+</body>
+</html>

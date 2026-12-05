@@ -13,6 +13,7 @@ VM e2-micro (Debian 13) dùng chung với 9Router và trang học `goc-hoc`; Lex
 | Danh mục văn bản, bản chụp vbpl.vn | `~/lexora/data/catalog/`, `~/lexora/data/raw/vbpl/` |
 | Cài đặt 9Router | `~/lexora/app/.env` (quyền 600): `9ROUTER_URL=http://127.0.0.1:20128`, khóa và các `MODEL_*` |
 | Service | `/etc/systemd/system/lexora.service`, lắng nghe `172.18.0.1:8770` (cổng của mạng Docker `goc-hoc_default`, không ra Internet) |
+| Tìm theo ngữ nghĩa | cờ `--embedding-endpoint lightning --approve-lightning --embedding-max-calls 500`; `LIGHTNING_EMBED_URL`, `LIGHTNING_EMBED_KEY` trong `.env`; đường hầm `lexora-embed-tunnel.service` (khóa `~/.ssh/lexora-lightning`) tới BGE-M3 trên Lightning Studio CPU; xem `docs/lightning-embedding.md` |
 | HTTPS | Caddy của `goc-hoc` (`~/goc-hoc/study-app/deploy/caddy/Caddyfile`), khối `vlexora.duckdns.org` chuyển tới `172.18.0.1:8770` |
 | Sao lưu | `~/lexora/backup.sh`, cron 03:30 mỗi ngày, giữ 14 bản trong `~/lexora/backups/` |
 

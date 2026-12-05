@@ -1,0 +1,28 @@
+{
+  "status": "draft",
+  "top_k": 5,
+  "retrieval": {
+    "method": "dense",
+    "tokenizer": "lexora-syllable-v1",
+    "k1": 1.2,
+    "b": 0.75,
+    "recall_k": [
+      1,
+      3,
+      5,
+      10
+    ]
+  },
+  "embedding_model": {
+    "provider": "9router",
+    "name": "MODEL_EMB_GEMINI_1",
+    "dimensions": 768,
+    "max_chars": 6000,
+    "cache": "models/gemini-embedding-001-768-vectors.sqlite",
+    "min_interval_s": 20
+  },
+  "context_packing": "P3",
+  "note": "Product embedding check declared 25/11/2026 (docs/decisions.md): the web app's 9Router model gemini/gemini-embedding-001 (alias MODEL_EMB_GEMINI_1 in Lexora's .env) at 768 dimensions, otherwise identical to embed-compare/bge-m3-dense.json.",
+  "validity_as_of": "2026-11-11",
+  "validity_note": "Date of a question without as_of in validity conditions: the freeze date of corpus v3, decided 15/11/2026 (docs/decisions.md). Runs record the date per question (validity.as_of, as_of_source) and preflight fails when validity conditions of one comparison used different defaults."
+}

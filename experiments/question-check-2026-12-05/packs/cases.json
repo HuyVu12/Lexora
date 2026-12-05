@@ -1,0 +1,1880 @@
+{
+ "set": "cases",
+ "set_id": "qc83766a6892c",
+ "name": "Bộ tình huống v1 (corpus v3, đề xuất rà soát 15/11)",
+ "corpus_version_id": "v48feefc6d53b",
+ "items": [
+  {
+   "position": 1,
+   "id": "qqed8943adc32c",
+   "family_id": "fed8943adc32c",
+   "origin": "model",
+   "question": "Trường mầm non của chúng tôi không còn được giao vị trí và không có nguồn trả lương cho một nhân viên cấp dưỡng làm hợp đồng không xác định thời hạn, vì trẻ nghỉ học kéo dài do dịch bệnh. Chị ấy không đồng ý tạm hoãn hợp đồng và trường cũng không còn vị trí khác để bố trí. Trường có được đơn phương chấm dứt hợp đồng không, phải báo trước bao lâu và phải thanh toán những khoản gì?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-c",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-2/article-30/clause-1/point-h",
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-3/point-a"
+    ],
+    "note": "Model đề xuất sai ( chỉ được Chương III > Mục 3 > Điều 48 > Khoản 1)",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "Model đề xuất sai ( chỉ được Chương III > Mục 3 > Điều 48 > Khoản 1)",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+     "text": "1. Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt hợp đồng lao động, hai bên có trách nhiệm thanh toán đầy đủ các khoản tiền có liên quan đến quyền lợi của mỗi bên, trừ trường hợp sau đây có thể kéo dài nhưng không được quá 30 ngày:\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-c",
+     "text": "c) Do thiên tai, hỏa hoạn, dịch bệnh nguy hiểm, địch họa hoặc di dời, thu hẹp sản xuất, kinh doanh theo yêu cầu của cơ quan nhà nước có thẩm quyền mà người sử dụng lao động đã tìm mọi biện pháp khắc phục nhưng vẫn buộc phải giảm chỗ làm việc;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-a",
+     "text": "a) Ít nhất 45 ngày đối với hợp đồng lao động không xác định thời hạn;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-2/article-30/clause-1/point-h",
+     "text": "h) Trường hợp khác do hai bên thỏa thuận.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-48/clause-3/point-a",
+     "text": "a) Hoàn thành thủ tục xác nhận thời gian đóng bảo hiểm xã hội, bảo hiểm thất nghiệp và trả lại cùng với bản chính giấy tờ khác nếu người sử dụng lao động đã giữ của người lao động;\n"
+    }
+   ]
+  },
+  {
+   "position": 2,
+   "id": "qqab6d7d56157f",
+   "family_id": "fab6d7d56157f",
+   "origin": "model",
+   "question": "Đơn hàng giảm do suy thoái, công ty bao bì cho thôi việc một nhân viên quản lý chất lượng làm hợp đồng 01 năm. Công ty đã lập phương án sử dụng lao động, báo trước 30 ngày, trao đổi với công đoàn cơ sở nhưng không gửi thông báo cho Ủy ban nhân dân cấp tỉnh vì chỉ cắt giảm một người. Việc cho thôi việc có hợp pháp không và nếu bị kiện công ty phải trả những gì?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-4",
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-2"
+    ],
+    "note": "Model đề xuất sai (S).\nKhông có đơn vị \"45-2019-qh14/chapter-iii/section-3/article-41/clause-1\" .\nChỉ có clause-2 và \"Luật An toàn, vệ sinh lao động số 84/2015/QH13 Chương III > Mục 3 > Điều 41 > Khoản 1\".\n\"45-2019-qh14/chapter-vi/article-104/clause-1\" ở vụ án bên c03 này nguyên đơn khởi kiện đòi nhiều khoản, trong đó có tiền thưởng tháng 13 không phù hợp với câu này.",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "Model đề xuất sai (S).\nKhông có đơn vị \"45-2019-qh14/chapter-iii/section-3/article-41/clause-1\" .\nChỉ có clause-2 và \"Luật An toàn, vệ sinh lao động số 84/2015/QH13 Chương III > Mục 3 > Điều 41 > Khoản 1\".\n\"45-2019-qh14/chapter-vi/article-104/clause-1\" ở vụ án bên c03 này nguyên đơn khởi kiện đòi nhiều khoản, trong đó có tiền thưởng tháng 13 không phù hợp với câu này.",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+     "text": "6. Việc cho thôi việc đối với người lao động theo quy định tại Điều này chỉ được tiến hành sau khi đã trao đổi ý kiến với tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở mà người lao động là thành viên và thông báo trước 30 ngày cho Ủy ban nhân dân cấp tỉnh và cho người lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-42/clause-2/point-a",
+     "text": "a) Khủng hoảng hoặc suy thoái kinh tế;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-42/clause-4",
+     "text": "4. Trong trường hợp vì lý do kinh tế mà nhiều người lao động có nguy cơ mất việc làm, phải thôi việc thì người sử dụng lao động phải xây dựng và thực hiện phương án sử dụng lao động theo quy định tại Điều 44 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+     "text": "2. Khi xây dựng phương án sử dụng lao động, người sử dụng lao động phải trao đổi ý kiến với tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở. Phương án sử dụng lao động phải được thông báo công khai cho người lao động biết trong thời hạn 15 ngày kể từ ngày được thông qua.\n"
+    }
+   ]
+  },
+  {
+   "position": 3,
+   "id": "qq75afe8d7aa5c",
+   "family_id": "f75afe8d7aa5c",
+   "origin": "model",
+   "question": "Một thợ lái máy khoan làm cho công ty từ năm 2016 chỉ theo thỏa thuận miệng nhưng vẫn được đóng bảo hiểm. Khi công trình kết thúc, quản lý họp miệng với nhóm thợ và mọi người đồng ý nghỉ; công ty ra quyết định thôi việc, chốt sổ và trả trợ cấp thôi việc, anh đã nhận. Nay anh cho rằng bị đơn phương chấm dứt trái luật. Hợp đồng miệng như vậy có hợp lệ không, chấm dứt bằng thỏa thuận miệng có giá trị không và công ty cần lưu ý gì về hồ sơ?",
+   "kha": null,
+   "note": "",
+   "provenance": null,
+   "units": []
+  },
+  {
+   "position": 4,
+   "id": "qq10aec1320f05",
+   "family_id": "f10aec1320f05",
+   "origin": "model",
+   "question": "Một nhân viên đã ký hợp đồng 01 năm sau 02 tháng thử việc, rồi đề nghị công ty cho ký lại hợp đồng thử việc mới ở vị trí khác và ký lại hợp đồng 01 năm mới để chị tiện làm hồ sơ trợ cấp thất nghiệp từ chỗ làm cũ. Gần hết hạn, công ty thông báo không ký tiếp thì chị nộp đơn xin nghỉ. Việc cho thử việc lần hai có vi phạm không, có bị phạt không, và hợp đồng chấm dứt theo căn cứ nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "45-2019-qh14/chapter-iii/section-1/article-20/clause-2/point-b",
+     "45-2019-qh14/chapter-iii/section-3/article-45/clause-1"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-1",
+     "text": "1. Hết hạn hợp đồng lao động, trừ trường hợp quy định tại khoản 4 Điều 177 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "text": "3. Hai bên thỏa thuận chấm dứt hợp đồng lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-20/clause-2/point-b",
+     "text": "b) Nếu hết thời hạn 30 ngày kể từ ngày hợp đồng lao động hết hạn mà hai bên không ký kết hợp đồng lao động mới thì hợp đồng đã giao kết theo quy định tại điểm b khoản 1 Điều này trở thành hợp đồng lao động không xác định thời hạn;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-45/clause-1",
+     "text": "1. Người sử dụng lao động phải thông báo bằng văn bản cho người lao động về việc chấm dứt hợp đồng lao động khi hợp đồng lao động chấm dứt theo quy định của Bộ luật này, trừ trường hợp quy định tại các khoản 4, 5, 6, 7 và 8 Điều 34 của Bộ luật này. \n"
+    }
+   ]
+  },
+  {
+   "position": 5,
+   "id": "qq9e4478f469a4",
+   "family_id": "f9e4478f469a4",
+   "origin": "model",
+   "question": "Công ty dịch vụ kỹ thuật cử một kỹ thuật viên làm tại nhà máy của khách hàng; kèm hợp đồng lao động anh ký cam kết soạn sẵn là trong 12 tháng sau khi nghỉ không làm việc cho bất kỳ ai tại nhà máy đó. Anh nghỉ việc và 3 tháng sau ký hợp đồng thẳng với nhà máy. Công ty có đòi bồi thường được không, và thỏa thuận như vậy có giá trị đến đâu?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-i/article-5/clause-1/point-a",
+     "45-2019-qh14/chapter-ii/article-10/clause-1"
+    ],
+    "note": "S\nNghĩa vụ chứng minh thiệt hại thuộc BLTTDS ngoài corpus; bản án không dẫn Điều 21(2).",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S\nNghĩa vụ chứng minh thiệt hại thuộc BLTTDS ngoài corpus; bản án không dẫn Điều 21(2).",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-i/article-5/clause-1/point-a",
+     "text": "a) Làm việc; tự do lựa chọn việc làm, nơi làm việc, nghề nghiệp, học nghề, nâng cao trình độ nghề nghiệp; không bị phân biệt đối xử, cưỡng bức lao động, quấy rối tình dục tại nơi làm việc;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-ii/article-10/clause-1",
+     "text": "1. Được tự do lựa chọn việc làm, làm việc cho bất kỳ người sử dụng lao động nào và ở bất kỳ nơi nào mà pháp luật không cấm.\n"
+    }
+   ]
+  },
+  {
+   "position": 6,
+   "id": "qq84db688a07c7",
+   "family_id": "f84db688a07c7",
+   "origin": "model",
+   "question": "Một nữ công nhân may được chuyển sang tổ khác sau khi kiểm tra tay nghề không đạt; chị đã đồng ý trong cuộc họp có công đoàn. Sau đó chị tự nghỉ hơn một tháng, chỉ nói miệng với quản đốc và bảo đã gửi đơn nghỉ ốm qua bảo vệ nhưng không có giấy tờ. Công ty có được chấm dứt hợp đồng với chị không, có phải báo trước không, và việc điều chuyển trước đó có hợp lệ không?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-2/article-29/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-3",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-e"
+    ],
+    "note": "S.\nBản án gốc 04/2024/LĐ-PT đánh máy nhầm điểm e thành điểm c khoản 1 Điều 36; đối chiếu mặt chữ điều luật và khoản 3 Điều 36 nên gán point-e.",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S.\nBản án gốc 04/2024/LĐ-PT đánh máy nhầm điểm e thành điểm c khoản 1 Điều 36; đối chiếu mặt chữ điều luật và khoản 3 Điều 36 nên gán point-e.",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-2/article-29/clause-1",
+     "text": "1. Khi gặp khó khăn đột xuất do thiên tai, hỏa hoạn, dịch bệnh nguy hiểm, áp dụng biện pháp ngăn ngừa, khắc phục tai nạn lao động, bệnh nghề nghiệp, sự cố điện, nước hoặc do nhu cầu sản xuất, kinh doanh thì người sử dụng lao động được quyền tạm thời chuyển người lao động làm công việc khác so với hợp đồng lao động nhưng không được quá 60 ngày làm việc cộng dồn trong 01 năm; trường hợp chuyển người lao động làm công việc khác so với hợp đồng lao động quá 60 ngày làm việc cộng dồn trong 01 năm thì chỉ được thực hiện khi người lao động đồng ý bằng văn bản.\nNgười sử dụng lao động quy định cụ thể trong nội quy lao động những trường hợp do nhu cầu sản xuất, kinh doanh mà người sử dụng lao động được tạm thời chuyển người lao động làm công việc khác so với hợp đồng lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-3",
+     "text": "3. Khi đơn phương chấm dứt hợp đồng lao động quy định tại điểm d và điểm e khoản 1 Điều này thì người sử dụng lao động không phải báo trước cho người lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-e",
+     "text": "e) Người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên;\n"
+    }
+   ]
+  },
+  {
+   "position": 7,
+   "id": "qq25984fd5b8f4",
+   "family_id": "f25984fd5b8f4",
+   "origin": "model",
+   "question": "Doanh số giảm gần 70%, công ty ô tô quyết định tái cấu trúc: đã lập phương án sử dụng lao động, đối thoại, lấy ý kiến ban chấp hành công đoàn và đề nghị thỏa thuận nghỉ với người dôi dư. Một kỹ sư làm từ năm 2011 không đồng ý thỏa thuận. Công ty có được cho anh thôi việc không, phải làm đủ những bước nào, có cần tiêu chí lựa chọn người bị cắt giảm không và phải trả trợ cấp gì?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-4",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-1/point-c",
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1"
+    ],
+    "note": "S.",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S.",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-42/clause-1/point-a",
+     "text": "a) Thay đổi cơ cấu tổ chức, tổ chức lại lao động;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-42/clause-4",
+     "text": "4. Trong trường hợp vì lý do kinh tế mà nhiều người lao động có nguy cơ mất việc làm, phải thôi việc thì người sử dụng lao động phải xây dựng và thực hiện phương án sử dụng lao động theo quy định tại Điều 44 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+     "text": "6. Việc cho thôi việc đối với người lao động theo quy định tại Điều này chỉ được tiến hành sau khi đã trao đổi ý kiến với tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở mà người lao động là thành viên và thông báo trước 30 ngày cho Ủy ban nhân dân cấp tỉnh và cho người lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-44/clause-1/point-c",
+     "text": "c) Số lượng và danh sách người lao động phải chấm dứt hợp đồng lao động;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+     "text": "2. Khi xây dựng phương án sử dụng lao động, người sử dụng lao động phải trao đổi ý kiến với tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở. Phương án sử dụng lao động phải được thông báo công khai cho người lao động biết trong thời hạn 15 ngày kể từ ngày được thông qua.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "text": "1. Khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật này thì người sử dụng lao động có trách nhiệm trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên, mỗi năm làm việc được trợ cấp một nửa tháng tiền lương, trừ trường hợp đủ điều kiện hưởng lương hưu theo quy định của pháp luật về bảo hiểm xã hội và trường hợp quy định tại điểm e khoản 1 Điều 36 của Bộ luật này.\n"
+    }
+   ]
+  },
+  {
+   "position": 8,
+   "id": "qq065c9624a660",
+   "family_id": "f065c9624a660",
+   "origin": "model",
+   "question": "Công ty tuyển một trưởng phòng tài chính, hết 60 ngày thử việc thì gửi hợp đồng 01 năm nhưng chị chưa ký mà vẫn đi làm, nhận lương. Sau đó công ty xác minh với các nơi cũ và phát hiện hồ sơ kê thời gian làm việc ở các doanh nghiệp lớn dài hơn thực tế 1-2 năm. Quan hệ hiện tại là gì, công ty có được đơn phương chấm dứt không và phải báo trước bao lâu?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-16/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-g",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+     "45-2019-qh14/chapter-iii/section-1/article-20/clause-1/point-b"
+    ],
+    "note": "S.\nBản án dẫn chung Điều 20, người gán đối chiếu chọn 20(1)(b) khớp với mức báo trước 30 ngày",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S.\nBản án dẫn chung Điều 20, người gán đối chiếu chọn 20(1)(b) khớp với mức báo trước 30 ngày",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-16/clause-2",
+     "text": " 2. Người lao động phải cung cấp thông tin trung thực cho người sử dụng lao động về họ tên, ngày tháng năm sinh, giới tính, nơi cư trú, trình độ học vấn, trình độ kỹ năng nghề, xác nhận tình trạng sức khỏe và vấn đề khác liên quan trực tiếp đến việc giao kết hợp đồng lao động mà người sử dụng lao động yêu cầu.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-g",
+     "text": "g) Người lao động cung cấp không trung thực thông tin theo quy định tại khoản 2 Điều 16 của Bộ luật này khi giao kết hợp đồng lao động làm ảnh hưởng đến việc tuyển dụng người lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+     "text": "b) Ít nhất 30 ngày đối với hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-20/clause-1/point-b",
+     "text": "b) Hợp đồng lao động xác định thời hạn là hợp đồng mà trong đó hai bên xác định thời hạn, thời điểm chấm dứt hiệu lực của hợp đồng trong thời gian không quá 36 tháng kể từ thời điểm có hiệu lực của hợp đồng.\n"
+    }
+   ]
+  },
+  {
+   "position": 9,
+   "id": "qq50c253b42aeb",
+   "family_id": "f50c253b42aeb",
+   "origin": "model",
+   "question": "Bệnh viện tư cử một bác sĩ đi học chuyên khoa 09 tháng, có cam kết làm việc 05 năm sau khóa học, vi phạm thì bồi thường gấp 04 lần chi phí đào tạo. Học xong được một năm thì chị xin nghỉ, có báo trước. Bệnh viện được đòi những khoản nào, những chi phí nào được tính là chi phí đào tạo và mức gấp 04 lần có được không?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iv/article-62/clause-3",
+     "45-2019-qh14/chapter-iv/article-62/clause-2/point-c",
+     "45-2019-qh14/chapter-iv/article-62/clause-1",
+     "45-2019-qh14/chapter-iv/article-62/clause-2/point-d"
+    ],
+    "note": "S.\nNLĐ xin nghỉ có báo trước hợp pháp nên 40(3) BLLĐ 2019 (đơn phương trái luật) không khớp mặt chữ.\nMức phạt gấp 2–4 lần thuộc BLDS 2015 ngoài corpus.",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S.\nNLĐ xin nghỉ có báo trước hợp pháp nên 40(3) BLLĐ 2019 (đơn phương trái luật) không khớp mặt chữ.\nMức phạt gấp 2–4 lần thuộc BLDS 2015 ngoài corpus.",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iv/article-62/clause-3",
+     "text": "3. Chi phí đào tạo bao gồm các khoản chi có chứng từ hợp lệ về chi phí trả cho người dạy, tài liệu học tập, trường, lớp, máy, thiết bị, vật liệu thực hành, các chi phí khác hỗ trợ cho người học và tiền lương, tiền đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp cho người học trong thời gian đi học. Trường hợp người lao động được gửi đi đào tạo ở nước ngoài thì chi phí đào tạo còn bao gồm chi phí đi lại, chi phí sinh hoạt trong thời gian đào tạo.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iv/article-62/clause-2/point-c",
+     "text": "c) Thời hạn cam kết phải làm việc sau khi được đào tạo;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iv/article-62/clause-1",
+     "text": "1. Hai bên phải ký kết hợp đồng đào tạo nghề trong trường hợp người lao động được đào tạo nâng cao trình độ, kỹ năng nghề, đào tạo lại ở trong nước hoặc nước ngoài từ kinh phí của người sử dụng lao động, kể cả kinh phí do đối tác tài trợ cho người sử dụng lao động.\nHợp đồng đào tạo nghề phải làm thành 02 bản, mỗi bên giữ 01 bản.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iv/article-62/clause-2/point-d",
+     "text": "d) Chi phí đào tạo và trách nhiệm hoàn trả chi phí đào tạo;\n"
+    }
+   ]
+  },
+  {
+   "position": 10,
+   "id": "qqec4ec7f05a91",
+   "family_id": "fec4ec7f05a91",
+   "origin": "model",
+   "question": "Một công nhân kỹ thuật được cử sang nhà máy mẹ ở nước ngoài học 67 ngày theo hợp đồng đào tạo, cam kết làm việc ít nhất 01 năm sau đào tạo. Một tuần sau khi sang, anh bỏ khóa học, không về nước và công ty không liên lạc được. Công ty nên xử lý thế nào, chấm dứt hợp đồng hay sa thải, và được đòi những khoản gì?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-40/clause-3",
+     "45-2019-qh14/chapter-iv/article-62/clause-2/point-c",
+     "45-2019-qh14/chapter-iv/article-62/clause-2/point-d",
+     "45-2019-qh14/chapter-iv/article-62/clause-3"
+    ],
+    "note": "S.\nBản án không viện dẫn căn cứ phân định sa thải (125(4)) hay đơn phương (36(1)(e)); phạt gấp 2 lần thuộc BLDS ngoài corpus",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S.\nBản án không viện dẫn căn cứ phân định sa thải (125(4)) hay đơn phương (36(1)(e)); phạt gấp 2 lần thuộc BLDS ngoài corpus",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-40/clause-3",
+     "text": "3. Phải hoàn trả cho người sử dụng lao động chi phí đào tạo quy định tại Điều 62 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iv/article-62/clause-2/point-c",
+     "text": "c) Thời hạn cam kết phải làm việc sau khi được đào tạo;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iv/article-62/clause-2/point-d",
+     "text": "d) Chi phí đào tạo và trách nhiệm hoàn trả chi phí đào tạo;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iv/article-62/clause-3",
+     "text": "3. Chi phí đào tạo bao gồm các khoản chi có chứng từ hợp lệ về chi phí trả cho người dạy, tài liệu học tập, trường, lớp, máy, thiết bị, vật liệu thực hành, các chi phí khác hỗ trợ cho người học và tiền lương, tiền đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp cho người học trong thời gian đi học. Trường hợp người lao động được gửi đi đào tạo ở nước ngoài thì chi phí đào tạo còn bao gồm chi phí đi lại, chi phí sinh hoạt trong thời gian đào tạo.\n"
+    }
+   ]
+  },
+  {
+   "position": 11,
+   "id": "qqd86bb77688ce",
+   "family_id": "fd86bb77688ce",
+   "origin": "model",
+   "question": "Một kỹ thuật viên lắp ráp vào làm theo thỏa thuận miệng, thử việc 01 tháng; hết thử việc công ty không thông báo kết quả, anh vẫn làm tiếp. Một hôm anh từ chối tăng ca vì mệt; hôm sau quản lý bắt anh chọn bị phạt 01 triệu đồng hoặc viết đơn xin nghỉ, anh từ chối nhưng vẫn bị giao phiếu ra cổng. Công ty xử lý như vậy có đúng không và có rủi ro gì?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+     "45-2019-qh14/chapter-iii/section-1/article-27/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-25/clause-3",
+     "45-2019-qh14/chapter-iii/section-1/article-13/clause-1"
+    ],
+    "note": "S.\n\"45-2019-qh14/chapter-iii/section-3/article-41/clause-1\" đã thử truy xuất nhiều cách vẫn ko có.",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S.\n\"45-2019-qh14/chapter-iii/section-3/article-41/clause-1\" đã thử truy xuất nhiều cách vẫn ko có.",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+     "text": "b) Ít nhất 30 ngày đối với hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-27/clause-1",
+     "text": "1. Khi kết thúc thời gian thử việc, người sử dụng lao động phải thông báo kết quả thử việc cho người lao động.\nTrường hợp thử việc đạt yêu cầu thì người sử dụng lao động tiếp tục thực hiện hợp đồng lao động đã giao kết đối với trường hợp thỏa thuận thử việc trong hợp đồng lao động hoặc phải giao kết hợp đồng lao động đối với trường hợp giao kết hợp đồng thử việc.\nTrường hợp thử việc không đạt yêu cầu thì chấm dứt hợp đồng lao động đã giao kết hoặc hợp đồng thử việc.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-25/clause-3",
+     "text": "3. Không quá 30 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-13/clause-1",
+     "text": "1. Hợp đồng lao động là sự thỏa thuận giữa người lao động và người sử dụng lao động về việc làm có trả công, tiền lương, điều kiện lao động, quyền và nghĩa vụ của mỗi bên trong quan hệ lao động.\nTrường hợp hai bên thỏa thuận bằng tên gọi khác nhưng có nội dung thể hiện về việc làm có trả công, tiền lương và sự quản lý, điều hành, giám sát của một bên thì được coi là hợp đồng lao động.\n"
+    }
+   ]
+  },
+  {
+   "position": 12,
+   "id": "qqea1e2515bc47",
+   "family_id": "fea1e2515bc47",
+   "origin": "model",
+   "question": "Công ty cao su ký với công nhân cạo mủ mỗi năm một hợp đồng dưới 12 tháng theo mùa vụ, giữa các hợp đồng nghỉ 2-3 tháng, và không giao bản hợp đồng cho họ. Năm nay đội sản xuất không xếp một công nhân vào lô cạo mới và công ty báo chấm dứt hợp đồng khi hết hạn. Cách ký hợp đồng như vậy có đúng không, khi hết hạn công ty phải làm gì?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-20/clause-1/point-b",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-39",
+     "45-2019-qh14/chapter-iii/section-3/article-45/clause-1",
+     "45-2019-qh14/chapter-xiii/article-177/clause-4"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-20/clause-1/point-b",
+     "text": "b) Hợp đồng lao động xác định thời hạn là hợp đồng mà trong đó hai bên xác định thời hạn, thời điểm chấm dứt hiệu lực của hợp đồng trong thời gian không quá 36 tháng kể từ thời điểm có hiệu lực của hợp đồng.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-1",
+     "text": "1. Hết hạn hợp đồng lao động, trừ trường hợp quy định tại khoản 4 Điều 177 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-39",
+     "text": "Điều 39. Đơn phương chấm dứt hợp đồng lao động trái pháp luật\nĐơn phương chấm dứt hợp đồng lao động trái pháp luật là trường hợp chấm dứt hợp đồng lao động không đúng quy định tại các điều 35, 36 và 37 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-45/clause-1",
+     "text": "1. Người sử dụng lao động phải thông báo bằng văn bản cho người lao động về việc chấm dứt hợp đồng lao động khi hợp đồng lao động chấm dứt theo quy định của Bộ luật này, trừ trường hợp quy định tại các khoản 4, 5, 6, 7 và 8 Điều 34 của Bộ luật này. \n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-xiii/article-177/clause-4",
+     "text": "4. Phải gia hạn hợp đồng lao động đã giao kết đến hết nhiệm kỳ cho người lao động là thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở đang trong nhiệm kỳ mà hết hạn hợp đồng lao động.\n"
+    }
+   ]
+  },
+  {
+   "position": 13,
+   "id": "qqc78ed371b4ac",
+   "family_id": "fc78ed371b4ac",
+   "origin": "model",
+   "question": "Một lễ tân nhà khách đang nuôi con dưới 12 tháng tuổi bị xếp trực ca 24 giờ cả ngày lẫn đêm, và phải làm thêm nhiều giờ khi ca trực giảm từ 3 xuống 2 người mà không được trả tiền làm thêm đúng mức. Nay đơn vị thay đổi mô hình, giải thể bộ phận nhà khách và muốn chấm dứt hợp đồng không xác định thời hạn của chị. Việc bố trí ca trước đây có vi phạm không, phải trả làm thêm giờ thế nào, và chấm dứt hợp đồng theo căn cứ nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-c",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-47/clause-1",
+     "45-2019-qh14/chapter-vi/article-98/clause-1/point-a"
+    ],
+    "note": "S.\nVế nuôi con nhỏ tòa không xét",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S.\nVế nuôi con nhỏ tòa không xét",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-c",
+     "text": "c) Do thiên tai, hỏa hoạn, dịch bệnh nguy hiểm, địch họa hoặc di dời, thu hẹp sản xuất, kinh doanh theo yêu cầu của cơ quan nhà nước có thẩm quyền mà người sử dụng lao động đã tìm mọi biện pháp khắc phục nhưng vẫn buộc phải giảm chỗ làm việc;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-a",
+     "text": "a) Ít nhất 45 ngày đối với hợp đồng lao động không xác định thời hạn;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-42/clause-1/point-a",
+     "text": "a) Thay đổi cơ cấu tổ chức, tổ chức lại lao động;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-47/clause-1",
+     "text": "1. Người sử dụng lao động trả trợ cấp mất việc làm cho người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên mà bị mất việc làm theo quy định tại khoản 11 Điều 34 của Bộ luật này, cứ mỗi năm làm việc trả 01 tháng tiền lương nhưng ít nhất bằng 02 tháng tiền lương.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-98/clause-1/point-a",
+     "text": "a) Vào ngày thường, ít nhất bằng 150%;\n"
+    }
+   ]
+  },
+  {
+   "position": 14,
+   "id": "qqb82179a58bf9",
+   "family_id": "fb82179a58bf9",
+   "origin": "model",
+   "question": "Một cô gái 17 tuổi mượn căn cước của người khác để ký hợp đồng 12 tháng làm công nhân may, bảo hiểm cũng đóng dưới tên người cho mượn. Khi phát hiện, công ty phải xử lý hợp đồng này thế nào, ai có quyền tuyên bố hợp đồng vô hiệu, và nếu muốn tiếp tục sử dụng chị thì cần điều kiện gì?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-4/article-49/clause-1/point-b",
+     "45-2019-qh14/chapter-iii/section-1/article-18/clause-1"
+    ],
+    "note": "Câu 14 (k16 – c18): Tạm để trống chờ chốt hướng xử lý vì vướng 2 vấn đề: \n- old_law_case (độ tin cậy thấp): Sự việc xảy ra tháng 7–8/2011 áp dụng BLLĐ 1994 (ngoài corpus v3), model đang ánh xạ sang 18(1) và 49(1)(b) BLLĐ 2019 nên không đối chiếu mặt chữ trực tiếp được.  \n- Khuyết 2/3 căn cứ so với đề bài: Đề hỏi 3 ý (xử lý HĐ, thẩm quyền tuyên vô hiệu, điều kiện sử dụng LĐ 17 tuổi) nhưng bản án gốc chỉ tuyên vô hiệu và không giải quyết hậu quả (legal_bases_cited chỉ dẫn BLLĐ 1994 và Điều 188, 190 về tố tụng).   ",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "Câu 14 (k16 – c18): Tạm để trống chờ chốt hướng xử lý vì vướng 2 vấn đề: \n- old_law_case (độ tin cậy thấp): Sự việc xảy ra tháng 7–8/2011 áp dụng BLLĐ 1994 (ngoài corpus v3), model đang ánh xạ sang 18(1) và 49(1)(b) BLLĐ 2019 nên không đối chiếu mặt chữ trực tiếp được.  \n- Khuyết 2/3 căn cứ so với đề bài: Đề hỏi 3 ý (xử lý HĐ, thẩm quyền tuyên vô hiệu, điều kiện sử dụng LĐ 17 tuổi) nhưng bản án gốc chỉ tuyên vô hiệu và không giải quyết hậu quả (legal_bases_cited chỉ dẫn BLLĐ 1994 và Điều 188, 190 về tố tụng).   ",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-4/article-49/clause-1/point-b",
+     "text": "b) Người giao kết hợp đồng lao động không đúng thẩm quyền hoặc vi phạm nguyên tắc giao kết hợp đồng lao động quy định tại khoản 1 Điều 15 của Bộ luật này; \n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-18/clause-1",
+     "text": "1. Người lao động trực tiếp giao kết hợp đồng lao động, trừ trường hợp quy định tại khoản 2 Điều này.\n"
+    }
+   ]
+  },
+  {
+   "position": 15,
+   "id": "qqcea7d6e90981",
+   "family_id": "fcea7d6e90981",
+   "origin": "model",
+   "question": "Công ty muốn điều chuyển một quản lý cấp cao xuống làm nhân viên xưởng, tạm đình chỉ công việc 30 ngày để xác minh, rồi sa thải vì tự ý nghỉ việc; người này đang là ủy viên ban chấp hành công đoàn cơ sở. Công ty phải tuân thủ những gì, và việc xếp anh ngồi riêng, không giao việc trong thời gian chờ có rủi ro gì?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-xiii/article-177/clause-3",
+     "45-2019-qh14/chapter-viii/section-1/article-128/clause-1",
+     "45-2019-qh14/chapter-i/article-8/clause-2",
+     "45-2019-qh14/chapter-viii/section-1/article-124/clause-3",
+     "45-2019-qh14/chapter-viii/section-1/article-128/clause-2"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-xiii/article-177/clause-3",
+     "text": "3. Phải thỏa thuận bằng văn bản với ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở khi đơn phương chấm dứt hợp đồng lao động, chuyển làm công việc khác, kỷ luật sa thải đối với người lao động là thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở. Trường hợp không thỏa thuận được, hai bên phải báo cáo với cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh. Sau 30 ngày kể từ ngày báo cho cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh biết, người sử dụng lao động mới có quyền quyết định. Trường hợp không nhất trí với quyết định của người sử dụng lao động thì người lao động, ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở có quyền yêu cầu giải quyết tranh chấp lao động theo trình tự, thủ tục do pháp luật quy định.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-128/clause-1",
+     "text": "1. Người sử dụng lao động có quyền tạm đình chỉ công việc của người lao động khi vụ việc vi phạm có những tình tiết phức tạp nếu xét thấy để người lao động tiếp tục làm việc sẽ gây khó khăn cho việc xác minh. Việc tạm đình chỉ công việc của người lao động chỉ được thực hiện sau khi tham khảo ý kiến của tổ chức đại diện người lao động tại cơ sở mà người lao động đang bị xem xét tạm đình chỉ công việc là thành viên.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-i/article-8/clause-2",
+     "text": "2. Ngược đãi người lao động, cưỡng bức lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-124/clause-3",
+     "text": "3. Cách chức.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-128/clause-2",
+     "text": "2. Thời hạn tạm đình chỉ công việc không được quá 15 ngày, trường hợp đặc biệt không được quá 90 ngày. Trong thời gian bị tạm đình chỉ công việc, người lao động được tạm ứng 50% tiền lương trước khi bị đình chỉ công việc.\nHết thời hạn tạm đình chỉ công việc, người sử dụng lao động phải nhận người lao động trở lại làm việc.\n"
+    }
+   ]
+  },
+  {
+   "position": 16,
+   "id": "qqffdbfd12b2b6",
+   "family_id": "fffdbfd12b2b6",
+   "origin": "model",
+   "question": "Một trưởng phòng tạo mẫu nói rằng từ năm 2016 đến hết năm 2021 gần như ngày nào cũng tăng ca theo máy chấm công khuôn mặt nhưng không được trả tiền; bảng đề nghị làm thêm giờ do chính anh ký thì ghi ít hơn. Đầu năm 2022 anh yêu cầu hòa giải rồi khởi kiện đòi toàn bộ tiền làm thêm giờ. Anh còn quyền đòi khoảng thời gian nào, tiền làm thêm tính theo mức nào, và công ty có vi phạm giới hạn làm thêm giờ không?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vi/article-98/clause-1/point-a",
+     "45-2019-qh14/chapter-vi/article-98/clause-1/point-b",
+     "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-b",
+     "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-c",
+     "45-2019-qh14/chapter-xiv/section-2/article-190/clause-1",
+     "45-2019-qh14/chapter-xiv/section-2/article-190/clause-3",
+     "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-b",
+     "145-2020-nd-cp/chapter-vii/article-60/clause-1"
+    ],
+    "note": "S.\n\"145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-a\" không tìm ra nhưng \"point-b\" lại ra",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S.\n\"145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-a\" không tìm ra nhưng \"point-b\" lại ra",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-98/clause-1/point-a",
+     "text": "a) Vào ngày thường, ít nhất bằng 150%;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-98/clause-1/point-b",
+     "text": "b) Vào ngày nghỉ hằng tuần, ít nhất bằng 200%;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-b",
+     "text": "b) Bảo đảm số giờ làm thêm của người lao động không quá 50% số giờ làm việc bình thường trong 01 ngày; trường hợp áp dụng quy định thời giờ làm việc bình thường theo tuần thì tổng số giờ làm việc bình thường và số giờ làm thêm không quá 12 giờ trong 01 ngày; không quá 40 giờ trong 01 tháng;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-c",
+     "text": "c) Bảo đảm số giờ làm thêm của người lao động không quá 200 giờ trong 01 năm, trừ trường hợp quy định tại khoản 3 Điều này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-xiv/section-2/article-190/clause-1",
+     "text": "1. Thời hiệu yêu cầu hòa giải viên lao động thực hiện hòa giải tranh chấp lao động cá nhân là 06 tháng kể từ ngày phát hiện ra hành vi mà bên tranh chấp cho rằng quyền và lợi ích hợp pháp của mình bị vi phạm.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-xiv/section-2/article-190/clause-3",
+     "text": "3. Thời hiệu yêu cầu Tòa án giải quyết tranh chấp lao động cá nhân là 01 năm kể từ ngày phát hiện ra hành vi mà bên tranh chấp cho rằng quyền và lợi ích hợp pháp của mình bị vi phạm.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-b",
+     "text": "b) Mức ít nhất bằng 150% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường, áp dụng đối với giờ làm thêm vào ngày thường; mức ít nhất bằng 200% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường, áp dụng đối với giờ làm thêm vào ngày nghỉ hằng tuần; mức ít nhất bằng 300% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường, áp dụng đối với giờ làm thêm vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương, chưa kể tiền lương của ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương đối với người lao động hưởng lương ngày.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-vii/article-60/clause-1",
+     "text": "1. Tổng số giờ làm thêm không quá 50% số giờ làm việc bình thường trong 01 ngày khi làm thêm vào ngày làm việc bình thường, trừ trường hợp quy định tại khoản 2, khoản 3 Điều này.\n"
+    }
+   ]
+  },
+  {
+   "position": 17,
+   "id": "qq3084daff62f5",
+   "family_id": "f3084daff62f5",
+   "origin": "model",
+   "question": "Công ty phát hiện giám đốc điều hành không kê khai theo nội quy mối quan hệ với thành viên của đối tác cung cấp nông sản, ký hợp tác phát triển vùng nguyên liệu và lập một hợp tác xã cùng ngành trong thời gian bị đình chỉ. Công ty có thể sa thải không, trong thời hạn nào, và trong thời gian tạm đình chỉ phải trả lương thế nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-1/article-125/clause-2",
+     "45-2019-qh14/chapter-viii/section-1/article-123/clause-1",
+     "45-2019-qh14/chapter-viii/section-1/article-128/clause-2",
+     "45-2019-qh14/chapter-viii/section-1/article-128/clause-3",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-4"
+    ],
+    "note": "S.\nPhần ủy quyền xử lý kỷ luật thuộc NĐ 148/2018 và LDN 2014 ngoài corpus.",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S.\nPhần ủy quyền xử lý kỷ luật thuộc NĐ 148/2018 và LDN 2014 ngoài corpus.",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-125/clause-2",
+     "text": "2. Người lao động có hành vi tiết lộ bí mật kinh doanh, bí mật công nghệ, xâm phạm quyền sở hữu trí tuệ của người sử dụng lao động, có hành vi gây thiệt hại nghiêm trọng hoặc đe dọa gây thiệt hại đặc biệt nghiêm trọng về tài sản, lợi ích của người sử dụng lao động hoặc quấy rối tình dục tại nơi làm việc được quy định trong nội quy lao động;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-123/clause-1",
+     "text": "1. Thời hiệu xử lý kỷ luật lao động là 06 tháng kể từ ngày xảy ra hành vi vi phạm; trường hợp hành vi vi phạm liên quan trực tiếp đến tài chính, tài sản, tiết lộ bí mật công nghệ, bí mật kinh doanh của người sử dụng lao động thì thời hiệu xử lý kỷ luật lao động là 12 tháng.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-128/clause-2",
+     "text": "2. Thời hạn tạm đình chỉ công việc không được quá 15 ngày, trường hợp đặc biệt không được quá 90 ngày. Trong thời gian bị tạm đình chỉ công việc, người lao động được tạm ứng 50% tiền lương trước khi bị đình chỉ công việc.\nHết thời hạn tạm đình chỉ công việc, người sử dụng lao động phải nhận người lao động trở lại làm việc.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-128/clause-3",
+     "text": "3. Trường hợp người lao động bị xử lý kỷ luật lao động, người lao động cũng không phải trả lại số tiền lương đã tạm ứng.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-viii/article-70/clause-4",
+     "text": "4. Trong thời hiệu xử lý kỷ luật lao động quy định tại khoản 1, khoản 2 Điều 123 của Bộ luật Lao động, người có thẩm quyền xử lý kỷ luật lao động ban hành quyết định xử lý kỷ luật lao động và gửi đến các thành phần phải tham dự quy định tại điểm b, điểm c khoản 1 Điều 122 của Bộ luật Lao động.\n"
+    }
+   ]
+  },
+  {
+   "position": 18,
+   "id": "qq7c791514046c",
+   "family_id": "f7c791514046c",
+   "origin": "model",
+   "question": "Một công nhân xưởng nhựa làm từ năm 2013 không có hợp đồng và không được đóng bảo hiểm; khi xử lý vật liệu bị kẹt trong dây chuyền, máy cuốn cánh tay phải phải cắt bỏ, suy giảm khả năng lao động 65%. Công ty mới hỗ trợ viện phí. Công ty phải chịu những trách nhiệm gì khi không đóng bảo hiểm tai nạn lao động, và mức bồi thường tối thiểu là bao nhiêu?",
+   "kha": null,
+   "note": "",
+   "provenance": null,
+   "units": []
+  },
+  {
+   "position": 19,
+   "id": "qq8313dc385954",
+   "family_id": "f8313dc385954",
+   "origin": "model",
+   "question": "Hợp đồng 12 tháng của một nhân viên sắp hết hạn; trước đó anh được chỉ định làm chủ tịch công đoàn lâm thời và hai bên đã gia hạn hợp đồng đến hết nhiệm kỳ lâm thời. Khi hợp đồng chỉ còn một tháng, đại hội công đoàn vẫn bầu anh làm chủ tịch nhiệm kỳ mới dù anh không đủ tiêu chuẩn vì hợp đồng sắp hết. Công ty có buộc phải gia hạn hợp đồng đến hết nhiệm kỳ mới không, hay được chấm dứt khi hết hạn?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-xiii/article-177/clause-4",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-1"
+    ],
+    "note": "S.\nTiêu chuẩn ứng cử thuộc Điều 25 Luật Công đoàn 2012 ngoài corpus.",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S.\nTiêu chuẩn ứng cử thuộc Điều 25 Luật Công đoàn 2012 ngoài corpus.",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-xiii/article-177/clause-4",
+     "text": "4. Phải gia hạn hợp đồng lao động đã giao kết đến hết nhiệm kỳ cho người lao động là thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở đang trong nhiệm kỳ mà hết hạn hợp đồng lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-1",
+     "text": "1. Hết hạn hợp đồng lao động, trừ trường hợp quy định tại khoản 4 Điều 177 của Bộ luật này.\n"
+    }
+   ]
+  },
+  {
+   "position": 20,
+   "id": "qq41ef92fe78ce",
+   "family_id": "f41ef92fe78ce",
+   "origin": "model",
+   "question": "Công ty tuyển trưởng bộ phận siêu thị với thư mời ghi hợp đồng xác định thời hạn 12 tháng, thử việc 02 tháng. Hết thử việc, công ty không thông báo kết quả, không ký hợp đồng nhưng anh vẫn làm; sau đó công ty muốn \"thử việc thêm 01 tháng\" rồi chấm dứt vì không hoàn thành công việc, trong khi chưa có quy chế đánh giá. Quan hệ hiện tại là gì và công ty có chấm dứt được không?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-27/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-1/article-25/clause-2"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-27/clause-1",
+     "text": "1. Khi kết thúc thời gian thử việc, người sử dụng lao động phải thông báo kết quả thử việc cho người lao động.\nTrường hợp thử việc đạt yêu cầu thì người sử dụng lao động tiếp tục thực hiện hợp đồng lao động đã giao kết đối với trường hợp thỏa thuận thử việc trong hợp đồng lao động hoặc phải giao kết hợp đồng lao động đối với trường hợp giao kết hợp đồng thử việc.\nTrường hợp thử việc không đạt yêu cầu thì chấm dứt hợp đồng lao động đã giao kết hoặc hợp đồng thử việc.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-a",
+     "text": "a) Người lao động thường xuyên không hoàn thành công việc theo hợp đồng lao động được xác định theo tiêu chí đánh giá mức độ hoàn thành công việc trong quy chế của người sử dụng lao động. Quy chế đánh giá mức độ hoàn thành công việc do người sử dụng lao động ban hành nhưng phải tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-25/clause-2",
+     "text": "2. Không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên;\n"
+    }
+   ]
+  },
+  {
+   "position": 21,
+   "id": "qq780b042cc3b7",
+   "family_id": "f780b042cc3b7",
+   "origin": "model",
+   "question": "Một nhà cung cấp tố cáo giám đốc hành chính nhân sự (hợp đồng 01 năm) đòi tiền không chính đáng. Phó tổng giám đốc thông báo miệng chấm dứt và 20 phút sau giao văn bản yêu cầu bàn giao, không họp kỷ luật. Lương trong hợp đồng là 32 triệu đồng nhưng lương đóng bảo hiểm thấp hơn. Nếu bị kiện, công ty phải trả những khoản gì và tính trên mức lương nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b"
+    ],
+    "note": "S\n\"45-2019-qh14/chapter-iii/section-3/article-41/clause-1\" không truy xuất được, đã thử nhiều cách\nNguồn báo chí không nêu điều luật; giữ 41(1) và 36(2)(b) do khớp trực tiếp các khoản bồi thường trong kết quả phúc thẩm.",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S\n\"45-2019-qh14/chapter-iii/section-3/article-41/clause-1\" không truy xuất được, đã thử nhiều cách\nNguồn báo chí không nêu điều luật; giữ 41(1) và 36(2)(b) do khớp trực tiếp các khoản bồi thường trong kết quả phúc thẩm.",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+     "text": "b) Ít nhất 30 ngày đối với hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng;\n"
+    }
+   ]
+  },
+  {
+   "position": 22,
+   "id": "qq53845a85ad29",
+   "family_id": "f53845a85ad29",
+   "origin": "model",
+   "question": "Công ty bất động sản muốn sa thải trưởng bộ phận bán hàng vì lập hồ sơ chi hoa hồng 300 triệu đồng cho một khách (dùng chữ ký scan) mà công ty cho là không đủ điều kiện, và giữ hộ một phiếu quà tặng; chị giải thích có căn cứ và công ty chưa bị thiệt hại thực tế. Công ty cần chứng minh gì để sa thải, và nếu sa thải sai thì hậu quả thế nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-a",
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-3",
+     "45-2019-qh14/chapter-viii/section-1/article-127/clause-3",
+     "45-2019-qh14/chapter-viii/section-1/article-125/clause-2",
+     "45-2019-qh14/chapter-viii/section-1/article-125/clause-1"
+    ],
+    "note": "\"45-2019-qh14/chapter-iii/section-3/article-41/clause-1\" không truy xuất được\nS",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "\"45-2019-qh14/chapter-iii/section-3/article-41/clause-1\" không truy xuất được\nS",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-a",
+     "text": "a) Người sử dụng lao động phải chứng minh được lỗi của người lao động;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-3",
+     "text": "3. Khi một người lao động đồng thời có nhiều hành vi vi phạm kỷ luật lao động thì chỉ áp dụng hình thức kỷ luật cao nhất tương ứng với hành vi vi phạm nặng nhất.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-127/clause-3",
+     "text": "3. Xử lý kỷ luật lao động đối với người lao động có hành vi vi phạm không được quy định trong nội quy lao động hoặc không thỏa thuận trong hợp đồng lao động đã giao kết hoặc pháp luật về lao động không có quy định.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-125/clause-2",
+     "text": "2. Người lao động có hành vi tiết lộ bí mật kinh doanh, bí mật công nghệ, xâm phạm quyền sở hữu trí tuệ của người sử dụng lao động, có hành vi gây thiệt hại nghiêm trọng hoặc đe dọa gây thiệt hại đặc biệt nghiêm trọng về tài sản, lợi ích của người sử dụng lao động hoặc quấy rối tình dục tại nơi làm việc được quy định trong nội quy lao động;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-125/clause-1",
+     "text": "1. Người lao động có hành vi trộm cắp, tham ô, đánh bạc, cố ý gây thương tích, sử dụng ma túy tại nơi làm việc;\n"
+    }
+   ]
+  },
+  {
+   "position": 23,
+   "id": "qqd6266a1911af",
+   "family_id": "fd6266a1911af",
+   "origin": "model",
+   "question": "Công ty mẹ chấm dứt hợp đồng theo thỏa thuận với một nhân viên làm từ năm 2001 để anh chuyển sang công ty con 100% vốn, hứa miệng là công ty con sẽ trả trợ cấp thôi việc sau này. Nay công ty con từ chối. Ai phải trả trợ cấp thôi việc, thời gian nào được tính và tiền lương nào làm căn cứ?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-3",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-5/point-a"
+    ],
+    "note": "Đề xuất loại câu (old_law_case + ý hỏi trọng tâm thuộc BLDS ngoài corpus)\nS",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "Đề xuất loại câu (old_law_case + ý hỏi trọng tâm thuộc BLDS ngoài corpus)\nS",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "text": "3. Hai bên thỏa thuận chấm dứt hợp đồng lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "text": "1. Khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật này thì người sử dụng lao động có trách nhiệm trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên, mỗi năm làm việc được trợ cấp một nửa tháng tiền lương, trừ trường hợp đủ điều kiện hưởng lương hưu theo quy định của pháp luật về bảo hiểm xã hội và trường hợp quy định tại điểm e khoản 1 Điều 36 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "text": "2. Thời gian làm việc để tính trợ cấp thôi việc là tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp và thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc, trợ cấp mất việc làm.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-3",
+     "text": "3. Tiền lương để tính trợ cấp thôi việc là tiền lương bình quân của 06 tháng liền kề theo hợp đồng lao động trước khi người lao động thôi việc.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+     "text": "1. Người sử dụng lao động có trách nhiệm chi trả trợ cấp thôi việc theo quy định tại Điều 46 của Bộ luật Lao động đối với người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật Lao động, trừ các trường hợp sau:\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3",
+     "text": "3. Thời gian làm việc để tính trợ cấp thôi việc, trợ cấp mất việc làm là tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp và thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc, trợ cấp mất việc làm, trong đó:\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-5/point-a",
+     "text": "a) Tiền lương để tính trợ cấp thôi việc, trợ cấp mất việc làm là tiền lương bình quân của 06 tháng liền kề theo hợp đồng lao động trước khi người lao động thôi việc, mất việc làm.\n"
+    }
+   ]
+  },
+  {
+   "position": 24,
+   "id": "qqbea744204cc7",
+   "family_id": "fbea744204cc7",
+   "origin": "model",
+   "question": "Một chuyên viên kinh doanh (hợp đồng không xác định thời hạn) từng nói muốn nghỉ để về quê, sau đó lại xin làm tiếp; quản lý đề xuất làm đến hết 31/12, anh ký biên bản bàn giao khách hàng và trả lời \"Ok em\" qua Zalo khi nhân sự nhắc nộp đơn, nhưng chưa bao giờ nộp đơn. Công ty cho anh nghỉ từ 01/01. Đây là hai bên thỏa thuận chấm dứt hay công ty đơn phương chấm dứt, và rủi ro là gì?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-a"
+    ],
+    "note": "'\"45-2019-qh14/chapter-iii/section-3/article-41/clause-1\" và '\"45-2019-qh14/chapter-iii/section-3/article-41/clause-3\" ko truy xuất được\nS",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "'\"45-2019-qh14/chapter-iii/section-3/article-41/clause-1\" và '\"45-2019-qh14/chapter-iii/section-3/article-41/clause-3\" ko truy xuất được\nS",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "text": "3. Hai bên thỏa thuận chấm dứt hợp đồng lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-a",
+     "text": "a) Ít nhất 45 ngày đối với hợp đồng lao động không xác định thời hạn;\n"
+    }
+   ]
+  },
+  {
+   "position": 25,
+   "id": "qqcfb0ceb210a3",
+   "family_id": "fcfb0ceb210a3",
+   "origin": "model",
+   "question": "Ban lãnh đạo kết luận giám đốc truyền thông (hợp đồng 12 tháng) không hoàn thành nhiệm vụ và đề nghị chuyển xuống quản lý phòng; chị không đồng ý nên công ty báo chấm dứt sau 30 ngày với lý do \"không phù hợp định hướng phát triển\". Công ty chưa có quy chế đánh giá mức độ hoàn thành công việc. Việc chấm dứt có hợp pháp không, và nếu phải bồi thường thì khoản thưởng thành tích có tính vào tiền lương không?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vi/article-104/clause-1",
+     "45-2019-qh14/chapter-vi/article-90/clause-1"
+    ],
+    "note": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-a  ,  45-2019-qh14/chapter-iii/section-3/article-41/clause-1 và Thông tư số 10/2020/TT-BLĐTBXH · Chương II > Điều 3 > Khoản 5 > Điểm c không tra ra \nlỗi BM25 miss văn bản thông tư.",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-a  ,  45-2019-qh14/chapter-iii/section-3/article-41/clause-1 và Thông tư số 10/2020/TT-BLĐTBXH · Chương II > Điều 3 > Khoản 5 > Điểm c không tra ra \nlỗi BM25 miss văn bản thông tư.",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-104/clause-1",
+     "text": "1. Thưởng là số tiền hoặc tài sản hoặc bằng các hình thức khác mà người sử dụng lao động thưởng cho người lao động căn cứ vào kết quả sản xuất, kinh doanh, mức độ hoàn thành công việc của người lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-90/clause-1",
+     "text": "1. Tiền lương là số tiền mà người sử dụng lao động trả cho người lao động theo thỏa thuận để thực hiện công việc, bao gồm mức lương theo công việc hoặc chức danh, phụ cấp lương và các khoản bổ sung khác.\n"
+    }
+   ]
+  },
+  {
+   "position": 26,
+   "id": "qq3cfc754c7eda",
+   "family_id": "f3cfc754c7eda",
+   "origin": "model",
+   "question": "Công ty muốn chấm dứt hợp đồng 12 tháng với một nữ giám đốc điều hành đang nuôi con dưới 12 tháng tuổi; trước đó hai bên đã ký biên bản thanh lý hợp đồng rồi công ty lại đề nghị hủy để chị làm tiếp. Lương hợp đồng 110 triệu đồng nhưng công ty đóng bảo hiểm trên mức thấp hơn. Công ty có được chấm dứt không, và có rủi ro gì về bảo hiểm?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-37/clause-3",
+     "45-2019-qh14/chapter-x/article-137/clause-3"
+    ],
+    "note": "Luật BHXH 2014 không có trong corpus.\nS\n45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy xuất được",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "Luật BHXH 2014 không có trong corpus.\nS\n45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy xuất được",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-37/clause-3",
+     "text": "3. Người lao động nữ mang thai; người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-x/article-137/clause-3",
+     "text": "3. Người sử dụng lao động không được sa thải hoặc đơn phương chấm dứt hợp đồng lao động đối với người lao động vì lý do kết hôn, mang thai, nghỉ thai sản, nuôi con dưới 12 tháng tuổi, trừ trường hợp người sử dụng lao động là cá nhân chết, bị Tòa án tuyên bố mất năng lực hành vi dân sự, mất tích hoặc đã chết hoặc người sử dụng lao động không phải là cá nhân chấm dứt hoạt động hoặc bị cơ quan chuyên môn về đăng ký kinh doanh thuộc Ủy ban nhân dân cấp tỉnh ra thông báo không có người đại diện theo pháp luật, người được ủy quyền thực hiện quyền và nghĩa vụ của người đại diện theo pháp luật.\nTrường hợp hợp đồng lao động hết hạn trong thời gian lao động nữ mang thai hoặc nuôi con dưới 12 tháng tuổi thì được ưu tiên giao kết hợp đồng lao động mới.\n"
+    }
+   ]
+  },
+  {
+   "position": 27,
+   "id": "qq7ba460ac2f9f",
+   "family_id": "f7ba460ac2f9f",
+   "origin": "model",
+   "question": "Công ty cho giám đốc kiêm người đại diện theo pháp luật nghỉ hưởng nguyên lương để rà soát, rồi chấm dứt hợp đồng với lý do thay đổi cơ cấu, tổ chức lại vị trí quản lý, và trả hơn 2,8 tỷ đồng trợ cấp mất việc làm. Nếu không chứng minh được thay đổi cơ cấu theo luật, công ty phải trả những gì, và khoản trợ cấp mất việc làm đã trả được xử lý thế nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-1/point-a"
+    ],
+    "note": "45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy xuất được\nS",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy xuất được\nS",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-42/clause-1/point-a",
+     "text": "a) Thay đổi cơ cấu tổ chức, tổ chức lại lao động;\n"
+    }
+   ]
+  },
+  {
+   "position": 28,
+   "id": "qq45ac5ee826a7",
+   "family_id": "f45ac5ee826a7",
+   "origin": "model",
+   "question": "Một kiện hàng 60 triệu đồng bị thất lạc mà không xác định được người làm mất; công ty tự chịu một phần và trừ thẳng 30 triệu đồng vào lương tháng của 111 công nhân khâu hoàn thành theo chức vụ, hệ số và ngày công, không họp, không thông báo bằng văn bản. Việc trừ lương như vậy có đúng không, và nếu muốn đòi bồi thường thì phải làm thế nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "145-2020-nd-cp/chapter-viii/article-71/clause-1",
+     "45-2019-qh14/chapter-vi/article-102/clause-1",
+     "45-2019-qh14/chapter-vi/article-102/clause-3",
+     "45-2019-qh14/chapter-vi/article-102/clause-2",
+     "45-2019-qh14/chapter-viii/section-2/article-129/clause-2",
+     "45-2019-qh14/chapter-viii/section-2/article-130/clause-1",
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-b",
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-c",
+     "145-2020-nd-cp/chapter-viii/article-71/clause-2/point-a"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "145-2020-nd-cp/chapter-viii/article-71/clause-1",
+     "text": "1. Khi phát hiện người lao động có hành vi làm hư hỏng, làm mất dụng cụ, thiết bị hoặc làm mất tài sản của người sử dụng lao động hoặc tài sản khác do người sử dụng lao động giao hoặc có hành vi khác gây thiệt hại tài sản của người sử dụng lao động hoặc tiêu hao vật tư quá định mức cho phép thì người sử dụng lao động yêu cầu người lao động tường trình bằng văn bản về vụ việc.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-102/clause-1",
+     "text": "1. Người sử dụng lao động chỉ được khấu trừ tiền lương của người lao động để bồi thường thiệt hại do làm hư hỏng dụng cụ, thiết bị, tài sản của người sử dụng lao động theo quy định tại Điều 129 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-102/clause-3",
+     "text": "3. Mức khấu trừ tiền lương hằng tháng không được quá 30% tiền lương thực trả hằng tháng của người lao động sau khi trích nộp các khoản bảo hiểm xã hội bắt buộc, bảo hiểm y tế, bảo hiểm thất nghiệp, thuế thu nhập cá nhân.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-102/clause-2",
+     "text": "2. Người lao động có quyền được biết lý do khấu trừ tiền lương của mình.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-2/article-129/clause-2",
+     "text": "2. Người lao động làm mất dụng cụ, thiết bị, tài sản của người sử dụng lao động hoặc tài sản khác do người sử dụng lao động giao hoặc tiêu hao vật tư quá định mức cho phép thì phải bồi thường thiệt hại một phần hoặc toàn bộ theo thời giá thị trường hoặc nội quy lao động; trường hợp có hợp đồng trách nhiệm thì phải bồi thường theo hợp đồng trách nhiệm; trường hợp do thiên tai, hỏa hoạn, địch họa, dịch bệnh nguy hiểm, thảm họa, sự kiện xảy ra khách quan không thể lường trước được và không thể khắc phục được mặc dù đã áp dụng mọi biện pháp cần thiết và khả năng cho phép thì không phải bồi thường.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-2/article-130/clause-1",
+     "text": "1. Việc xem xét, quyết định mức bồi thường thiệt hại phải căn cứ vào lỗi, mức độ thiệt hại thực tế và hoàn cảnh thực tế gia đình, nhân thân và tài sản của người lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-b",
+     "text": "b) Phải có sự tham gia của tổ chức đại diện người lao động tại cơ sở mà người lao động đang bị xử lý kỷ luật là thành viên;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-c",
+     "text": "c) Người lao động phải có mặt và có quyền tự bào chữa, nhờ luật sư hoặc tổ chức đại diện người lao động bào chữa; trường hợp là người chưa đủ 15 tuổi thì phải có sự tham gia của người đại diện theo pháp luật;\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-viii/article-71/clause-2/point-a",
+     "text": "a) Ít nhất 05 ngày làm việc trước khi tiến hành họp xử lý bồi thường thiệt hại, người sử dụng lao động thông báo đến các thành phần phải tham dự họp bao gồm: các thành phần quy định tại điểm b, điểm c khoản 1 Điều 122 của Bộ luật Lao động, thẩm định viên về giá (nếu có); bảo đảm các thành phần này nhận được thông báo trước khi diễn ra cuộc họp. Nội dung thông báo phải nêu rõ thời gian, địa điểm tiến hành họp xử lý bồi thường thiệt hại; họ tên người bị xử lý bồi thường thiệt hại và hành vi vi phạm;\n"
+    }
+   ]
+  },
+  {
+   "position": 29,
+   "id": "qq950d06e5e109",
+   "family_id": "f950d06e5e109",
+   "origin": "model",
+   "question": "Công ty mẹ ở nước ngoài quyết định giải thể công ty tại Việt Nam và ra quyết định chấm dứt hợp đồng với giám đốc điều hành (hợp đồng không xác định thời hạn, đã đóng bảo hiểm thất nghiệp suốt thời gian làm việc). Hợp đồng chấm dứt từ thời điểm nào, có phải báo trước và trả trợ cấp thôi việc không, và thời hạn thanh toán là bao lâu?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-7",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-2"
+    ],
+    "note": "S\n45-2019-qh14/chapter-iii/section-3/article-45/clause-2 ko truy xuất được",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S\n45-2019-qh14/chapter-iii/section-3/article-45/clause-2 ko truy xuất được",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+     "text": "1. Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt hợp đồng lao động, hai bên có trách nhiệm thanh toán đầy đủ các khoản tiền có liên quan đến quyền lợi của mỗi bên, trừ trường hợp sau đây có thể kéo dài nhưng không được quá 30 ngày:\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-48/clause-1/point-a",
+     "text": "a) Người sử dụng lao động không phải là cá nhân chấm dứt hoạt động;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-7",
+     "text": "7. Người sử dụng lao động là cá nhân chết; bị Tòa án tuyên bố mất năng lực hành vi dân sự, mất tích hoặc đã chết. Người sử dụng lao động không phải là cá nhân chấm dứt hoạt động hoặc bị cơ quan chuyên môn về đăng ký kinh doanh thuộc Ủy ban nhân dân cấp tỉnh ra thông báo không có người đại diện theo pháp luật, người được ủy quyền thực hiện quyền và nghĩa vụ của người đại diện theo pháp luật.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "text": "1. Khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật này thì người sử dụng lao động có trách nhiệm trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên, mỗi năm làm việc được trợ cấp một nửa tháng tiền lương, trừ trường hợp đủ điều kiện hưởng lương hưu theo quy định của pháp luật về bảo hiểm xã hội và trường hợp quy định tại điểm e khoản 1 Điều 36 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "text": "2. Thời gian làm việc để tính trợ cấp thôi việc là tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp và thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc, trợ cấp mất việc làm.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+     "text": "1. Người sử dụng lao động có trách nhiệm chi trả trợ cấp thôi việc theo quy định tại Điều 46 của Bộ luật Lao động đối với người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật Lao động, trừ các trường hợp sau:\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-2",
+     "text": "2. Người sử dụng lao động có trách nhiệm chi trả trợ cấp mất việc làm theo quy định tại Điều 47 của Bộ luật Lao động đối với người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên mà bị mất việc làm theo quy định tại khoản 11 Điều 34 của Bộ luật Lao động.\nTrường hợp người lao động có thời gian làm việc thường xuyên cho người sử dụng lao động từ đủ 12 tháng trở lên mất việc làm nhưng thời gian làm việc để tính trợ cấp mất việc làm quy định tại khoản 3 Điều này ít hơn 24 tháng thì người sử dụng lao động có trách nhiệm chi trả trợ cấp mất việc làm cho người lao động ít nhất bằng 02 tháng tiền lương.\n"
+    }
+   ]
+  },
+  {
+   "position": 30,
+   "id": "qq9b7f58ee99e1",
+   "family_id": "f9b7f58ee99e1",
+   "origin": "model",
+   "question": "Một nữ giám đốc chi nhánh (hợp đồng 12 tháng) đang mang thai tháng thứ năm bị công ty cáo buộc nghỉ không phép, đi trễ, nhắn tin đe dọa đồng nghiệp; công ty tạm đình chỉ công việc, gửi email mời họp trước một ngày, không lập biên bản vi phạm, rồi ra quyết định sa thải. Công ty sai ở đâu và phải chịu hậu quả gì?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+     "45-2019-qh14/chapter-x/article-137/clause-3",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-1",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a"
+    ],
+    "note": "S\n45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy xuất đc\nold_law_case",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S\n45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy xuất đc\nold_law_case",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+     "text": "d) Người lao động nữ mang thai; người lao động nghỉ thai sản, nuôi con dưới 12 tháng tuổi.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-x/article-137/clause-3",
+     "text": "3. Người sử dụng lao động không được sa thải hoặc đơn phương chấm dứt hợp đồng lao động đối với người lao động vì lý do kết hôn, mang thai, nghỉ thai sản, nuôi con dưới 12 tháng tuổi, trừ trường hợp người sử dụng lao động là cá nhân chết, bị Tòa án tuyên bố mất năng lực hành vi dân sự, mất tích hoặc đã chết hoặc người sử dụng lao động không phải là cá nhân chấm dứt hoạt động hoặc bị cơ quan chuyên môn về đăng ký kinh doanh thuộc Ủy ban nhân dân cấp tỉnh ra thông báo không có người đại diện theo pháp luật, người được ủy quyền thực hiện quyền và nghĩa vụ của người đại diện theo pháp luật.\nTrường hợp hợp đồng lao động hết hạn trong thời gian lao động nữ mang thai hoặc nuôi con dưới 12 tháng tuổi thì được ưu tiên giao kết hợp đồng lao động mới.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-viii/article-70/clause-1",
+     "text": "1. Khi phát hiện người lao động có hành vi vi phạm kỷ luật lao động tại thời điểm xảy ra hành vi vi phạm, người sử dụng lao động tiến hành lập biên bản vi phạm và thông báo đến tổ chức đại diện người lao động tại cơ sở mà người lao động là thành viên, người đại diện theo pháp luật của người lao động chưa đủ 15 tuổi. Trường hợp người sử dụng lao động phát hiện hành vi vi phạm kỷ luật lao động sau thời điểm hành vi vi phạm đã xảy ra thì thực hiện thu thập chứng cứ chứng minh lỗi của người lao động.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a",
+     "text": "a) Ít nhất 05 ngày làm việc trước ngày tiến hành họp xử lý kỷ luật lao động, người sử dụng lao động thông báo về nội dung, thời gian, địa điểm tiến hành cuộc họp xử lý kỷ luật lao động, họ tên người bị xử lý kỷ luật lao động, hành vi vi phạm bị xử lý kỷ luật lao động đến các thành phần phải tham dự họp quy định tại điểm b, điểm c khoản 1 Điều 122 của Bộ luật Lao động, bảo đảm các thành phần này nhận được thông báo trước khi diễn ra cuộc họp;\n"
+    }
+   ]
+  },
+  {
+   "position": 31,
+   "id": "qq9150b21b4a84",
+   "family_id": "f9150b21b4a84",
+   "origin": "model",
+   "question": "Công ty tuyển giám đốc kinh doanh, thử việc 02 tháng hưởng 85% lương, rồi thỏa thuận miệng kéo dài thử việc thêm một tháng; chưa ký hợp đồng lao động và chưa đóng bảo hiểm. Cuối tháng thứ ba công ty muốn chấm dứt. Thời gian thử việc như vậy có hợp lệ không, công ty có phải báo trước hay bồi thường không?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-26",
+     "45-2019-qh14/chapter-iii/section-1/article-25/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-27/clause-2"
+    ],
+    "note": "Nguồn báo chí không nêu số điều.\nS",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "Nguồn báo chí không nêu số điều.\nS",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-26",
+     "text": "Điều 26. Tiền lương thử việc\nTiền lương của người lao động trong thời gian thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-25/clause-1",
+     "text": "1. Không quá 180 ngày đối với công việc của người quản lý doanh nghiệp theo quy định của Luật Doanh nghiệp, Luật Quản lý, sử dụng vốn nhà nước đầu tư vào sản xuất, kinh doanh tại doanh nghiệp;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-27/clause-2",
+     "text": "2. Trong thời gian thử việc, mỗi bên có quyền hủy bỏ hợp đồng thử việc hoặc hợp đồng lao động đã giao kết mà không cần báo trước và không phải bồi thường.\n"
+    }
+   ]
+  },
+  {
+   "position": 32,
+   "id": "qqd8773b542f89",
+   "family_id": "fab6d7d56157f",
+   "origin": "model",
+   "question": "Đơn hàng giảm, công ty chỉ cắt giảm đúng một nhân viên (hợp đồng 01 năm); đã có phương án, báo trước 30 ngày và trao đổi với công đoàn, nhưng không gửi thông báo cho Ủy ban nhân dân tỉnh vì nghĩ cắt một người thì không cần. Như vậy có ổn không, nếu bị kiện thì thua ở đâu và phải trả gì?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-4",
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-2"
+    ],
+    "note": "45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy xuất được\nS",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy xuất được\nS",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-42/clause-2/point-a",
+     "text": "a) Khủng hoảng hoặc suy thoái kinh tế;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+     "text": "6. Việc cho thôi việc đối với người lao động theo quy định tại Điều này chỉ được tiến hành sau khi đã trao đổi ý kiến với tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở mà người lao động là thành viên và thông báo trước 30 ngày cho Ủy ban nhân dân cấp tỉnh và cho người lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-42/clause-4",
+     "text": "4. Trong trường hợp vì lý do kinh tế mà nhiều người lao động có nguy cơ mất việc làm, phải thôi việc thì người sử dụng lao động phải xây dựng và thực hiện phương án sử dụng lao động theo quy định tại Điều 44 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+     "text": "2. Khi xây dựng phương án sử dụng lao động, người sử dụng lao động phải trao đổi ý kiến với tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở. Phương án sử dụng lao động phải được thông báo công khai cho người lao động biết trong thời hạn 15 ngày kể từ ngày được thông qua.\n"
+    }
+   ]
+  },
+  {
+   "position": 33,
+   "id": "qq8ed334cd5053",
+   "family_id": "fd86bb77688ce",
+   "origin": "model",
+   "question": "Hết 01 tháng thử việc theo thỏa thuận miệng, công ty không báo kết quả mà vẫn để anh làm; sau một lần anh không chịu tăng ca, quản lý ép viết đơn nghỉ hoặc nộp phạt 01 triệu đồng, anh không viết nhưng bị đưa phiếu ra cổng. Công ty có thể bị buộc trả những khoản nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-13/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-25/clause-3",
+     "45-2019-qh14/chapter-iii/section-1/article-27/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b"
+    ],
+    "note": "45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy xuất được\nS",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy xuất được\nS",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-13/clause-1",
+     "text": "1. Hợp đồng lao động là sự thỏa thuận giữa người lao động và người sử dụng lao động về việc làm có trả công, tiền lương, điều kiện lao động, quyền và nghĩa vụ của mỗi bên trong quan hệ lao động.\nTrường hợp hai bên thỏa thuận bằng tên gọi khác nhưng có nội dung thể hiện về việc làm có trả công, tiền lương và sự quản lý, điều hành, giám sát của một bên thì được coi là hợp đồng lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-25/clause-3",
+     "text": "3. Không quá 30 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-27/clause-1",
+     "text": "1. Khi kết thúc thời gian thử việc, người sử dụng lao động phải thông báo kết quả thử việc cho người lao động.\nTrường hợp thử việc đạt yêu cầu thì người sử dụng lao động tiếp tục thực hiện hợp đồng lao động đã giao kết đối với trường hợp thỏa thuận thử việc trong hợp đồng lao động hoặc phải giao kết hợp đồng lao động đối với trường hợp giao kết hợp đồng thử việc.\nTrường hợp thử việc không đạt yêu cầu thì chấm dứt hợp đồng lao động đã giao kết hoặc hợp đồng thử việc.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+     "text": "b) Ít nhất 30 ngày đối với hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng;\n"
+    }
+   ]
+  },
+  {
+   "position": 34,
+   "id": "qq08268d0c6ff6",
+   "family_id": "f9b7f58ee99e1",
+   "origin": "model",
+   "question": "Một quản lý nữ đang mang thai vi phạm nội quy nhiều lần: công ty có được sa thải ngay không, nếu muốn xử lý thì phải theo trình tự nào, và nếu làm sai thì hậu quả là gì?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+     "45-2019-qh14/chapter-x/article-137/clause-3",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-1",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a"
+    ],
+    "note": "old_law_case (sự việc 10/2017 áp dụng BLLĐ 2012 & NĐ 05/2015 ngoài corpus, nguồn báo chí, độ tin cậy thấp — đồng bộ hướng xử lý với Câu 30 / k36).\nS\n45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy xuất được",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "old_law_case (sự việc 10/2017 áp dụng BLLĐ 2012 & NĐ 05/2015 ngoài corpus, nguồn báo chí, độ tin cậy thấp — đồng bộ hướng xử lý với Câu 30 / k36).\nS\n45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy xuất được",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+     "text": "d) Người lao động nữ mang thai; người lao động nghỉ thai sản, nuôi con dưới 12 tháng tuổi.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-x/article-137/clause-3",
+     "text": "3. Người sử dụng lao động không được sa thải hoặc đơn phương chấm dứt hợp đồng lao động đối với người lao động vì lý do kết hôn, mang thai, nghỉ thai sản, nuôi con dưới 12 tháng tuổi, trừ trường hợp người sử dụng lao động là cá nhân chết, bị Tòa án tuyên bố mất năng lực hành vi dân sự, mất tích hoặc đã chết hoặc người sử dụng lao động không phải là cá nhân chấm dứt hoạt động hoặc bị cơ quan chuyên môn về đăng ký kinh doanh thuộc Ủy ban nhân dân cấp tỉnh ra thông báo không có người đại diện theo pháp luật, người được ủy quyền thực hiện quyền và nghĩa vụ của người đại diện theo pháp luật.\nTrường hợp hợp đồng lao động hết hạn trong thời gian lao động nữ mang thai hoặc nuôi con dưới 12 tháng tuổi thì được ưu tiên giao kết hợp đồng lao động mới.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-viii/article-70/clause-1",
+     "text": "1. Khi phát hiện người lao động có hành vi vi phạm kỷ luật lao động tại thời điểm xảy ra hành vi vi phạm, người sử dụng lao động tiến hành lập biên bản vi phạm và thông báo đến tổ chức đại diện người lao động tại cơ sở mà người lao động là thành viên, người đại diện theo pháp luật của người lao động chưa đủ 15 tuổi. Trường hợp người sử dụng lao động phát hiện hành vi vi phạm kỷ luật lao động sau thời điểm hành vi vi phạm đã xảy ra thì thực hiện thu thập chứng cứ chứng minh lỗi của người lao động.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a",
+     "text": "a) Ít nhất 05 ngày làm việc trước ngày tiến hành họp xử lý kỷ luật lao động, người sử dụng lao động thông báo về nội dung, thời gian, địa điểm tiến hành cuộc họp xử lý kỷ luật lao động, họ tên người bị xử lý kỷ luật lao động, hành vi vi phạm bị xử lý kỷ luật lao động đến các thành phần phải tham dự họp quy định tại điểm b, điểm c khoản 1 Điều 122 của Bộ luật Lao động, bảo đảm các thành phần này nhận được thông báo trước khi diễn ra cuộc họp;\n"
+    }
+   ]
+  },
+  {
+   "position": 35,
+   "id": "qq4d0d37672f9e",
+   "family_id": "f45ac5ee826a7",
+   "origin": "model",
+   "question": "Không biết ai làm mất hàng, công ty có được chia đều tiền hàng cho cả tổ và trừ vào lương tháng này của mọi người không? Mức trừ tối đa và thủ tục ra sao?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "145-2020-nd-cp/chapter-viii/article-71/clause-1",
+     "45-2019-qh14/chapter-vi/article-102/clause-1",
+     "45-2019-qh14/chapter-vi/article-102/clause-2",
+     "45-2019-qh14/chapter-vi/article-102/clause-3",
+     "45-2019-qh14/chapter-viii/section-2/article-129/clause-2",
+     "45-2019-qh14/chapter-viii/section-2/article-130/clause-1",
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-b",
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-c",
+     "145-2020-nd-cp/chapter-viii/article-71/clause-2/point-a"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "145-2020-nd-cp/chapter-viii/article-71/clause-1",
+     "text": "1. Khi phát hiện người lao động có hành vi làm hư hỏng, làm mất dụng cụ, thiết bị hoặc làm mất tài sản của người sử dụng lao động hoặc tài sản khác do người sử dụng lao động giao hoặc có hành vi khác gây thiệt hại tài sản của người sử dụng lao động hoặc tiêu hao vật tư quá định mức cho phép thì người sử dụng lao động yêu cầu người lao động tường trình bằng văn bản về vụ việc.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-102/clause-1",
+     "text": "1. Người sử dụng lao động chỉ được khấu trừ tiền lương của người lao động để bồi thường thiệt hại do làm hư hỏng dụng cụ, thiết bị, tài sản của người sử dụng lao động theo quy định tại Điều 129 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-102/clause-2",
+     "text": "2. Người lao động có quyền được biết lý do khấu trừ tiền lương của mình.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-102/clause-3",
+     "text": "3. Mức khấu trừ tiền lương hằng tháng không được quá 30% tiền lương thực trả hằng tháng của người lao động sau khi trích nộp các khoản bảo hiểm xã hội bắt buộc, bảo hiểm y tế, bảo hiểm thất nghiệp, thuế thu nhập cá nhân.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-2/article-129/clause-2",
+     "text": "2. Người lao động làm mất dụng cụ, thiết bị, tài sản của người sử dụng lao động hoặc tài sản khác do người sử dụng lao động giao hoặc tiêu hao vật tư quá định mức cho phép thì phải bồi thường thiệt hại một phần hoặc toàn bộ theo thời giá thị trường hoặc nội quy lao động; trường hợp có hợp đồng trách nhiệm thì phải bồi thường theo hợp đồng trách nhiệm; trường hợp do thiên tai, hỏa hoạn, địch họa, dịch bệnh nguy hiểm, thảm họa, sự kiện xảy ra khách quan không thể lường trước được và không thể khắc phục được mặc dù đã áp dụng mọi biện pháp cần thiết và khả năng cho phép thì không phải bồi thường.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-2/article-130/clause-1",
+     "text": "1. Việc xem xét, quyết định mức bồi thường thiệt hại phải căn cứ vào lỗi, mức độ thiệt hại thực tế và hoàn cảnh thực tế gia đình, nhân thân và tài sản của người lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-b",
+     "text": "b) Phải có sự tham gia của tổ chức đại diện người lao động tại cơ sở mà người lao động đang bị xử lý kỷ luật là thành viên;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-c",
+     "text": "c) Người lao động phải có mặt và có quyền tự bào chữa, nhờ luật sư hoặc tổ chức đại diện người lao động bào chữa; trường hợp là người chưa đủ 15 tuổi thì phải có sự tham gia của người đại diện theo pháp luật;\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-viii/article-71/clause-2/point-a",
+     "text": "a) Ít nhất 05 ngày làm việc trước khi tiến hành họp xử lý bồi thường thiệt hại, người sử dụng lao động thông báo đến các thành phần phải tham dự họp bao gồm: các thành phần quy định tại điểm b, điểm c khoản 1 Điều 122 của Bộ luật Lao động, thẩm định viên về giá (nếu có); bảo đảm các thành phần này nhận được thông báo trước khi diễn ra cuộc họp. Nội dung thông báo phải nêu rõ thời gian, địa điểm tiến hành họp xử lý bồi thường thiệt hại; họ tên người bị xử lý bồi thường thiệt hại và hành vi vi phạm;\n"
+    }
+   ]
+  }
+ ]
+}

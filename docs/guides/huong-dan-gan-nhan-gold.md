@@ -29,6 +29,7 @@ Khái niệm chung (corpus, đơn vị, quy phạm, thuật ngữ) xem ở [Hư�
 | Ai gán gì | Kha gán đủ 40 Điều; Vũ gán độc lập mẫu đồng thuận 12 Điều (101 câu) |
 | Thời gian ước tính | Khoảng 1-2 phút một câu: 5-7 giờ cho cả bộ, 2-3 giờ cho mẫu |
 | Ở đâu | https://vlexora.duckdns.org > Nghiên cứu > Gold |
+| Khái niệm | Gán theo `ontology-v1` (`src/legal_ai/schemas/ontology.py`): 10 ô `LLM_SLOTS` và 5 loại quy phạm `LLM_MODALITIES`; đổi ontology là phiên bản gold mới |
 
 Mỗi dòng cần gán là **một câu** của một đơn vị lá (điểm, khoản không chia điểm, hoặc Điều không chia khoản).
 Câu dẫn của khoản hay Điều chứa danh sách hiện phía trên câu để đọc cùng, nhưng không phải là dòng cần gán.
@@ -129,6 +130,22 @@ Câu "Nghị định số 74/2024/NĐ-CP ... hết hiệu lực kể từ ngày 
 
 **Khoản liệt kê nhiều điều kiện** (các điểm a, b, c dưới một câu dẫn)
 Mỗi điểm là một dòng riêng, thường chỉ có Điều kiện, Thời hạn hoặc Định lượng; Chủ thể và Hành vi để trống vì nằm ở câu dẫn.
+
+## Quy ước chốt ở đối soát gold v1 (05/12/2026)
+
+Các quy ước dưới đây được chốt khi đối soát 48 câu Kha và Vũ gán khác nhau, rồi áp cho các câu cùng dạng ngoài mẫu.
+Chi tiết từng câu nằm trong `experiments/gold-adjudication-2026-12-05/`.
+
+- **QĐ-A, câu "cách ghi"**: câu có động từ chỉ cách ghi ("ghi", "ghi theo", "lấy theo") là quy phạm Chưa rõ loại; dòng chỉ gồm cụm danh từ liệt kê thông tin hoặc người (Thông tư 10/2020 Điều 3 #4-#6, Bộ luật Lao động Điều 18 khoản 3, 4, Điều 21) không có quy phạm.
+- **QĐ-C, công thức và mức**: câu nêu công thức, mức hoặc tỉ lệ cụ thể ("được xác định bằng ...", "được tính ít nhất bằng 200% ...") là quy phạm Chưa rõ loại; "được" bị động không phải từ tình thái; vật được tính vào Đối tượng, công thức (kể cả phép trừ "trừ đi") vào Định lượng.
+  Câu dẫn "... được tính như sau", câu "X bao gồm/gồm ..." và câu chỉ nói tiền lương được trả cho một kỳ ("Tiền lương tháng được trả cho một tháng làm việc") không có quy phạm.
+- **QĐ-E, danh sách trường hợp có hệ quả**: điểm hoặc khoản dưới câu dẫn nêu hệ quả pháp lý (Bộ luật Lao động Điều 34 "Hợp đồng lao động chấm dứt trong trường hợp sau đây") là quy phạm Chưa rõ loại, thường chỉ có Điều kiện và Ngoại lệ.
+- **Câu "X là ngưỡng"** (#48, #99): câu đặt ngưỡng, thời hiệu hoặc căn cứ tính là quy phạm; cụm đầu câu vào Chủ thể, giá trị vào Định lượng hoặc Thời hạn. Định nghĩa khái niệm ("Tái phạm là ...") vẫn không có quy phạm.
+- **Chủ thể ngầm**: chủ thể của động từ chính nằm trong chính câu (kể cả trong vế điều kiện) thì vẫn điền vào Chủ thể; hành vi thứ hai của cùng chủ thể là quy phạm riêng, mang cùng Chủ thể và Điều kiện.
+- **Hành vi và Đối tượng**: Đối tượng là cụm danh từ cuối cùng mà hành vi tác động lên; mọi động từ, kể cả chuỗi "xem xét để tiếp tục giao kết", ở lại Hành vi; bỏ phó từ đứng trước động từ ("vẫn").
+- **Câu bị động**: vật bị tác động vào Đối tượng, không vào Chủ thể; không đưa "được" bị động vào Hành vi.
+- **Tính quy phạm không có từ tình thái**: câu và câu dẫn đều không có từ tình thái thì Chưa rõ loại; "theo quy định tại Điều ..." là dẫn chiếu, không phải Điều kiện; "không phải báo trước" giữ nguyên phủ định trong Hành vi và là Chưa rõ loại.
+- **Giới từ**: Bên nhận và Đối tượng bỏ giới từ đứng đầu ("đến", "về"); Thời hạn và Điều kiện giữ từ dẫn ("vào ngày làm việc kế tiếp").
 
 ## Ví dụ từ chính corpus
 

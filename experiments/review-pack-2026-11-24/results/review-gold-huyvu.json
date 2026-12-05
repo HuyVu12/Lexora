@@ -1,0 +1,1539 @@
+{
+  "task": "gold",
+  "reviewer": "huyvu",
+  "mode": "suggestions",
+  "exported_at": "2026-11-30T08:47:20.366Z",
+  "items": [
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-1/point-a@373-1006",
+      "value": "norms",
+      "note": "Theo QĐ-A: Giữ ranh giới của bản nháp",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "action": "lấy theo",
+            "object": "tên của doanh nghiệp, cơ quan, tổ chức, hợp tác xã, liên hiệp hợp tác xã",
+            "conditions": "đối với doanh nghiệp, cơ quan, tổ chức, hợp tác xã, liên hiệp hợp tác xã"
+          }
+        },
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "action": "lấy theo",
+            "object": "tên tổ hợp tác",
+            "conditions": "đối với tổ hợp tác"
+          }
+        },
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "action": "lấy theo",
+            "object": "họ tên của người đại diện hộ gia đình, cá nhân",
+            "conditions": "đối với hộ gia đình, cá nhân"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-1/point-b@1011-1541",
+      "value": "norms",
+      "note": "Theo QĐ-A: Giữ ranh giới của bản nháp",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "action": "lấy theo",
+            "object": "địa chỉ ghi trong giấy chứng nhận đăng ký doanh nghiệp, hợp tác xã, liên hiệp hợp tác xã",
+            "conditions": "đối với doanh nghiệp, cơ quan, tổ chức, hợp tác xã, liên hiệp hợp tác xã"
+          }
+        },
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "action": "lấy theo",
+            "object": "địa chỉ trong hợp đồng hợp tác",
+            "conditions": "đối với tổ hợp tác"
+          }
+        },
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "action": "lấy theo",
+            "object": "địa chỉ nơi cư trú của hộ gia đình, cá nhân đó",
+            "conditions": "đối với hộ gia đình, cá nhân"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-1/point-c@1546-1766",
+      "value": "norms",
+      "note": "Theo QĐ-A: Giữ ranh giới của bản nháp",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "action": "ghi theo",
+            "object": "họ tên, chức danh của người có thẩm quyền giao kết hợp đồng lao động"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-2/point-a@1995-2308",
+      "value": "no_norm",
+      "note": "Theo QĐ-A: Giữ ranh giới của bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-2/point-b@2313-2468",
+      "value": "no_norm",
+      "note": "Theo QĐ-A: Giữ ranh giới của bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-2/point-c@2473-2669",
+      "value": "no_norm",
+      "note": "Theo QĐ-A: Giữ ranh giới của bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-3/point-a@2731-2790",
+      "value": "no_norm",
+      "note": "",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-3/point-b@2795-3015",
+      "value": "norms",
+      "note": "Theo QĐ-A: Giữ ranh giới của bản nháp",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "action": "ghi đầy đủ",
+            "object": "các địa điểm đó",
+            "conditions": "trường hợp người lao động làm việc có tính chất thường xuyên ở nhiều địa điểm khác nhau"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-4@3020-3327",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-5/point-a@3478-3843",
+      "value": "norms",
+      "note": "Theo QĐ-A: Giữ ranh giới của bản nháp",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "action": "ghi",
+            "object": "mức lương tính theo thời gian của công việc hoặc chức danh"
+          }
+        },
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "action": "ghi",
+            "object": "mức lương tính theo thời gian để xác định đơn giá sản phẩm hoặc lương khoán",
+            "conditions": "đối với người lao động hưởng lương theo sản phẩm hoặc lương khoán"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-5/point-b@3848-3897",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-5/point-b@3899-4130",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-5/point-b@4132-4236",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-5/point-c@4241-4299",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-5/point-c@4301-4449",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-5/point-c@4451-4702",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-5/point-c@4704-5215",
+      "value": "norms",
+      "note": "Theo QĐ-A: Giữ ranh giới của bản nháp; Vũ duyệt qua giải thích của Claude: Hành vi rút gọn thành \"ghi thành mục riêng\"",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "action": "ghi thành mục riêng",
+            "conditions": "Đối với các chế độ và phúc lợi khác"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-5/point-d@5220-5306",
+      "value": "norms",
+      "note": "Theo QĐ-B: Theo ngữ pháp (giữ bản nháp)",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "hai bên",
+            "action": "xác định",
+            "object": "Hình thức trả lương"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-5/point-đ@5311-5394",
+      "value": "norms",
+      "note": "Theo QĐ-B: Theo ngữ pháp (giữ bản nháp)",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "hai bên",
+            "action": "xác định",
+            "object": "Kỳ hạn trả lương"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-6@5399-5602",
+      "value": "no_norm",
+      "note": "Theo QĐ-B: Theo ngữ pháp (giữ bản nháp)",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-7@5607-5811",
+      "value": "no_norm",
+      "note": "Theo QĐ-B: Theo ngữ pháp (giữ bản nháp)",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-8@5816-6078",
+      "value": "no_norm",
+      "note": "Theo QĐ-B: Theo ngữ pháp (giữ bản nháp)",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-9@6083-6234",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-10@6240-6455",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-vi/section-2/article-54/clause-1/point-a@10518-10705",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-vi/section-2/article-54/clause-1/point-a@10707-10759",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-vi/section-2/article-54/clause-1/point-a@10761-10811",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-vi/section-2/article-54/clause-1/point-a@10813-10968",
+      "value": "norms",
+      "note": "Theo QĐ-C: \"được\" bị động không phải từ tình thái",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "object": "tiền lương tuần",
+            "action": "xác định",
+            "conditions": "Trường hợp hợp đồng lao động thỏa thuận tiền lương theo tháng",
+            "quantities": "bằng tiền lương tháng nhân với 12 tháng và chia cho 52 tuần"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-vi/section-2/article-54/clause-1/point-a@10970-11020",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-vi/section-2/article-54/clause-1/point-a@11022-11242",
+      "value": "norms",
+      "note": "Theo QĐ-C: \"được\" bị động không phải từ tình thái",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "object": "tiền lương ngày",
+            "action": "xác định",
+            "conditions": "Trường hợp hợp đồng lao động thỏa thuận tiền lương theo tháng",
+            "quantities": "bằng tiền lương tháng chia cho số ngày làm việc bình thường trong tháng"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-vi/section-2/article-54/clause-1/point-a@11244-11436",
+      "value": "norms",
+      "note": "Theo QĐ-C: \"được\" bị động không phải từ tình thái",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "object": "tiền lương ngày",
+            "action": "xác định",
+            "conditions": "Trường hợp hợp đồng lao động thỏa thuận tiền lương theo tuần",
+            "quantities": "bằng tiền lương tuần chia cho số ngày làm việc trong tuần"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-vi/section-2/article-54/clause-1/point-a@11438-11486",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-vi/section-2/article-54/clause-1/point-a@11488-11729",
+      "value": "norms",
+      "note": "Theo QĐ-C: \"được\" bị động không phải từ tình thái",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "object": "tiền lương giờ",
+            "action": "xác định",
+            "conditions": "Trường hợp hợp đồng lao động thỏa thuận tiền lương theo tháng hoặc theo tuần hoặc theo ngày",
+            "quantities": "bằng tiền lương ngày chia cho số giờ làm việc bình thường trong ngày"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-vi/section-2/article-54/clause-1/point-b@11734-11925",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-vi/section-2/article-54/clause-1/point-c@11930-12066",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-vi/section-2/article-54/clause-2@12071-12254",
+      "value": "norms",
+      "note": "Theo QĐ-C: \"được\" bị động không phải từ tình thái; Chưa rõ loại, tách hai quy phạm theo hai cách trả",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "object": "Tiền lương của người lao động",
+            "action": "trả bằng tiền mặt"
+          }
+        },
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "object": "Tiền lương của người lao động",
+            "action": "trả qua tài khoản cá nhân của người lao động"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-vi/section-2/article-54/clause-2@12256-12413",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [
+        {
+          "modality": "obligation",
+          "cue": "phải",
+          "slots": {
+            "actor": "Người sử dụng lao động",
+            "action": "trả",
+            "object": "các loại phí liên quan đến việc mở tài khoản và chuyển tiền lương",
+            "conditions": "khi chọn trả lương qua tài khoản cá nhân của người lao động"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-viii/article-70/clause-1@24219-24532",
+      "value": "norms",
+      "note": "Theo QĐ-D: Chưa rõ loại (theo quy ước đã viết); Hành vi \"tiến hành lập\" + Đối tượng \"biên bản vi phạm\"",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "người sử dụng lao động",
+            "action": "tiến hành lập",
+            "conditions": "Khi phát hiện người lao động có hành vi vi phạm kỷ luật lao động tại thời điểm xảy ra hành vi vi phạm",
+            "object": "biên bản vi phạm"
+          }
+        },
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "người sử dụng lao động",
+            "action": "thông báo",
+            "recipient": "tổ chức đại diện người lao động tại cơ sở mà người lao động là thành viên, người đại diện theo pháp luật của người lao động chưa đủ 15 tuổi",
+            "conditions": "Khi phát hiện người lao động có hành vi vi phạm kỷ luật lao động tại thời điểm xảy ra hành vi vi phạm"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-viii/article-70/clause-1@24534-24716",
+      "value": "norms",
+      "note": "Theo QĐ-D: Chưa rõ loại (theo quy ước đã viết)",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "người sử dụng lao động",
+            "action": "thực hiện thu thập",
+            "object": "chứng cứ chứng minh lỗi của người lao động",
+            "conditions": "Trường hợp người sử dụng lao động phát hiện hành vi vi phạm kỷ luật lao động sau thời điểm hành vi vi phạm đã xảy ra"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a@24893-25334",
+      "value": "norms",
+      "note": "Theo QĐ-D: Chưa rõ loại (theo quy ước đã viết)",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "người sử dụng lao động",
+            "action": "thông báo",
+            "object": "nội dung, thời gian, địa điểm tiến hành cuộc họp xử lý kỷ luật lao động, họ tên người bị xử lý kỷ luật lao động, hành vi vi phạm bị xử lý kỷ luật lao động",
+            "recipient": "các thành phần phải tham dự họp quy định tại điểm b, điểm c khoản 1 Điều 122 của Bộ luật Lao động",
+            "deadlines": "Ít nhất 05 ngày làm việc trước ngày tiến hành họp xử lý kỷ luật lao động"
+          }
+        },
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "người sử dụng lao động",
+            "action": "bảo đảm",
+            "object": "các thành phần này nhận được thông báo",
+            "deadlines": "trước khi diễn ra cuộc họp"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-b@25339-25546",
+      "value": "norms",
+      "note": "Giữ bản nháp: \"tham dự cuộc họp\" là cụm động từ, không tách làm Đối tượng (Đối tượng là cụm danh từ)",
+      "edited_norms": [
+        {
+          "modality": "obligation",
+          "cue": "phải",
+          "slots": {
+            "actor": "các thành phần phải tham dự họp quy định tại điểm b, điểm c khoản 1 Điều 122 của Bộ luật Lao động",
+            "action": "xác nhận tham dự cuộc họp",
+            "recipient": "người sử dụng lao động",
+            "conditions": "Khi nhận được thông báo của người sử dụng lao động"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-b@25548-25854",
+      "value": "norms",
+      "note": "Theo QĐ-D: Chưa rõ loại (theo quy ước đã viết)",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "người lao động và người sử dụng lao động",
+            "action": "thỏa thuận",
+            "object": "việc thay đổi thời gian, địa điểm họp",
+            "conditions": "Trường hợp một trong các thành phần phải tham dự không thể tham dự họp theo thời gian, địa điểm đã thông báo"
+          }
+        },
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "người sử dụng lao động",
+            "action": "quyết định",
+            "object": "thời gian, địa điểm họp",
+            "conditions": "trường hợp hai bên không thỏa thuận được"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-c@25859-25994",
+      "value": "norms",
+      "note": "Theo QĐ-D: Chưa rõ loại (theo quy ước đã viết)",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "Người sử dụng lao động",
+            "action": "tiến hành họp xử lý kỷ luật lao động",
+            "conditions": "theo thời gian, địa điểm đã thông báo quy định tại điểm a, điểm b khoản này"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-c@25996-26228",
+      "value": "norms",
+      "note": "Theo QĐ-D: Chưa rõ loại (theo quy ước đã viết); bỏ phó từ \"vẫn\" khỏi Hành vi, giống #43",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "người sử dụng lao động",
+            "action": "tiến hành họp xử lý kỷ luật lao động",
+            "conditions": "Trường hợp một trong các thành phần phải tham dự họp quy định tại điểm b, điểm c khoản 1 Điều 122 của Bộ luật Lao động không xác nhận tham dự cuộc họp hoặc vắng mặt"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-viii/article-70/clause-3@26233-26574",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: quy phạm 1 bỏ \"được\" bị động khỏi Hành vi (theo QĐ-C); quy phạm 4 bỏ \"vào nội dung biên bản\" khỏi Đối tượng (nơi ghi, như #17)",
+      "edited_norms": [
+        {
+          "modality": "obligation",
+          "cue": "phải",
+          "slots": {
+            "object": "Nội dung cuộc họp xử lý kỷ luật lao động",
+            "action": "lập thành biên bản"
+          }
+        },
+        {
+          "modality": "obligation",
+          "cue": "phải",
+          "slots": {
+            "object": "Nội dung cuộc họp xử lý kỷ luật lao động",
+            "action": "thông qua",
+            "deadlines": "trước khi kết thúc cuộc họp"
+          }
+        },
+        {
+          "modality": "obligation",
+          "cue": "phải",
+          "slots": {
+            "object": "Nội dung cuộc họp xử lý kỷ luật lao động",
+            "action": "có chữ ký của người tham dự cuộc họp quy định tại điểm b, điểm c khoản 1 Điều 122 của Bộ luật Lao động"
+          }
+        },
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "người ghi biên bản",
+            "action": "nêu rõ",
+            "object": "họ tên, lý do không ký (nếu có)",
+            "conditions": "trường hợp có người không ký vào biên bản"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "145-2020-nd-cp/chapter-viii/article-70/clause-4@26579-26869",
+      "value": "norms",
+      "note": "Theo QĐ-D: Chưa rõ loại (theo quy ước đã viết)",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "người có thẩm quyền xử lý kỷ luật lao động",
+            "action": "ban hành",
+            "object": "quyết định xử lý kỷ luật lao động",
+            "deadlines": "Trong thời hiệu xử lý kỷ luật lao động quy định tại khoản 1, khoản 2 Điều 123 của Bộ luật Lao động"
+          }
+        },
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "người có thẩm quyền xử lý kỷ luật lao động",
+            "action": "gửi",
+            "object": "quyết định xử lý kỷ luật lao động",
+            "recipient": "các thành phần phải tham dự quy định tại điểm b, điểm c khoản 1 Điều 122 của Bộ luật Lao động",
+            "deadlines": "Trong thời hiệu xử lý kỷ luật lao động quy định tại khoản 1, khoản 2 Điều 123 của Bộ luật Lao động"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-i/article-3/clause-1@117-275",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-i/article-3/clause-1@277-397",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: có quy phạm, đặt ngưỡng tuổi kèm ngoại lệ, không phải định nghĩa; ghi theo mẫu #99 (Chủ thể là cụm đầu câu)",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "Độ tuổi lao động tối thiểu của người lao động",
+            "quantities": "đủ 15 tuổi",
+            "exceptions": "trừ trường hợp quy định tại Mục 1 Chương XI của Bộ luật này"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "45-2019-qh14/chapter-i/article-3/clause-2@402-652",
+      "value": "norms",
+      "note": "Giữ Nghĩa vụ: vế sau có \"phải\" đặt yêu cầu thật; Hành vi \"có\" + Đối tượng \"năng lực hành vi dân sự đầy đủ\"",
+      "edited_norms": [
+        {
+          "modality": "obligation",
+          "cue": "phải",
+          "slots": {
+            "actor": "người sử dụng lao động",
+            "action": "có",
+            "conditions": "trường hợp người sử dụng lao động là cá nhân",
+            "object": "năng lực hành vi dân sự đầy đủ"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "45-2019-qh14/chapter-i/article-3/clause-3@657-992",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-i/article-3/clause-3@994-1106",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-i/article-3/clause-4@1111-1279",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-i/article-3/clause-5@1284-1488",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-i/article-3/clause-5@1490-1567",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-i/article-3/clause-6@1572-1680",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-i/article-3/clause-7@1685-1825",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-i/article-3/clause-8@1830-2328",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-i/article-3/clause-8@2330-2523",
+      "value": "no_norm",
+      "note": "",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-i/article-3/clause-9@2528-2700",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-i/article-3/clause-9@2702-2825",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-1/article-26@12994-13125",
+      "value": "norms",
+      "note": "Tách hai quy phạm theo QĐ-B: \"do hai bên thỏa thuận\" (Chưa rõ loại, như #18) và nghĩa vụ về mức lương; giữ \"ít nhất\" trong Định lượng, bỏ Hành vi \"bằng\" như #99",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "hai bên",
+            "action": "thỏa thuận",
+            "object": "Tiền lương của người lao động trong thời gian thử việc"
+          }
+        },
+        {
+          "modality": "obligation",
+          "cue": "phải",
+          "slots": {
+            "object": "Tiền lương của người lao động trong thời gian thử việc",
+            "quantities": "ít nhất phải bằng 85% mức lương của công việc đó"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-2/article-32/clause-1@17513-17776",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-2/article-32/clause-2@17781-17894",
+      "value": "norms",
+      "note": "Theo QĐ-D: Chưa rõ loại (theo quy ước đã viết)",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "Người lao động",
+            "action": "thỏa thuận",
+            "recipient": "người sử dụng lao động",
+            "object": "làm việc không trọn thời gian",
+            "conditions": "khi giao kết hợp đồng lao động"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-2/article-32/clause-3@17899-18131",
+      "value": "norms",
+      "note": "Cả năm vế là Quyền; chỉ vế đầu có chữ \"được\" nên chỉ quy phạm 1 điền Từ tình thái, bốn vế sau lấy tính quy phạm theo vế đầu (như quy tắc danh sách)",
+      "edited_norms": [
+        {
+          "modality": "entitlement",
+          "cue": "được",
+          "slots": {
+            "actor": "Người lao động làm việc không trọn thời gian",
+            "action": "hưởng",
+            "object": "lương"
+          }
+        },
+        {
+          "modality": "entitlement",
+          "cue": "",
+          "slots": {
+            "actor": "Người lao động làm việc không trọn thời gian",
+            "action": "bình đẳng trong thực hiện quyền và nghĩa vụ với người lao động làm việc trọn thời gian"
+          }
+        },
+        {
+          "modality": "entitlement",
+          "cue": "",
+          "slots": {
+            "actor": "Người lao động làm việc không trọn thời gian",
+            "action": "bình đẳng về cơ hội"
+          }
+        },
+        {
+          "modality": "entitlement",
+          "cue": "",
+          "slots": {
+            "actor": "Người lao động làm việc không trọn thời gian",
+            "action": "không bị phân biệt đối xử"
+          }
+        },
+        {
+          "modality": "entitlement",
+          "cue": "",
+          "slots": {
+            "actor": "Người lao động làm việc không trọn thời gian",
+            "action": "bảo đảm an toàn, vệ sinh lao động"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-1@18816-18903",
+      "value": "norms",
+      "note": "Theo QĐ-E: Có quy phạm, mọi câu chỉ có Điều kiện; giữ ô Ngoại lệ \"trừ trường hợp...\" thay vì đưa cả câu vào Điều kiện",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "conditions": "Hết hạn hợp đồng lao động",
+            "exceptions": "trừ trường hợp quy định tại khoản 4 Điều 177 của Bộ luật này"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-2@18908-18954",
+      "value": "norms",
+      "note": "Theo QĐ-E: Có quy phạm, mọi câu chỉ có Điều kiện",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "conditions": "Đã hoàn thành công việc theo hợp đồng lao động"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-3@18959-19004",
+      "value": "norms",
+      "note": "Theo QĐ-E: Có quy phạm, mọi câu chỉ có Điều kiện",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "conditions": "Hai bên thỏa thuận chấm dứt hợp đồng lao động"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-4@19009-19301",
+      "value": "norms",
+      "note": "Theo QĐ-E: Có quy phạm, mọi câu chỉ có Điều kiện",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "conditions": "Người lao động bị kết án phạt tù nhưng không được hưởng án treo hoặc không thuộc trường hợp được trả tự do theo quy định tại khoản 5 Điều 328 của Bộ luật Tố tụng hình sự, tử hình hoặc bị cấm làm công việc ghi trong hợp đồng lao động theo bản án, quyết định của Tòa án đã có hiệu lực pháp luật"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-5@19306-19482",
+      "value": "norms",
+      "note": "Theo QĐ-E: Có quy phạm, mọi câu chỉ có Điều kiện",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "conditions": "Người lao động là người nước ngoài làm việc tại Việt Nam bị trục xuất theo bản án, quyết định của Tòa án đã có hiệu lực pháp luật, quyết định của cơ quan nhà nước có thẩm quyền"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-6@19487-19577",
+      "value": "norms",
+      "note": "Theo QĐ-E: Có quy phạm, mọi câu chỉ có Điều kiện",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "conditions": "Người lao động chết; bị Tòa án tuyên bố mất năng lực hành vi dân sự, mất tích hoặc đã chết"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-7@19582-19691",
+      "value": "norms",
+      "note": "Theo QĐ-E: Có quy phạm, mọi câu chỉ có Điều kiện",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "conditions": "Người sử dụng lao động là cá nhân chết; bị Tòa án tuyên bố mất năng lực hành vi dân sự, mất tích hoặc đã chết"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-7@19693-19971",
+      "value": "norms",
+      "note": "Theo QĐ-E: Có quy phạm, mọi câu chỉ có Điều kiện",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "conditions": "Người sử dụng lao động không phải là cá nhân chấm dứt hoạt động hoặc bị cơ quan chuyên môn về đăng ký kinh doanh thuộc Ủy ban nhân dân cấp tỉnh ra thông báo không có người đại diện theo pháp luật, người được ủy quyền thực hiện quyền và nghĩa vụ của người đại diện theo pháp luật"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-8@19976-20015",
+      "value": "norms",
+      "note": "Theo QĐ-E: Có quy phạm, mọi câu chỉ có Điều kiện",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "conditions": "Người lao động bị xử lý kỷ luật sa thải"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-9@20020-20114",
+      "value": "norms",
+      "note": "Theo QĐ-E: Có quy phạm, mọi câu chỉ có Điều kiện",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "conditions": "Người lao động đơn phương chấm dứt hợp đồng lao động theo quy định tại Điều 35 của Bộ luật này"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-10@20120-20222",
+      "value": "norms",
+      "note": "Theo QĐ-E: Có quy phạm, mọi câu chỉ có Điều kiện",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "conditions": "Người sử dụng lao động đơn phương chấm dứt hợp đồng lao động theo quy định tại Điều 36 của Bộ luật này"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-11@20229-20333",
+      "value": "norms",
+      "note": "Theo QĐ-E: Có quy phạm, mọi câu chỉ có Điều kiện",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "conditions": "Người sử dụng lao động cho người lao động thôi việc theo quy định tại Điều 42 và Điều 43 của Bộ luật này"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-12@20339-20478",
+      "value": "norms",
+      "note": "Theo QĐ-E: Có quy phạm, mọi câu chỉ có Điều kiện",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "conditions": "Giấy phép lao động hết hiệu lực đối với người lao động là người nước ngoài làm việc tại Việt Nam theo quy định tại Điều 156 của Bộ luật này"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-13@20484-20621",
+      "value": "norms",
+      "note": "Theo QĐ-E: Có quy phạm, mọi câu chỉ có Điều kiện",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "conditions": "Trường hợp thỏa thuận nội dung thử việc ghi trong hợp đồng lao động mà thử việc không đạt yêu cầu hoặc một bên hủy bỏ thỏa thuận thử việc"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-a@22390-22573",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [
+        {
+          "modality": "entitlement",
+          "cue": "",
+          "slots": {
+            "conditions": "Người lao động thường xuyên không hoàn thành công việc theo hợp đồng lao động được xác định theo tiêu chí đánh giá mức độ hoàn thành công việc trong quy chế của người sử dụng lao động"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-a@22575-22781",
+      "value": "norms",
+      "note": "Vũ chọn: thêm quy phạm \"do người sử dụng lao động ban hành\" (Chưa rõ loại), nhất quán với QĐ-B (#18) và #82",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "người sử dụng lao động",
+            "action": "ban hành",
+            "object": "Quy chế đánh giá mức độ hoàn thành công việc"
+          }
+        },
+        {
+          "modality": "obligation",
+          "cue": "phải",
+          "slots": {
+            "actor": "người sử dụng lao động",
+            "action": "tham khảo ý kiến",
+            "object": "Quy chế đánh giá mức độ hoàn thành công việc",
+            "recipient": "tổ chức đại diện người lao động tại cơ sở",
+            "conditions": "đối với nơi có tổ chức đại diện người lao động tại cơ sở"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-b@22786-23220",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý. Khác #86: ba ngưỡng 12 tháng / 06 tháng / quá nửa thời hạn xen với loại hợp đồng, một ô chỉ chứa một đoạn liền nên không tách được",
+      "edited_norms": [
+        {
+          "modality": "entitlement",
+          "cue": "",
+          "slots": {
+            "conditions": "Người lao động bị ốm đau, tai nạn đã điều trị 12 tháng liên tục đối với người làm việc theo hợp đồng lao động không xác định thời hạn hoặc đã điều trị 06 tháng liên tục đối với người làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng hoặc quá nửa thời hạn hợp đồng lao động đối với người làm việc theo hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng mà khả năng lao động chưa hồi phục"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-b@23222-23356",
+      "value": "norms",
+      "note": "Chưa rõ loại: câu không có từ tình thái và không phải một trường hợp trong danh sách của câu dẫn \"có quyền\"; Vũ duyệt qua giải thích của Claude: tách Đối tượng \"hợp đồng lao động\" khỏi Hành vi",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "người sử dụng lao động",
+            "action": "xem xét để tiếp tục giao kết",
+            "recipient": "người lao động",
+            "conditions": "Khi sức khỏe của người lao động bình phục",
+            "object": "hợp đồng lao động"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-c@23361-23599",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [
+        {
+          "modality": "entitlement",
+          "cue": "",
+          "slots": {
+            "conditions": "Do thiên tai, hỏa hoạn, dịch bệnh nguy hiểm, địch họa hoặc di dời, thu hẹp sản xuất, kinh doanh theo yêu cầu của cơ quan nhà nước có thẩm quyền mà người sử dụng lao động đã tìm mọi biện pháp khắc phục nhưng vẫn buộc phải giảm chỗ làm việc"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-d@23604-23698",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [
+        {
+          "modality": "entitlement",
+          "cue": "",
+          "slots": {
+            "conditions": "Người lao động không có mặt tại nơi làm việc sau thời hạn quy định tại Điều 31 của Bộ luật này"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-đ@23703-23812",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [
+        {
+          "modality": "entitlement",
+          "cue": "",
+          "slots": {
+            "conditions": "Người lao động đủ tuổi nghỉ hưu theo quy định tại Điều 169 của Bộ luật này",
+            "exceptions": "trừ trường hợp có thỏa thuận khác"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-e@23817-23910",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [
+        {
+          "modality": "entitlement",
+          "cue": "",
+          "slots": {
+            "conditions": "Người lao động tự ý bỏ việc mà không có lý do chính đáng",
+            "quantities": "từ 05 ngày làm việc liên tục trở lên"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-g@23915-24095",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [
+        {
+          "modality": "entitlement",
+          "cue": "",
+          "slots": {
+            "conditions": "Người lao động cung cấp không trung thực thông tin theo quy định tại khoản 2 Điều 16 của Bộ luật này khi giao kết hợp đồng lao động làm ảnh hưởng đến việc tuyển dụng người lao động"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-a@24284-24349",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [
+        {
+          "modality": "obligation",
+          "cue": "",
+          "slots": {
+            "deadlines": "Ít nhất 45 ngày",
+            "conditions": "đối với hợp đồng lao động không xác định thời hạn"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b@24354-24450",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [
+        {
+          "modality": "obligation",
+          "cue": "",
+          "slots": {
+            "deadlines": "Ít nhất 30 ngày",
+            "conditions": "đối với hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-c@24455-24608",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [
+        {
+          "modality": "obligation",
+          "cue": "",
+          "slots": {
+            "deadlines": "Ít nhất 03 ngày làm việc",
+            "conditions": "đối với hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng và đối với trường hợp quy định tại điểm b khoản 1 Điều này"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-d@24613-24724",
+      "value": "no_norm",
+      "note": "Không có quy phạm: chỉ dẫn chiếu sang quy định của Chính phủ, giống ví dụ \"chỉ dẫn chiếu\" của hướng dẫn và #23",
+      "edited_norms": [],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-3@24729-24884",
+      "value": "norms",
+      "note": "",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "người sử dụng lao động",
+            "action": "không phải báo trước",
+            "recipient": "người lao động",
+            "conditions": "Khi đơn phương chấm dứt hợp đồng lao động quy định tại điểm d và điểm e khoản 1 Điều này"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-vii/section-2/article-111/clause-1@48295-48353",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: \"Mỗi tuần\" chuyển sang Thời hạn (không có nếu/khi/trường hợp), như #95, #96",
+      "edited_norms": [
+        {
+          "modality": "entitlement",
+          "cue": "được",
+          "slots": {
+            "actor": "người lao động",
+            "action": "nghỉ",
+            "quantities": "ít nhất 24 giờ liên tục",
+            "deadlines": "Mỗi tuần"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "45-2019-qh14/chapter-vii/section-2/article-111/clause-1@48355-48543",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: \"tính bình quân 01 tháng\" không phải thời hạn để làm, gộp vào Định lượng; Bên nhận \"người lao động\" (sau \"cho\"), Đối tượng \"nghỉ\"",
+      "edited_norms": [
+        {
+          "modality": "obligation",
+          "cue": "có trách nhiệm",
+          "slots": {
+            "actor": "người sử dụng lao động",
+            "action": "bảo đảm",
+            "object": "nghỉ",
+            "quantities": "tính bình quân 01 tháng ít nhất 04 ngày",
+            "conditions": "Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần",
+            "recipient": "người lao động"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "45-2019-qh14/chapter-vii/section-2/article-111/clause-2@48548-48707",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [
+        {
+          "modality": "entitlement",
+          "cue": "có quyền",
+          "slots": {
+            "actor": "Người sử dụng lao động",
+            "action": "quyết định sắp xếp",
+            "object": "ngày nghỉ hằng tuần",
+            "deadlines": "vào ngày Chủ nhật hoặc ngày xác định khác trong tuần"
+          }
+        },
+        {
+          "modality": "obligation",
+          "cue": "phải",
+          "slots": {
+            "actor": "Người sử dụng lao động",
+            "action": "ghi vào nội quy lao động",
+            "object": "ngày nghỉ hằng tuần"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-vii/section-2/article-111/clause-3@48712-48887",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [
+        {
+          "modality": "entitlement",
+          "cue": "được",
+          "slots": {
+            "actor": "người lao động",
+            "action": "nghỉ bù",
+            "object": "ngày nghỉ hằng tuần",
+            "deadlines": "vào ngày làm việc kế tiếp",
+            "conditions": "Nếu ngày nghỉ hằng tuần trùng với ngày nghỉ lễ, tết quy định tại khoản 1 Điều 112 của Bộ luật này"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-vii/section-2/article-114@51314-51495",
+      "value": "norms",
+      "note": "Giữ Quyền: ngày nghỉ là lợi ích (bảng phân biệt \"được\" của hướng dẫn), khác QĐ-C nơi \"được\" chỉ nói cách tính, cách trả lương",
+      "edited_norms": [
+        {
+          "modality": "entitlement",
+          "cue": "được",
+          "slots": {
+            "actor": "người lao động",
+            "object": "số ngày nghỉ hằng năm của người lao động",
+            "action": "tăng thêm",
+            "quantities": "tương ứng 01 ngày",
+            "conditions": "Cứ đủ 05 năm làm việc cho một người sử dụng lao động"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-viii/section-1/article-117@52354-52544",
+      "value": "no_norm",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-viii/section-1/article-123/clause-1@55882-56152",
+      "value": "norms",
+      "note": "Theo mẫu câu hiệu lực (NĐ 293/2025): Chủ thể + Thời hạn, bỏ Hành vi \"là\"",
+      "edited_norms": [
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "Thời hiệu xử lý kỷ luật lao động",
+            "deadlines": "06 tháng kể từ ngày xảy ra hành vi vi phạm"
+          }
+        },
+        {
+          "modality": "unknown",
+          "cue": "",
+          "slots": {
+            "actor": "thời hiệu xử lý kỷ luật lao động",
+            "deadlines": "12 tháng",
+            "conditions": "trường hợp hành vi vi phạm liên quan trực tiếp đến tài chính, tài sản, tiết lộ bí mật công nghệ, bí mật kinh doanh của người sử dụng lao động"
+          }
+        }
+      ],
+      "changed_from_suggestion": true
+    },
+    {
+      "id": "45-2019-qh14/chapter-viii/section-1/article-123/clause-2@56157-56392",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [
+        {
+          "modality": "permission",
+          "cue": "được",
+          "slots": {
+            "action": "kéo dài",
+            "object": "thời hiệu để xử lý kỷ luật lao động",
+            "deadlines": "không quá 60 ngày kể từ ngày hết thời gian nêu trên",
+            "conditions": "Khi hết thời gian quy định tại khoản 4 Điều 122 của Bộ luật này, nếu hết thời hiệu hoặc còn thời hiệu nhưng không đủ 60 ngày"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    },
+    {
+      "id": "45-2019-qh14/chapter-viii/section-1/article-123/clause-3@56397-56523",
+      "value": "norms",
+      "note": "Vũ duyệt qua giải thích của Claude: đồng ý bản nháp",
+      "edited_norms": [
+        {
+          "modality": "obligation",
+          "cue": "phải",
+          "slots": {
+            "actor": "Người sử dụng lao động",
+            "action": "ban hành",
+            "object": "quyết định xử lý kỷ luật lao động",
+            "deadlines": "trong thời hạn quy định tại khoản 1 và khoản 2 Điều này"
+          }
+        }
+      ],
+      "changed_from_suggestion": false
+    }
+  ],
+  "conventions": {
+    "A": {
+      "value": "draft",
+      "label": "Giữ ranh giới của bản nháp"
+    },
+    "B": {
+      "value": "grammar",
+      "label": "Theo ngữ pháp (giữ bản nháp)"
+    },
+    "C": {
+      "value": "passive",
+      "label": "\"được\" bị động không phải từ tình thái"
+    },
+    "D": {
+      "value": "draft",
+      "label": "Chưa rõ loại (theo quy ước đã viết, giữ bản nháp)"
+    },
+    "E": {
+      "value": "conditions_only",
+      "label": "Có quy phạm, mọi câu chỉ có Điều kiện"
+    }
+  },
+  "provenance": "Bản nháp: claude-sonnet-5-5 (24/11/2026). Vũ duyệt từng câu qua giải thích của Claude Code (claude-opus-5-5), 30/11/2026: 52 câu (47 câu tin cậy thấp, #41, #61, #64, #91, #97) Vũ chọn giữa các phương án Claude nêu, kèm năm quyết định chung QĐ-A..E; 50 câu còn lại Claude giải thích từng câu, Vũ xác nhận hoặc sửa (#48, #45, #93, #94, #80, ghi chú #81)."
+}

@@ -39,10 +39,9 @@ import re
 
 from legal_ai.common.io import canonical, digest
 from legal_ai.schemas.contract import text_hash
+from legal_ai.schemas.ontology import AMENDMENT_KINDS as KINDS, AMENDMENT_SCOPES as SCOPES
 
 AMENDMENT_VERSION = "amendment-rules-v2"
-KINDS = ("modify", "add", "repeal", "replace_phrase", "expire", "expire_document", "expire_subject")
-SCOPES = ("unit", "own_text", "phrase")
 _MARKER = re.compile(r"\s*(?:\d+[a-zđ]?\.|[a-zđ]\))\s+")
 _VERB = re.compile(r"(Sửa đổi, bổ sung|Sửa đổi|Bổ sung|Bãi bỏ|Thay thế(?:, bổ sung)?)\s+(?=(?:một số\s+|các\s+|tên\s+)?"
                    r"(?:điểm|khoản|Điều|điều|cụm từ|từ|đoạn|Mẫu|Phụ lục|Chương|Mục|số thứ tự|quy định)\b)")

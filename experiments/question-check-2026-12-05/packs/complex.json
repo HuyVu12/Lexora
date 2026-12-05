@@ -1,0 +1,1738 @@
+{
+ "set": "complex",
+ "set_id": "q2686af7417af",
+ "name": "Bộ phức tạp v1 (corpus v3, đề xuất rà soát 15/11)",
+ "corpus_version_id": "v48feefc6d53b",
+ "items": [
+  {
+   "position": 1,
+   "id": "qqf57948f17ad3",
+   "family_id": "ff57948f17ad3",
+   "origin": "model",
+   "question": "Nhân viên làm được 4 năm rồi nghỉ theo thỏa thuận với công ty thì được trợ cấp thôi việc bao nhiêu, và lương để tính trợ cấp lấy theo những tháng nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-5/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-3",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+     "145-2020-nd-cp/chapter-iii/section-3/article-10/clause-3/point-c",
+     "74-2025-qh15/chapter-vii/section-2/article-35/clause-3",
+     "10-2020-tt-bldtbxh/chapter-v/article-12/clause-3"
+    ],
+    "note": "S\nLỗi tách Điều của corpus",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S\nLỗi tách Điều của corpus",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "text": "1. Khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật này thì người sử dụng lao động có trách nhiệm trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên, mỗi năm làm việc được trợ cấp một nửa tháng tiền lương, trừ trường hợp đủ điều kiện hưởng lương hưu theo quy định của pháp luật về bảo hiểm xã hội và trường hợp quy định tại điểm e khoản 1 Điều 36 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-5/point-a",
+     "text": "a) Tiền lương để tính trợ cấp thôi việc, trợ cấp mất việc làm là tiền lương bình quân của 06 tháng liền kề theo hợp đồng lao động trước khi người lao động thôi việc, mất việc làm.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "text": "3. Hai bên thỏa thuận chấm dứt hợp đồng lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "text": "2. Thời gian làm việc để tính trợ cấp thôi việc là tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp và thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc, trợ cấp mất việc làm.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-3",
+     "text": "3. Tiền lương để tính trợ cấp thôi việc là tiền lương bình quân của 06 tháng liền kề theo hợp đồng lao động trước khi người lao động thôi việc.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+     "text": "1. Người sử dụng lao động có trách nhiệm chi trả trợ cấp thôi việc theo quy định tại Điều 46 của Bộ luật Lao động đối với người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật Lao động, trừ các trường hợp sau:\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-3/article-10/clause-3/point-c",
+     "text": "c) Giải quyết chế độ trợ cấp thôi việc theo quy định tại Điều 8 Nghị định này.\n"
+    },
+    {
+     "unit_id": "74-2025-qh15/chapter-vii/section-2/article-35/clause-3",
+     "text": "3. Thời gian người lao động đóng bảo hiểm thất nghiệp không được tính để hưởng trợ cấp mất việc làm hoặc trợ cấp thôi việc theo quy định của pháp luật về lao động, pháp luật về viên chức.\n"
+    },
+    {
+     "unit_id": "10-2020-tt-bldtbxh/chapter-v/article-12/clause-3",
+     "text": "3. Tiền lương làm căn cứ tính trả trợ cấp thôi việc, trợ cấp mất việc làm là tiền lương bình quân theo hợp đồng lao động, bao gồm mức lương, phụ cấp lương và các khoản bổ sung khác quy định tại điểm a, tiết b1 điểm b và tiết c1 điểm c khoản 5 Điều 3 Thông tư này của 06 tháng liền kề trước khi người lao động thôi việc, mất việc làm. Trong quá trình thực hiện nếu có vướng mắc, đề nghị các cơ quan, đơn vị và doanh nghiệp phản ánh về Bộ Lao động - Thương binh và Xã hội để hướng dẫn bổ sung kịp thời.\nTrong quá trình thực hiện nếu có vướng mắc, đề nghị các cơ quan, đơn vị và doanh nghiệp phản ánh về Bộ Lao động - Thương binh và Xã hội để hướng dẫn bổ sung kịp thời./.\n"
+    }
+   ]
+  },
+  {
+   "position": 2,
+   "id": "qqf85227cf7697",
+   "family_id": "ff85227cf7697",
+   "origin": "model",
+   "question": "Thời gian thử việc và thời gian nghỉ thai sản có được tính vào thời gian làm việc để tính trợ cấp thôi việc không, còn những năm đã đóng bảo hiểm thất nghiệp thì xử lý sao?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "74-2025-qh15/chapter-vii/section-2/article-35/clause-3"
+    ],
+    "note": "Nghị định số 145/2020/NĐ-CP · Chương III > Mục 2 > Điều 8 > Khoản 3 > Điểm a và Điểm b ko truy xuất được\nS",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "Nghị định số 145/2020/NĐ-CP · Chương III > Mục 2 > Điều 8 > Khoản 3 > Điểm a và Điểm b ko truy xuất được\nS",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "text": "2. Thời gian làm việc để tính trợ cấp thôi việc là tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp và thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc, trợ cấp mất việc làm.\n"
+    },
+    {
+     "unit_id": "74-2025-qh15/chapter-vii/section-2/article-35/clause-3",
+     "text": "3. Thời gian người lao động đóng bảo hiểm thất nghiệp không được tính để hưởng trợ cấp mất việc làm hoặc trợ cấp thôi việc theo quy định của pháp luật về lao động, pháp luật về viên chức.\n"
+    }
+   ]
+  },
+  {
+   "position": 3,
+   "id": "qq10153196da9d",
+   "family_id": "f10153196da9d",
+   "origin": "model",
+   "question": "Nhân viên tự ý nghỉ liền 6 ngày làm việc không có lý do, công ty chấm dứt hợp đồng thì có còn phải trả trợ cấp thôi việc cho người đó không?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-e",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1/point-b",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-e",
+     "text": "e) Người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên;\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1/point-b",
+     "text": "b) Người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên quy định tại điểm e khoản 1 Điều 36 của Bộ luật Lao động. Trường hợp được coi là có lý do chính đáng theo quy định tại khoản 4 Điều 125 của Bộ luật Lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "text": "1. Khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật này thì người sử dụng lao động có trách nhiệm trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên, mỗi năm làm việc được trợ cấp một nửa tháng tiền lương, trừ trường hợp đủ điều kiện hưởng lương hưu theo quy định của pháp luật về bảo hiểm xã hội và trường hợp quy định tại điểm e khoản 1 Điều 36 của Bộ luật này.\n"
+    }
+   ]
+  },
+  {
+   "position": 4,
+   "id": "qq3daf73c85811",
+   "family_id": "f3daf73c85811",
+   "origin": "model",
+   "question": "Phi công của hãng bay ký hợp đồng không xác định thời hạn muốn nghỉ việc thì phải báo trước bao lâu, so với nhân viên văn phòng cùng loại hợp đồng thì khác thế nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-d",
+     "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-1/point-a",
+     "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-2/point-a"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+     "text": "a) Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-d",
+     "text": "d) Đối với một số ngành, nghề, công việc đặc thù thì thời hạn báo trước được thực hiện theo quy định của Chính phủ.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-1/point-a",
+     "text": "a) Thành viên tổ lái tàu bay; nhân viên kỹ thuật bảo dưỡng tàu bay, nhân viên sửa chữa chuyên ngành hàng không; nhân viên điều độ, khai thác bay;\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-2/point-a",
+     "text": "a) Ít nhất 120 ngày đối với hợp đồng lao động không xác định thời hạn hoặc hợp đồng lao động xác định thời hạn từ 12 tháng trở lên;\n"
+    }
+   ]
+  },
+  {
+   "position": 5,
+   "id": "qqfaf32ccc1d21",
+   "family_id": "ffaf32ccc1d21",
+   "origin": "model",
+   "question": "Công ty muốn đơn phương chấm dứt hợp đồng 2 năm với giám đốc điều hành (người quản lý doanh nghiệp) thì phải báo trước bao nhiêu ngày?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-d",
+     "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-1/point-b",
+     "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-2/point-a"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-d",
+     "text": "d) Đối với một số ngành, nghề, công việc đặc thù thì thời hạn báo trước được thực hiện theo quy định của Chính phủ.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-1/point-b",
+     "text": "b) Người quản lý doanh nghiệp theo quy định của Luật Doanh nghiệp; Luật Quản lý, sử dụng vốn nhà nước đầu tư vào sản xuất, kinh doanh tại doanh nghiệp;\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-2/point-a",
+     "text": "a) Ít nhất 120 ngày đối với hợp đồng lao động không xác định thời hạn hoặc hợp đồng lao động xác định thời hạn từ 12 tháng trở lên;\n"
+    }
+   ]
+  },
+  {
+   "position": 6,
+   "id": "qq225c37a14066",
+   "family_id": "f225c37a14066",
+   "origin": "model",
+   "question": "Nhân viên hưởng lương tháng đi tăng ca vào ngày lễ thì được trả lương thế nào, và lương giờ làm căn cứ được xác định ra sao?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vi/article-98/clause-1/point-c",
+     "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-b"
+    ],
+    "note": "Nghị định số 145/2020/NĐ-CP · Chương VI > Mục 2 > Điều 55 > Khoản 1 > Điểm a ko truy xuất được\nS",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "Nghị định số 145/2020/NĐ-CP · Chương VI > Mục 2 > Điều 55 > Khoản 1 > Điểm a ko truy xuất được\nS",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-98/clause-1/point-c",
+     "text": "c) Vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương, ít nhất bằng 300% chưa kể tiền lương ngày lễ, tết, ngày nghỉ có hưởng lương đối với người lao động hưởng lương ngày.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-b",
+     "text": "b) Mức ít nhất bằng 150% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường, áp dụng đối với giờ làm thêm vào ngày thường; mức ít nhất bằng 200% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường, áp dụng đối với giờ làm thêm vào ngày nghỉ hằng tuần; mức ít nhất bằng 300% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường, áp dụng đối với giờ làm thêm vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương, chưa kể tiền lương của ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương đối với người lao động hưởng lương ngày.\n"
+    }
+   ]
+  },
+  {
+   "position": 7,
+   "id": "qq68695e15d250",
+   "family_id": "f68695e15d250",
+   "origin": "model",
+   "question": "Công ty muốn cho công nhân tăng ca thì phải được họ đồng ý về những nội dung gì, và một ngày thường được tăng ca tối đa bao nhiêu giờ?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-a",
+     "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-b",
+     "145-2020-nd-cp/chapter-vii/article-60/clause-1",
+     "145-2020-nd-cp/chapter-vii/article-59/clause-1/point-a",
+     "145-2020-nd-cp/chapter-vii/article-59/clause-1/point-b",
+     "145-2020-nd-cp/chapter-vii/article-59/clause-1/point-c",
+     "145-2020-nd-cp/chapter-vii/article-60/clause-2"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-a",
+     "text": "a) Phải được sự đồng ý của người lao động;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-b",
+     "text": "b) Bảo đảm số giờ làm thêm của người lao động không quá 50% số giờ làm việc bình thường trong 01 ngày; trường hợp áp dụng quy định thời giờ làm việc bình thường theo tuần thì tổng số giờ làm việc bình thường và số giờ làm thêm không quá 12 giờ trong 01 ngày; không quá 40 giờ trong 01 tháng;\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-vii/article-60/clause-1",
+     "text": "1. Tổng số giờ làm thêm không quá 50% số giờ làm việc bình thường trong 01 ngày khi làm thêm vào ngày làm việc bình thường, trừ trường hợp quy định tại khoản 2, khoản 3 Điều này.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-vii/article-59/clause-1/point-a",
+     "text": "a) Thời gian làm thêm;\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-vii/article-59/clause-1/point-b",
+     "text": "b) Địa điểm làm thêm;\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-vii/article-59/clause-1/point-c",
+     "text": "c) Công việc làm thêm.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-vii/article-60/clause-2",
+     "text": "2. Trường hợp áp dụng quy định thời giờ làm việc bình thường theo tuần thì tổng số giờ làm việc bình thường và số giờ làm thêm không quá 12 giờ trong 01 ngày.\n"
+    }
+   ]
+  },
+  {
+   "position": 8,
+   "id": "qq1eb61ca3ca4e",
+   "family_id": "f1eb61ca3ca4e",
+   "origin": "model",
+   "question": "Họp kỷ luật một nhân viên thì phải gửi thông báo trước mấy ngày, và những ai bắt buộc phải có mặt trong cuộc họp?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-b",
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-c",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-b",
+     "text": "b) Phải có sự tham gia của tổ chức đại diện người lao động tại cơ sở mà người lao động đang bị xử lý kỷ luật là thành viên;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-c",
+     "text": "c) Người lao động phải có mặt và có quyền tự bào chữa, nhờ luật sư hoặc tổ chức đại diện người lao động bào chữa; trường hợp là người chưa đủ 15 tuổi thì phải có sự tham gia của người đại diện theo pháp luật;\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a",
+     "text": "a) Ít nhất 05 ngày làm việc trước ngày tiến hành họp xử lý kỷ luật lao động, người sử dụng lao động thông báo về nội dung, thời gian, địa điểm tiến hành cuộc họp xử lý kỷ luật lao động, họ tên người bị xử lý kỷ luật lao động, hành vi vi phạm bị xử lý kỷ luật lao động đến các thành phần phải tham dự họp quy định tại điểm b, điểm c khoản 1 Điều 122 của Bộ luật Lao động, bảo đảm các thành phần này nhận được thông báo trước khi diễn ra cuộc họp;\n"
+    }
+   ]
+  },
+  {
+   "position": 9,
+   "id": "qq1411818b7be8",
+   "family_id": "ff57948f17ad3",
+   "origin": "model",
+   "question": "Người lao động nghỉ việc sau khoảng 4 năm làm việc thì trợ cấp thôi việc được tính theo công thức nào, căn cứ vào mức lương của giai đoạn nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-5/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "145-2020-nd-cp/chapter-iii/section-3/article-10/clause-3/point-c",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-3",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+     "74-2025-qh15/chapter-vii/section-2/article-35/clause-3"
+    ],
+    "note": "S\nLỗi tách Điều của corpus",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S\nLỗi tách Điều của corpus",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "text": "1. Khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật này thì người sử dụng lao động có trách nhiệm trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên, mỗi năm làm việc được trợ cấp một nửa tháng tiền lương, trừ trường hợp đủ điều kiện hưởng lương hưu theo quy định của pháp luật về bảo hiểm xã hội và trường hợp quy định tại điểm e khoản 1 Điều 36 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-5/point-a",
+     "text": "a) Tiền lương để tính trợ cấp thôi việc, trợ cấp mất việc làm là tiền lương bình quân của 06 tháng liền kề theo hợp đồng lao động trước khi người lao động thôi việc, mất việc làm.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "text": "2. Thời gian làm việc để tính trợ cấp thôi việc là tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp và thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc, trợ cấp mất việc làm.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-3/article-10/clause-3/point-c",
+     "text": "c) Giải quyết chế độ trợ cấp thôi việc theo quy định tại Điều 8 Nghị định này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-3",
+     "text": "3. Tiền lương để tính trợ cấp thôi việc là tiền lương bình quân của 06 tháng liền kề theo hợp đồng lao động trước khi người lao động thôi việc.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+     "text": "1. Người sử dụng lao động có trách nhiệm chi trả trợ cấp thôi việc theo quy định tại Điều 46 của Bộ luật Lao động đối với người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật Lao động, trừ các trường hợp sau:\n"
+    },
+    {
+     "unit_id": "74-2025-qh15/chapter-vii/section-2/article-35/clause-3",
+     "text": "3. Thời gian người lao động đóng bảo hiểm thất nghiệp không được tính để hưởng trợ cấp mất việc làm hoặc trợ cấp thôi việc theo quy định của pháp luật về lao động, pháp luật về viên chức.\n"
+    }
+   ]
+  },
+  {
+   "position": 10,
+   "id": "qqcc51e30c97c1",
+   "family_id": "f3daf73c85811",
+   "origin": "model",
+   "question": "Với nhân viên tổ lái tàu bay làm hợp đồng vô thời hạn, nếu họ tự nghỉ thì phải báo trước tối thiểu bao nhiêu ngày, dài hơn bao nhiêu so với người lao động bình thường?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-d",
+     "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-1/point-a",
+     "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-2/point-a"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+     "text": "a) Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-d",
+     "text": "d) Đối với một số ngành, nghề, công việc đặc thù thì thời hạn báo trước được thực hiện theo quy định của Chính phủ.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-1/point-a",
+     "text": "a) Thành viên tổ lái tàu bay; nhân viên kỹ thuật bảo dưỡng tàu bay, nhân viên sửa chữa chuyên ngành hàng không; nhân viên điều độ, khai thác bay;\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-7/clause-2/point-a",
+     "text": "a) Ít nhất 120 ngày đối với hợp đồng lao động không xác định thời hạn hoặc hợp đồng lao động xác định thời hạn từ 12 tháng trở lên;\n"
+    }
+   ]
+  },
+  {
+   "position": 11,
+   "id": "qq17187bf13104",
+   "family_id": "f17187bf13104",
+   "origin": "model",
+   "question": "Công ty cho nhân viên nghỉ trái luật nhưng nhân viên không muốn quay lại làm nữa thì công ty phải trả những khoản gì?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1"
+    ],
+    "note": "S\n45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy đc",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S\n45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy đc",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-41/clause-2",
+     "text": "2. Trường hợp người lao động không muốn tiếp tục làm việc thì ngoài khoản tiền phải trả quy định tại khoản 1 Điều này người sử dụng lao động phải trả trợ cấp thôi việc theo quy định tại Điều 46 của Bộ luật này để chấm dứt hợp đồng lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "text": "1. Khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật này thì người sử dụng lao động có trách nhiệm trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên, mỗi năm làm việc được trợ cấp một nửa tháng tiền lương, trừ trường hợp đủ điều kiện hưởng lương hưu theo quy định của pháp luật về bảo hiểm xã hội và trường hợp quy định tại điểm e khoản 1 Điều 36 của Bộ luật này.\n"
+    }
+   ]
+  },
+  {
+   "position": 12,
+   "id": "qq010841587c95",
+   "family_id": "f010841587c95",
+   "origin": "model",
+   "question": "Nhân viên hợp đồng không thời hạn nghỉ ngang mà không báo trước đủ ngày thì phải bồi thường gì cho công ty?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-40/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-40/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-40/clause-3",
+     "45-2019-qh14/chapter-iii/section-3/article-39"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+     "text": "a) Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-40/clause-1",
+     "text": "1. Không được trợ cấp thôi việc.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-40/clause-2",
+     "text": "2. Phải bồi thường cho người sử dụng lao động nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-40/clause-3",
+     "text": "3. Phải hoàn trả cho người sử dụng lao động chi phí đào tạo quy định tại Điều 62 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-39",
+     "text": "Điều 39. Đơn phương chấm dứt hợp đồng lao động trái pháp luật\nĐơn phương chấm dứt hợp đồng lao động trái pháp luật là trường hợp chấm dứt hợp đồng lao động không đúng quy định tại các điều 35, 36 và 37 của Bộ luật này.\n"
+    }
+   ]
+  },
+  {
+   "position": 13,
+   "id": "qqe5a6a945dc09",
+   "family_id": "fe5a6a945dc09",
+   "origin": "model",
+   "question": "Nhân viên đang nghỉ ốm điều trị theo chỉ định của bác sĩ thì công ty có được đơn phương chấm dứt hợp đồng không, có ngoại lệ nào không?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-37/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-b"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-37/clause-1",
+     "text": "1. Người lao động ốm đau hoặc bị tai nạn, bệnh nghề nghiệp đang điều trị, điều dưỡng theo chỉ định của cơ sở khám bệnh, chữa bệnh có thẩm quyền, trừ trường hợp quy định tại điểm b khoản 1 Điều 36 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-b",
+     "text": "b) Ít nhất 30 ngày nếu làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng;\n"
+    }
+   ]
+  },
+  {
+   "position": 14,
+   "id": "qqf62f7dbd03f2",
+   "family_id": "ff62f7dbd03f2",
+   "origin": "model",
+   "question": "Ngày nghỉ hằng tuần trùng đúng ngày Quốc khánh thì người lao động được nghỉ bù thế nào, còn nếu hôm đó vẫn phải đi làm thì lương tính bao nhiêu?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vii/section-2/article-111/clause-3",
+     "45-2019-qh14/chapter-vii/section-2/article-112/clause-1/point-đ",
+     "45-2019-qh14/chapter-vi/article-98/clause-1/point-c",
+     "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-3",
+     "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-b"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-vii/section-2/article-111/clause-3",
+     "text": "3. Nếu ngày nghỉ hằng tuần trùng với ngày nghỉ lễ, tết quy định tại khoản 1 Điều 112 của Bộ luật này thì người lao động được nghỉ bù ngày nghỉ hằng tuần vào ngày làm việc kế tiếp.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vii/section-2/article-112/clause-1/point-đ",
+     "text": "đ) Quốc khánh: 02 ngày (ngày 02 tháng 9 dương lịch và 01 ngày liền kề trước hoặc sau);\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-98/clause-1/point-c",
+     "text": "c) Vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương, ít nhất bằng 300% chưa kể tiền lương ngày lễ, tết, ngày nghỉ có hưởng lương đối với người lao động hưởng lương ngày.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-3",
+     "text": "3. Người lao động làm thêm giờ vào ngày lễ, tết trùng vào ngày nghỉ hằng tuần thì được trả lương làm thêm giờ vào ngày nghỉ lễ, tết. Trường hợp làm thêm giờ vào ngày nghỉ bù khi ngày lễ, tết trùng vào ngày nghỉ hằng tuần thì người lao động được trả lương làm thêm giờ vào ngày nghỉ hằng tuần.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-b",
+     "text": "b) Mức ít nhất bằng 150% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường, áp dụng đối với giờ làm thêm vào ngày thường; mức ít nhất bằng 200% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường, áp dụng đối với giờ làm thêm vào ngày nghỉ hằng tuần; mức ít nhất bằng 300% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường, áp dụng đối với giờ làm thêm vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương, chưa kể tiền lương của ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương đối với người lao động hưởng lương ngày.\n"
+    }
+   ]
+  },
+  {
+   "position": 15,
+   "id": "qq611f00f83171",
+   "family_id": "f611f00f83171",
+   "origin": "model",
+   "question": "Nhân viên văn phòng làm cho công ty được 11 năm thì mỗi năm được nghỉ phép bao nhiêu ngày?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vii/section-2/article-113/clause-1/point-a",
+     "45-2019-qh14/chapter-vii/section-2/article-114"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-vii/section-2/article-113/clause-1/point-a",
+     "text": "a) 12 ngày làm việc đối với người làm công việc trong điều kiện bình thường;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vii/section-2/article-114",
+     "text": "Điều 114. Ngày nghỉ hằng năm tăng thêm theo thâm niên làm việc\nCứ đủ 05 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm của người lao động theo quy định tại khoản 1 Điều 113 của Bộ luật này được tăng thêm tương ứng 01 ngày.\n"
+    }
+   ]
+  },
+  {
+   "position": 16,
+   "id": "qqac01743db6a1",
+   "family_id": "fac01743db6a1",
+   "origin": "model",
+   "question": "Đi nghỉ phép năm mà chưa tới ngày lãnh lương thì có được ứng trước tiền lương không, ứng tối thiểu bao nhiêu?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vii/section-2/article-113/clause-5",
+     "45-2019-qh14/chapter-vi/article-101/clause-3"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-vii/section-2/article-113/clause-5",
+     "text": "5. Khi nghỉ hằng năm mà chưa đến kỳ trả lương, người lao động được tạm ứng tiền lương theo quy định tại khoản 3 Điều 101 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-101/clause-3",
+     "text": "3. Khi nghỉ hằng năm, người lao động được tạm ứng một khoản tiền ít nhất bằng tiền lương của những ngày nghỉ.\n"
+    }
+   ]
+  },
+  {
+   "position": 17,
+   "id": "qq21bce3f32c18",
+   "family_id": "f21bce3f32c18",
+   "origin": "model",
+   "question": "Nhân viên làm hỏng máy móc, công ty trừ lương để bồi thường thì có được không và mỗi tháng được trừ tối đa bao nhiêu?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-2/article-129/clause-1",
+     "45-2019-qh14/chapter-vi/article-102/clause-3",
+     "45-2019-qh14/chapter-vi/article-102/clause-1"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-2/article-129/clause-1",
+     "text": "1. Người lao động làm hư hỏng dụng cụ, thiết bị hoặc có hành vi khác gây thiệt hại tài sản của người sử dụng lao động thì phải bồi thường theo quy định của pháp luật hoặc nội quy lao động của người sử dụng lao động.\nTrường hợp người lao động gây thiệt hại không nghiêm trọng do sơ suất với giá trị không quá 10 tháng lương tối thiểu vùng do Chính phủ công bố được áp dụng tại nơi người lao động làm việc thì người lao động phải bồi thường nhiều nhất là 03 tháng tiền lương và bị khấu trừ hằng tháng vào lương theo quy định tại khoản 3 Điều 102 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-102/clause-3",
+     "text": "3. Mức khấu trừ tiền lương hằng tháng không được quá 30% tiền lương thực trả hằng tháng của người lao động sau khi trích nộp các khoản bảo hiểm xã hội bắt buộc, bảo hiểm y tế, bảo hiểm thất nghiệp, thuế thu nhập cá nhân.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-102/clause-1",
+     "text": "1. Người sử dụng lao động chỉ được khấu trừ tiền lương của người lao động để bồi thường thiệt hại do làm hư hỏng dụng cụ, thiết bị, tài sản của người sử dụng lao động theo quy định tại Điều 129 của Bộ luật này.\n"
+    }
+   ]
+  },
+  {
+   "position": 18,
+   "id": "qqfafab8aa8722",
+   "family_id": "ffafab8aa8722",
+   "origin": "model",
+   "question": "Nhân viên đang mang thai vi phạm nội quy thì có bị xử lý kỷ luật ngay không, và sau khi nghỉ thai sản xong thì thời hiệu xử lý được tính thế nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+     "45-2019-qh14/chapter-viii/section-1/article-123/clause-2",
+     "45-2019-qh14/chapter-viii/section-1/article-123/clause-1"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+     "text": "d) Người lao động nữ mang thai; người lao động nghỉ thai sản, nuôi con dưới 12 tháng tuổi.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-123/clause-2",
+     "text": "2. Khi hết thời gian quy định tại khoản 4 Điều 122 của Bộ luật này, nếu hết thời hiệu hoặc còn thời hiệu nhưng không đủ 60 ngày thì được kéo dài thời hiệu để xử lý kỷ luật lao động nhưng không quá 60 ngày kể từ ngày hết thời gian nêu trên.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-123/clause-1",
+     "text": "1. Thời hiệu xử lý kỷ luật lao động là 06 tháng kể từ ngày xảy ra hành vi vi phạm; trường hợp hành vi vi phạm liên quan trực tiếp đến tài chính, tài sản, tiết lộ bí mật công nghệ, bí mật kinh doanh của người sử dụng lao động thì thời hiệu xử lý kỷ luật lao động là 12 tháng.\n"
+    }
+   ]
+  },
+  {
+   "position": 19,
+   "id": "qq64ad1e3c7ada",
+   "family_id": "f17187bf13104",
+   "origin": "model",
+   "question": "Nếu tòa kết luận công ty đuổi việc sai luật mà người lao động không muốn trở lại làm việc thì doanh nghiệp phải chi trả những khoản nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1"
+    ],
+    "note": "45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy xuất đc\nS",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "45-2019-qh14/chapter-iii/section-3/article-41/clause-1 ko truy xuất đc\nS",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-41/clause-2",
+     "text": "2. Trường hợp người lao động không muốn tiếp tục làm việc thì ngoài khoản tiền phải trả quy định tại khoản 1 Điều này người sử dụng lao động phải trả trợ cấp thôi việc theo quy định tại Điều 46 của Bộ luật này để chấm dứt hợp đồng lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "text": "1. Khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật này thì người sử dụng lao động có trách nhiệm trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên, mỗi năm làm việc được trợ cấp một nửa tháng tiền lương, trừ trường hợp đủ điều kiện hưởng lương hưu theo quy định của pháp luật về bảo hiểm xã hội và trường hợp quy định tại điểm e khoản 1 Điều 36 của Bộ luật này.\n"
+    }
+   ]
+  },
+  {
+   "position": 20,
+   "id": "qqbf4e7e4c6dc6",
+   "family_id": "f611f00f83171",
+   "origin": "model",
+   "question": "Làm cho một công ty liên tục hơn 10 năm trong điều kiện bình thường thì số ngày phép năm tăng lên thành bao nhiêu?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vii/section-2/article-113/clause-1/point-a",
+     "45-2019-qh14/chapter-vii/section-2/article-114"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-vii/section-2/article-113/clause-1/point-a",
+     "text": "a) 12 ngày làm việc đối với người làm công việc trong điều kiện bình thường;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vii/section-2/article-114",
+     "text": "Điều 114. Ngày nghỉ hằng năm tăng thêm theo thâm niên làm việc\nCứ đủ 05 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm của người lao động theo quy định tại khoản 1 Điều 113 của Bộ luật này được tăng thêm tương ứng 01 ngày.\n"
+    }
+   ]
+  },
+  {
+   "position": 21,
+   "id": "qq3298b78bd3a9",
+   "family_id": "f3298b78bd3a9",
+   "origin": "model",
+   "question": "Công ty muốn sa thải một nhân viên nữ đang mang thai vì tự ý nghỉ 5 ngày trong tháng mà không có lý do. Có làm được không, nếu được thì khi nào và phải họp kỷ luật theo thủ tục gì?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-1/article-125/clause-4",
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+     "45-2019-qh14/chapter-viii/section-1/article-123/clause-2",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a",
+     "45-2019-qh14/chapter-viii/section-1/article-123/clause-1",
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-b",
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-c"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-125/clause-4",
+     "text": "4. Người lao động tự ý bỏ việc 05 ngày cộng dồn trong thời hạn 30 ngày hoặc 20 ngày cộng dồn trong thời hạn 365 ngày tính từ ngày đầu tiên tự ý bỏ việc mà không có lý do chính đáng.\nTrường hợp được coi là có lý do chính đáng bao gồm thiên tai, hỏa hoạn, bản thân, thân nhân bị ốm có xác nhận của cơ sở khám bệnh, chữa bệnh có thẩm quyền và trường hợp khác được quy định trong nội quy lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+     "text": "d) Người lao động nữ mang thai; người lao động nghỉ thai sản, nuôi con dưới 12 tháng tuổi.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-123/clause-2",
+     "text": "2. Khi hết thời gian quy định tại khoản 4 Điều 122 của Bộ luật này, nếu hết thời hiệu hoặc còn thời hiệu nhưng không đủ 60 ngày thì được kéo dài thời hiệu để xử lý kỷ luật lao động nhưng không quá 60 ngày kể từ ngày hết thời gian nêu trên.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a",
+     "text": "a) Ít nhất 05 ngày làm việc trước ngày tiến hành họp xử lý kỷ luật lao động, người sử dụng lao động thông báo về nội dung, thời gian, địa điểm tiến hành cuộc họp xử lý kỷ luật lao động, họ tên người bị xử lý kỷ luật lao động, hành vi vi phạm bị xử lý kỷ luật lao động đến các thành phần phải tham dự họp quy định tại điểm b, điểm c khoản 1 Điều 122 của Bộ luật Lao động, bảo đảm các thành phần này nhận được thông báo trước khi diễn ra cuộc họp;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-123/clause-1",
+     "text": "1. Thời hiệu xử lý kỷ luật lao động là 06 tháng kể từ ngày xảy ra hành vi vi phạm; trường hợp hành vi vi phạm liên quan trực tiếp đến tài chính, tài sản, tiết lộ bí mật công nghệ, bí mật kinh doanh của người sử dụng lao động thì thời hiệu xử lý kỷ luật lao động là 12 tháng.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-b",
+     "text": "b) Phải có sự tham gia của tổ chức đại diện người lao động tại cơ sở mà người lao động đang bị xử lý kỷ luật là thành viên;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-c",
+     "text": "c) Người lao động phải có mặt và có quyền tự bào chữa, nhờ luật sư hoặc tổ chức đại diện người lao động bào chữa; trường hợp là người chưa đủ 15 tuổi thì phải có sự tham gia của người đại diện theo pháp luật;\n"
+    }
+   ]
+  },
+  {
+   "position": 22,
+   "id": "qqac3aa9ad5646",
+   "family_id": "fac3aa9ad5646",
+   "origin": "model",
+   "question": "Nhân viên làm hợp đồng không thời hạn được 3 năm muốn nghỉ việc: phải báo trước bao lâu, có được trợ cấp thôi việc không, và công ty phải thanh toán hết các khoản trong bao lâu?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-9",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3",
+     "74-2025-qh15/chapter-vii/section-2/article-35/clause-3"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+     "text": "a) Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "text": "1. Khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật này thì người sử dụng lao động có trách nhiệm trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên, mỗi năm làm việc được trợ cấp một nửa tháng tiền lương, trừ trường hợp đủ điều kiện hưởng lương hưu theo quy định của pháp luật về bảo hiểm xã hội và trường hợp quy định tại điểm e khoản 1 Điều 36 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+     "text": "1. Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt hợp đồng lao động, hai bên có trách nhiệm thanh toán đầy đủ các khoản tiền có liên quan đến quyền lợi của mỗi bên, trừ trường hợp sau đây có thể kéo dài nhưng không được quá 30 ngày:\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-9",
+     "text": "9. Người lao động đơn phương chấm dứt hợp đồng lao động theo quy định tại Điều 35 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "text": "2. Thời gian làm việc để tính trợ cấp thôi việc là tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp và thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc, trợ cấp mất việc làm.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+     "text": "1. Người sử dụng lao động có trách nhiệm chi trả trợ cấp thôi việc theo quy định tại Điều 46 của Bộ luật Lao động đối với người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật Lao động, trừ các trường hợp sau:\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3",
+     "text": "3. Thời gian làm việc để tính trợ cấp thôi việc, trợ cấp mất việc làm là tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp và thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc, trợ cấp mất việc làm, trong đó:\n"
+    },
+    {
+     "unit_id": "74-2025-qh15/chapter-vii/section-2/article-35/clause-3",
+     "text": "3. Thời gian người lao động đóng bảo hiểm thất nghiệp không được tính để hưởng trợ cấp mất việc làm hoặc trợ cấp thôi việc theo quy định của pháp luật về lao động, pháp luật về viên chức.\n"
+    }
+   ]
+  },
+  {
+   "position": 23,
+   "id": "qqaf61b061340d",
+   "family_id": "faf61b061340d",
+   "origin": "model",
+   "question": "Công ty thay đổi công nghệ nên phải cắt giảm 20 người: công ty phải làm gì trước khi cho nghỉ, và người bị cho nghỉ được trợ cấp bao nhiêu?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-47/clause-1",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-5",
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-47/clause-2",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3",
+     "74-2025-qh15/chapter-vii/section-2/article-35/clause-3"
+    ],
+    "note": "Bộ Luật lao động số 45/2019/QH14 · Chương III > Mục 3 > Điều 42 > Khoản 3 ko tru xuất đc\nS",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "Bộ Luật lao động số 45/2019/QH14 · Chương III > Mục 3 > Điều 42 > Khoản 3 ko tru xuất đc\nS",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-47/clause-1",
+     "text": "1. Người sử dụng lao động trả trợ cấp mất việc làm cho người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên mà bị mất việc làm theo quy định tại khoản 11 Điều 34 của Bộ luật này, cứ mỗi năm làm việc trả 01 tháng tiền lương nhưng ít nhất bằng 02 tháng tiền lương.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-2",
+     "text": "2. Người sử dụng lao động có trách nhiệm chi trả trợ cấp mất việc làm theo quy định tại Điều 47 của Bộ luật Lao động đối với người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên mà bị mất việc làm theo quy định tại khoản 11 Điều 34 của Bộ luật Lao động.\nTrường hợp người lao động có thời gian làm việc thường xuyên cho người sử dụng lao động từ đủ 12 tháng trở lên mất việc làm nhưng thời gian làm việc để tính trợ cấp mất việc làm quy định tại khoản 3 Điều này ít hơn 24 tháng thì người sử dụng lao động có trách nhiệm chi trả trợ cấp mất việc làm cho người lao động ít nhất bằng 02 tháng tiền lương.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+     "text": "6. Việc cho thôi việc đối với người lao động theo quy định tại Điều này chỉ được tiến hành sau khi đã trao đổi ý kiến với tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở mà người lao động là thành viên và thông báo trước 30 ngày cho Ủy ban nhân dân cấp tỉnh và cho người lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-42/clause-5",
+     "text": "5. Trong trường hợp người sử dụng lao động không thể giải quyết được việc làm mà phải cho người lao động thôi việc thì phải trả trợ cấp mất việc làm theo quy định tại Điều 47 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+     "text": "2. Khi xây dựng phương án sử dụng lao động, người sử dụng lao động phải trao đổi ý kiến với tổ chức đại diện người lao động tại cơ sở đối với nơi có tổ chức đại diện người lao động tại cơ sở. Phương án sử dụng lao động phải được thông báo công khai cho người lao động biết trong thời hạn 15 ngày kể từ ngày được thông qua.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-47/clause-2",
+     "text": "2. Thời gian làm việc để tính trợ cấp mất việc làm là tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp và thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc, trợ cấp mất việc làm.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3",
+     "text": "3. Thời gian làm việc để tính trợ cấp thôi việc, trợ cấp mất việc làm là tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp và thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc, trợ cấp mất việc làm, trong đó:\n"
+    },
+    {
+     "unit_id": "74-2025-qh15/chapter-vii/section-2/article-35/clause-3",
+     "text": "3. Thời gian người lao động đóng bảo hiểm thất nghiệp không được tính để hưởng trợ cấp mất việc làm hoặc trợ cấp thôi việc theo quy định của pháp luật về lao động, pháp luật về viên chức.\n"
+    }
+   ]
+  },
+  {
+   "position": 24,
+   "id": "qq2b441263114d",
+   "family_id": "f2b441263114d",
+   "origin": "model",
+   "question": "Nhân viên bị nghi trộm tài sản công ty, công ty muốn cho nghỉ ở nhà để điều tra rồi mới sa thải: được tạm đình chỉ bao lâu và lương trong thời gian đó trả thế nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-1/article-128/clause-3",
+     "45-2019-qh14/chapter-viii/section-1/article-128/clause-4",
+     "45-2019-qh14/chapter-viii/section-1/article-128/clause-2",
+     "45-2019-qh14/chapter-viii/section-1/article-128/clause-1",
+     "45-2019-qh14/chapter-viii/section-1/article-125/clause-1"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-128/clause-3",
+     "text": "3. Trường hợp người lao động bị xử lý kỷ luật lao động, người lao động cũng không phải trả lại số tiền lương đã tạm ứng.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-128/clause-4",
+     "text": "4. Trường hợp người lao động không bị xử lý kỷ luật lao động thì được người sử dụng lao động trả đủ tiền lương cho thời gian bị tạm đình chỉ công việc.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-128/clause-2",
+     "text": "2. Thời hạn tạm đình chỉ công việc không được quá 15 ngày, trường hợp đặc biệt không được quá 90 ngày. Trong thời gian bị tạm đình chỉ công việc, người lao động được tạm ứng 50% tiền lương trước khi bị đình chỉ công việc.\nHết thời hạn tạm đình chỉ công việc, người sử dụng lao động phải nhận người lao động trở lại làm việc.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-128/clause-1",
+     "text": "1. Người sử dụng lao động có quyền tạm đình chỉ công việc của người lao động khi vụ việc vi phạm có những tình tiết phức tạp nếu xét thấy để người lao động tiếp tục làm việc sẽ gây khó khăn cho việc xác minh. Việc tạm đình chỉ công việc của người lao động chỉ được thực hiện sau khi tham khảo ý kiến của tổ chức đại diện người lao động tại cơ sở mà người lao động đang bị xem xét tạm đình chỉ công việc là thành viên.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-125/clause-1",
+     "text": "1. Người lao động có hành vi trộm cắp, tham ô, đánh bạc, cố ý gây thương tích, sử dụng ma túy tại nơi làm việc;\n"
+    }
+   ]
+  },
+  {
+   "position": 25,
+   "id": "qq6dea39b9a8c7",
+   "family_id": "f6dea39b9a8c7",
+   "origin": "model",
+   "question": "Công ty trả lương thử việc 80% và bắt thử việc 90 ngày cho vị trí kỹ sư tốt nghiệp đại học: sai ở chỗ nào và có thể bị phạt bao nhiêu?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-26",
+     "45-2019-qh14/chapter-iii/section-1/article-25/clause-2",
+     "283-2026-nd-cp/chapter-ii/section-2/article-16/clause-2/point-b",
+     "283-2026-nd-cp/chapter-ii/section-2/article-16/clause-2/point-c",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1",
+     "283-2026-nd-cp/chapter-i/article-7/clause-2/point-b"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-26",
+     "text": "Điều 26. Tiền lương thử việc\nTiền lương của người lao động trong thời gian thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-1/article-25/clause-2",
+     "text": "2. Không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên;\n"
+    },
+    {
+     "unit_id": "283-2026-nd-cp/chapter-ii/section-2/article-16/clause-2/point-b",
+     "text": "b) Thử việc quá thời gian thỏa thuận hoặc vượt quá điều kiện quy định tại Điều 25 của Bộ luật Lao động;\n"
+    },
+    {
+     "unit_id": "283-2026-nd-cp/chapter-ii/section-2/article-16/clause-2/point-c",
+     "text": "c) Trả lương thử việc thấp hơn thỏa thuận hoặc thấp hơn 85% mức lương của công việc đó;\n"
+    },
+    {
+     "unit_id": "283-2026-nd-cp/chapter-i/article-7/clause-1",
+     "text": "1. Mức phạt tiền quy định đối với các hành vi vi phạm hành chính quy định tại Chương II, Chương III và Chương IV của Nghị định này là mức phạt đối với cá nhân; trừ trường hợp quy định tại: Điều 8; Điều 9; khoản 3 Điều 10; khoản 3, 4, 5, 6 Điều 19; khoản 2, 4 Điều 36; khoản 1 Điều 37; khoản 1, 5, 6, 7, 8 Điều 38; khoản 3 Điều 42; khoản 6, 11 Điều 48; Điều 49; khoản 1, 2, 3, 4, 5, 6, 7, 8 Điều 50; khoản 1, 2, 3, 4, 5, 6 Điều 52; khoản 4 Điều 53 của Nghị định này là mức phạt đối với tổ chức. Mức phạt tiền đối với tổ chức bằng 02 lần mức phạt tiền đối với cá nhân.\n"
+    },
+    {
+     "unit_id": "283-2026-nd-cp/chapter-i/article-7/clause-2/point-b",
+     "text": "b) Doanh nghiệp được thành lập và hoạt động theo pháp luật Việt Nam; chi nhánh, văn phòng đại diện của doanh nghiệp Việt Nam hoặc doanh nghiệp nước ngoài hoạt động tại Việt Nam;\n"
+    }
+   ]
+  },
+  {
+   "position": 26,
+   "id": "qqb556a8dc34b1",
+   "family_id": "fb556a8dc34b1",
+   "origin": "model",
+   "question": "Doanh nghiệp ở vùng I trả lương tháng cho 15 công nhân làm việc giản đơn thấp hơn lương tối thiểu vùng thì bị xử lý thế nào, và mức tối thiểu đó áp theo địa bàn nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "293-2025-nd-cp/article-3/clause-1",
+     "293-2025-nd-cp/article-3/clause-3/point-a",
+     "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-3/point-b",
+     "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-5/point-a",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1",
+     "283-2026-nd-cp/chapter-i/article-7/clause-2/point-b"
+    ],
+    "note": "",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "293-2025-nd-cp/article-3/clause-1",
+     "text": "1. Quy định mức lương tối thiểu tháng và mức lương tối thiểu giờ đối với người lao động làm việc cho người sử dụng lao động theo vùng như sau:\nVùng\nMức lương tối thiểu tháng\n\n         (Đơn vị: đồng/tháng)\nMức lương tối thiểu giờ\n\n         (Đơn vị: đồng/giờ)\nVùng I\n5.310.000\n25.500\nVùng II\n4.730.000\n22.700\nVùng III\n4.140.000\n20.000\nVùng IV\n3.700.000\n17.800\n"
+    },
+    {
+     "unit_id": "293-2025-nd-cp/article-3/clause-3/point-a",
+     "text": "a) Người sử dụng lao động hoạt động trên địa bàn thuộc vùng nào thì áp dụng mức lương tối thiểu quy định đối với địa bàn đó.\n"
+    },
+    {
+     "unit_id": "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-3/point-b",
+     "text": "b) Từ 30.000.000 đồng đến 50.000.000 đồng đối với vi phạm từ 11 người đến 50 người lao động;\n"
+    },
+    {
+     "unit_id": "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-5/point-a",
+     "text": "a) Buộc người sử dụng lao động trả đủ tiền lương cộng với khoản tiền lãi của số tiền lương chậm trả, trả thiếu cho người lao động tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đối với hành vi vi phạm quy định tại khoản 2, khoản 3 Điều này;\n"
+    },
+    {
+     "unit_id": "283-2026-nd-cp/chapter-i/article-7/clause-1",
+     "text": "1. Mức phạt tiền quy định đối với các hành vi vi phạm hành chính quy định tại Chương II, Chương III và Chương IV của Nghị định này là mức phạt đối với cá nhân; trừ trường hợp quy định tại: Điều 8; Điều 9; khoản 3 Điều 10; khoản 3, 4, 5, 6 Điều 19; khoản 2, 4 Điều 36; khoản 1 Điều 37; khoản 1, 5, 6, 7, 8 Điều 38; khoản 3 Điều 42; khoản 6, 11 Điều 48; Điều 49; khoản 1, 2, 3, 4, 5, 6, 7, 8 Điều 50; khoản 1, 2, 3, 4, 5, 6 Điều 52; khoản 4 Điều 53 của Nghị định này là mức phạt đối với tổ chức. Mức phạt tiền đối với tổ chức bằng 02 lần mức phạt tiền đối với cá nhân.\n"
+    },
+    {
+     "unit_id": "283-2026-nd-cp/chapter-i/article-7/clause-2/point-b",
+     "text": "b) Doanh nghiệp được thành lập và hoạt động theo pháp luật Việt Nam; chi nhánh, văn phòng đại diện của doanh nghiệp Việt Nam hoặc doanh nghiệp nước ngoài hoạt động tại Việt Nam;\n"
+    }
+   ]
+  },
+  {
+   "position": 27,
+   "id": "qq66c887d9b265",
+   "family_id": "f66c887d9b265",
+   "origin": "model",
+   "question": "Công ty chậm lương 2 tháng vì khó khăn: nhân viên có được nghỉ ngay mà không cần báo trước không, công ty phải trả thêm gì và có bị phạt không?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-35/clause-2/point-b",
+     "45-2019-qh14/chapter-vi/article-97/clause-4",
+     "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-5/point-a",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1",
+     "283-2026-nd-cp/chapter-i/article-7/clause-2/point-b"
+    ],
+    "note": "Nghị định số 283/2026/NĐ-CP · Chương II > Mục 2 > Điều 23 > Khoản 2 ko truy xuất đc\nS",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "Nghị định số 283/2026/NĐ-CP · Chương II > Mục 2 > Điều 23 > Khoản 2 ko truy xuất đc\nS",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-35/clause-2/point-b",
+     "text": "b) Không được trả đủ lương hoặc trả lương không đúng thời hạn, trừ trường hợp quy định tại khoản 4 Điều 97 của Bộ luật này;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-97/clause-4",
+     "text": "4. Trường hợp vì lý do bất khả kháng mà người sử dụng lao động đã tìm mọi biện pháp khắc phục nhưng không thể trả lương đúng hạn thì không được chậm quá 30 ngày; nếu trả lương chậm từ 15 ngày trở lên thì người sử dụng lao động phải đền bù cho người lao động một khoản tiền ít nhất bằng số tiền lãi của số tiền trả chậm tính theo lãi suất huy động tiền gửi có kỳ hạn 01 tháng do ngân hàng nơi người sử dụng lao động mở tài khoản trả lương cho người lao động công bố tại thời điểm trả lương.\n"
+    },
+    {
+     "unit_id": "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-5/point-a",
+     "text": "a) Buộc người sử dụng lao động trả đủ tiền lương cộng với khoản tiền lãi của số tiền lương chậm trả, trả thiếu cho người lao động tính theo mức lãi suất tiền gửi không kỳ hạn cao nhất của các ngân hàng thương mại nhà nước công bố tại thời điểm xử phạt đối với hành vi vi phạm quy định tại khoản 2, khoản 3 Điều này;\n"
+    },
+    {
+     "unit_id": "283-2026-nd-cp/chapter-i/article-7/clause-1",
+     "text": "1. Mức phạt tiền quy định đối với các hành vi vi phạm hành chính quy định tại Chương II, Chương III và Chương IV của Nghị định này là mức phạt đối với cá nhân; trừ trường hợp quy định tại: Điều 8; Điều 9; khoản 3 Điều 10; khoản 3, 4, 5, 6 Điều 19; khoản 2, 4 Điều 36; khoản 1 Điều 37; khoản 1, 5, 6, 7, 8 Điều 38; khoản 3 Điều 42; khoản 6, 11 Điều 48; Điều 49; khoản 1, 2, 3, 4, 5, 6, 7, 8 Điều 50; khoản 1, 2, 3, 4, 5, 6 Điều 52; khoản 4 Điều 53 của Nghị định này là mức phạt đối với tổ chức. Mức phạt tiền đối với tổ chức bằng 02 lần mức phạt tiền đối với cá nhân.\n"
+    },
+    {
+     "unit_id": "283-2026-nd-cp/chapter-i/article-7/clause-2/point-b",
+     "text": "b) Doanh nghiệp được thành lập và hoạt động theo pháp luật Việt Nam; chi nhánh, văn phòng đại diện của doanh nghiệp Việt Nam hoặc doanh nghiệp nước ngoài hoạt động tại Việt Nam;\n"
+    }
+   ]
+  },
+  {
+   "position": 28,
+   "id": "qq5b0b1c12ec32",
+   "family_id": "f5b0b1c12ec32",
+   "origin": "model",
+   "question": "Nhân viên làm mất laptop công ty giao, nửa năm sau công ty mới đòi bồi thường: còn trong thời hiệu không, và nếu trừ vào lương thì trừ thế nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-2/article-129/clause-2",
+     "145-2020-nd-cp/chapter-viii/article-72/clause-1",
+     "45-2019-qh14/chapter-vi/article-102/clause-1",
+     "45-2019-qh14/chapter-vi/article-102/clause-3"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-2/article-129/clause-2",
+     "text": "2. Người lao động làm mất dụng cụ, thiết bị, tài sản của người sử dụng lao động hoặc tài sản khác do người sử dụng lao động giao hoặc tiêu hao vật tư quá định mức cho phép thì phải bồi thường thiệt hại một phần hoặc toàn bộ theo thời giá thị trường hoặc nội quy lao động; trường hợp có hợp đồng trách nhiệm thì phải bồi thường theo hợp đồng trách nhiệm; trường hợp do thiên tai, hỏa hoạn, địch họa, dịch bệnh nguy hiểm, thảm họa, sự kiện xảy ra khách quan không thể lường trước được và không thể khắc phục được mặc dù đã áp dụng mọi biện pháp cần thiết và khả năng cho phép thì không phải bồi thường.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-viii/article-72/clause-1",
+     "text": "1. Thời hiệu xử lý bồi thường thiệt hại là 06 tháng kể từ ngày người lao động có hành vi làm hư hỏng, làm mất dụng cụ, thiết bị hoặc làm mất tài sản của người sử dụng lao động hoặc tài sản khác do người sử dụng lao động giao hoặc có hành vi khác gây thiệt hại tài sản của người sử dụng lao động hoặc tiêu hao vật tư quá định mức cho phép.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-102/clause-1",
+     "text": "1. Người sử dụng lao động chỉ được khấu trừ tiền lương của người lao động để bồi thường thiệt hại do làm hư hỏng dụng cụ, thiết bị, tài sản của người sử dụng lao động theo quy định tại Điều 129 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-vi/article-102/clause-3",
+     "text": "3. Mức khấu trừ tiền lương hằng tháng không được quá 30% tiền lương thực trả hằng tháng của người lao động sau khi trích nộp các khoản bảo hiểm xã hội bắt buộc, bảo hiểm y tế, bảo hiểm thất nghiệp, thuế thu nhập cá nhân.\n"
+    }
+   ]
+  },
+  {
+   "position": 29,
+   "id": "qq7967a96dd9c0",
+   "family_id": "f3298b78bd3a9",
+   "origin": "model",
+   "question": "Lao động nữ có thai bỏ việc 5 ngày cộng dồn trong vòng 30 ngày, doanh nghiệp có kỷ luật sa thải ngay được không hay phải chờ, và cuộc họp kỷ luật cần chuẩn bị thế nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-1/article-125/clause-4",
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+     "45-2019-qh14/chapter-viii/section-1/article-123/clause-2",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a",
+     "45-2019-qh14/chapter-viii/section-1/article-123/clause-1",
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-b",
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-c"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-125/clause-4",
+     "text": "4. Người lao động tự ý bỏ việc 05 ngày cộng dồn trong thời hạn 30 ngày hoặc 20 ngày cộng dồn trong thời hạn 365 ngày tính từ ngày đầu tiên tự ý bỏ việc mà không có lý do chính đáng.\nTrường hợp được coi là có lý do chính đáng bao gồm thiên tai, hỏa hoạn, bản thân, thân nhân bị ốm có xác nhận của cơ sở khám bệnh, chữa bệnh có thẩm quyền và trường hợp khác được quy định trong nội quy lao động.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+     "text": "d) Người lao động nữ mang thai; người lao động nghỉ thai sản, nuôi con dưới 12 tháng tuổi.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-123/clause-2",
+     "text": "2. Khi hết thời gian quy định tại khoản 4 Điều 122 của Bộ luật này, nếu hết thời hiệu hoặc còn thời hiệu nhưng không đủ 60 ngày thì được kéo dài thời hiệu để xử lý kỷ luật lao động nhưng không quá 60 ngày kể từ ngày hết thời gian nêu trên.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a",
+     "text": "a) Ít nhất 05 ngày làm việc trước ngày tiến hành họp xử lý kỷ luật lao động, người sử dụng lao động thông báo về nội dung, thời gian, địa điểm tiến hành cuộc họp xử lý kỷ luật lao động, họ tên người bị xử lý kỷ luật lao động, hành vi vi phạm bị xử lý kỷ luật lao động đến các thành phần phải tham dự họp quy định tại điểm b, điểm c khoản 1 Điều 122 của Bộ luật Lao động, bảo đảm các thành phần này nhận được thông báo trước khi diễn ra cuộc họp;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-123/clause-1",
+     "text": "1. Thời hiệu xử lý kỷ luật lao động là 06 tháng kể từ ngày xảy ra hành vi vi phạm; trường hợp hành vi vi phạm liên quan trực tiếp đến tài chính, tài sản, tiết lộ bí mật công nghệ, bí mật kinh doanh của người sử dụng lao động thì thời hiệu xử lý kỷ luật lao động là 12 tháng.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-b",
+     "text": "b) Phải có sự tham gia của tổ chức đại diện người lao động tại cơ sở mà người lao động đang bị xử lý kỷ luật là thành viên;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-c",
+     "text": "c) Người lao động phải có mặt và có quyền tự bào chữa, nhờ luật sư hoặc tổ chức đại diện người lao động bào chữa; trường hợp là người chưa đủ 15 tuổi thì phải có sự tham gia của người đại diện theo pháp luật;\n"
+    }
+   ]
+  },
+  {
+   "position": 30,
+   "id": "qq2087937ba724",
+   "family_id": "fac3aa9ad5646",
+   "origin": "model",
+   "question": "Nhân viên hợp đồng vô thời hạn làm 3 năm xin nghỉ: cần báo trước bao nhiêu ngày, được nhận trợ cấp gì và công ty phải trả hết tiền trong thời hạn nào?",
+   "kha": {
+    "expected_status": "answer",
+    "question_type": "synthesis",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-9",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3",
+     "74-2025-qh15/chapter-vii/section-2/article-35/clause-3"
+    ],
+    "note": "S",
+    "provenance": {
+     "decisions": {
+      "expected_status": "own",
+      "question_type": "own",
+      "relevant_unit_ids": "own"
+     },
+     "proposal_id": null,
+     "proposals_shown": false
+    }
+   },
+   "note": "S",
+   "provenance": {
+    "decisions": {
+     "expected_status": "own",
+     "question_type": "own",
+     "relevant_unit_ids": "own"
+    },
+    "proposal_id": null,
+    "proposals_shown": false
+   },
+   "units": [
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+     "text": "a) Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn;\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "text": "1. Khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật này thì người sử dụng lao động có trách nhiệm trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên, mỗi năm làm việc được trợ cấp một nửa tháng tiền lương, trừ trường hợp đủ điều kiện hưởng lương hưu theo quy định của pháp luật về bảo hiểm xã hội và trường hợp quy định tại điểm e khoản 1 Điều 36 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+     "text": "1. Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt hợp đồng lao động, hai bên có trách nhiệm thanh toán đầy đủ các khoản tiền có liên quan đến quyền lợi của mỗi bên, trừ trường hợp sau đây có thể kéo dài nhưng không được quá 30 ngày:\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-34/clause-9",
+     "text": "9. Người lao động đơn phương chấm dứt hợp đồng lao động theo quy định tại Điều 35 của Bộ luật này.\n"
+    },
+    {
+     "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "text": "2. Thời gian làm việc để tính trợ cấp thôi việc là tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp và thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc, trợ cấp mất việc làm.\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+     "text": "1. Người sử dụng lao động có trách nhiệm chi trả trợ cấp thôi việc theo quy định tại Điều 46 của Bộ luật Lao động đối với người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật Lao động, trừ các trường hợp sau:\n"
+    },
+    {
+     "unit_id": "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3",
+     "text": "3. Thời gian làm việc để tính trợ cấp thôi việc, trợ cấp mất việc làm là tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp và thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc, trợ cấp mất việc làm, trong đó:\n"
+    },
+    {
+     "unit_id": "74-2025-qh15/chapter-vii/section-2/article-35/clause-3",
+     "text": "3. Thời gian người lao động đóng bảo hiểm thất nghiệp không được tính để hưởng trợ cấp mất việc làm hoặc trợ cấp thôi việc theo quy định của pháp luật về lao động, pháp luật về viên chức.\n"
+    }
+   ]
+  }
+ ]
+}

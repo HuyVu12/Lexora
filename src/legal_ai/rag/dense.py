@@ -59,6 +59,24 @@ class DenseIndex:
             cached.update(zip(batch, fresh))
         return [cached[k] for k in keys]
 
+    def cached(self, texts):
+        """(vectors, missing texts) from the cache only: no embedding call. vectors is None when any text is missing."""
+        model, dims = self._key()
+        keys = [digest(t) for t in texts]
+        found = {}
+        with self.store.connect() as db:
+            for at in range(0, len(keys), 500):
+                chunk = keys[at:at + 500]
+                marks = ",".join("?" * len(chunk))
+                for sha, blob in db.execute(f"SELECT text_sha, vector FROM embeddings WHERE model=? AND dims=? AND text_sha IN ({marks})", (model, dims, *chunk)):
+                    found[sha] = array("f", blob).tolist()
+        missing = list(dict.fromkeys(t for t, k in zip(texts, keys) if k not in found))
+        return (None if missing else [found[k] for k in keys]), missing
+
+    def similarities_from(self, vectors, question):
+        query = self.embedder.embed([question])[0]
+        return [sum(a * b for a, b in zip(query, v)) for v in vectors]
+
     def similarities(self, passages, question):
         vectors = self.vectors([passage_text(p) for p in passages])
         query = self.embedder.embed([question])[0]

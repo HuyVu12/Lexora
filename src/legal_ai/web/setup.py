@@ -18,6 +18,10 @@ def add_arguments(parser, default_port):
     parser.add_argument("--embedding-model", help="Opt in to one approved 9Router embedding model for public KBs")
     parser.add_argument("--embedding-dimensions", type=int, default=768)
     parser.add_argument("--embedding-max-calls", type=int, default=200)
+    parser.add_argument("--embedding-endpoint", choices=["9router", "lightning"], default="9router",
+                        help="9router: the router named in .env with --embedding-model; lightning: local BAAI/bge-m3 on a Lightning Studio "
+                             "behind an SSH tunnel (LIGHTNING_EMBED_URL and LIGHTNING_EMBED_KEY in .env)")
+    parser.add_argument("--approve-lightning", action="store_true", help="Explicitly authorize semantic search through the Lightning embedding service")
     parser.add_argument("--approve-router", action="store_true", help="Explicitly authorize the exact selected routes; does not assert pricing")
     parser.add_argument("--extract-claude-model", help="Norm extraction of public KBs through the local claude CLI instead of 9Router, e.g. claude-opus-5-5")
     parser.add_argument("--extract-claude-effort", default="medium", choices=["low", "medium", "high", "xhigh", "max"])
@@ -37,6 +41,8 @@ def providers(args, parser):
     # Flag conflicts first, so a wrong combination is reported as such even on a machine without Lexora's .env.
     if args.extract_claude_model and args.extract_model:
         parser.error("choose one extractor: --extract-model (9Router) or --extract-claude-model (Claude Code)")
+    if args.embedding_endpoint == "lightning" and args.embedding_model:
+        parser.error("--embedding-model belongs to the 9router endpoint; the lightning endpoint always serves " + LIGHTNING_MODEL)
     if args.router_model or args.extract_model or args.embedding_model:
         from legal_ai.providers.router import RouterEmbeddings, RouterProvider, read_settings
         settings = read_settings(Path.cwd() / ".env")
@@ -55,6 +61,10 @@ def providers(args, parser):
                                         max_calls=args.embedding_max_calls, dimensions=args.embedding_dimensions)
     elif args.approve_router:
         parser.error("--approve-router requires --router-model, --extract-model or --embedding-model")
+    if args.embedding_endpoint == "lightning":
+        embedder = lightning_embedder(args, parser)
+    elif args.approve_lightning:
+        parser.error("--approve-lightning requires --embedding-endpoint lightning")
     if args.extract_claude_model:
         if not args.approve_claude:
             parser.error("--extract-claude-model requires --approve-claude")
@@ -62,6 +72,31 @@ def providers(args, parser):
         extractor = ClaudeCodeProvider(model=args.extract_claude_model, effort=args.extract_claude_effort,
                                        max_calls=args.extract_claude_max_calls, approved=True)
     return provider, extractor, embedder
+
+
+LIGHTNING_MODEL = "BAAI/bge-m3"
+LIGHTNING_DIMENSIONS = 1024
+
+
+def lightning_embedder(args, parser):
+    """RouterEmbeddings aimed at the Lightning Studio service (loopback tunnel); URL and key come from Lexora's .env only."""
+    if args.embedding_model:
+        parser.error("--embedding-model belongs to the 9router endpoint; the lightning endpoint always serves " + LIGHTNING_MODEL)
+    if not args.approve_lightning:
+        parser.error("--embedding-endpoint lightning requires --approve-lightning")
+    from legal_ai.providers.router import RouterEmbeddings, read_settings
+    env = read_settings(Path.cwd() / ".env")
+    if not env.get("LIGHTNING_EMBED_URL") or not env.get("LIGHTNING_EMBED_KEY"):
+        parser.error("--embedding-endpoint lightning needs LIGHTNING_EMBED_URL and LIGHTNING_EMBED_KEY in Lexora's .env")
+    class LightningEmbeddings(RouterEmbeddings):
+        MAX_BATCH = 16  # 64 long passages took over 60 s on the 4-core CPU Studio (25/11/2026); 16 take a few seconds
+
+    try:
+        return LightningEmbeddings({"9ROUTER_URL": env["LIGHTNING_EMBED_URL"], "9ROUTER_KEY": env["LIGHTNING_EMBED_KEY"]},
+                                model=LIGHTNING_MODEL, approved_route=True, max_calls=args.embedding_max_calls,
+                                dimensions=LIGHTNING_DIMENSIONS, timeout=60)
+    except ValueError as exc:
+        parser.error(f"LIGHTNING_EMBED_URL is not accepted: {exc}")
 
 
 def run_extraction(store, extractor, draft_id, units, targets):

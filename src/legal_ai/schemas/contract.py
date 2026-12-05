@@ -4,16 +4,10 @@ from datetime import date, datetime
 import re
 
 from legal_ai.common.io import digest, canonical
+from legal_ai.schemas.ontology import CLAIM_SLOTS, MODALITIES, MODALITY_CUES
 
 VERSION = "1.0.0-pilot"
 NORMALIZATION_VERSION = "nfc-newlines-v1"
-MODALITIES = {"obligation", "permission", "prohibition", "entitlement", "definition", "procedure", "unknown"}
-# Exact source words (casefolded) accepted as evidence for a modality. A cue is
-# evidence of wording only; reviewers still confirm the legal reading.
-MODALITY_CUES = {"obligation": {"phải", "có trách nhiệm", "có nghĩa vụ", "bắt buộc", "buộc", "chịu trách nhiệm"},
-                 "prohibition": {"không được", "nghiêm cấm", "cấm", "bị cấm"},
-                 "entitlement": {"có quyền", "được quyền", "được"},
-                 "permission": {"có thể", "được"}}
 
 
 def text_hash(text):
@@ -119,9 +113,8 @@ def validate_claim(row):
             raise ValueError("invalid modality evidence")
         if row["modality"] != "unknown" and not ids:
             raise ValueError("known modality requires evidence")
-    allowed = {"actor", "beneficiary", "recipient", "counterparty", "action", "object", "outcome", "conditions", "exceptions", "scope", "quantities", "deadlines", "references"}
     for name, slot in row["slots"].items():
-        if name not in allowed:
+        if name not in CLAIM_SLOTS:
             raise ValueError(f"unknown slot {name}")
         _keys(slot, ("state", "text", "evidence_ids"))
         if slot["state"] not in {"present", "unknown", "not_present"} or not isinstance(slot["evidence_ids"], list):

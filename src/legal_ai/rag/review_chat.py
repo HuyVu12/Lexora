@@ -22,6 +22,14 @@ MAX_CONTEXT_CHARS = 10_000
 MAX_SESSION_KBS = 5
 # Calibrated on gemini-embedding-001 (768 dims): related legal sentences ~0.8, unrelated ~0.6.
 DENSE_MIN_SIMILARITY = 0.72
+# BAAI/bge-m3 similarities are compressed: on the dev questions of the 25/11/2026 runs the top-10 passages score
+# 0.55-0.72 (gold median 0.64, non-gold 0.62), so 0.72 would drop almost everything. 0.60 keeps 75% of gold hits
+# in the top 10 and drops 28% of the non-gold ones; the relative margin below does the rest of the filtering.
+DENSE_MIN_SIMILARITY_BY_MODEL = {"BAAI/bge-m3": 0.60}
+
+
+def dense_floor(model):
+    return DENSE_MIN_SIMILARITY_BY_MODEL.get(model, DENSE_MIN_SIMILARITY)
 # In hybrid mode a passage, even a keyword match, is dropped when it is clearly less similar
 # than the best passage; two shared words such as "thử việc" are not enough on their own.
 DENSE_RELATIVE_MARGIN = 0.10
@@ -218,8 +226,8 @@ def retrieve(passages, question, top_k=3):
     return select(passages, [(index, {"score": round(score, 6)}) for score, index in ranked], top_k)
 
 
-def hybrid_retrieve(passages, question, similarities, top_k=3):
-    fused = fuse(lexical_scores(passages, question), similarities, min_similarity=DENSE_MIN_SIMILARITY)
+def hybrid_retrieve(passages, question, similarities, top_k=3, model=None):
+    fused = fuse(lexical_scores(passages, question), similarities, min_similarity=dense_floor(model))
     if fused:
         best = max(row["similarity"] for _, row in fused)
         fused = [(index, row) for index, row in fused if row["similarity"] >= best - DENSE_RELATIVE_MARGIN]
@@ -274,6 +282,7 @@ class ChatService:
         self.store, self.provider = store, provider
         self.dense = DenseIndex(store, embedder) if embedder is not None else None
         self._lock = threading.Lock()
+        self._warm_lock, self._warming, self._warm_thread = threading.Lock(), False, None
         # Approved passages per (revision, KB), checked once: revisions are immutable, so the integrity checks of
         # `approved_passages` hold for as long as the ID exists. Entries are shared; callers copy before changing.
         self._approved = BoundedCache(PASSAGE_CACHE_SIZE)
@@ -507,11 +516,39 @@ class ChatService:
             return retrieve(passages, question), {"mode": "lexical", "reason": "embedding_disabled"}
         if any(kb["data_class"] != "public" for kb in kbs):
             return retrieve(passages, question), {"mode": "lexical", "reason": "private_kb"}
+        if not passages:
+            return hybrid_retrieve(passages, question, [], model=self.dense.model), {"mode": "hybrid", "model": self.dense.model}
+        # Passage vectors come only from the cache here. Missing ones are embedded by one background thread, so a
+        # question never waits minutes for a whole KB (BGE-M3 on a 4-core CPU Studio needs seconds per batch) and the
+        # chat lock is never held over that work; until they are ready the answer is lexical.
+        vectors, missing = self.dense.cached([passage_text(p) for p in passages])
+        if missing:
+            self._warm(missing)
+            return retrieve(passages, question), {"mode": "lexical", "reason": "embedding_warming", "pending": len(missing)}
         try:
-            similarities = self.dense.similarities(passages, question.strip()) if passages else []
+            similarities = self.dense.similarities_from(vectors, question.strip())
         except ProviderError as exc:
             return retrieve(passages, question), {"mode": "lexical", "reason": "embedding_error", "error_code": exc.code}
-        return hybrid_retrieve(passages, question, similarities), {"mode": "hybrid", "model": self.dense.model}
+        return hybrid_retrieve(passages, question, similarities, model=self.dense.model), {"mode": "hybrid", "model": self.dense.model}
+
+    def _warm(self, texts):
+        """Embed texts into the cache in a background thread; at most one warm-up runs at a time."""
+        with self._warm_lock:
+            if self._warming:
+                return
+            self._warming = True
+
+        def work():
+            try:
+                self.dense.vectors(texts)
+            except ProviderError:
+                pass  # The service is off or refused: the next semantic question starts a new warm-up.
+            finally:
+                with self._warm_lock:
+                    self._warming = False
+
+        self._warm_thread = threading.Thread(target=work, name="lexora-embed-warm", daemon=True)
+        self._warm_thread.start()
 
     def ask(self, session_id, question, mode="extractive", allow_public_transfer=False, semantic=False):
         if not isinstance(question, str) or not 1 <= len(question.strip()) <= 1500:
@@ -527,7 +564,9 @@ class ChatService:
                         "bindings": [{k: b[k] for k in ("kb_id", "kb_name", "revision_id")} for b in session["bindings"]],
                         "question": question.strip(), "citations": citations, "statements": [], "legal_status": "unknown",
                         "status": "sources_found" if citations else "insufficient_evidence",
-                        "note": ("Tra cứu đoạn đã duyệt theo từ khóa và ngữ nghĩa" if retrieval["mode"] == "hybrid" else "Tra cứu đoạn đã duyệt theo từ khóa")
+                        "note": ("Tra cứu đoạn đã duyệt theo từ khóa và ngữ nghĩa" if retrieval["mode"] == "hybrid"
+                                 else "Tra cứu đoạn đã duyệt theo từ khóa (tìm theo ngữ nghĩa đang được chuẩn bị, hãy hỏi lại sau ít phút)"
+                                 if retrieval.get("reason") == "embedding_warming" else "Tra cứu đoạn đã duyệt theo từ khóa")
                                 + "; chưa phải câu trả lời tổng hợp. Hãy đối chiếu nguyên văn, không suy ra hiệu lực hiện hành."}
             if mode == "llm":
                 if self.provider is None:

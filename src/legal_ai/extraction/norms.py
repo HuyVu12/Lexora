@@ -11,6 +11,7 @@ import re
 from legal_ai.common.io import canonical, digest
 from legal_ai.kb.references import evidence_at
 from legal_ai.schemas.contract import VERSION
+from legal_ai.schemas.ontology import NORM_SLOTS as SLOT_NAMES
 
 RUN = "norm-rules-v2"
 # Every run whose claims carry typed slots (graph shows Entity/Action nodes, not generic slots).
@@ -25,7 +26,6 @@ SALARY = re.compile(r"(?P<object>Tiền lương) của (?P<beneficiary>người 
 # A cue only marks a sentence for review; it never sets the modality by itself
 # ("không phải", "không bắt buộc phải" negate the cue).
 CUE = re.compile(r"\b(?:phải|không được|có quyền|có thể|có trách nhiệm|có nghĩa vụ|được quyền|nghiêm cấm|bị cấm|bắt buộc|không áp dụng|không quá)\b", re.IGNORECASE)
-SLOT_NAMES = ("actor", "action", "beneficiary", "recipient", "object", "outcome", "conditions", "exceptions", "quantities", "deadlines", "scope")
 
 
 def is_semantic(run_id):

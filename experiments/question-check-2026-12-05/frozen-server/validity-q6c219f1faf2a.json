@@ -1,0 +1,455 @@
+{
+ "agreement": {
+  "exact_unit_match": null,
+  "full_agreement": null,
+  "kappa_expected_status": null,
+  "kappa_question_type": null,
+  "labelled_by_both": 0,
+  "mean_unit_dice": null
+ },
+ "annotators": [
+  {
+   "annotator": "huyvu",
+   "name": null,
+   "proposals_shown": null
+  },
+  {
+   "annotator": "kha",
+   "name": "Nguyễn Thanh Kha",
+   "proposals_shown": false
+  }
+ ],
+ "bundle_sha256": "84932db6a555c7a11fdd9a2c47c40845f84a9dd5316609dbb04fe9b26e70ef8b",
+ "corpus_version_id": "v48feefc6d53b",
+ "counts": {
+  "dev": 21,
+  "held_out": 9
+ },
+ "format": "lexora-questions-v1",
+ "frozen_at": "2026-12-05T06:50:25+00:00",
+ "frozen_by": "huyvu",
+ "held_out_fraction": 0.3,
+ "questions": [
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f6efd6ec0b295",
+   "origin": "model",
+   "question": "Công ty chúng tôi đang dùng 15 công nhân làm việc theo thỏa thuận miệng, mỗi người làm từ 3 đến 6 tháng, chưa ký hợp đồng lao động bằng văn bản. Nếu bị thanh tra phát hiện vào thời điểm hiện nay thì công ty có thể bị phạt tiền ở mức nào?",
+   "question_id": "qq6efd6ec0b295",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "283-2026-nd-cp/chapter-ii/section-2/article-15/clause-1",
+    "283-2026-nd-cp/chapter-ii/section-2/article-15/clause-1/point-b",
+    "283-2026-nd-cp/chapter-i/article-7/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f313bfd810518",
+   "origin": "model",
+   "question": "Doanh nghiệp trả lương thử việc cho nhân viên mới bằng 80% mức lương của công việc đó. Theo quy định xử phạt đang có hiệu lực, hành vi này bị phạt bao nhiêu tiền?",
+   "question_id": "qq313bfd810518",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "283-2026-nd-cp/chapter-ii/section-2/article-16/clause-2",
+    "283-2026-nd-cp/chapter-i/article-7/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f996e2fda6e4f",
+   "origin": "model",
+   "question": "Công ty có 8 lao động đang được trả lương thấp hơn mức lương tối thiểu vùng. Hiện nay công ty có thể bị phạt tiền bao nhiêu?",
+   "question_id": "qq996e2fda6e4f",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-3",
+    "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-3/point-a",
+    "283-2026-nd-cp/chapter-i/article-7/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f6c0271ca1585",
+   "origin": "model",
+   "question": "Tháng này nhà máy huy động 60 công nhân làm thêm giờ vượt quá số giờ tối đa pháp luật cho phép. Theo quy định hiện hành, công ty có thể bị phạt ở khung nào?",
+   "question_id": "qq6c0271ca1585",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "283-2026-nd-cp/chapter-ii/section-2/article-24/clause-4",
+    "283-2026-nd-cp/chapter-ii/section-2/article-24/clause-4/point-c",
+    "283-2026-nd-cp/chapter-i/article-7/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f93edbe7d51cd",
+   "origin": "model",
+   "question": "Công ty chậm đóng bảo hiểm xã hội bắt buộc cho người lao động đã mấy tháng nay. Theo quy định hiện hành, mức phạt tiền được tính như thế nào và tối đa là bao nhiêu?",
+   "question_id": "qq93edbe7d51cd",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "283-2026-nd-cp/chapter-iii/article-43/clause-3",
+    "283-2026-nd-cp/chapter-i/article-7/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fb47a1fe64eda",
+   "origin": "model",
+   "question": "Phòng nhân sự giữ bản gốc bằng đại học của nhân viên mới trong suốt thời gian làm việc để ràng buộc họ không nghỉ ngang. Việc này hiện nay bị xử phạt thế nào?",
+   "question_id": "qqb47a1fe64eda",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "283-2026-nd-cp/chapter-ii/section-2/article-15/clause-2",
+    "283-2026-nd-cp/chapter-i/article-7/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fcc7305a1da11",
+   "origin": "model",
+   "question": "Quản lý xưởng trừ 500.000 đồng tiền lương của công nhân đi làm muộn thay cho việc xử lý kỷ luật lao động. Theo nghị định xử phạt hiện hành, công ty có thể bị phạt bao nhiêu?",
+   "question_id": "qqcc7305a1da11",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "283-2026-nd-cp/chapter-ii/section-2/article-25/clause-3",
+    "283-2026-nd-cp/chapter-i/article-7/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fadf522ec3cbc",
+   "origin": "model",
+   "question": "Công ty có 25 nhân viên nhưng chưa có nội quy lao động bằng văn bản. Hiện nay công ty có bị phạt không và mức phạt là bao nhiêu?",
+   "question_id": "qqadf522ec3cbc",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "283-2026-nd-cp/chapter-ii/section-2/article-25/clause-2",
+    "283-2026-nd-cp/chapter-i/article-7/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fb3b30b0ae6f3",
+   "origin": "model",
+   "question": "Nhân viên nữ đang nuôi con 8 tháng tuổi xin nghỉ 60 phút mỗi ngày nhưng công ty không đồng ý, hai bên cũng không có thỏa thuận nào khác. Theo quy định hiện hành, công ty bị xử phạt thế nào?",
+   "question_id": "qqb3b30b0ae6f3",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "283-2026-nd-cp/chapter-ii/section-2/article-26/clause-2",
+    "283-2026-nd-cp/chapter-i/article-7/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "faeddbaaebf9a",
+   "origin": "model",
+   "question": "Năm nay công ty không bố trí cho nhân viên nghỉ hằng năm theo quy định. Hành vi này hiện bị phạt bao nhiêu tiền?",
+   "question_id": "qqaeddbaaebf9a",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "283-2026-nd-cp/chapter-ii/section-2/article-24/clause-2",
+    "283-2026-nd-cp/chapter-i/article-7/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fda063b5c451f",
+   "origin": "model",
+   "question": "Theo Luật An toàn, vệ sinh lao động hiện hành, những người lao động nào thuộc đối tượng áp dụng chế độ bảo hiểm tai nạn lao động, bệnh nghề nghiệp?",
+   "question_id": "qqda063b5c451f",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "41-2024-qh15-sua-doi/chapter-xi/article-139/clause-1/point-b",
+    "41-2024-qh15/chapter-i/article-2/clause-1/point-b",
+    "41-2024-qh15/chapter-i/article-2/clause-1/point-c",
+    "41-2024-qh15/chapter-i/article-2/clause-1/point-e",
+    "41-2024-qh15/chapter-i/article-2/clause-1/point-i",
+    "41-2024-qh15/chapter-i/article-2/clause-1/point-d",
+    "41-2024-qh15/chapter-i/article-2/clause-1/point-đ",
+    "41-2024-qh15/chapter-i/article-2/clause-1/point-l",
+    "41-2024-qh15/chapter-i/article-2/clause-1/point-a"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fe5923d8bfd6e",
+   "origin": "model",
+   "question": "Người lao động đang hưởng trợ cấp tai nạn lao động hằng tháng chuẩn bị ra nước ngoài định cư. Hiện nay họ được giải quyết trợ cấp thế nào và hồ sơ làm theo quy định nào?",
+   "question_id": "qqe5923d8bfd6e",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "41-2024-qh15-sua-doi/chapter-xi/article-139/clause-1/point-đ"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f680132e30087",
+   "origin": "model",
+   "question": "Việc tạm dừng và hưởng tiếp trợ cấp tai nạn lao động, bệnh nghề nghiệp hằng tháng hiện nay được thực hiện theo điều nào của Luật Bảo hiểm xã hội?",
+   "question_id": "qq680132e30087",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "41-2024-qh15-sua-doi/chapter-xi/article-139/clause-1/point-d"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f64d67c529b18",
+   "origin": "model",
+   "question": "Người lao động bị tai nạn lao động và chết trong thời gian điều trị, khi chưa kịp giám định mức suy giảm khả năng lao động. Hồ sơ hưởng chế độ tử tuất cho thân nhân hiện nay làm theo quy định nào?",
+   "question_id": "qq64d67c529b18",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "41-2024-qh15-sua-doi/chapter-xi/article-139/clause-1/point-e"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f76cfa6cf6c55",
+   "origin": "model",
+   "question": "Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp hiện nay được hình thành từ những nguồn nào?",
+   "question_id": "qq76cfa6cf6c55",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "84-2015-qh13/chapter-iii/section-3/article-44/clause-2/point-a",
+    "41-2024-qh15-sua-doi/chapter-xi/article-139/clause-1/point-c",
+    "84-2015-qh13/chapter-iii/section-3/article-44/clause-2/point-c"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f4041489cb1b0",
+   "origin": "model",
+   "question": "Chi phí cho việc tổ chức và hoạt động bảo hiểm tai nạn lao động, bệnh nghề nghiệp hiện nay thực hiện theo quy định nào?",
+   "question_id": "qq4041489cb1b0",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "41-2024-qh15-sua-doi/chapter-xi/article-139/clause-1/point-a"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f531c728bfaa7",
+   "origin": "model",
+   "question": "Một tổ chức nước ngoài tại Việt Nam muốn tuyển người lao động Việt Nam thông qua tổ chức có thẩm quyền. Hiện nay những tổ chức nào có thẩm quyền tuyển dụng, quản lý người lao động Việt Nam làm việc cho tổ chức, cá nhân nước ngoài?",
+   "question_id": "qq531c728bfaa7",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "152-2020-nd-cp/chapter-iii/article-22/clause-1/point-a",
+    "70-2023-nd-cp/article-1/clause-9"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f1fcf1ff96c19",
+   "origin": "model",
+   "question": "Tổ chức ở địa phương được giao tuyển dụng, quản lý người lao động Việt Nam làm việc cho tổ chức, cá nhân nước ngoài thì hiện nay phải báo cáo tình hình cho cơ quan nào?",
+   "question_id": "qq1fcf1ff96c19",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "70-2023-nd-cp/article-1/clause-10"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f0cab1f743e0f",
+   "origin": "model",
+   "question": "Tháng 3/2024, công ty dự định bổ nhiệm một người nước ngoài làm người đứng đầu chi nhánh tại Đà Nẵng và cần xác định người này có thuộc diện “giám đốc điều hành” khi làm hồ sơ giấy phép lao động hay không. Theo quy định áp dụng tại thời điểm đó, giám đốc điều hành được hiểu là ai?",
+   "question_id": "qq0cab1f743e0f",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "70-2023-nd-cp/article-1/clause-1/point-b"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f66cc7300a26a",
+   "origin": "model",
+   "question": "Tháng 10/2024, công ty đổi tên nhưng giữ nguyên mã số doanh nghiệp, trong khi giấy phép lao động của các chuyên gia nước ngoài vẫn còn thời hạn. Theo quy định lúc đó, đây có phải là trường hợp được cấp lại giấy phép lao động không?",
+   "question_id": "qq66cc7300a26a",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "70-2023-nd-cp/article-1/clause-7"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f190ba535c219",
+   "origin": "model",
+   "question": "Doanh nghiệp chậm đóng bảo hiểm xã hội bắt buộc và bị thanh tra lập biên bản vi phạm ngày 20/5/2025. Theo quy định xử phạt có hiệu lực vào thời điểm đó, mức phạt tiền được tính thế nào?",
+   "question_id": "qq190ba535c219",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "12-2022-nd-cp/chapter-iii/article-39/clause-5",
+    "12-2022-nd-cp/chapter-i/article-6/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f0b1269f0423f",
+   "origin": "model",
+   "question": "Tháng 8/2024, công ty huy động 30 công nhân làm thêm giờ vượt quá số giờ tối đa và bị xử phạt ngay trong tháng đó (ngày 15/8/2024). Mức phạt tiền áp dụng khi đó là bao nhiêu?",
+   "question_id": "qq0b1269f0423f",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "12-2022-nd-cp/chapter-ii/article-18/clause-4",
+    "12-2022-nd-cp/chapter-ii/article-18/clause-4/point-b",
+    "12-2022-nd-cp/chapter-i/article-6/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f4bdedced4845",
+   "origin": "model",
+   "question": "Năm 2022, công ty làm hồ sơ đề nghị cấp giấy phép lao động cho một kỹ sư nước ngoài với tư cách chuyên gia (hồ sơ nộp ngày 01/6/2022). Theo quy định lúc đó, người có bằng đại học phải có kinh nghiệm làm việc như thế nào thì được coi là chuyên gia?",
+   "question_id": "qq4bdedced4845",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "152-2020-nd-cp/chapter-i/article-3/clause-3/point-a"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f8c168b19dcaf",
+   "origin": "model",
+   "question": "Hồ sơ đề nghị cấp giấy phép lao động của công ty được nộp đủ ngày 10/5/2024. Theo quy định lúc đó, cơ quan có thẩm quyền phải cấp giấy phép trong bao lâu và giấy phép lao động có hình thức như thế nào?",
+   "question_id": "qq8c168b19dcaf",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "70-2023-nd-cp/article-1/clause-6"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fa581af2ec407",
+   "origin": "model",
+   "question": "Tháng 3/2025, một người đang hưởng trợ cấp tai nạn lao động hằng tháng ra nước ngoài định cư (đề nghị giải quyết ngày 01/3/2025). Khi đó họ được trợ cấp một lần bao nhiêu và hồ sơ giải quyết theo những điều khoản nào?",
+   "question_id": "qqa581af2ec407",
+   "question_type": "temporal",
+   "relevant_unit_ids": [
+    "84-2015-qh13/chapter-iii/section-3/article-49/clause-5"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fab44796fadae",
+   "origin": "model",
+   "question": "Nhân viên văn phòng làm việc đủ 12 tháng trong điều kiện bình thường thì được nghỉ hằng năm bao nhiêu ngày?",
+   "question_id": "qqab44796fadae",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vii/section-2/article-113/clause-1/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f9f60b6b558d3",
+   "origin": "model",
+   "question": "Nhân viên ký hợp đồng lao động không xác định thời hạn muốn nghỉ việc thì phải báo trước cho công ty ít nhất bao nhiêu ngày?",
+   "question_id": "qq9f60b6b558d3",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f5d1bbd1e97ae",
+   "origin": "model",
+   "question": "Lao động nữ sinh một con được nghỉ thai sản tổng cộng bao lâu và được nghỉ trước khi sinh tối đa bao nhiêu tháng?",
+   "question_id": "qq5d1bbd1e97ae",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-x/article-139/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "ffcd2b015fffb",
+   "origin": "model",
+   "question": "Công ty tuyển kỹ sư có bằng đại học vào vị trí cần trình độ chuyên môn từ cao đẳng trở lên thì được thỏa thuận thử việc tối đa bao nhiêu ngày?",
+   "question_id": "qqfcd2b015fffb",
+   "question_type": "lookup",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-25/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f78ea68942469",
+   "origin": "model",
+   "question": "Người lao động và công ty thỏa thuận chấm dứt hợp đồng sau 5 năm làm việc thường xuyên. Công ty có phải trả trợ cấp thôi việc không, và mỗi năm làm việc được tính bao nhiêu?",
+   "question_id": "qq78ea68942469",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-1"
+   ],
+   "split": "dev"
+  }
+ ],
+ "questions_sha256": "095da2a8784ee81fa45c6be88e1d1f8207ada5b63c013b19d5da2ab3e17d84a5",
+ "seed": "lexora-split-v1",
+ "description": "Bộ hiệu lực v1 (corpus v3, nháp model 16/11) (frozen 2026-12-05T06:50:25+00:00); human annotations, not legal advice"
+}

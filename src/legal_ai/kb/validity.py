@@ -35,10 +35,10 @@ packer may add as a sibling, so `run-retrieval` and `answer-run` cannot diverge.
 from datetime import date
 
 from legal_ai.kb.amendments import edge_phrases, edge_scope
+from legal_ai.schemas.ontology import UNIT_STATUSES as STATUSES
 
 STATUS_VERSION = "unit-status-v2"
 VERSIONS = ("unit-status-v1", "unit-status-v2")
-STATUSES = ("in_force", "not_yet_effective", "expired", "repealed", "amended", "unknown")
 STALE = ("expired", "repealed", "amended")
 DROP = ("expired", "repealed", "not_yet_effective")
 _V1_KINDS = ("modify", "repeal", "replace_phrase")
@@ -198,7 +198,7 @@ class Validity:
 
 
 class RecordFilter:
-    """Validity of index records at a date, shared by the ranking filter of the retrieval run and by the packer (P2
+    """Validity of index records at a date, shared by the ranking filter of the retrieval run and by the packer (P2/P3
     siblings), so a unit is kept, annotated or replaced the same way wherever it enters the context.
 
     `level` is `unit` (DK2-DK4) or `document` (the DK1-hl control: only the document dates count)."""

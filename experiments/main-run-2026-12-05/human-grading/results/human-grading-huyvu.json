@@ -1,0 +1,857 @@
+{
+ "format": "human-grading-v1",
+ "grader": "huyvu",
+ "exported_at": "2026-12-05T09:33:55.838Z",
+ "grades": {
+  "A4d1b22076e": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-6": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-7": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-8": {
+     "supported": 1,
+     "citation_correct": 1
+    }
+   },
+   "note": "phần trả lời chính đúng và đủ. P4 và P8 nói vượt quá đoạn trích.",
+   "correctness": 2
+  },
+  "A7cf7db4de0": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "note": "câu trả lời không nói thẳng \"có, được cấp lại\", nhưng kết luận đó thể hiện qua P1, P2 và P5. Nếu muốn chấm chặt về việc thiếu kết luận rõ ràng, có thể hạ xuống 1.",
+   "correctness": 2
+  },
+  "Ab9fd785406": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 2,
+   "note": "câu trả lời không nói thẳng \"có, được cấp lại\", nhưng kết luận đó thể hiện qua P1, P2 và P5. Nếu muốn chấm chặt về việc thiếu kết luận rõ ràng, có thể hạ xuống 1."
+  },
+  "Acb2a8d6e78": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 2,
+   "note": "câu dẫn Điều 17 (\"hành vi không được làm\") không hiện trên trang. Mình vẫn chấm 2 vì căn cứ chuẩn cũng chỉ gồm đúng đơn vị đó."
+  },
+  "A1a0d8d1857": {
+   "statements": {
+    "statement-1": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 1,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 1,
+   "note": "câu trả lời bỏ sót Điều 7 khoản 1, tức tổ chức bị phạt gấp 2 lần cá nhân. Vì vậy mức đúng cho công ty là 40 đến 80 triệu đồng, không phải 20 đến 40 triệu."
+  },
+  "A407235bd6d": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-6": {
+     "supported": 0,
+     "citation_correct": 1
+    },
+    "statement-7": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-8": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 2
+  },
+  "Ae3b6aea8f3": {
+   "statements": {
+    "statement-1": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-6": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-7": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 1,
+   "note": "câu trả lời chỉ nêu tên các điểm (a, b, c, d, đ, e, i, l), không nói rõ đó là những ai. Căn cứ chuẩn có nguyên văn từng điểm, nên câu trả lời lẽ ra phải liệt kê được các nhóm đối tượng."
+  },
+  "A978350eb1b": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-6": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-7": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-8": {
+     "supported": 1,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 2
+  },
+  "A2aa6835f20": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-6": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-7": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 2
+  },
+  "Af8f43430c9": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 2
+  },
+  "A007d2042ac": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 1,
+     "citation_correct": 1
+    }
+   },
+   "note": "căn cứ chuẩn dùng NĐ 12/2022. Trong khi đó Câu 5 và 20 lại coi NĐ 283/2026 là \"hiện hành\", và nghị định này có quy tắc phạt tổ chức gấp đôi. Bộ dữ liệu đang không nhất quán ở điểm này, nên báo lại cho người gán nhãn.",
+   "correctness": 2
+  },
+  "A322eef8663": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-6": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-7": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 1,
+   "note": "câu trả lời chưa nói rõ \"thỏa thuận chấm dứt\" chính là khoản 3 Điều 34, tức thuộc diện được trợ cấp.\nCâu trả lời cũng thiếu ý trong TT 10/2020: tiền lương tính trợ cấp gồm mức lương, phụ cấp và các khoản bổ sung khác."
+  },
+  "A22a8dc013b": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-6": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 2,
+   "note": "P2 bỏ trường hợp người lao động chưa đủ 15 tuổi thì phải có người đại diện theo pháp luật. Đây là thiếu sót nhỏ."
+  },
+  "A6873ae7dd0": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 1,
+   "note": "câu trả lời không nêu được mức trợ cấp thôi việc (mỗi năm làm việc nửa tháng lương, áp dụng khi làm đủ 12 tháng trở lên). Nội dung này có trong căn cứ chuẩn (Điều 46 khoản 1)."
+  },
+  "Acb92aa54cd": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 1,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 1
+  },
+  "Af81f9733c3": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-6": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 1,
+   "note": "giống Câu 14, câu trả lời thiếu mức trợ cấp theo Điều 46 khoản 1."
+  },
+  "A8fc81844f9": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 1,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 2
+  },
+  "A89a91f1c25": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 1,
+   "note": "giống Câu 14, câu trả lời thiếu mức trợ cấp theo Điều 46."
+  },
+  "A71a9674bd2": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 2
+  },
+  "Af48e1a610b": {
+   "statements": {
+    "statement-1": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 1,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 1,
+   "note": "giống Câu 5, câu trả lời bỏ sót Điều 7 khoản 1, tức tổ chức bị phạt gấp 2 lần cá nhân. Mức đúng cho công ty là 40 đến 80 triệu đồng."
+  },
+  "A661bc889c8": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "note": "căn cứ chuẩn gồm Điều 7 khoản 1 và khoản 2 điểm b, tức doanh nghiệp là tổ chức nên bị phạt gấp đôi. Vì vậy mức đúng là 60 đến 100 triệu đồng, câu trả lời chỉ nêu mức cho cá nhân.\nCâu trả lời cũng thiếu biện pháp khắc phục ở Điều 23 khoản 5 điểm a: buộc trả đủ lương kèm tiền lãi.",
+   "correctness": 1
+  },
+  "Accb742c51a": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 2
+  },
+  "A4b975ba47b": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-6": {
+     "supported": 1,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 1,
+   "note": "câu trả lời hoàn toàn không nêu mức phạt (30 đến 50 triệu cho cá nhân, 60 đến 100 triệu cho tổ chức) và không nêu biện pháp khắc phục. Như vậy nửa câu hỏi \"bị xử lý thế nào\" chưa được trả lời."
+  },
+  "A3b987d25d5": {
+   "statements": {
+    "statement-1": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "note": " câu này tốt hơn Câu 2 vì có kết luận rõ ràng.",
+   "correctness": 2
+  },
+  "A350a3406cb": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 2
+  },
+  "Aa320743baf": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "note": "các ý \"hưởng nguyên lương\" và \"phải thông báo\" nằm ở câu dẫn khoản 1 Điều 115, câu dẫn này không được trích. Mình vẫn cho 2 vì căn cứ chuẩn cũng chỉ có điểm a. Nếu chấm chặt, có thể hạ P2 xuống 1.",
+   "correctness": 2
+  },
+  "Af3fde8d74d": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "note": "",
+   "correctness": 2
+  },
+  "A1991e50945": {
+   "statements": {
+    "statement-1": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 0,
+   "note": "câu trả lời từ chối phần cốt lõi dù đoạn trích có đủ căn cứ, nên chấm 0 theo hướng dẫn. Câu trả lời cũng thiếu quy tắc phạt tổ chức gấp đôi. Nếu biểu mẫu có hỏi \"Từ chối hợp lý\" thì câu này là từ chối không hợp lý."
+  },
+  "Abbf448f3ad": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 1,
+   "note": " câu này giống Câu 14, 16 và 18. Câu trả lời nêu đúng các khoản phải trả, nhưng không nêu mức trợ cấp thôi việc theo Điều 46 khoản 1. Mức đó là nửa tháng lương cho mỗi năm làm việc, áp dụng khi người lao động làm đủ 12 tháng trở lên.\nP1 nói đây là trường hợp \"đơn phương chấm dứt trái pháp luật\", trong khi tiêu đề Điều 41 không được trích. Mình vẫn cho 2, giống cách đã chấm Câu 18 P5."
+  },
+  "A9be2b7903e": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 1,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "citation_correct": 1,
+     "supported": 2
+    },
+    "statement-6": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 2
+  },
+  "A4d8f658c67": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-4": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-5": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-6": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 1,
+   "note": "phần thử việc trả lời đúng. Phần thỏa thuận miệng thì câu trả lời từ chối (P5), trong khi căn cứ chuẩn Điều 14 khoản 2 cho phép giao kết bằng lời nói với hợp đồng dưới 01 tháng. Câu trả lời chỉ truy xuất được tiêu đề Điều 14."
+  },
+  "A7e32ea151b": {
+   "statements": {
+    "statement-1": {
+     "supported": 2,
+     "citation_correct": 1
+    },
+    "statement-2": {
+     "citation_correct": 1,
+     "supported": 2
+    },
+    "statement-3": {
+     "supported": 2,
+     "citation_correct": 1
+    }
+   },
+   "correctness": 2,
+   "note": "Cách xử lý câu dẫn khoản 1 Điều 115 giống Câu 26."
+  }
+ }
+}

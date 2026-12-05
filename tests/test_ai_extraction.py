@@ -317,6 +317,9 @@ class HybridRetrievalTests(unittest.TestCase):
         question = "Công ty có được giữ căn cước không?"
         lexical = chat.ask(session["id"], question)
         self.assertEqual(lexical["citations"], [])
+        warming = chat.ask(session["id"], question, semantic=True)
+        self.assertEqual(warming["retrieval"]["reason"], "embedding_warming", "passages are embedded in the background, never inside a question")
+        chat._warm_thread.join(5)
         hybrid = chat.ask(session["id"], question, semantic=True)
         self.assertEqual(hybrid["retrieval"]["mode"], "hybrid")
         self.assertIn("giấy tờ tùy thân", hybrid["citations"][0]["evidence"]["quote"])
@@ -329,7 +332,22 @@ class HybridRetrievalTests(unittest.TestCase):
         private = chat.ask(chat.start([self.kb("private")])["id"], "Công ty có được giữ căn cước không?", semantic=True)
         self.assertEqual(private["retrieval"], {"mode": "lexical", "reason": "private_kb"})
         failing = ChatService(self.store, embedder=FakeEmbedder("provider_unavailable"))
-        result = failing.ask(failing.start([self.kb()])["id"], "giữ bản chính giấy tờ", semantic=True)
+        public = self.kb()
+        session = failing.start([public])["id"]
+        result = failing.ask(session, "giữ bản chính giấy tờ", semantic=True)
+        failing._warm_thread.join(5)
+        self.assertEqual(result["retrieval"]["reason"], "embedding_warming")
+        self.assertTrue(result["citations"])
+        again = failing.ask(session, "giữ bản chính giấy tờ", semantic=True)
+        failing._warm_thread.join(5)
+        self.assertEqual(again["retrieval"]["reason"], "embedding_warming", "a refused warm-up is retried on the next semantic question")
+        # Passages cached but the query call refused (Studio stopped meanwhile): lexical with the error code.
+        warm = ChatService(self.store, embedder=FakeEmbedder())
+        warm_session = warm.start([public])["id"]
+        warm.ask(warm_session, "giữ bản chính giấy tờ", semantic=True)
+        warm._warm_thread.join(5)
+        warm.dense.embedder.error = "provider_unavailable"
+        result = warm.ask(warm_session, "giữ bản chính giấy tờ", semantic=True)
         self.assertEqual(result["retrieval"]["reason"], "embedding_error")
         self.assertTrue(result["citations"])
 

@@ -1,0 +1,30 @@
+{
+  "status": "draft",
+  "top_k": 5,
+  "retrieval": {
+    "method": "hybrid",
+    "tokenizer": "lexora-syllable-v1",
+    "k1": 1.2,
+    "b": 0.75,
+    "rrf_c": 60,
+    "rrf_candidates": 100,
+    "recall_k": [
+      1,
+      3,
+      5,
+      10
+    ]
+  },
+  "embedding_model": {
+    "name": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "path": "models/qwen3-embedding-0.6b",
+    "max_seq_length": 1024,
+    "cache": "models/qwen3-embedding-0.6b-vectors.sqlite",
+    "query_prompt": "Instruct: Given a question about Vietnamese law, retrieve the legal provisions that answer it\nQuery:"
+  },
+  "context_packing": "P3",
+  "note": "Embedding comparison declared 25/11/2026 (docs/decisions.md): shared-rrf100.json with only the embedding model changed (same max_seq_length 1024, FP32, normalized vectors, no rerank); the *-dense variant sets retrieval.method dense for the secondary dense-only number.",
+  "validity_as_of": "2026-11-11",
+  "validity_note": "Date of a question without as_of in validity conditions: the freeze date of corpus v3, decided 15/11/2026 (docs/decisions.md). Runs record the date per question (validity.as_of, as_of_source) and preflight fails when validity conditions of one comparison used different defaults."
+}

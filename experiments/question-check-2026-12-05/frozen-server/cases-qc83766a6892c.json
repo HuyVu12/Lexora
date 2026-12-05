@@ -1,0 +1,627 @@
+{
+ "agreement": {
+  "exact_unit_match": null,
+  "full_agreement": null,
+  "kappa_expected_status": null,
+  "kappa_question_type": null,
+  "labelled_by_both": 0,
+  "mean_unit_dice": null
+ },
+ "annotators": [
+  {
+   "annotator": "huyvu",
+   "name": null,
+   "proposals_shown": null
+  },
+  {
+   "annotator": "kha",
+   "name": "Nguyễn Thanh Kha",
+   "proposals_shown": false
+  }
+ ],
+ "bundle_sha256": "84932db6a555c7a11fdd9a2c47c40845f84a9dd5316609dbb04fe9b26e70ef8b",
+ "corpus_version_id": "v48feefc6d53b",
+ "counts": {
+  "dev": 26,
+  "held_out": 9
+ },
+ "format": "lexora-questions-v1",
+ "frozen_at": "2026-12-05T06:38:18+00:00",
+ "frozen_by": "huyvu",
+ "held_out_fraction": 0.3,
+ "questions": [
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fed8943adc32c",
+   "origin": "model",
+   "question": "Trường mầm non của chúng tôi không còn được giao vị trí và không có nguồn trả lương cho một nhân viên cấp dưỡng làm hợp đồng không xác định thời hạn, vì trẻ nghỉ học kéo dài do dịch bệnh. Chị ấy không đồng ý tạm hoãn hợp đồng và trường cũng không còn vị trí khác để bố trí. Trường có được đơn phương chấm dứt hợp đồng không, phải báo trước bao lâu và phải thanh toán những khoản gì?",
+   "question_id": "qqed8943adc32c",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-c",
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-a",
+    "45-2019-qh14/chapter-iii/section-2/article-30/clause-1/point-h",
+    "45-2019-qh14/chapter-iii/section-3/article-48/clause-3/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fab6d7d56157f",
+   "origin": "model",
+   "question": "Đơn hàng giảm do suy thoái, công ty bao bì cho thôi việc một nhân viên quản lý chất lượng làm hợp đồng 01 năm. Công ty đã lập phương án sử dụng lao động, báo trước 30 ngày, trao đổi với công đoàn cơ sở nhưng không gửi thông báo cho Ủy ban nhân dân cấp tỉnh vì chỉ cắt giảm một người. Việc cho thôi việc có hợp pháp không và nếu bị kiện công ty phải trả những gì?",
+   "question_id": "qqab6d7d56157f",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-2/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-4",
+    "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f75afe8d7aa5c",
+   "origin": "model",
+   "question": "Một thợ lái máy khoan làm cho công ty từ năm 2016 chỉ theo thỏa thuận miệng nhưng vẫn được đóng bảo hiểm. Khi công trình kết thúc, quản lý họp miệng với nhóm thợ và mọi người đồng ý nghỉ; công ty ra quyết định thôi việc, chốt sổ và trả trợ cấp thôi việc, anh đã nhận. Nay anh cho rằng bị đơn phương chấm dứt trái luật. Hợp đồng miệng như vậy có hợp lệ không, chấm dứt bằng thỏa thuận miệng có giá trị không và công ty cần lưu ý gì về hồ sơ?",
+   "question_id": "qq75afe8d7aa5c",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-13/clause-1",
+    "45-2019-qh14/chapter-iii/section-1/article-14/clause-1",
+    "45-2019-qh14/chapter-iii/section-1/article-14/clause-2",
+    "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-48/clause-3/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f10aec1320f05",
+   "origin": "model",
+   "question": "Một nhân viên đã ký hợp đồng 01 năm sau 02 tháng thử việc, rồi đề nghị công ty cho ký lại hợp đồng thử việc mới ở vị trí khác và ký lại hợp đồng 01 năm mới để chị tiện làm hồ sơ trợ cấp thất nghiệp từ chỗ làm cũ. Gần hết hạn, công ty thông báo không ký tiếp thì chị nộp đơn xin nghỉ. Việc cho thử việc lần hai có vi phạm không, có bị phạt không, và hợp đồng chấm dứt theo căn cứ nào?",
+   "question_id": "qq10aec1320f05",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-34/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+    "45-2019-qh14/chapter-iii/section-1/article-20/clause-2/point-b",
+    "45-2019-qh14/chapter-iii/section-3/article-45/clause-1",
+    "45-2019-qh14/chapter-iii/section-1/article-25"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f9e4478f469a4",
+   "origin": "model",
+   "question": "Công ty dịch vụ kỹ thuật cử một kỹ thuật viên làm tại nhà máy của khách hàng; kèm hợp đồng lao động anh ký cam kết soạn sẵn là trong 12 tháng sau khi nghỉ không làm việc cho bất kỳ ai tại nhà máy đó. Anh nghỉ việc và 3 tháng sau ký hợp đồng thẳng với nhà máy. Công ty có đòi bồi thường được không, và thỏa thuận như vậy có giá trị đến đâu?",
+   "question_id": "qq9e4478f469a4",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-i/article-5/clause-1/point-a",
+    "45-2019-qh14/chapter-ii/article-10/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f84db688a07c7",
+   "origin": "model",
+   "question": "Một nữ công nhân may được chuyển sang tổ khác sau khi kiểm tra tay nghề không đạt; chị đã đồng ý trong cuộc họp có công đoàn. Sau đó chị tự nghỉ hơn một tháng, chỉ nói miệng với quản đốc và bảo đã gửi đơn nghỉ ốm qua bảo vệ nhưng không có giấy tờ. Công ty có được chấm dứt hợp đồng với chị không, có phải báo trước không, và việc điều chuyển trước đó có hợp lệ không?",
+   "question_id": "qq84db688a07c7",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-2/article-29/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-3",
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-e"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f25984fd5b8f4",
+   "origin": "model",
+   "question": "Doanh số giảm gần 70%, công ty ô tô quyết định tái cấu trúc: đã lập phương án sử dụng lao động, đối thoại, lấy ý kiến ban chấp hành công đoàn và đề nghị thỏa thuận nghỉ với người dôi dư. Một kỹ sư làm từ năm 2011 không đồng ý thỏa thuận. Công ty có được cho anh thôi việc không, phải làm đủ những bước nào, có cần tiêu chí lựa chọn người bị cắt giảm không và phải trả trợ cấp gì?",
+   "question_id": "qq25984fd5b8f4",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-1/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-4",
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+    "45-2019-qh14/chapter-iii/section-3/article-44/clause-1/point-c",
+    "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+    "45-2019-qh14/chapter-iii/section-3/article-47/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f065c9624a660",
+   "origin": "model",
+   "question": "Công ty tuyển một trưởng phòng tài chính, hết 60 ngày thử việc thì gửi hợp đồng 01 năm nhưng chị chưa ký mà vẫn đi làm, nhận lương. Sau đó công ty xác minh với các nơi cũ và phát hiện hồ sơ kê thời gian làm việc ở các doanh nghiệp lớn dài hơn thực tế 1-2 năm. Quan hệ hiện tại là gì, công ty có được đơn phương chấm dứt không và phải báo trước bao lâu?",
+   "question_id": "qq065c9624a660",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-16/clause-2",
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-g",
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+    "45-2019-qh14/chapter-iii/section-1/article-20/clause-1/point-b"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f50c253b42aeb",
+   "origin": "model",
+   "question": "Bệnh viện tư cử một bác sĩ đi học chuyên khoa 09 tháng, có cam kết làm việc 05 năm sau khóa học, vi phạm thì bồi thường gấp 04 lần chi phí đào tạo. Học xong được một năm thì chị xin nghỉ, có báo trước. Bệnh viện được đòi những khoản nào, những chi phí nào được tính là chi phí đào tạo và mức gấp 04 lần có được không?",
+   "question_id": "qq50c253b42aeb",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iv/article-62/clause-3",
+    "45-2019-qh14/chapter-iv/article-62/clause-2/point-c",
+    "45-2019-qh14/chapter-iv/article-62/clause-1",
+    "45-2019-qh14/chapter-iv/article-62/clause-2/point-d"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fec4ec7f05a91",
+   "origin": "model",
+   "question": "Một công nhân kỹ thuật được cử sang nhà máy mẹ ở nước ngoài học 67 ngày theo hợp đồng đào tạo, cam kết làm việc ít nhất 01 năm sau đào tạo. Một tuần sau khi sang, anh bỏ khóa học, không về nước và công ty không liên lạc được. Công ty nên xử lý thế nào, chấm dứt hợp đồng hay sa thải, và được đòi những khoản gì?",
+   "question_id": "qqec4ec7f05a91",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-40/clause-3",
+    "45-2019-qh14/chapter-iv/article-62/clause-2/point-c",
+    "45-2019-qh14/chapter-iv/article-62/clause-2/point-d",
+    "45-2019-qh14/chapter-iv/article-62/clause-3"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fd86bb77688ce",
+   "origin": "model",
+   "question": "Một kỹ thuật viên lắp ráp vào làm theo thỏa thuận miệng, thử việc 01 tháng; hết thử việc công ty không thông báo kết quả, anh vẫn làm tiếp. Một hôm anh từ chối tăng ca vì mệt; hôm sau quản lý bắt anh chọn bị phạt 01 triệu đồng hoặc viết đơn xin nghỉ, anh từ chối nhưng vẫn bị giao phiếu ra cổng. Công ty xử lý như vậy có đúng không và có rủi ro gì?",
+   "question_id": "qqd86bb77688ce",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+    "45-2019-qh14/chapter-iii/section-1/article-27/clause-1",
+    "45-2019-qh14/chapter-iii/section-1/article-25/clause-3",
+    "45-2019-qh14/chapter-iii/section-1/article-13/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fea1e2515bc47",
+   "origin": "model",
+   "question": "Công ty cao su ký với công nhân cạo mủ mỗi năm một hợp đồng dưới 12 tháng theo mùa vụ, giữa các hợp đồng nghỉ 2-3 tháng, và không giao bản hợp đồng cho họ. Năm nay đội sản xuất không xếp một công nhân vào lô cạo mới và công ty báo chấm dứt hợp đồng khi hết hạn. Cách ký hợp đồng như vậy có đúng không, khi hết hạn công ty phải làm gì?",
+   "question_id": "qqea1e2515bc47",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-20/clause-1/point-b",
+    "45-2019-qh14/chapter-iii/section-3/article-34/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-39",
+    "45-2019-qh14/chapter-iii/section-3/article-45/clause-1",
+    "45-2019-qh14/chapter-xiii/article-177/clause-4",
+    "45-2019-qh14/chapter-iii/section-1/article-14/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fc78ed371b4ac",
+   "origin": "model",
+   "question": "Một lễ tân nhà khách đang nuôi con dưới 12 tháng tuổi bị xếp trực ca 24 giờ cả ngày lẫn đêm, và phải làm thêm nhiều giờ khi ca trực giảm từ 3 xuống 2 người mà không được trả tiền làm thêm đúng mức. Nay đơn vị thay đổi mô hình, giải thể bộ phận nhà khách và muốn chấm dứt hợp đồng không xác định thời hạn của chị. Việc bố trí ca trước đây có vi phạm không, phải trả làm thêm giờ thế nào, và chấm dứt hợp đồng theo căn cứ nào?",
+   "question_id": "qqc78ed371b4ac",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-c",
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-1/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-47/clause-1",
+    "45-2019-qh14/chapter-vi/article-98/clause-1/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fb82179a58bf9",
+   "origin": "model",
+   "question": "Một cô gái 17 tuổi mượn căn cước của người khác để ký hợp đồng 12 tháng làm công nhân may, bảo hiểm cũng đóng dưới tên người cho mượn. Khi phát hiện, công ty phải xử lý hợp đồng này thế nào, ai có quyền tuyên bố hợp đồng vô hiệu, và nếu muốn tiếp tục sử dụng chị thì cần điều kiện gì?",
+   "question_id": "qqb82179a58bf9",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-4/article-49/clause-1/point-b",
+    "45-2019-qh14/chapter-iii/section-1/article-18/clause-1",
+    "45-2019-qh14/chapter-iii/section-4/article-50",
+    "45-2019-qh14/chapter-iii/section-4/article-51/clause-2",
+    "45-2019-qh14/chapter-xi/section-1/article-144/clause-3"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fcea7d6e90981",
+   "origin": "model",
+   "question": "Công ty muốn điều chuyển một quản lý cấp cao xuống làm nhân viên xưởng, tạm đình chỉ công việc 30 ngày để xác minh, rồi sa thải vì tự ý nghỉ việc; người này đang là ủy viên ban chấp hành công đoàn cơ sở. Công ty phải tuân thủ những gì, và việc xếp anh ngồi riêng, không giao việc trong thời gian chờ có rủi ro gì?",
+   "question_id": "qqcea7d6e90981",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-xiii/article-177/clause-3",
+    "45-2019-qh14/chapter-viii/section-1/article-128/clause-1",
+    "45-2019-qh14/chapter-i/article-8/clause-2",
+    "45-2019-qh14/chapter-viii/section-1/article-124/clause-3",
+    "45-2019-qh14/chapter-viii/section-1/article-128/clause-2"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fffdbfd12b2b6",
+   "origin": "model",
+   "question": "Một trưởng phòng tạo mẫu nói rằng từ năm 2016 đến hết năm 2021 gần như ngày nào cũng tăng ca theo máy chấm công khuôn mặt nhưng không được trả tiền; bảng đề nghị làm thêm giờ do chính anh ký thì ghi ít hơn. Đầu năm 2022 anh yêu cầu hòa giải rồi khởi kiện đòi toàn bộ tiền làm thêm giờ. Anh còn quyền đòi khoảng thời gian nào, tiền làm thêm tính theo mức nào, và công ty có vi phạm giới hạn làm thêm giờ không?",
+   "question_id": "qqffdbfd12b2b6",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-98/clause-1/point-a",
+    "45-2019-qh14/chapter-vi/article-98/clause-1/point-b",
+    "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-b",
+    "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-c",
+    "45-2019-qh14/chapter-xiv/section-2/article-190/clause-1",
+    "45-2019-qh14/chapter-xiv/section-2/article-190/clause-3",
+    "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-b",
+    "145-2020-nd-cp/chapter-vii/article-60/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f3084daff62f5",
+   "origin": "model",
+   "question": "Công ty phát hiện giám đốc điều hành không kê khai theo nội quy mối quan hệ với thành viên của đối tác cung cấp nông sản, ký hợp tác phát triển vùng nguyên liệu và lập một hợp tác xã cùng ngành trong thời gian bị đình chỉ. Công ty có thể sa thải không, trong thời hạn nào, và trong thời gian tạm đình chỉ phải trả lương thế nào?",
+   "question_id": "qq3084daff62f5",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-125/clause-2",
+    "45-2019-qh14/chapter-viii/section-1/article-123/clause-1",
+    "45-2019-qh14/chapter-viii/section-1/article-128/clause-2",
+    "45-2019-qh14/chapter-viii/section-1/article-128/clause-3",
+    "145-2020-nd-cp/chapter-viii/article-70/clause-4"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f7c791514046c",
+   "origin": "model",
+   "question": "Một công nhân xưởng nhựa làm từ năm 2013 không có hợp đồng và không được đóng bảo hiểm; khi xử lý vật liệu bị kẹt trong dây chuyền, máy cuốn cánh tay phải phải cắt bỏ, suy giảm khả năng lao động 65%. Công ty mới hỗ trợ viện phí. Công ty phải chịu những trách nhiệm gì khi không đóng bảo hiểm tai nạn lao động, và mức bồi thường tối thiểu là bao nhiêu?",
+   "question_id": "qq7c791514046c",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "84-2015-qh13/chapter-iii/section-2/article-39/clause-4",
+    "84-2015-qh13/chapter-iii/section-2/article-38/clause-4/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f8313dc385954",
+   "origin": "model",
+   "question": "Hợp đồng 12 tháng của một nhân viên sắp hết hạn; trước đó anh được chỉ định làm chủ tịch công đoàn lâm thời và hai bên đã gia hạn hợp đồng đến hết nhiệm kỳ lâm thời. Khi hợp đồng chỉ còn một tháng, đại hội công đoàn vẫn bầu anh làm chủ tịch nhiệm kỳ mới dù anh không đủ tiêu chuẩn vì hợp đồng sắp hết. Công ty có buộc phải gia hạn hợp đồng đến hết nhiệm kỳ mới không, hay được chấm dứt khi hết hạn?",
+   "question_id": "qq8313dc385954",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-xiii/article-177/clause-4",
+    "45-2019-qh14/chapter-iii/section-3/article-34/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f41ef92fe78ce",
+   "origin": "model",
+   "question": "Công ty tuyển trưởng bộ phận siêu thị với thư mời ghi hợp đồng xác định thời hạn 12 tháng, thử việc 02 tháng. Hết thử việc, công ty không thông báo kết quả, không ký hợp đồng nhưng anh vẫn làm; sau đó công ty muốn \"thử việc thêm 01 tháng\" rồi chấm dứt vì không hoàn thành công việc, trong khi chưa có quy chế đánh giá. Quan hệ hiện tại là gì và công ty có chấm dứt được không?",
+   "question_id": "qq41ef92fe78ce",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-27/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-a",
+    "45-2019-qh14/chapter-iii/section-1/article-25/clause-2",
+    "45-2019-qh14/chapter-iii/section-1/article-25"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f780b042cc3b7",
+   "origin": "model",
+   "question": "Một nhà cung cấp tố cáo giám đốc hành chính nhân sự (hợp đồng 01 năm) đòi tiền không chính đáng. Phó tổng giám đốc thông báo miệng chấm dứt và 20 phút sau giao văn bản yêu cầu bàn giao, không họp kỷ luật. Lương trong hợp đồng là 32 triệu đồng nhưng lương đóng bảo hiểm thấp hơn. Nếu bị kiện, công ty phải trả những khoản gì và tính trên mức lương nào?",
+   "question_id": "qq780b042cc3b7",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f53845a85ad29",
+   "origin": "model",
+   "question": "Công ty bất động sản muốn sa thải trưởng bộ phận bán hàng vì lập hồ sơ chi hoa hồng 300 triệu đồng cho một khách (dùng chữ ký scan) mà công ty cho là không đủ điều kiện, và giữ hộ một phiếu quà tặng; chị giải thích có căn cứ và công ty chưa bị thiệt hại thực tế. Công ty cần chứng minh gì để sa thải, và nếu sa thải sai thì hậu quả thế nào?",
+   "question_id": "qq53845a85ad29",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-a",
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-3",
+    "45-2019-qh14/chapter-viii/section-1/article-127/clause-3",
+    "45-2019-qh14/chapter-viii/section-1/article-125/clause-2",
+    "45-2019-qh14/chapter-viii/section-1/article-125/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+   ],
+   "split": "held_out"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fd6266a1911af",
+   "origin": "model",
+   "question": "Công ty mẹ chấm dứt hợp đồng theo thỏa thuận với một nhân viên làm từ năm 2001 để anh chuyển sang công ty con 100% vốn, hứa miệng là công ty con sẽ trả trợ cấp thôi việc sau này. Nay công ty con từ chối. Ai phải trả trợ cấp thôi việc, thời gian nào được tính và tiền lương nào làm căn cứ?",
+   "question_id": "qqd6266a1911af",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-3",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-5/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fbea744204cc7",
+   "origin": "model",
+   "question": "Một chuyên viên kinh doanh (hợp đồng không xác định thời hạn) từng nói muốn nghỉ để về quê, sau đó lại xin làm tiếp; quản lý đề xuất làm đến hết 31/12, anh ký biên bản bàn giao khách hàng và trả lời \"Ok em\" qua Zalo khi nhân sự nhắc nộp đơn, nhưng chưa bao giờ nộp đơn. Công ty cho anh nghỉ từ 01/01. Đây là hai bên thỏa thuận chấm dứt hay công ty đơn phương chấm dứt, và rủi ro là gì?",
+   "question_id": "qqbea744204cc7",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-3"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fcfb0ceb210a3",
+   "origin": "model",
+   "question": "Ban lãnh đạo kết luận giám đốc truyền thông (hợp đồng 12 tháng) không hoàn thành nhiệm vụ và đề nghị chuyển xuống quản lý phòng; chị không đồng ý nên công ty báo chấm dứt sau 30 ngày với lý do \"không phù hợp định hướng phát triển\". Công ty chưa có quy chế đánh giá mức độ hoàn thành công việc. Việc chấm dứt có hợp pháp không, và nếu phải bồi thường thì khoản thưởng thành tích có tính vào tiền lương không?",
+   "question_id": "qqcfb0ceb210a3",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-vi/article-104/clause-1",
+    "45-2019-qh14/chapter-vi/article-90/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f3cfc754c7eda",
+   "origin": "model",
+   "question": "Công ty muốn chấm dứt hợp đồng 12 tháng với một nữ giám đốc điều hành đang nuôi con dưới 12 tháng tuổi; trước đó hai bên đã ký biên bản thanh lý hợp đồng rồi công ty lại đề nghị hủy để chị làm tiếp. Lương hợp đồng 110 triệu đồng nhưng công ty đóng bảo hiểm trên mức thấp hơn. Công ty có được chấm dứt không, và có rủi ro gì về bảo hiểm?",
+   "question_id": "qq3cfc754c7eda",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-37/clause-3",
+    "45-2019-qh14/chapter-x/article-137/clause-3",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f7ba460ac2f9f",
+   "origin": "model",
+   "question": "Công ty cho giám đốc kiêm người đại diện theo pháp luật nghỉ hưởng nguyên lương để rà soát, rồi chấm dứt hợp đồng với lý do thay đổi cơ cấu, tổ chức lại vị trí quản lý, và trả hơn 2,8 tỷ đồng trợ cấp mất việc làm. Nếu không chứng minh được thay đổi cơ cấu theo luật, công ty phải trả những gì, và khoản trợ cấp mất việc làm đã trả được xử lý thế nào?",
+   "question_id": "qq7ba460ac2f9f",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-1/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f45ac5ee826a7",
+   "origin": "model",
+   "question": "Một kiện hàng 60 triệu đồng bị thất lạc mà không xác định được người làm mất; công ty tự chịu một phần và trừ thẳng 30 triệu đồng vào lương tháng của 111 công nhân khâu hoàn thành theo chức vụ, hệ số và ngày công, không họp, không thông báo bằng văn bản. Việc trừ lương như vậy có đúng không, và nếu muốn đòi bồi thường thì phải làm thế nào?",
+   "question_id": "qq45ac5ee826a7",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "145-2020-nd-cp/chapter-viii/article-71/clause-1",
+    "45-2019-qh14/chapter-vi/article-102/clause-1",
+    "45-2019-qh14/chapter-vi/article-102/clause-3",
+    "45-2019-qh14/chapter-vi/article-102/clause-2",
+    "45-2019-qh14/chapter-viii/section-2/article-129/clause-2",
+    "45-2019-qh14/chapter-viii/section-2/article-130/clause-1",
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-b",
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-c",
+    "145-2020-nd-cp/chapter-viii/article-71/clause-2/point-a"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f950d06e5e109",
+   "origin": "model",
+   "question": "Công ty mẹ ở nước ngoài quyết định giải thể công ty tại Việt Nam và ra quyết định chấm dứt hợp đồng với giám đốc điều hành (hợp đồng không xác định thời hạn, đã đóng bảo hiểm thất nghiệp suốt thời gian làm việc). Hợp đồng chấm dứt từ thời điểm nào, có phải báo trước và trả trợ cấp thôi việc không, và thời hạn thanh toán là bao lâu?",
+   "question_id": "qq950d06e5e109",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-48/clause-1/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-34/clause-7",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+    "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-2",
+    "45-2019-qh14/chapter-iii/section-3/article-45/clause-2"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f9b7f58ee99e1",
+   "origin": "model",
+   "question": "Một nữ giám đốc chi nhánh (hợp đồng 12 tháng) đang mang thai tháng thứ năm bị công ty cáo buộc nghỉ không phép, đi trễ, nhắn tin đe dọa đồng nghiệp; công ty tạm đình chỉ công việc, gửi email mời họp trước một ngày, không lập biên bản vi phạm, rồi ra quyết định sa thải. Công ty sai ở đâu và phải chịu hậu quả gì?",
+   "question_id": "qq9b7f58ee99e1",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+    "45-2019-qh14/chapter-x/article-137/clause-3",
+    "145-2020-nd-cp/chapter-viii/article-70/clause-1",
+    "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f9150b21b4a84",
+   "origin": "model",
+   "question": "Công ty tuyển giám đốc kinh doanh, thử việc 02 tháng hưởng 85% lương, rồi thỏa thuận miệng kéo dài thử việc thêm một tháng; chưa ký hợp đồng lao động và chưa đóng bảo hiểm. Cuối tháng thứ ba công ty muốn chấm dứt. Thời gian thử việc như vậy có hợp lệ không, công ty có phải báo trước hay bồi thường không?",
+   "question_id": "qq9150b21b4a84",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-26",
+    "45-2019-qh14/chapter-iii/section-1/article-25/clause-1",
+    "45-2019-qh14/chapter-iii/section-1/article-27/clause-2",
+    "45-2019-qh14/chapter-iii/section-1/article-25"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fab6d7d56157f",
+   "origin": "model",
+   "question": "Đơn hàng giảm, công ty chỉ cắt giảm đúng một nhân viên (hợp đồng 01 năm); đã có phương án, báo trước 30 ngày và trao đổi với công đoàn, nhưng không gửi thông báo cho Ủy ban nhân dân tỉnh vì nghĩ cắt một người thì không cần. Như vậy có ổn không, nếu bị kiện thì thua ở đâu và phải trả gì?",
+   "question_id": "qqd8773b542f89",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-2/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+    "45-2019-qh14/chapter-iii/section-3/article-42/clause-4",
+    "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "fd86bb77688ce",
+   "origin": "model",
+   "question": "Hết 01 tháng thử việc theo thỏa thuận miệng, công ty không báo kết quả mà vẫn để anh làm; sau một lần anh không chịu tăng ca, quản lý ép viết đơn nghỉ hoặc nộp phạt 01 triệu đồng, anh không viết nhưng bị đưa phiếu ra cổng. Công ty có thể bị buộc trả những khoản nào?",
+   "question_id": "qq8ed334cd5053",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-iii/section-1/article-13/clause-1",
+    "45-2019-qh14/chapter-iii/section-1/article-25/clause-3",
+    "45-2019-qh14/chapter-iii/section-1/article-27/clause-1",
+    "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f9b7f58ee99e1",
+   "origin": "model",
+   "question": "Một quản lý nữ đang mang thai vi phạm nội quy nhiều lần: công ty có được sa thải ngay không, nếu muốn xử lý thì phải theo trình tự nào, và nếu làm sai thì hậu quả là gì?",
+   "question_id": "qq08268d0c6ff6",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+    "45-2019-qh14/chapter-x/article-137/clause-3",
+    "145-2020-nd-cp/chapter-viii/article-70/clause-1",
+    "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a",
+    "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+   ],
+   "split": "dev"
+  },
+  {
+   "annotation_status": "adjudicated",
+   "expected_status": "answer",
+   "family_id": "f45ac5ee826a7",
+   "origin": "model",
+   "question": "Không biết ai làm mất hàng, công ty có được chia đều tiền hàng cho cả tổ và trừ vào lương tháng này của mọi người không? Mức trừ tối đa và thủ tục ra sao?",
+   "question_id": "qq4d0d37672f9e",
+   "question_type": "synthesis",
+   "relevant_unit_ids": [
+    "145-2020-nd-cp/chapter-viii/article-71/clause-1",
+    "45-2019-qh14/chapter-vi/article-102/clause-1",
+    "45-2019-qh14/chapter-vi/article-102/clause-2",
+    "45-2019-qh14/chapter-vi/article-102/clause-3",
+    "45-2019-qh14/chapter-viii/section-2/article-129/clause-2",
+    "45-2019-qh14/chapter-viii/section-2/article-130/clause-1",
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-b",
+    "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-c",
+    "145-2020-nd-cp/chapter-viii/article-71/clause-2/point-a"
+   ],
+   "split": "dev"
+  }
+ ],
+ "questions_sha256": "f5d6b3d16d8e1adbad442e1b3ff2edce59db5d3717e49435c1393b4a2561d0be",
+ "seed": "lexora-split-v1",
+ "description": "Bộ tình huống v1 (corpus v3, đề xuất rà soát 15/11) (frozen 2026-12-05T06:38:18+00:00); human annotations, not legal advice"
+}

@@ -151,7 +151,7 @@
 				<button type="button" class="icon-btn" data-tour="chat-copy" class:done={copied} aria-label={copied ? t('chat.copied') : t('chat.copy')} title={t('chat.copy')} onclick={copy}><Icon name={copied ? 'check' : 'copy'} size={16} /></button>
 				<span class="meta">
 					{#if extractive || none}
-						{t(turn.retrieval?.mode === 'hybrid' ? 'chat.meta.hybrid' : 'chat.meta.lexical')}
+						{t(turn.retrieval?.mode === 'hybrid' ? 'chat.meta.hybrid' : turn.retrieval?.reason === 'embedding_warming' ? 'chat.meta.warming' : 'chat.meta.lexical')}
 					{:else}
 						{turn.note}
 					{/if}

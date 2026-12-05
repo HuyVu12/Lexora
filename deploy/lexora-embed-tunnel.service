@@ -1,0 +1,16 @@
+[Unit]
+Description=Lexora: SSH tunnel to the BAAI/bge-m3 embedding service on a Lightning Studio
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=lexora
+# The Studio is off most of the time: the connection fails and systemd tries again every 30 s.
+ExecStart=/usr/bin/ssh -N -L 127.0.0.1:8790:127.0.0.1:8790 \
+  -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o BatchMode=yes \
+  -o IdentitiesOnly=yes -i /home/lexora/.ssh/lexora-lightning lightning
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
