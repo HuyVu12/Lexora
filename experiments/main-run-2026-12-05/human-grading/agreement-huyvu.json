@@ -1,0 +1,19 @@
+{
+ "supported": {
+  "kappa": 0.5001448295838563,
+  "n": 167
+ },
+ "citation_correct": {
+  "kappa": 0.0,
+  "n": 167
+ },
+ "correctness": {
+  "kappa": 0.6975425330812854,
+  "n": 32
+ },
+ "unpaired_items": {
+  "first_only": [],
+  "second_only": []
+ },
+ "failed_answers": null
+}
