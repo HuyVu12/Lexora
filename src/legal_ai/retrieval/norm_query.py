@@ -23,12 +23,11 @@ import unicodedata
 
 from legal_ai.common.io import canonical, digest, read_jsonl, write_json
 from legal_ai.indexing.records import compact_claim, structural_records, token_spans, unit_path
+from legal_ai.schemas.ontology import QUERY_MODALITIES as MODALITIES, QUERY_SLOTS as REQUIRED
 
 QUERY_VERSION = "norm-query-v1"
 RUN_VERSION = "query-slots-run-v1"
 PROMPTS = Path(__file__).resolve().parents[3] / "prompts"
-MODALITIES = ("obligation", "prohibition", "entitlement", "permission", "any")
-REQUIRED = ("deadlines", "quantities", "conditions", "exceptions", "beneficiary", "outcome")
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["modality", "actor", "required_slots", "topic_query"], "properties": {
     "modality": {"type": "string", "enum": list(MODALITIES)},
     "actor": {"type": ["string", "null"], "maxLength": 120},

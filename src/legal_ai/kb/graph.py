@@ -10,6 +10,7 @@ from legal_ai.common.io import canonical, digest, read_jsonl, write_json
 from legal_ai.extraction.candidates import rule_candidates
 from legal_ai.extraction.norms import is_semantic
 from legal_ai.kb.references import detect_references
+from legal_ai.schemas.ontology import SLOT_GRAPH
 from legal_ai.validation.bundle import validate_bundle
 from legal_ai.validation.evidence import align_quote, check_evidence, validate_record
 
@@ -96,10 +97,8 @@ def make_graph(documents, units, evidence, claims, *, aliases=None, include_cand
         for name, slot in claim["slots"].items():
             if slot["state"] != "present":
                 continue
-            kinds = {"actor": "Entity", "beneficiary": "Entity", "recipient": "Entity", "counterparty": "Entity", "action": "Action", "object": "LegalConcept", "conditions": "Condition", "exceptions": "Exception", "quantities": "Quantity", "deadlines": "Deadline", "scope": "Scope", "outcome": "Outcome", "references": "ReferenceText"}
-            edge_kinds = {"actor": "HAS_ACTOR", "beneficiary": "HAS_BENEFICIARY", "recipient": "HAS_RECIPIENT", "counterparty": "HAS_COUNTERPARTY", "action": "HAS_ACTION", "object": "HAS_OBJECT", "conditions": "HAS_CONDITION", "exceptions": "HAS_EXCEPTION", "quantities": "HAS_QUANTITY", "deadlines": "HAS_DEADLINE", "scope": "HAS_SCOPE", "outcome": "HAS_OUTCOME", "references": "HAS_REFERENCE_TEXT"}
-            slot_node = node(claim_node + "/slot/" + name, kinds[name] if semantic else "ClaimSlot", slot["text"] if semantic else name, {**slot, "slot_name": name, "claim_id": claim["claim_id"], "document_id": evidence_by_id[slot["evidence_ids"][0]]["document_id"], "identity_scope": "claim-local mention; not globally resolved", "validation_decision": decision["decision"]})
-            edge(edge_kinds[name] if semantic else "HAS_SLOT", claim_node, slot_node, slot["evidence_ids"])
+            slot_node = node(claim_node + "/slot/" + name, SLOT_GRAPH[name][0] if semantic else "ClaimSlot", slot["text"] if semantic else name, {**slot, "slot_name": name, "claim_id": claim["claim_id"], "document_id": evidence_by_id[slot["evidence_ids"][0]]["document_id"], "identity_scope": "claim-local mention; not globally resolved", "validation_decision": decision["decision"]})
+            edge(SLOT_GRAPH[name][1] if semantic else "HAS_SLOT", claim_node, slot_node, slot["evidence_ids"])
             for eid in slot["evidence_ids"]:
                 edge("SUPPORTED_BY", slot_node, "evidence:" + eid, [eid])
         if semantic and claim.get("modality_evidence_ids"):

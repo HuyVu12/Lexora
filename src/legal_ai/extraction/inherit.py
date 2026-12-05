@@ -30,10 +30,10 @@ import re
 
 from legal_ai.extraction.norms import body_start
 from legal_ai.kb.references import evidence_at
+from legal_ai.schemas.ontology import INHERITED_SLOTS as SLOTS
 
 VERSION = "claims-inherit-v1"
 PARENT_TYPES = ("clause", "article")
-SLOTS = ("actor", "action", "outcome")
 MAX_SUBJECT_WORDS = 25
 MAX_SANCTION_ACTOR_WORDS = 12
 
