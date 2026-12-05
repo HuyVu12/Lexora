@@ -1774,6 +1774,7 @@ const vi = {
 	'audit.label.khong_ro.d': 'Không quyết định được; ghi lý do ở ghi chú',
 	'audit.note': 'Ghi chú',
 	'audit.notePh': 'Không bắt buộc; nên ghi khi chọn Không rõ hoặc khi phân vân',
+	'audit.proposal': 'Đề xuất của {by} (đã chọn sẵn; đọc lý do, đổi nếu bạn thấy khác rồi lưu)',
 	'audit.keys': 'Phím 1-5 chọn nhãn, Ctrl+Enter để lưu và sang dòng tiếp',
 	'audit.save': 'Lưu',
 	'audit.saveNext': 'Lưu và sang dòng tiếp',
