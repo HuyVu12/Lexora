@@ -1,0 +1,364 @@
+{
+ "set": "cases",
+ "checked_positions": [
+  1,
+  35
+ ],
+ "findings": [
+  {
+   "position": 1,
+   "id": "qqed8943adc32c",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Câu hỏi 'phải thanh toán những khoản gì' nhưng không có đơn vị về trợ cấp (Điều 46 khoản 1 trợ cấp thôi việc, áp dụng cho chấm dứt theo Điều 36 tức khoản 10 Điều 34); chỉ có Điều 48 về thời hạn thanh toán.",
+   "suggested": null
+  },
+  {
+   "position": 2,
+   "id": "qqab6d7d56157f",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1).",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-4",
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 3,
+   "id": "qq75afe8d7aa5c",
+   "severity": "unlabelled",
+   "field": "all",
+   "problem": "Chưa có nhãn. Đề xuất: hợp đồng miệng chỉ hợp lệ khi dưới 01 tháng (Điều 14 khoản 2), còn lại phải bằng văn bản (14/1); thỏa thuận chấm dứt (34/3); trợ cấp thôi việc (46/1); hồ sơ: 48/3/a.",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-13/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-14/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-14/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-3/point-a"
+    ]
+   }
+  },
+  {
+   "position": 4,
+   "id": "qq10aec1320f05",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Câu hỏi 'có bị phạt không' nhưng không có đơn vị xử phạt: NĐ 12/2022 Điều 10 khoản 2 điểm a (\"Yêu cầu người lao động thử việc quá 01 lần đối với một công việc\") hoặc NĐ 283/2026 Điều 16 khoản 2 điểm a; cũng thiếu Điều 25 (\"chỉ được thử việc một lần đối với một công việc\"). Cần Vu chọn văn bản còn hiệu lực.",
+   "suggested": null
+  },
+  {
+   "position": 6,
+   "id": "qq84db688a07c7",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Điều 29 khoản 1 là chuyển người lao động sang việc khác tạm thời khi khó khăn đột xuất/nhu cầu sản xuất, không phải điều chuyển sau kiểm tra tay nghề không đạt; có thể không khớp vế 'điều chuyển có hợp lệ không'.",
+   "suggested": null
+  },
+  {
+   "position": 7,
+   "id": "qq25984fd5b8f4",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Điều 46 khoản 1 (trợ cấp thôi việc) chỉ áp dụng cho khoản 1,2,3,4,6,7,9,10 Điều 34; cho thôi việc vì thay đổi cơ cấu theo Điều 42 là khoản 11 Điều 34 nên trả trợ cấp mất việc làm: Điều 47 khoản 1 \"trả trợ cấp mất việc làm ... bị mất việc làm theo quy định tại khoản 11 Điều 34\". Nên thay 46/1 bằng 47/1.",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-4",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-1/point-c",
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-47/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 11,
+   "id": "qqd86bb77688ce",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1).",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+     "45-2019-qh14/chapter-iii/section-1/article-27/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-25/clause-3",
+     "45-2019-qh14/chapter-iii/section-1/article-13/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 12,
+   "id": "qqea1e2515bc47",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Vế 'không giao bản hợp đồng' có căn cứ ở Điều 14 khoản 1 (\"làm thành 02 bản, người lao động giữ 01 bản\"), chưa gán.",
+   "suggested": null
+  },
+  {
+   "position": 13,
+   "id": "qqc78ed371b4ac",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Điều 36 khoản 1 điểm c (thiên tai, dịch bệnh, thu hẹp theo yêu cầu cơ quan nhà nước) và 36/2/a không khớp việc giải thể bộ phận vì đổi mô hình; căn cứ phù hợp hơn là Điều 42 (đã gán 42/1/a) và Điều 47.",
+   "suggested": null
+  },
+  {
+   "position": 14,
+   "id": "qqb82179a58bf9",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Câu hỏi 'ai có quyền tuyên bố hợp đồng vô hiệu' nhưng thiếu Điều 50 (\"Tòa án nhân dân có quyền tuyên bố hợp đồng lao động vô hiệu\") và Điều 51 khoản 2 (xử lý khi vô hiệu toàn bộ); điều kiện sử dụng lao động 17 tuổi thuộc Điều 144 khoản 3 / 18 khoản 4 điểm b. Điều 18 khoản 1 không nói gì về tuổi. Ghi chú của Kha cũng cho thấy câu này còn để ngỏ, cần Vu xem.",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-4/article-49/clause-1/point-b",
+     "45-2019-qh14/chapter-iii/section-1/article-18/clause-1",
+     "45-2019-qh14/chapter-iii/section-4/article-50",
+     "45-2019-qh14/chapter-iii/section-4/article-51/clause-2",
+     "45-2019-qh14/chapter-xi/section-1/article-144/clause-3"
+    ]
+   }
+  },
+  {
+   "position": 18,
+   "id": "qq7c791514046c",
+   "severity": "unlabelled",
+   "field": "all",
+   "problem": "Chưa có nhãn. Luật 84/2015 Điều 39 khoản 4: không đóng bảo hiểm TNLĐ thì ngoài bồi thường theo Điều 38 phải trả khoản tiền tương ứng chế độ bảo hiểm TNLĐ; mức bồi thường tối thiểu cho suy giảm 65% theo Điều 38 khoản 4 điểm a (1,5 tháng lương + 0,4 tháng/1% từ 11% đến 80%).",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "84-2015-qh13/chapter-iii/section-2/article-39/clause-4",
+     "84-2015-qh13/chapter-iii/section-2/article-38/clause-4/point-a"
+    ]
+   }
+  },
+  {
+   "position": 20,
+   "id": "qq41ef92fe78ce",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Vế 'thử việc thêm 01 tháng' căn cứ ở Điều 25 (\"chỉ được thử việc một lần đối với một công việc\"), chưa được gán.",
+   "suggested": null
+  },
+  {
+   "position": 21,
+   "id": "qq780b042cc3b7",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1).",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 22,
+   "id": "qq53845a85ad29",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1).",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-a",
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-3",
+     "45-2019-qh14/chapter-viii/section-1/article-127/clause-3",
+     "45-2019-qh14/chapter-viii/section-1/article-125/clause-2",
+     "45-2019-qh14/chapter-viii/section-1/article-125/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 24,
+   "id": "qqbea744204cc7",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1). Khoản 3 cùng điều (trả thêm khi không nhận lại) cũng có trong corpus, Kha đã ghi chú cần.",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-3"
+    ]
+   }
+  },
+  {
+   "position": 25,
+   "id": "qqcfb0ceb210a3",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Hai đơn vị đã gán (Điều 104 khoản 1 thưởng, Điều 90 khoản 1 tiền lương) chỉ trả lời vế cuối; vế chính (chấm dứt có hợp pháp không, bồi thường) không có đơn vị nào. Điều 36 khoản 1 điểm a (\"thường xuyên không hoàn thành công việc ... theo quy chế\") và Điều 41 khoản 1 đều có trong corpus (Kha ghi chú không tra ra).",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vi/article-104/clause-1",
+     "45-2019-qh14/chapter-vi/article-90/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 26,
+   "id": "qq3cfc754c7eda",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1).",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-37/clause-3",
+     "45-2019-qh14/chapter-x/article-137/clause-3",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 27,
+   "id": "qq7ba460ac2f9f",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1).",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 29,
+   "id": "qq950d06e5e109",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Thiếu Điều 45 khoản 2 (có trong corpus): \"Trường hợp người sử dụng lao động không phải là cá nhân chấm dứt hoạt động thì thời điểm chấm dứt hợp đồng lao động tính từ thời điểm có thông báo chấm dứt hoạt động.\" Đây là căn cứ cho vế 'chấm dứt từ thời điểm nào' (Kha ghi chú không truy xuất được).",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-7",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-45/clause-2"
+    ]
+   }
+  },
+  {
+   "position": 30,
+   "id": "qq9b7f58ee99e1",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1).",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+     "45-2019-qh14/chapter-x/article-137/clause-3",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-1",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 31,
+   "id": "qq9150b21b4a84",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Vế 'kéo dài thử việc thêm tháng' căn cứ ở Điều 25 (\"chỉ được thử việc một lần\"), chưa gán; ngoài ra 25/1 (180 ngày, người quản lý doanh nghiệp) với 'giám đốc kinh doanh' còn tranh luận, có thể là 25/2.",
+   "suggested": null
+  },
+  {
+   "position": 32,
+   "id": "qqd8773b542f89",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1).",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-4",
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 33,
+   "id": "qq8ed334cd5053",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1).",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-13/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-25/clause-3",
+     "45-2019-qh14/chapter-iii/section-1/article-27/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 34,
+   "id": "qq08268d0c6ff6",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1).",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+     "45-2019-qh14/chapter-x/article-137/clause-3",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-1",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   }
+  }
+ ]
+}

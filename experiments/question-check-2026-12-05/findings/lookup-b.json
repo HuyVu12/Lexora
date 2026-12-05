@@ -1,0 +1,158 @@
+{
+ "set": "lookup",
+ "checked_positions": [
+  77,
+  152
+ ],
+ "findings": [
+  {
+   "position": 82,
+   "id": "qq2266eae73cc0",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Điểm b khoản 3 Điều 107 là 'Sản xuất, cung cấp điện, viễn thông, lọc dầu...' - không phải xưởng may. Mức trần 300 giờ nằm ở khoản 3 (lead-in): 'không quá 300 giờ trong 01 năm trong một số ngành...'. Cần khoản 3 và điểm a (dệt, may).",
+   "suggested": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vii/section-1/article-107/clause-3",
+     "45-2019-qh14/chapter-vii/section-1/article-107/clause-3/point-a"
+    ]
+   }
+  },
+  {
+   "position": 85,
+   "id": "qq9ca32c28e5c4",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Câu hỏi chỉ về công việc bình thường (12 ngày, điểm a); điểm b (14 ngày, chưa thành niên/nặng nhọc) không liên quan. Căn cứ đầy đủ là lead-in khoản 1 'đủ 12 tháng... hưởng nguyên lương' + điểm a.",
+   "suggested": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vii/section-2/article-113/clause-1",
+     "45-2019-qh14/chapter-vii/section-2/article-113/clause-1/point-a"
+    ]
+   }
+  },
+  {
+   "position": 100,
+   "id": "qq17cda637ee04",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Câu hỏi 'có phải trả tiền phép không': khoản 3 Điều 113 'thôi việc... chưa nghỉ... thì được người sử dụng lao động thanh toán tiền lương cho những ngày chưa nghỉ' bị thiếu; chỉ có khoản 2 (tỷ lệ theo tháng). Cần cả hai khoản nên là synthesis.",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vii/section-2/article-113/clause-2",
+     "45-2019-qh14/chapter-vii/section-2/article-113/clause-3"
+    ]
+   }
+  },
+  {
+   "position": 104,
+   "id": "qqf8fec858dff7",
+   "severity": "error",
+   "field": "expected_status",
+   "problem": "Corpus có Điều 220 khoản 1 BLLĐ 2019: 'Bộ luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2021'. Không phải refuse; câu hỏi về ngày hiệu lực nên là temporal.",
+   "suggested": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-xvii/article-220/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 105,
+   "id": "qq7d2a118a81a0",
+   "severity": "error",
+   "field": "expected_status",
+   "problem": "Điều 220 khoản 1 BLLĐ 2019: 'Bộ luật Lao động số 10/2012/QH13 hết hiệu lực thi hành kể từ ngày Bộ luật này có hiệu lực'. Có căn cứ nguyên văn nên không phải refuse; loại temporal.",
+   "suggested": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-xvii/article-220/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 113,
+   "id": "qqf75632ef7edc",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Mức phạt ('Phạt tiền từ 500.000 đồng đến 1.000.000 đồng') nằm ở lead-in khoản 1 Điều 10 NĐ 12/2022, còn điểm b chỉ nêu hành vi. Thiếu khoản 1.",
+   "suggested": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "12-2022-nd-cp/chapter-ii/article-10/clause-1",
+     "12-2022-nd-cp/chapter-ii/article-10/clause-1/point-b"
+    ]
+   }
+  },
+  {
+   "position": 114,
+   "id": "qq5d2f8624d15e",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Mức phạt ('Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng') nằm ở lead-in khoản 1 Điều 17 NĐ 12/2022, điểm b chỉ nêu hành vi. Thiếu khoản 1.",
+   "suggested": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "12-2022-nd-cp/chapter-ii/article-17/clause-1",
+     "12-2022-nd-cp/chapter-ii/article-17/clause-1/point-b"
+    ]
+   }
+  },
+  {
+   "position": 123,
+   "id": "qqe6308ec74eca",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Mức phạt ('Phạt tiền từ 2.000.000 đồng đến 5.000.000 đồng') nằm ở lead-in khoản 2 Điều 10 NĐ 12/2022; điểm c chỉ nêu hành vi (<85%). Thiếu khoản 2.",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "12-2022-nd-cp/chapter-ii/article-10/clause-2",
+     "12-2022-nd-cp/chapter-ii/article-10/clause-2/point-c",
+     "12-2022-nd-cp/chapter-ii/article-10/clause-3/point-a"
+    ]
+   }
+  },
+  {
+   "position": 126,
+   "id": "qq64ee605f2de0",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Điểm b chỉ có khung 10-20 triệu; hành vi 'không trả hoặc trả không đủ tiền lương làm thêm giờ' nằm ở khoản 2 Điều 17 (lead-in, có trong corpus). Nên thêm khoản 2.",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "12-2022-nd-cp/chapter-ii/article-17/clause-2",
+     "12-2022-nd-cp/chapter-ii/article-17/clause-2/point-b",
+     "12-2022-nd-cp/chapter-ii/article-17/clause-5/point-a"
+    ]
+   }
+  },
+  {
+   "position": 130,
+   "id": "qqde655e5ad5a3",
+   "severity": "error",
+   "field": "expected_status",
+   "problem": "Khoản 5 Điều 5 NĐ 293/2025 có trong corpus: nếu điều chỉnh địa bàn làm mức lương tối thiểu thấp hơn mức tại 31/12/2025 thì 'phải tiếp tục thực hiện mức lương tối thiểu tại thời điểm ngày 31 tháng 12 năm 2025 đối với những người lao động được tuyển dụng từ ngày 31 tháng 12 năm 2025 trở về trước'. Không phải refuse; câu hỏi về chuyển tiếp nên là temporal.",
+   "suggested": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "293-2025-nd-cp/article-5/clause-5"
+    ]
+   }
+  }
+ ]
+}

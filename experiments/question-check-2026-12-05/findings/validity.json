@@ -1,0 +1,214 @@
+{
+ "set": "validity",
+ "checked_positions": [
+  1,
+  30
+ ],
+ "findings": [
+  {
+   "position": 1,
+   "id": "qq6efd6ec0b295",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Nhãn chỉ có điều 7 khoản 1 (hệ số phạt tổ chức gấp 02 lần cá nhân), không có đơn vị nào nêu mức phạt. Đơn vị cần có tồn tại trong corpus: 283-2026-nd-cp/chapter-ii/section-2/article-15/clause-1/point-b ('Từ 5.000.000 đồng đến 10.000.000 đồng đối với vi phạm từ 11 người đến 50 người lao động', 15 công nhân) cùng khoản 1 điều 15 (câu dẫn: 'giao kết hợp đồng lao động không bằng văn bản ... từ đủ 01 tháng trở lên'). Ghi chú 'ko tra cứu được' sai về mặt dữ liệu, đơn vị có trong units.jsonl.",
+   "suggested": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-15/clause-1",
+     "283-2026-nd-cp/chapter-ii/section-2/article-15/clause-1/point-b",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 2,
+   "id": "qq313bfd810518",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Câu hỏi hỏi mức phạt nhưng điểm đã gán chỉ nêu hành vi; mức tiền (2.000.000 - 5.000.000 đồng) nằm ở câu dẫn của khoản cha (283-2026-nd-cp/chapter-ii/section-2/article-16/clause-2). Theo hướng dẫn, căn cứ ở câu dẫn thì chọn chính khoản.",
+   "suggested": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-16/clause-2",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 3,
+   "id": "qq996e2fda6e4f",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Điểm a có mức tiền nhưng hành vi 'trả lương thấp hơn mức lương tối thiểu' chỉ có ở câu dẫn khoản 3 điều 23; cân nhắc gán thêm khoản 3 hoặc thay điểm bằng khoản.",
+   "suggested": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-3",
+     "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-3/point-a",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 4,
+   "id": "qq6c0271ca1585",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Điểm c có khung 51-100 người nhưng hành vi 'huy động làm thêm giờ vượt số giờ' chỉ nằm ở câu dẫn khoản 4 điều 24; cân nhắc gán thêm khoản 4.",
+   "suggested": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-24/clause-4",
+     "283-2026-nd-cp/chapter-ii/section-2/article-24/clause-4/point-c",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 6,
+   "id": "qqb47a1fe64eda",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Câu hỏi hỏi mức phạt nhưng điểm đã gán chỉ nêu hành vi; mức tiền (20.000.000 - 25.000.000 đồng) nằm ở câu dẫn của khoản cha (283-2026-nd-cp/chapter-ii/section-2/article-15/clause-2). Theo hướng dẫn, căn cứ ở câu dẫn thì chọn chính khoản.",
+   "suggested": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-15/clause-2",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 7,
+   "id": "qqcc7305a1da11",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Câu hỏi hỏi mức phạt nhưng điểm đã gán chỉ nêu hành vi; mức tiền (20.000.000 - 40.000.000 đồng) nằm ở câu dẫn của khoản cha (283-2026-nd-cp/chapter-ii/section-2/article-25/clause-3). Theo hướng dẫn, căn cứ ở câu dẫn thì chọn chính khoản.",
+   "suggested": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-25/clause-3",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 8,
+   "id": "qqadf522ec3cbc",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Câu hỏi hỏi mức phạt nhưng điểm đã gán chỉ nêu hành vi; mức tiền (5.000.000 - 10.000.000 đồng) nằm ở câu dẫn của khoản cha (283-2026-nd-cp/chapter-ii/section-2/article-25/clause-2). Theo hướng dẫn, căn cứ ở câu dẫn thì chọn chính khoản.",
+   "suggested": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-25/clause-2",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 9,
+   "id": "qqb3b30b0ae6f3",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Câu hỏi hỏi mức phạt nhưng điểm đã gán chỉ nêu hành vi; mức tiền (10.000.000 - 20.000.000 đồng) nằm ở câu dẫn của khoản cha (283-2026-nd-cp/chapter-ii/section-2/article-26/clause-2). Theo hướng dẫn, căn cứ ở câu dẫn thì chọn chính khoản.",
+   "suggested": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-26/clause-2",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 11,
+   "id": "qqda063b5c451f",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Thiếu điểm a khoản 1 điều 2 Luật BHXH 2024: 41-2024-qh15/chapter-i/article-2/clause-1/point-a ('Người làm việc theo hợp đồng lao động không xác định thời hạn, hợp đồng lao động xác định thời hạn ...'). Điều 139 khoản 1 điểm b dẫn chiếu 'các điểm a, b, c, d, đ, e, i và l', nhãn có b,c,d,đ,e,i,l nhưng thiếu a, đơn vị có trong corpus (ghi chú 'ko truy được' sai).",
+   "suggested": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "41-2024-qh15-sua-doi/chapter-xi/article-139/clause-1/point-b",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-b",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-c",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-e",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-i",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-d",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-đ",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-l",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-a"
+    ]
+   }
+  },
+  {
+   "position": 21,
+   "id": "qq190ba535c219",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Câu hỏi hỏi cách tính mức phạt, nhưng điểm a khoản 5 điều 39 chỉ nêu hành vi 'Chậm đóng'; công thức ('12% đến 15% tổng số tiền phải đóng ... tối đa không quá 75.000.000 đồng') nằm ở câu dẫn khoản 5. Nên chọn khoản 5. Thời điểm 20/5/2025 đúng với Nghị định 12/2022 (hết hiệu lực 10/9/2026 theo 283/2026 điều 66 khoản 4).",
+   "suggested": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "12-2022-nd-cp/chapter-iii/article-39/clause-5",
+     "12-2022-nd-cp/chapter-i/article-6/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 22,
+   "id": "qq0b1269f0423f",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Điểm b có khung 11-50 người nhưng hành vi làm thêm giờ vượt quy định nằm ở câu dẫn khoản 4 điều 18; cân nhắc gán thêm khoản 4.",
+   "suggested": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "12-2022-nd-cp/chapter-ii/article-18/clause-4",
+     "12-2022-nd-cp/chapter-ii/article-18/clause-4/point-b",
+     "12-2022-nd-cp/chapter-i/article-6/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 24,
+   "id": "qq8c168b19dcaf",
+   "severity": "error",
+   "field": "expected_status",
+   "problem": "Nhãn refuse sai: corpus có 70-2023-nd-cp/article-1/clause-6 (sửa khoản 2 điều 11: 'Trong thời hạn 05 ngày làm việc, kể từ ngày nhận đủ hồ sơ ... giấy phép lao động có kích thước khổ A4 ... gồm 2 trang'), hiệu lực 18/9/2023 nên áp dụng cho hồ sơ 10/5/2024. Ghi chú 'ko truy được' sai, đơn vị có trong units.jsonl.",
+   "suggested": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "70-2023-nd-cp/article-1/clause-6"
+    ]
+   }
+  },
+  {
+   "position": 30,
+   "id": "qq78ea68942469",
+   "severity": "doubt",
+   "field": "question_type",
+   "problem": "Nhãn có hai đơn vị (điều 34 khoản 3 và điều 46 khoản 1) nhưng loại lookup; theo hướng dẫn cần từ hai điều khoản trở lên là synthesis.",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1"
+    ]
+   }
+  }
+ ]
+}

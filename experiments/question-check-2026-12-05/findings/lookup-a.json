@@ -1,0 +1,99 @@
+{
+ "set": "lookup",
+ "checked_positions": [
+  1,
+  76
+ ],
+ "findings": [
+  {
+   "position": 5,
+   "id": "qq5839d6790d72",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Khoan 2 Dieu 24 dan toi cac diem a, b, c, đ, g, h khoan 1 Dieu 21. Nhan chon point-d (\"Thoi han cua hop dong lao dong\") ma khong co point-đ (\"đ) Muc luong theo cong viec hoac chuc danh, hinh thuc tra luong...\") va point-d khong nam trong danh sach dan chieu (a, b, c, đ, g, h).",
+   "suggested": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-24/clause-2",
+     "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-b",
+     "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-c",
+     "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-đ",
+     "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-g",
+     "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-h"
+    ]
+   }
+  },
+  {
+   "position": 47,
+   "id": "qqe0a3b49255e9",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Can cu la khoan 1 Dieu 48 (\"Trong thoi han 14 ngay lam viec ke tu ngay cham dut hop dong lao dong, hai ben co trach nhiem thanh toan...\"); unit nay ton tai trong corpus. Point-a (\"Nguoi su dung lao dong khong phai la ca nhan cham dut hoat dong\") khong tra loi cau hoi (ghi chu cua Kha: chon tam).",
+   "suggested": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 56,
+   "id": "qq2f449f6122bd",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Cau hoi hoi cac truong hop tam hoan; cau dan \"1. Cac truong hop tam hoan thuc hien hop dong lao dong bao gom:\" la clause-1 va ton tai trong corpus. Chi chon point-h (\"Truong hop khac do hai ben thoa thuan\") khong du (ghi chu: chon tam).",
+   "suggested": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-2/article-30/clause-1"
+    ]
+   }
+  },
+  {
+   "position": 75,
+   "id": "qqaffa1b89f3bd",
+   "severity": "error",
+   "field": "relevant_unit_ids",
+   "problem": "Dieu kien ap dung nam o cau dan khoan 3 Dieu 99 (\"Neu vi su co ve dien, nuoc ma khong do loi cua nguoi su dung lao dong...\"), unit ton tai (chapter-vi/article-99/clause-3) nhung chua duoc chon; ghi chu cua Kha noi chon tam. Neu chon clause-3 thi chi con mot unit (lookup), khong con la synthesis.",
+   "suggested": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vi/article-99/clause-3"
+    ]
+   }
+  },
+  {
+   "position": 41,
+   "id": "qqf7d5cd6827cb",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Cau dan khoan 2 Dieu 42 (\"2. Nhung truong hop sau day duoc coi la vi ly do kinh te:\") dinh nghia ly do kinh te; nhan chi chon hai diem a, b. Theo huong dan, can cu o cau dan thi chon khoan.",
+   "suggested": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-2"
+    ]
+   }
+  },
+  {
+   "position": 43,
+   "id": "qqac6335d95a84",
+   "severity": "doubt",
+   "field": "relevant_unit_ids",
+   "problem": "Chon 5 diem a-đ cua khoan 1 Dieu 44 trong khi cau dan \"1. Phuong an su dung lao dong phai co nhung noi dung chu yeu sau day:\" (clause-1) bao trum tat ca; huong dan uu tien chon khoan.",
+   "suggested": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-1"
+    ]
+   }
+  }
+ ]
+}
