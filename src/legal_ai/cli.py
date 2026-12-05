@@ -714,7 +714,7 @@ def main():
             if shared.get("rerank"):
                 from legal_ai.retrieval import rerank
                 spec = rerank.check_spec(shared["rerank"])
-                reranker = rerank.Reranker(spec, rerank.load_scorer(spec))
+                reranker = rerank.Reranker(spec, rerank.LazyScorer(spec))
             print(json.dumps(run(args.bundle, args.questions, args.condition, args.shared, args.output, embedder, reranker), ensure_ascii=False, indent=2))
         elif args.command == "retrieval-rescore":
             from legal_ai.evaluation.retrieval_run import rescore_evidence

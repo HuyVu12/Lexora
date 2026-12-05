@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 from test_retrieval_run import SYNTHETIC, bundle
 from legal_ai.evaluation.preflight import check
 from legal_ai.evaluation.retrieval_run import run
-from legal_ai.retrieval.rerank import Reranker, check_spec, qwen_pair, QWEN_PREFIX, QWEN_SUFFIX
+from legal_ai.retrieval.rerank import LazyScorer, Reranker, check_spec, qwen_pair, QWEN_PREFIX, QWEN_SUFFIX
 
 BLOCK = {"model": "bge-reranker-v2-m3", "path": "models/x", "revision": "rev1", "top_n": 3, "device": "cpu"}
 
@@ -69,6 +69,21 @@ class RerankerTests(unittest.TestCase):
             self.assertEqual(scorer.calls, 4, "another revision never reuses scores")
             with closing(sqlite3.connect(cache)) as db:
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM scores").fetchone()[0], 4)
+
+    def test_lazy_scorer_loads_the_model_only_on_a_cache_miss(self):
+        with tempfile.TemporaryDirectory() as temp:
+            block = {**BLOCK, "cache": (Path(temp) / "scores.sqlite").as_posix()}
+            quiet(block, LazyScorer(check_spec(block), load=lambda s: FakeScorer())).scores("q", ["a", "bb"])
+            loads = []
+            lazy = LazyScorer(check_spec(block), load=lambda s: loads.append(s) or FakeScorer())
+            self.assertEqual(lazy.identity, {"instruction": None, "max_length": 512}, "same identity as CrossEncoderScorer")
+            reranker = quiet(block, lazy)
+            self.assertEqual(reranker.scores("q", ["bb", "a"]), [2.0, 1.0])
+            self.assertEqual(loads, [], "a fully cached call never loads the model")
+            reranker.scores("q", ["ccc"])
+            self.assertEqual(len(loads), 1)
+            reranker.scores("q", ["dddd"])
+            self.assertEqual(len(loads), 1, "the model is loaded once")
 
     def test_progress_goes_to_the_log(self):
         lines = []

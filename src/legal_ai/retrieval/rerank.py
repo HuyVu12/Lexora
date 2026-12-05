@@ -107,6 +107,24 @@ class Qwen3Scorer:
         return out
 
 
+class LazyScorer:
+    """The scorer of a rerank block, loaded on the first pair missing from the cache: a run whose pairs are all cached
+    (scored earlier on the declared device and precision) needs neither the GPU nor torch."""
+
+    def __init__(self, spec, load=None):
+        if load is None and not (Path(spec["path"]) / "config.json").exists():
+            raise ValueError(f"rerank model not found in {spec['path']}; download {spec['model']}@{spec['revision']} first")
+        bge = spec["model"] == "bge-reranker-v2-m3"
+        self.spec, self.load, self.model = spec, load or load_scorer, None
+        self.identity = {"instruction": None if bge else spec["instruction"],
+                         "max_length": spec.get("max_length", BGE_MAX_LENGTH if bge else QWEN_MAX_LENGTH)}
+
+    def score(self, query, texts):
+        if self.model is None:
+            self.model = self.load(self.spec)
+        return self.model.score(query, texts)
+
+
 def load_scorer(spec):
     """The scorer of a checked rerank block (loads the local model; needs the embeddings extra)."""
     folder = Path(spec["path"])
