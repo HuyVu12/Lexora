@@ -882,6 +882,10 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
         from legal_ai.validation.claims import VALIDATOR_VERSION
         return {"runs": kb_summaries(), "validator_version": VALIDATOR_VERSION, "folder": Path(experiments_dir).as_posix()}
 
+    @app.get("/api/experiments/main")
+    def experiment_main_run(_=Depends(researcher)):
+        return {"main": results_report.main_run(experiments_dir), "folder": Path(experiments_dir).as_posix()}
+
     # Rejection audit (reviewers label; the key and the score only for admin and dev) -------------
     @app.get("/api/audit")
     def audit_sets(account=Depends(reviewer)):
