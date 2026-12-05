@@ -22,7 +22,7 @@ to the parent text, the parent's normalized SHA-256), so every lead-in quote can
 from legal_ai.extraction.inherit import lead_in
 from legal_ai.extraction.llm_norms import locate
 from legal_ai.kb.references import evidence_at
-from legal_ai.schemas.contract import MODALITY_CUES
+from legal_ai.schemas.ontology import MODALITY_CUES
 from legal_ai.validation.claims import _duplicate_key, _integrity, _local, _schema
 
 VALIDATOR_VERSION = "kb-validator-v4"

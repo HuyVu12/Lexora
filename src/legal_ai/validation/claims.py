@@ -22,7 +22,7 @@ the norm is legally right: a verbatim quote can still be read the wrong way, whi
 """
 
 from legal_ai.extraction.llm_norms import LLM_SLOTS, MODALITIES, locate
-from legal_ai.schemas.contract import MODALITY_CUES
+from legal_ai.schemas.ontology import MODALITY_CUES
 
 VALIDATOR_VERSION = "kb-validator-v3"
 CONTENT_SLOTS = ("action", "object", "conditions", "exceptions", "quantities", "deadlines", "outcome")

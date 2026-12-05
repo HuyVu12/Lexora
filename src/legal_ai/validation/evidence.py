@@ -1,7 +1,8 @@
 """Technical integrity checks; accepted does not assert legal correctness."""
 
 from legal_ai.common.io import digest, canonical
-from legal_ai.schemas.contract import MODALITY_CUES, VERSION, validate_claim, validate_evidence, validate_unit
+from legal_ai.schemas.contract import VERSION, validate_claim, validate_evidence, validate_unit
+from legal_ai.schemas.ontology import MODALITY_CUES
 
 
 def align_quote(unit, quote):

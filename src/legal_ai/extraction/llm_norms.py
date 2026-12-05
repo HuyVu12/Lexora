@@ -11,11 +11,9 @@ import re
 
 from legal_ai.extraction.norms import ClaimBuilder
 from legal_ai.providers.pilot import ProviderError
-from legal_ai.schemas.contract import MODALITY_CUES
+from legal_ai.schemas.ontology import LLM_MODALITIES as MODALITIES, LLM_SLOTS, MODALITY_CUES
 
 RUN = "norm-llm-v1"
-LLM_SLOTS = ("actor", "action", "object", "beneficiary", "recipient", "conditions", "exceptions", "deadlines", "quantities", "outcome")
-MODALITIES = ("obligation", "prohibition", "entitlement", "permission", "unknown")
 MAX_GROUP_CHARS = 6000
 MAX_NORMS_PER_SENTENCE = 6
 

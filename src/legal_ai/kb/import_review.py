@@ -22,16 +22,15 @@ from legal_ai.extraction.norms import ClaimBuilder, leaf_units, sentences
 from legal_ai.ingestion.parser import parse
 from legal_ai.kb.graph import GRAPH_VERSION, make_graph
 from legal_ai.normalization.text import normalize
-from legal_ai.schemas.contract import MODALITIES, VERSION, validate_claim
+from legal_ai.schemas.contract import VERSION, validate_claim
+from legal_ai.schemas.ontology import ENTITY_KINDS as KINDS, MODALITIES, NORM_SLOTS as SLOTS
 from legal_ai.validation.evidence import check_evidence
 
 STORE_VERSION = "kb-store-v1"
 MAX_BYTES = 1_000_000
-KINDS = {"Entity", "LegalConcept"}
 DATA_CLASSES = {"public", "private"}
 DEFAULT_KB_NAME = "Kho mặc định"
 CLAIM_PAYLOAD_EXTRAS = ("validation", "semantic_extraction", "human_review", "curation")
-SLOTS = ("actor", "action", "beneficiary", "recipient", "object", "outcome", "conditions", "exceptions", "quantities", "deadlines", "scope")
 EXTRACTION_MODES = {"rules", "llm"}
 EXTRACTION_BUSY = {"queued", "running"}
 MANUAL_RUN = "manual-v1"
