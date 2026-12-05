@@ -1,4 +1,4 @@
-"""Turn Vu's exported decisions (review.html) into corrections.json (rows that differ from Kha's label) and removals.json.
+"""Turn Vu's exported decisions (review.html, or decisions-claude.json with "custom" labels) into corrections.json (rows that differ from Kha's label) and removals.json.
 Usage: python convert.py <question-check-decisions-huyvu.json>"""
 import json
 import sys
@@ -15,7 +15,7 @@ def main():
         data = json.loads(path.read_text(encoding="utf-8"))
         for f in data["findings"]:
             findings[(data["set"], f["id"])] = f
-    corrections, removals, counts = {}, {}, {"suggested": 0, "kha": 0, "remove": 0, None: 0}
+    corrections, removals, counts = {}, {}, {"suggested": 0, "custom": 0, "kha": 0, "remove": 0, None: 0}
     for d in decisions["decisions"]:
         finding = findings[(d["set"], d["id"])]
         counts[d["choice"]] += 1
@@ -23,6 +23,8 @@ def main():
         if d["choice"] == "suggested":
             assert finding.get("suggested"), d
             corrections.setdefault(d["set"], {})[d["id"]] = {"label": finding["suggested"], "note": "Vũ áp đề xuất. " + note}
+        elif d["choice"] == "custom":
+            corrections.setdefault(d["set"], {})[d["id"]] = {"label": d["label"], "note": "Sửa theo soát. " + note}
         elif d["choice"] == "remove":
             removals.setdefault(d["set"], []).append({"id": d["id"], "note": "Vũ bỏ câu. " + note})
         else:

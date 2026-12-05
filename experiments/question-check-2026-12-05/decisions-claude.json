@@ -1,0 +1,565 @@
+{
+ "format": "question-check-decisions-v1",
+ "reviewer": "claude (Vũ giao tự chốt 05/12/2026)",
+ "decisions": [
+  {
+   "set": "cases",
+   "id": "qqed8943adc32c",
+   "position": 1,
+   "choice": "custom",
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-c",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-2/article-30/clause-1/point-h",
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-3/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1"
+    ]
+   },
+   "note": "thêm Điều 46 khoản 1 (trợ cấp thôi việc) cho vế 'thanh toán những khoản gì'"
+  },
+  {
+   "set": "cases",
+   "id": "qqab6d7d56157f",
+   "position": 2,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qq75afe8d7aa5c",
+   "position": 3,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qq10aec1320f05",
+   "position": 4,
+   "choice": "custom",
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "45-2019-qh14/chapter-iii/section-1/article-20/clause-2/point-b",
+     "45-2019-qh14/chapter-iii/section-3/article-45/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-25"
+    ]
+   },
+   "note": "thêm Điều 25 ('chỉ được thử việc 01 lần đối với một công việc'); không thêm đơn vị xử phạt vì câu không nêu thời điểm (NĐ 12/2022 hay NĐ 283/2026)"
+  },
+  {
+   "set": "cases",
+   "id": "qq84db688a07c7",
+   "position": 6,
+   "choice": "kha",
+   "note": "điều chuyển theo Điều 29 là căn cứ bản án gốc dùng"
+  },
+  {
+   "set": "cases",
+   "id": "qq25984fd5b8f4",
+   "position": 7,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qqd86bb77688ce",
+   "position": 11,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qqea1e2515bc47",
+   "position": 12,
+   "choice": "custom",
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-20/clause-1/point-b",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-39",
+     "45-2019-qh14/chapter-iii/section-3/article-45/clause-1",
+     "45-2019-qh14/chapter-xiii/article-177/clause-4",
+     "45-2019-qh14/chapter-iii/section-1/article-14/clause-1"
+    ]
+   },
+   "note": "thêm Điều 14 khoản 1 (làm 02 bản, người lao động giữ 01 bản)"
+  },
+  {
+   "set": "cases",
+   "id": "qqc78ed371b4ac",
+   "position": 13,
+   "choice": "kha",
+   "note": "căn cứ lấy theo bản án gốc"
+  },
+  {
+   "set": "cases",
+   "id": "qqb82179a58bf9",
+   "position": 14,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qq7c791514046c",
+   "position": 18,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qq41ef92fe78ce",
+   "position": 20,
+   "choice": "custom",
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-27/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-1/article-25/clause-2",
+     "45-2019-qh14/chapter-iii/section-1/article-25"
+    ]
+   },
+   "note": "thêm Điều 25 cho vế 'thử việc thêm 01 tháng'"
+  },
+  {
+   "set": "cases",
+   "id": "qq780b042cc3b7",
+   "position": 21,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qq53845a85ad29",
+   "position": 22,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qqbea744204cc7",
+   "position": 24,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qqcfb0ceb210a3",
+   "position": 25,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qq3cfc754c7eda",
+   "position": 26,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qq7ba460ac2f9f",
+   "position": 27,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qq950d06e5e109",
+   "position": 29,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qq9b7f58ee99e1",
+   "position": 30,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qq9150b21b4a84",
+   "position": 31,
+   "choice": "custom",
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-26",
+     "45-2019-qh14/chapter-iii/section-1/article-25/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-27/clause-2",
+     "45-2019-qh14/chapter-iii/section-1/article-25"
+    ]
+   },
+   "note": "thêm Điều 25 cho vế kéo dài thử việc; giữ khoản 1 (người quản lý doanh nghiệp)"
+  },
+  {
+   "set": "cases",
+   "id": "qqd8773b542f89",
+   "position": 32,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qq8ed334cd5053",
+   "position": 33,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "cases",
+   "id": "qq08268d0c6ff6",
+   "position": 34,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "complex",
+   "id": "qqf85227cf7697",
+   "position": 2,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "complex",
+   "id": "qq17187bf13104",
+   "position": 11,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "complex",
+   "id": "qq64ad1e3c7ada",
+   "position": 19,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "complex",
+   "id": "qqe5a6a945dc09",
+   "position": 13,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "complex",
+   "id": "qqaf61b061340d",
+   "position": 23,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "complex",
+   "id": "qq66c887d9b265",
+   "position": 27,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "complex",
+   "id": "qq225c37a14066",
+   "position": 6,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "conflict",
+   "id": "qq04a99ad14a22",
+   "position": 1,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "conflict",
+   "id": "qq65d64e8a3ad8",
+   "position": 4,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "conflict",
+   "id": "qq4ac5f347e2f4",
+   "position": 5,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "conflict",
+   "id": "qqd9da6ca0780f",
+   "position": 10,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "conflict",
+   "id": "qq190591d64e63",
+   "position": 11,
+   "choice": "kha",
+   "note": "Kha chủ ý đưa căn cứ xử phạt vào đáp án tham chiếu"
+  },
+  {
+   "set": "conflict",
+   "id": "qqbf74d0832a9d",
+   "position": 13,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "conflict",
+   "id": "qqa4121ccdf4ec",
+   "position": 16,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "conflict",
+   "id": "qq390c4856dbd9",
+   "position": 18,
+   "choice": "kha",
+   "note": "chỗ 'vướng' về hiệu lực NĐ 283/2026 chính là ý câu hỏi"
+  },
+  {
+   "set": "conflict",
+   "id": "qq547e0cd87588",
+   "position": 22,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "conflict",
+   "id": "qqfc2f7e9009d1",
+   "position": 23,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "conflict",
+   "id": "qq408c0a7f5d23",
+   "position": 24,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "conflict",
+   "id": "qq0b90c8489453",
+   "position": 25,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qq5839d6790d72",
+   "position": 5,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qqe0a3b49255e9",
+   "position": 47,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qq2f449f6122bd",
+   "position": 56,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qqaffa1b89f3bd",
+   "position": 75,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qqf7d5cd6827cb",
+   "position": 41,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qqac6335d95a84",
+   "position": 43,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qq2266eae73cc0",
+   "position": 82,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qq9ca32c28e5c4",
+   "position": 85,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qq17cda637ee04",
+   "position": 100,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qqf8fec858dff7",
+   "position": 104,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qq7d2a118a81a0",
+   "position": 105,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qqf75632ef7edc",
+   "position": 113,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qq5d2f8624d15e",
+   "position": 114,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qqe6308ec74eca",
+   "position": 123,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qq64ee605f2de0",
+   "position": 126,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "lookup",
+   "id": "qqde655e5ad5a3",
+   "position": 130,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "validity",
+   "id": "qq6efd6ec0b295",
+   "position": 1,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "validity",
+   "id": "qq313bfd810518",
+   "position": 2,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "validity",
+   "id": "qq996e2fda6e4f",
+   "position": 3,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "validity",
+   "id": "qq6c0271ca1585",
+   "position": 4,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "validity",
+   "id": "qqb47a1fe64eda",
+   "position": 6,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "validity",
+   "id": "qqcc7305a1da11",
+   "position": 7,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "validity",
+   "id": "qqadf522ec3cbc",
+   "position": 8,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "validity",
+   "id": "qqb3b30b0ae6f3",
+   "position": 9,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "validity",
+   "id": "qqda063b5c451f",
+   "position": 11,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "validity",
+   "id": "qq190ba535c219",
+   "position": 21,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "validity",
+   "id": "qq0b1269f0423f",
+   "position": 22,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "validity",
+   "id": "qq8c168b19dcaf",
+   "position": 24,
+   "choice": "suggested",
+   "note": ""
+  },
+  {
+   "set": "validity",
+   "id": "qq78ea68942469",
+   "position": 30,
+   "choice": "suggested",
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,898 @@
+{
+ "cases": {
+  "qqed8943adc32c": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-c",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-2/article-30/clause-1/point-h",
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-3/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1"
+    ]
+   },
+   "note": "Sửa theo soát. Claude soát (doubt): Câu hỏi 'phải thanh toán những khoản gì' nhưng không có đơn vị về trợ cấp (Điều 46 khoản 1 trợ cấp thôi việc, áp dụng cho chấm dứt theo Điều 36 tức khoản 10 Điều 34); chỉ có Điều 48 về thời hạn thanh toán. | Vũ: thêm Điều 46 khoản 1 (trợ cấp thôi việc) cho vế 'thanh toán những khoản gì'"
+  },
+  "qqab6d7d56157f": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-4",
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1)."
+  },
+  "qq75afe8d7aa5c": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-13/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-14/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-14/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-3/point-a"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (unlabelled): Chưa có nhãn. Đề xuất: hợp đồng miệng chỉ hợp lệ khi dưới 01 tháng (Điều 14 khoản 2), còn lại phải bằng văn bản (14/1); thỏa thuận chấm dứt (34/3); trợ cấp thôi việc (46/1); hồ sơ: 48/3/a."
+  },
+  "qq10aec1320f05": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "45-2019-qh14/chapter-iii/section-1/article-20/clause-2/point-b",
+     "45-2019-qh14/chapter-iii/section-3/article-45/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-25"
+    ]
+   },
+   "note": "Sửa theo soát. Claude soát (doubt): Câu hỏi 'có bị phạt không' nhưng không có đơn vị xử phạt: NĐ 12/2022 Điều 10 khoản 2 điểm a (\"Yêu cầu người lao động thử việc quá 01 lần đối với một công việc\") hoặc NĐ 283/2026 Điều 16 khoản 2 điểm a; cũng thiếu Điều 25 (\"chỉ được thử việc một lần đối với một công việc\"). Cần Vu chọn văn bản còn hiệu lực. | Vũ: thêm Điều 25 ('chỉ được thử việc 01 lần đối với một công việc'); không thêm đơn vị xử phạt vì câu không nêu thời điểm (NĐ 12/2022 hay NĐ 283/2026)"
+  },
+  "qq25984fd5b8f4": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-4",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-1/point-c",
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-47/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Điều 46 khoản 1 (trợ cấp thôi việc) chỉ áp dụng cho khoản 1,2,3,4,6,7,9,10 Điều 34; cho thôi việc vì thay đổi cơ cấu theo Điều 42 là khoản 11 Điều 34 nên trả trợ cấp mất việc làm: Điều 47 khoản 1 \"trả trợ cấp mất việc làm ... bị mất việc làm theo quy định tại khoản 11 Điều 34\". Nên thay 46/1 bằng 47/1."
+  },
+  "qqd86bb77688ce": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+     "45-2019-qh14/chapter-iii/section-1/article-27/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-25/clause-3",
+     "45-2019-qh14/chapter-iii/section-1/article-13/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1)."
+  },
+  "qqea1e2515bc47": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-20/clause-1/point-b",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-39",
+     "45-2019-qh14/chapter-iii/section-3/article-45/clause-1",
+     "45-2019-qh14/chapter-xiii/article-177/clause-4",
+     "45-2019-qh14/chapter-iii/section-1/article-14/clause-1"
+    ]
+   },
+   "note": "Sửa theo soát. Claude soát (doubt): Vế 'không giao bản hợp đồng' có căn cứ ở Điều 14 khoản 1 (\"làm thành 02 bản, người lao động giữ 01 bản\"), chưa gán. | Vũ: thêm Điều 14 khoản 1 (làm 02 bản, người lao động giữ 01 bản)"
+  },
+  "qqb82179a58bf9": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-4/article-49/clause-1/point-b",
+     "45-2019-qh14/chapter-iii/section-1/article-18/clause-1",
+     "45-2019-qh14/chapter-iii/section-4/article-50",
+     "45-2019-qh14/chapter-iii/section-4/article-51/clause-2",
+     "45-2019-qh14/chapter-xi/section-1/article-144/clause-3"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Câu hỏi 'ai có quyền tuyên bố hợp đồng vô hiệu' nhưng thiếu Điều 50 (\"Tòa án nhân dân có quyền tuyên bố hợp đồng lao động vô hiệu\") và Điều 51 khoản 2 (xử lý khi vô hiệu toàn bộ); điều kiện sử dụng lao động 17 tuổi thuộc Điều 144 khoản 3 / 18 khoản 4 điểm b. Điều 18 khoản 1 không nói gì về tuổi. Ghi chú của Kha cũng cho thấy câu này còn để ngỏ, cần Vu xem."
+  },
+  "qq7c791514046c": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "84-2015-qh13/chapter-iii/section-2/article-39/clause-4",
+     "84-2015-qh13/chapter-iii/section-2/article-38/clause-4/point-a"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (unlabelled): Chưa có nhãn. Luật 84/2015 Điều 39 khoản 4: không đóng bảo hiểm TNLĐ thì ngoài bồi thường theo Điều 38 phải trả khoản tiền tương ứng chế độ bảo hiểm TNLĐ; mức bồi thường tối thiểu cho suy giảm 65% theo Điều 38 khoản 4 điểm a (1,5 tháng lương + 0,4 tháng/1% từ 11% đến 80%)."
+  },
+  "qq41ef92fe78ce": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-27/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-1/article-25/clause-2",
+     "45-2019-qh14/chapter-iii/section-1/article-25"
+    ]
+   },
+   "note": "Sửa theo soát. Claude soát (doubt): Vế 'thử việc thêm 01 tháng' căn cứ ở Điều 25 (\"chỉ được thử việc một lần đối với một công việc\"), chưa được gán. | Vũ: thêm Điều 25 cho vế 'thử việc thêm 01 tháng'"
+  },
+  "qq780b042cc3b7": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1)."
+  },
+  "qq53845a85ad29": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-a",
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-3",
+     "45-2019-qh14/chapter-viii/section-1/article-127/clause-3",
+     "45-2019-qh14/chapter-viii/section-1/article-125/clause-2",
+     "45-2019-qh14/chapter-viii/section-1/article-125/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1)."
+  },
+  "qqbea744204cc7": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-3"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1). Khoản 3 cùng điều (trả thêm khi không nhận lại) cũng có trong corpus, Kha đã ghi chú cần."
+  },
+  "qqcfb0ceb210a3": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vi/article-104/clause-1",
+     "45-2019-qh14/chapter-vi/article-90/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Hai đơn vị đã gán (Điều 104 khoản 1 thưởng, Điều 90 khoản 1 tiền lương) chỉ trả lời vế cuối; vế chính (chấm dứt có hợp pháp không, bồi thường) không có đơn vị nào. Điều 36 khoản 1 điểm a (\"thường xuyên không hoàn thành công việc ... theo quy chế\") và Điều 41 khoản 1 đều có trong corpus (Kha ghi chú không tra ra)."
+  },
+  "qq3cfc754c7eda": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-37/clause-3",
+     "45-2019-qh14/chapter-x/article-137/clause-3",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1)."
+  },
+  "qq7ba460ac2f9f": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1)."
+  },
+  "qq950d06e5e109": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-7",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-45/clause-2"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu Điều 45 khoản 2 (có trong corpus): \"Trường hợp người sử dụng lao động không phải là cá nhân chấm dứt hoạt động thì thời điểm chấm dứt hợp đồng lao động tính từ thời điểm có thông báo chấm dứt hoạt động.\" Đây là căn cứ cho vế 'chấm dứt từ thời điểm nào' (Kha ghi chú không truy xuất được)."
+  },
+  "qq9b7f58ee99e1": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+     "45-2019-qh14/chapter-x/article-137/clause-3",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-1",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1)."
+  },
+  "qq9150b21b4a84": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-26",
+     "45-2019-qh14/chapter-iii/section-1/article-25/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-27/clause-2",
+     "45-2019-qh14/chapter-iii/section-1/article-25"
+    ]
+   },
+   "note": "Sửa theo soát. Claude soát (doubt): Vế 'kéo dài thử việc thêm tháng' căn cứ ở Điều 25 (\"chỉ được thử việc một lần\"), chưa gán; ngoài ra 25/1 (180 ngày, người quản lý doanh nghiệp) với 'giám đốc kinh doanh' còn tranh luận, có thể là 25/2. | Vũ: thêm Điều 25 cho vế kéo dài thử việc; giữ khoản 1 (người quản lý doanh nghiệp)"
+  },
+  "qqd8773b542f89": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-4",
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1)."
+  },
+  "qq8ed334cd5053": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-13/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-25/clause-3",
+     "45-2019-qh14/chapter-iii/section-1/article-27/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-2/point-b",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1)."
+  },
+  "qq08268d0c6ff6": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+     "45-2019-qh14/chapter-x/article-137/clause-3",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-1",
+     "145-2020-nd-cp/chapter-viii/article-70/clause-2/point-a",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu Điều 41 khoản 1 (có trong corpus): \"Phải nhận người lao động trở lại làm việc ...; phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Câu hỏi về hậu quả/khoản phải trả khi chấm dứt trái luật; ghi chú của Kha cho thấy đã tìm mà không thấy, nhưng đơn vị tồn tại (unit ...article-41/clause-1)."
+  }
+ },
+ "complex": {
+  "qqf85227cf7697": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-2",
+     "74-2025-qh15/chapter-vii/section-2/article-35/clause-3",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3/point-a",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3/point-b"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu điểm trả lời trực tiếp phần thử việc và thai sản: 145-2020-nd-cp Điều 8 khoản 3 điểm a \"Tổng thời gian ... bao gồm: ... thời gian thử việc; ... thời gian nghỉ hưởng chế độ ốm đau, thai sản ...\". Điểm b về thời gian tham gia bảo hiểm thất nghiệp cũng có trong corpus (ghi chú Kha nói không truy xuất được, nhưng unit tồn tại)."
+  },
+  "qq17187bf13104": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu 45-2019-qh14/chapter-iii/section-3/article-41/clause-1: \"Phải nhận người lao động trở lại làm việc ... phải trả tiền lương, đóng bảo hiểm ... và phải trả thêm ... ít nhất bằng 02 tháng tiền lương\". Unit có trong corpus; khoản 2 chỉ nói \"ngoài khoản tiền phải trả quy định tại khoản 1\"."
+  },
+  "qq64ad1e3c7ada": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu 45-2019-qh14/chapter-iii/section-3/article-41/clause-1 (khoản tiền phải trả: lương, bảo hiểm những ngày không được làm việc và ít nhất 02 tháng lương). Unit có trong corpus; khoản 2 tham chiếu khoản 1."
+  },
+  "qqe5a6a945dc09": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-37/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-b"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Unit 45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-b (\"Ít nhất 30 ngày nếu làm việc theo hợp đồng ... xác định thời hạn\") là thời hạn báo trước của người lao động, không liên quan câu hỏi công ty có được chấm dứt khi NLĐ ốm hay không. Thiếu ngoại lệ mà khoản 37/1 nhắc tới: 45-2019-qh14/chapter-iii/section-3/article-36/clause-1/point-b (\"Người lao động bị ốm đau, tai nạn đã điều trị 12 tháng liên tục ...\")."
+  },
+  "qqaf61b061340d": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-47/clause-1",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-6",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-5",
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-2",
+     "45-2019-qh14/chapter-iii/section-3/article-47/clause-2",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-3",
+     "74-2025-qh15/chapter-vii/section-2/article-35/clause-3",
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-3"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu 45-2019-qh14/chapter-iii/section-3/article-42/clause-3: \"Trường hợp thay đổi cơ cấu, công nghệ mà ảnh hưởng đến việc làm của nhiều người lao động thì người sử dụng lao động phải xây dựng và thực hiện phương án sử dụng lao động ...\" - đây chính là việc phải làm trước khi cho nghỉ khi đổi công nghệ. Unit có trong corpus (ghi chú Kha nói không truy xuất được)."
+  },
+  "qq66c887d9b265": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-35/clause-2/point-b",
+     "45-2019-qh14/chapter-vi/article-97/clause-4",
+     "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-5/point-a",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1",
+     "283-2026-nd-cp/chapter-i/article-7/clause-2/point-b",
+     "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-2"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Câu hỏi \"có bị phạt không\" nhưng chưa có unit mức phạt chậm lương: 283-2026-nd-cp Điều 23 khoản 2 (\"Phạt tiền ... trả lương không đúng hạn ...\"; các điểm a-đ theo số người vi phạm). Unit có trong corpus; 23/5/a chỉ là biện pháp khắc phục. Số người không nêu nên chọn khoản 2 hoặc điểm a."
+  },
+  "qq225c37a14066": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vi/article-98/clause-1/point-c",
+     "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-b",
+     "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-a"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Điểm 45-2019-qh14 Điều 98 khoản 1 điểm c chỉ nêu \"300% ... đối với người lao động hưởng lương ngày\", không áp cho nhân viên hưởng lương tháng. Câu hỏi cũng hỏi cách xác định lương giờ căn cứ; unit 145-2020-nd-cp Điều 55 khoản 1 điểm a có định nghĩa này trong corpus (ghi chú Kha nói không truy xuất được). Cần Vu xem lại."
+  }
+ },
+ "conflict": {
+  "qq04a99ad14a22": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-xii/article-169/clause-2",
+     "135-2020-nd-cp/article-4/clause-1",
+     "135-2020-nd-cp/article-3/clause-1",
+     "135-2020-nd-cp/article-3/clause-2",
+     "41-2024-qh15/chapter-v/section-3/article-64/clause-1/point-a",
+     "41-2024-qh15/chapter-v/section-3/article-69/clause-1",
+     "135-2020-nd-cp/article-4/clause-2"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Kha ghi chú \"Điều 4 > Khoản 2 ko tra ra\", nhưng 135-2020-nd-cp/article-4/clause-2 có trong corpus (bảng lộ trình tuổi nghỉ hưu theo năm: \"2026 61 tuổi 6 tháng\"), cần để xác định mốc nghỉ hưu."
+  },
+  "qq65d64e8a3ad8": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "10-2020-tt-bldtbxh/chapter-ii/article-4/clause-2/point-a",
+     "10-2020-tt-bldtbxh/chapter-ii/article-4/clause-2/point-b",
+     "10-2020-tt-bldtbxh/chapter-ii/article-4/clause-1",
+     "10-2020-tt-bldtbxh/chapter-ii/article-4/clause-2/point-d",
+     "10-2020-tt-bldtbxh/chapter-ii/article-4/clause-2/point-đ",
+     "10-2020-tt-bldtbxh/chapter-ii/article-4/clause-2/point-e",
+     "10-2020-tt-bldtbxh/chapter-ii/article-4/clause-2/point-c",
+     "10-2020-tt-bldtbxh/chapter-ii/article-4/clause-3/point-a",
+     "10-2020-tt-bldtbxh/chapter-ii/article-4/clause-3/point-b",
+     "45-2019-qh14/chapter-iii/section-1/article-21/clause-2"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Kha ghi chú không truy xuất được Điều 21 khoản 2 BLLĐ, nhưng đơn vị này có trong corpus: \"người sử dụng lao động có quyền thỏa thuận bằng văn bản ... về nội dung, thời hạn bảo vệ bí mật kinh doanh ... quyền lợi và việc bồi thường\". Trả lời cho \"thỏa thuận lập ở đâu, nội dung gì\"."
+  },
+  "qq4ac5f347e2f4": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vii/section-1/article-107/clause-3/point-a",
+     "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-b",
+     "45-2019-qh14/chapter-vii/section-1/article-107/clause-4",
+     "145-2020-nd-cp/chapter-vii/article-62/clause-1/point-a",
+     "145-2020-nd-cp/chapter-vii/article-62/clause-2",
+     "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-a",
+     "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-c",
+     "145-2020-nd-cp/chapter-vii/article-62/clause-1/point-b",
+     "145-2020-nd-cp/chapter-vii/article-59/clause-1",
+     "283-2026-nd-cp/chapter-ii/section-2/article-24/clause-1/point-b",
+     "45-2019-qh14/chapter-vii/section-1/article-107/clause-3"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Mức trần 300 giờ/năm chỉ nằm ở câu dẫn khoản 3 Điều 107 (\"được sử dụng người lao động làm thêm không quá 300 giờ trong 01 năm trong một số ngành...\"), chưa được chọn; chỉ có điểm a (ngành điện tử). Theo hướng dẫn, căn cứ ở câu dẫn thì chọn khoản. Ngoài ra 283-2026 Điều 24 khoản 1 điểm b (mức phạt, hiệu lực 10/9/2026) và 107 khoản 2 điểm b (giới hạn ngày/tháng) không phục vụ câu hỏi."
+  },
+  "qqd9da6ca0780f": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-5/point-b",
+     "41-2024-qh15/chapter-iv/section-2/article-31/clause-1/point-b",
+     "74-2025-qh15/chapter-vii/section-2/article-34/clause-1/point-b",
+     "41-2024-qh15/chapter-iv/section-2/article-39/clause-1/point-c",
+     "41-2024-qh15/chapter-iv/section-2/article-39/clause-1/point-d",
+     "10-2020-tt-bldtbxh/chapter-ii/article-3/clause-5/point-c"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Câu hỏi có \"thưởng KPI theo quý tùy kết quả\" và phụ cấp, nhưng thiếu 10-2020-tt-bldtbxh/chapter-ii/article-3/clause-5/point-c (các khoản bổ sung khác c2: không xác định mức tiền cụ thể, gắn kết quả công việc). Đơn vị này có trong corpus dù Kha ghi chú \"ko truy được\"."
+  },
+  "qqbf74d0832a9d": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-xii/article-169/clause-3",
+     "135-2020-nd-cp/article-5/clause-1/point-a",
+     "135-2020-nd-cp/article-3/clause-1",
+     "135-2020-nd-cp/article-5/clause-2",
+     "41-2024-qh15/chapter-v/section-3/article-64/clause-1/point-b"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu căn cứ cho \"sớm nhất khi nào\" và \"có được hưởng lương hưu không\": 135-2020-nd-cp/article-5/clause-2 (bảng tuổi nghỉ hưu thấp nhất, \"2026 56 tuổi 6 tháng\") và 41-2024-qh15/chapter-v/section-3/article-64/clause-1/point-b (đủ tuổi theo khoản 3 Điều 169 và từ đủ 15 năm làm nghề nặng nhọc). Cả hai có trong corpus dù Kha ghi chú \"không truy được\"."
+  },
+  "qqa4121ccdf4ec": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "12-2022-nd-cp/chapter-i/article-6/clause-1",
+     "12-2022-nd-cp/chapter-iii/article-39/clause-10/point-b",
+     "41-2024-qh15/chapter-iv/section-2/article-40/clause-1",
+     "41-2024-qh15/chapter-xi/article-141/clause-12",
+     "12-2022-nd-cp/chapter-iii/article-39/clause-10/point-a",
+     "41-2024-qh15/chapter-iv/section-2/article-38/clause-1",
+     "41-2024-qh15/chapter-iv/section-2/article-39/clause-1/point-đ",
+     "74-2025-qh15/chapter-vii/section-2/article-33/clause-5",
+     "12-2022-nd-cp/chapter-iii/article-39/clause-5"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Mức phạt \"12% đến 15% tổng số tiền phải đóng ... tối đa không quá 75.000.000 đồng\" nằm ở câu dẫn khoản 5 Điều 39 NĐ 12/2022, còn điểm a chỉ nêu hành vi \"Chậm đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp\". Nên chọn cả khoản 5 thay vì điểm a."
+  },
+  "qq547e0cd87588": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-x/article-137/clause-1",
+     "45-2019-qh14/chapter-x/article-137/clause-3",
+     "283-2026-nd-cp/chapter-ii/section-2/article-26/clause-2",
+     "283-2026-nd-cp/chapter-ii/section-2/article-26/clause-3/point-c",
+     "45-2019-qh14/chapter-iii/section-3/article-41/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Lỗi nhãn: (1) 283-2026 Điều 26 khoản 2 điểm l (phòng vắt, trữ sữa) không liên quan đến câu hỏi; (2) thiếu điểm i khoản 2 (\"Sa thải người lao động hoặc đơn phương chấm dứt hợp đồng lao động ... vì lý do ... mang thai\"), mà khoản 3 điểm c đã chọn dẫn chiếu tới điểm i; (3) mức phạt \"10.000.000 đồng đến 20.000.000 đồng\" nằm ở câu dẫn khoản 2; (4) cách khắc phục \"Phải nhận người lao động trở lại làm việc ... trả thêm ít nhất 02 tháng tiền lương\" ở 45-2019 Điều 41 khoản 1 có trong corpus dù Kha ghi chú không truy xuất được."
+  },
+  "qqfc2f7e9009d1": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-14/clause-1",
+     "45-2019-qh14/chapter-iii/section-1/article-14/clause-2",
+     "283-2026-nd-cp/chapter-ii/section-2/article-15/clause-3/point-a",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1",
+     "283-2026-nd-cp/chapter-i/article-7/clause-2/point-b",
+     "283-2026-nd-cp/chapter-ii/section-2/article-15/clause-1/point-b",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-a"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Câu hỏi hỏi mức phạt cho 20 lao động không ký hợp đồng bằng văn bản, nhưng thiếu 283-2026-nd-cp/chapter-ii/section-2/article-15/clause-1/point-b (\"Từ 5.000.000 đồng đến 10.000.000 đồng đối với vi phạm từ 11 người đến 50 người lao động\"); chỉ có khoản 3 điểm a (biện pháp khắc phục). Thiếu cả 41-2024-qh15/chapter-i/article-2/clause-1/point-a (đối tượng tham gia BHXH bắt buộc) cho ý \"không đóng BHXH\". Cả hai có trong corpus dù Kha ghi chú \"ko truy xuất được\". Lưu ý Tết có thể trước 10/9/2026 khi 283-2026 chưa hiệu lực (người xem xét)."
+  },
+  "qq408c0a7f5d23": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "41-2024-qh15/chapter-iv/section-1/article-28/clause-1",
+     "41-2024-qh15/chapter-iv/section-2/article-39/clause-1/point-a",
+     "12-2022-nd-cp/chapter-iii/article-39/clause-10/point-a",
+     "41-2024-qh15/chapter-iv/section-2/article-38/clause-2",
+     "12-2022-nd-cp/chapter-i/article-6/clause-1",
+     "12-2022-nd-cp/chapter-iii/article-41/clause-4",
+     "12-2022-nd-cp/chapter-iii/article-39/clause-7"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Mức phạt chỉ nằm ở câu dẫn: 12-2022 Điều 41 khoản 4 (\"Phạt tiền từ 2.000.000 đồng đến 4.000.000 đồng khi vi phạm với mỗi người lao động ... tối đa không quá 75.000.000 đồng\") và Điều 39 khoản 7 (\"Phạt tiền từ 50.000.000 đồng đến 75.000.000 đồng\"), trong khi nhãn chỉ chọn điểm a của hai khoản này (chỉ nêu hành vi). Nên chọn khoản."
+  },
+  "qq0b90c8489453": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+     "12-2022-nd-cp/chapter-ii/article-12/clause-4/point-a",
+     "12-2022-nd-cp/chapter-i/article-6/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-1",
+     "145-2020-nd-cp/chapter-iii/section-2/article-8/clause-1",
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-1",
+     "12-2022-nd-cp/chapter-ii/article-12/clause-2/point-a"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu căn cứ chính: câu dẫn khoản 1 Điều 48 BLLĐ (\"Trong thời hạn 14 ngày làm việc ... có thể kéo dài nhưng không được quá 30 ngày\") - hướng dẫn nêu đúng ví dụ này là chọn khoản; điểm b (\"thay đổi cơ cấu, công nghệ hoặc vì lý do kinh tế\") chỉ là một trường hợp kéo dài. Thiếu mức phạt: 12-2022 Điều 12 khoản 2 (hành vi \"không trả hoặc trả không đủ tiền trợ cấp thôi việc\"), điểm a \"Từ 1.000.000 đồng đến 2.000.000 đồng đối với vi phạm từ 01 người đến 10 người lao động\"; nhãn chỉ có khoản 4 (khắc phục)."
+  }
+ },
+ "lookup": {
+  "qq5839d6790d72": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-1/article-24/clause-2",
+     "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-a",
+     "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-b",
+     "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-c",
+     "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-đ",
+     "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-g",
+     "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-h"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Khoan 2 Dieu 24 dan toi cac diem a, b, c, đ, g, h khoan 1 Dieu 21. Nhan chon point-d (\"Thoi han cua hop dong lao dong\") ma khong co point-đ (\"đ) Muc luong theo cong viec hoac chuc danh, hinh thuc tra luong...\") va point-d khong nam trong danh sach dan chieu (a, b, c, đ, g, h)."
+  },
+  "qqe0a3b49255e9": {
+   "label": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-48/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Can cu la khoan 1 Dieu 48 (\"Trong thoi han 14 ngay lam viec ke tu ngay cham dut hop dong lao dong, hai ben co trach nhiem thanh toan...\"); unit nay ton tai trong corpus. Point-a (\"Nguoi su dung lao dong khong phai la ca nhan cham dut hoat dong\") khong tra loi cau hoi (ghi chu cua Kha: chon tam)."
+  },
+  "qq2f449f6122bd": {
+   "label": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-2/article-30/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Cau hoi hoi cac truong hop tam hoan; cau dan \"1. Cac truong hop tam hoan thuc hien hop dong lao dong bao gom:\" la clause-1 va ton tai trong corpus. Chi chon point-h (\"Truong hop khac do hai ben thoa thuan\") khong du (ghi chu: chon tam)."
+  },
+  "qqaffa1b89f3bd": {
+   "label": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vi/article-99/clause-3"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Dieu kien ap dung nam o cau dan khoan 3 Dieu 99 (\"Neu vi su co ve dien, nuoc ma khong do loi cua nguoi su dung lao dong...\"), unit ton tai (chapter-vi/article-99/clause-3) nhung chua duoc chon; ghi chu cua Kha noi chon tam. Neu chon clause-3 thi chi con mot unit (lookup), khong con la synthesis."
+  },
+  "qqf7d5cd6827cb": {
+   "label": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-42/clause-2"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Cau dan khoan 2 Dieu 42 (\"2. Nhung truong hop sau day duoc coi la vi ly do kinh te:\") dinh nghia ly do kinh te; nhan chi chon hai diem a, b. Theo huong dan, can cu o cau dan thi chon khoan."
+  },
+  "qqac6335d95a84": {
+   "label": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-44/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Chon 5 diem a-đ cua khoan 1 Dieu 44 trong khi cau dan \"1. Phuong an su dung lao dong phai co nhung noi dung chu yeu sau day:\" (clause-1) bao trum tat ca; huong dan uu tien chon khoan."
+  },
+  "qq2266eae73cc0": {
+   "label": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vii/section-1/article-107/clause-3",
+     "45-2019-qh14/chapter-vii/section-1/article-107/clause-3/point-a"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Điểm b khoản 3 Điều 107 là 'Sản xuất, cung cấp điện, viễn thông, lọc dầu...' - không phải xưởng may. Mức trần 300 giờ nằm ở khoản 3 (lead-in): 'không quá 300 giờ trong 01 năm trong một số ngành...'. Cần khoản 3 và điểm a (dệt, may)."
+  },
+  "qq9ca32c28e5c4": {
+   "label": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vii/section-2/article-113/clause-1",
+     "45-2019-qh14/chapter-vii/section-2/article-113/clause-1/point-a"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Câu hỏi chỉ về công việc bình thường (12 ngày, điểm a); điểm b (14 ngày, chưa thành niên/nặng nhọc) không liên quan. Căn cứ đầy đủ là lead-in khoản 1 'đủ 12 tháng... hưởng nguyên lương' + điểm a."
+  },
+  "qq17cda637ee04": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-vii/section-2/article-113/clause-2",
+     "45-2019-qh14/chapter-vii/section-2/article-113/clause-3"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Câu hỏi 'có phải trả tiền phép không': khoản 3 Điều 113 'thôi việc... chưa nghỉ... thì được người sử dụng lao động thanh toán tiền lương cho những ngày chưa nghỉ' bị thiếu; chỉ có khoản 2 (tỷ lệ theo tháng). Cần cả hai khoản nên là synthesis."
+  },
+  "qqf8fec858dff7": {
+   "label": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-xvii/article-220/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Corpus có Điều 220 khoản 1 BLLĐ 2019: 'Bộ luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2021'. Không phải refuse; câu hỏi về ngày hiệu lực nên là temporal."
+  },
+  "qq7d2a118a81a0": {
+   "label": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-xvii/article-220/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Điều 220 khoản 1 BLLĐ 2019: 'Bộ luật Lao động số 10/2012/QH13 hết hiệu lực thi hành kể từ ngày Bộ luật này có hiệu lực'. Có căn cứ nguyên văn nên không phải refuse; loại temporal."
+  },
+  "qqf75632ef7edc": {
+   "label": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "12-2022-nd-cp/chapter-ii/article-10/clause-1",
+     "12-2022-nd-cp/chapter-ii/article-10/clause-1/point-b"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Mức phạt ('Phạt tiền từ 500.000 đồng đến 1.000.000 đồng') nằm ở lead-in khoản 1 Điều 10 NĐ 12/2022, còn điểm b chỉ nêu hành vi. Thiếu khoản 1."
+  },
+  "qq5d2f8624d15e": {
+   "label": {
+    "question_type": "lookup",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "12-2022-nd-cp/chapter-ii/article-17/clause-1",
+     "12-2022-nd-cp/chapter-ii/article-17/clause-1/point-b"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Mức phạt ('Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng') nằm ở lead-in khoản 1 Điều 17 NĐ 12/2022, điểm b chỉ nêu hành vi. Thiếu khoản 1."
+  },
+  "qqe6308ec74eca": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "12-2022-nd-cp/chapter-ii/article-10/clause-2",
+     "12-2022-nd-cp/chapter-ii/article-10/clause-2/point-c",
+     "12-2022-nd-cp/chapter-ii/article-10/clause-3/point-a"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Mức phạt ('Phạt tiền từ 2.000.000 đồng đến 5.000.000 đồng') nằm ở lead-in khoản 2 Điều 10 NĐ 12/2022; điểm c chỉ nêu hành vi (<85%). Thiếu khoản 2."
+  },
+  "qq64ee605f2de0": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "12-2022-nd-cp/chapter-ii/article-17/clause-2",
+     "12-2022-nd-cp/chapter-ii/article-17/clause-2/point-b",
+     "12-2022-nd-cp/chapter-ii/article-17/clause-5/point-a"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Điểm b chỉ có khung 10-20 triệu; hành vi 'không trả hoặc trả không đủ tiền lương làm thêm giờ' nằm ở khoản 2 Điều 17 (lead-in, có trong corpus). Nên thêm khoản 2."
+  },
+  "qqde655e5ad5a3": {
+   "label": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "293-2025-nd-cp/article-5/clause-5"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Khoản 5 Điều 5 NĐ 293/2025 có trong corpus: nếu điều chỉnh địa bàn làm mức lương tối thiểu thấp hơn mức tại 31/12/2025 thì 'phải tiếp tục thực hiện mức lương tối thiểu tại thời điểm ngày 31 tháng 12 năm 2025 đối với những người lao động được tuyển dụng từ ngày 31 tháng 12 năm 2025 trở về trước'. Không phải refuse; câu hỏi về chuyển tiếp nên là temporal."
+  }
+ },
+ "validity": {
+  "qq6efd6ec0b295": {
+   "label": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-15/clause-1",
+     "283-2026-nd-cp/chapter-ii/section-2/article-15/clause-1/point-b",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Nhãn chỉ có điều 7 khoản 1 (hệ số phạt tổ chức gấp 02 lần cá nhân), không có đơn vị nào nêu mức phạt. Đơn vị cần có tồn tại trong corpus: 283-2026-nd-cp/chapter-ii/section-2/article-15/clause-1/point-b ('Từ 5.000.000 đồng đến 10.000.000 đồng đối với vi phạm từ 11 người đến 50 người lao động', 15 công nhân) cùng khoản 1 điều 15 (câu dẫn: 'giao kết hợp đồng lao động không bằng văn bản ... từ đủ 01 tháng trở lên'). Ghi chú 'ko tra cứu được' sai về mặt dữ liệu, đơn vị có trong units.jsonl."
+  },
+  "qq313bfd810518": {
+   "label": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-16/clause-2",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Câu hỏi hỏi mức phạt nhưng điểm đã gán chỉ nêu hành vi; mức tiền (2.000.000 - 5.000.000 đồng) nằm ở câu dẫn của khoản cha (283-2026-nd-cp/chapter-ii/section-2/article-16/clause-2). Theo hướng dẫn, căn cứ ở câu dẫn thì chọn chính khoản."
+  },
+  "qq996e2fda6e4f": {
+   "label": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-3",
+     "283-2026-nd-cp/chapter-ii/section-2/article-23/clause-3/point-a",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Điểm a có mức tiền nhưng hành vi 'trả lương thấp hơn mức lương tối thiểu' chỉ có ở câu dẫn khoản 3 điều 23; cân nhắc gán thêm khoản 3 hoặc thay điểm bằng khoản."
+  },
+  "qq6c0271ca1585": {
+   "label": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-24/clause-4",
+     "283-2026-nd-cp/chapter-ii/section-2/article-24/clause-4/point-c",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Điểm c có khung 51-100 người nhưng hành vi 'huy động làm thêm giờ vượt số giờ' chỉ nằm ở câu dẫn khoản 4 điều 24; cân nhắc gán thêm khoản 4."
+  },
+  "qqb47a1fe64eda": {
+   "label": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-15/clause-2",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Câu hỏi hỏi mức phạt nhưng điểm đã gán chỉ nêu hành vi; mức tiền (20.000.000 - 25.000.000 đồng) nằm ở câu dẫn của khoản cha (283-2026-nd-cp/chapter-ii/section-2/article-15/clause-2). Theo hướng dẫn, căn cứ ở câu dẫn thì chọn chính khoản."
+  },
+  "qqcc7305a1da11": {
+   "label": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-25/clause-3",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Câu hỏi hỏi mức phạt nhưng điểm đã gán chỉ nêu hành vi; mức tiền (20.000.000 - 40.000.000 đồng) nằm ở câu dẫn của khoản cha (283-2026-nd-cp/chapter-ii/section-2/article-25/clause-3). Theo hướng dẫn, căn cứ ở câu dẫn thì chọn chính khoản."
+  },
+  "qqadf522ec3cbc": {
+   "label": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-25/clause-2",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Câu hỏi hỏi mức phạt nhưng điểm đã gán chỉ nêu hành vi; mức tiền (5.000.000 - 10.000.000 đồng) nằm ở câu dẫn của khoản cha (283-2026-nd-cp/chapter-ii/section-2/article-25/clause-2). Theo hướng dẫn, căn cứ ở câu dẫn thì chọn chính khoản."
+  },
+  "qqb3b30b0ae6f3": {
+   "label": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "283-2026-nd-cp/chapter-ii/section-2/article-26/clause-2",
+     "283-2026-nd-cp/chapter-i/article-7/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Câu hỏi hỏi mức phạt nhưng điểm đã gán chỉ nêu hành vi; mức tiền (10.000.000 - 20.000.000 đồng) nằm ở câu dẫn của khoản cha (283-2026-nd-cp/chapter-ii/section-2/article-26/clause-2). Theo hướng dẫn, căn cứ ở câu dẫn thì chọn chính khoản."
+  },
+  "qqda063b5c451f": {
+   "label": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "41-2024-qh15-sua-doi/chapter-xi/article-139/clause-1/point-b",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-b",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-c",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-e",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-i",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-d",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-đ",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-l",
+     "41-2024-qh15/chapter-i/article-2/clause-1/point-a"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Thiếu điểm a khoản 1 điều 2 Luật BHXH 2024: 41-2024-qh15/chapter-i/article-2/clause-1/point-a ('Người làm việc theo hợp đồng lao động không xác định thời hạn, hợp đồng lao động xác định thời hạn ...'). Điều 139 khoản 1 điểm b dẫn chiếu 'các điểm a, b, c, d, đ, e, i và l', nhãn có b,c,d,đ,e,i,l nhưng thiếu a, đơn vị có trong corpus (ghi chú 'ko truy được' sai)."
+  },
+  "qq190ba535c219": {
+   "label": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "12-2022-nd-cp/chapter-iii/article-39/clause-5",
+     "12-2022-nd-cp/chapter-i/article-6/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Câu hỏi hỏi cách tính mức phạt, nhưng điểm a khoản 5 điều 39 chỉ nêu hành vi 'Chậm đóng'; công thức ('12% đến 15% tổng số tiền phải đóng ... tối đa không quá 75.000.000 đồng') nằm ở câu dẫn khoản 5. Nên chọn khoản 5. Thời điểm 20/5/2025 đúng với Nghị định 12/2022 (hết hiệu lực 10/9/2026 theo 283/2026 điều 66 khoản 4)."
+  },
+  "qq0b1269f0423f": {
+   "label": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "12-2022-nd-cp/chapter-ii/article-18/clause-4",
+     "12-2022-nd-cp/chapter-ii/article-18/clause-4/point-b",
+     "12-2022-nd-cp/chapter-i/article-6/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Điểm b có khung 11-50 người nhưng hành vi làm thêm giờ vượt quy định nằm ở câu dẫn khoản 4 điều 18; cân nhắc gán thêm khoản 4."
+  },
+  "qq8c168b19dcaf": {
+   "label": {
+    "question_type": "temporal",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "70-2023-nd-cp/article-1/clause-6"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (error): Nhãn refuse sai: corpus có 70-2023-nd-cp/article-1/clause-6 (sửa khoản 2 điều 11: 'Trong thời hạn 05 ngày làm việc, kể từ ngày nhận đủ hồ sơ ... giấy phép lao động có kích thước khổ A4 ... gồm 2 trang'), hiệu lực 18/9/2023 nên áp dụng cho hồ sơ 10/5/2024. Ghi chú 'ko truy được' sai, đơn vị có trong units.jsonl."
+  },
+  "qq78ea68942469": {
+   "label": {
+    "question_type": "synthesis",
+    "expected_status": "answer",
+    "relevant_unit_ids": [
+     "45-2019-qh14/chapter-iii/section-3/article-34/clause-3",
+     "45-2019-qh14/chapter-iii/section-3/article-46/clause-1"
+    ]
+   },
+   "note": "Vũ áp đề xuất. Claude soát (doubt): Nhãn có hai đơn vị (điều 34 khoản 3 và điều 46 khoản 1) nhưng loại lookup; theo hướng dẫn cần từ hai điều khoản trở lên là synthesis."
+  }
+ }
+}
