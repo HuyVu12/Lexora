@@ -17,6 +17,7 @@ from legal_ai.evaluation import extraction_gold as gold  # noqa: E402
 RUNS = Path("experiments/runs")
 GOLD = Path("experiments/gold-adjudication-2026-12-05/gold-final-g5c82c09634e2-server.jsonl")
 BUNDLE_V1 = Path("data/normalized/experiment-scope-v1-veaeaad4a6edc")
+BUNDLE_V3 = Path("data/normalized/experiment-scope-v3-v48feefc6d53b")
 T19, NOISE = RUNS / "answers-main-2026-12-05", RUNS / "answers-main-rep2-2026-12-05"
 HUMAN = Path("experiments/main-run-2026-12-05/human-grading/agreement-huyvu.json")
 OUT = Path("docs/results/ket-qua-rq-2026-12-05.md")
@@ -47,6 +48,18 @@ def prf(parts):
     return precision, recall, (2 * precision * recall / (precision + recall) if precision + recall else 0.0)
 
 
+def to_v1(claims, v1_units, v3_units):
+    """Sonnet extracted scope v3: every gold unit is there with the same text, but the document snapshots differ, so
+    sentence offsets (document coordinates) move by the unit's start; claims off the gold units are dropped."""
+    v1, v3 = ({u["unit_id"]: u["source_start"] for u in units} for units in (v1_units, v3_units))
+    out = []
+    for claim in claims:
+        if claim["unit_id"] in v1 and claim["unit_id"] in v3:
+            shift = v1[claim["unit_id"]] - v3[claim["unit_id"]]
+            out.append(claim | {"sentence": {"start": claim["sentence"]["start"] + shift, "end": claim["sentence"]["end"] + shift}})
+    return out
+
+
 def rq1():
     units, rows = read_jsonl(BUNDLE_V1 / "units.jsonl"), read_jsonl(GOLD)
     runs = {"Quy tắc `norm-rules-v2`": gold.score(rows, gold.rule_predictions(units, rows))}
@@ -58,6 +71,10 @@ def rq1():
     models = {name: {dk: gold.score_claims(rows, read_jsonl(RUNS / run / f"{dk}.jsonl"), units, "score") for dk in ("dk3", "dk4")}
               for name, run in (("gpt-oss-120b (chính)", "kb-scope-v1-gpt-oss-120b"), ("gemma4:31b (lặp lại)", "kb-scope-v1-gemma4-31b"),
                                 ("Claude Opus 5.5 (đối chứng)", "kb-scope-v1-opus-medium"))}
+    v3_units, v1_text = read_jsonl(BUNDLE_V3 / "units.jsonl"), {u["unit_id"]: u["text"] for u in units}
+    assert all(u["text"] == v1_text[u["unit_id"]] for u in v3_units if u["unit_id"] in {r["unit_id"] for r in rows}), "gold unit text differs in scope v3"
+    models["Claude Sonnet 5.5 (kho scope v3)"] = {dk: gold.score_claims(rows, to_v1(read_jsonl(RUNS / "kb-scope-v3-sonnet" / f"{dk}.jsonl"), units, v3_units), units, "score")
+                                                for dk in ("dk3", "dk4")}
     lines = ["## RQ1: Chất lượng trích xuất (mục 4.3)", "",
              f"Gold v1 cuối (`{GOLD.name}`): {len(rows)} câu của 40 Điều, corpus scope v1; chấm offline bằng `extraction_gold`.",
              "Hai dòng đầu của LLM là lượt trích xuất gốc của gpt-oss-120b; hai dòng sau là kho dẫn xuất mà T19 dùng cho bộ tra cứu, chấm theo `gold-inherited-v1` (bỏ các ô điền từ câu dẫn, vì hướng dẫn gold để trống chúng).", "",
@@ -70,11 +87,15 @@ def rq1():
     for name, group in (("Chủ thể, hành vi, đối tượng", CORE), ("Điều kiện, ngoại lệ, thời hạn, định lượng", QUALIFIERS)):
         lines.append(f"| {name} | " + " | ".join(num(prf([r['strict']['per_slot'][k] for k in group])[2]) for r in runs.values()) + " |")
     lines += ["", "Tính quy phạm không có F1 riêng: nó là điều kiện để hai quy phạm được ghép ở mức quy phạm.", "",
-              "Kiểm lại lựa chọn model (cùng prompt, cùng scope, bộ kiểm chứng v3):", "",
+              "Kiểm lại lựa chọn model (cùng prompt, bộ kiểm chứng v3):", "",
               "| Model | F1 ô ĐK3 (chặt) | F1 ô ĐK4 (chặt) | F1 quy phạm ĐK3 (chặt) | F1 quy phạm ĐK4 (chặt) | F1 quy phạm ĐK4 (lỏng) |", "|---|---|---|---|---|---|"]
     for name, m in models.items():
         lines.append(f"| {name} | {num(m['dk3']['strict']['slots']['f1'])} | {num(m['dk4']['strict']['slots']['f1'])} | {num(m['dk3']['strict']['norms']['f1'])} | "
                      f"{num(m['dk4']['strict']['norms']['f1'])} | {num(m['dk4']['lenient']['norms']['f1'])} |")
+    lines += ["", "Kho Sonnet là kho của scope v3 (bộ khó, bộ hiệu lực); 219 đơn vị của gold có cùng văn bản ở hai scope nên claim được chấm sau khi đổi vị trí câu sang scope v1.",
+              "F1 quy phạm chặt của Sonnet thấp chủ yếu vì khác quy ước với hướng dẫn gold, không hẳn vì sai nội dung: gold ghi hành vi ngắn và tách đối tượng (\"ghi\"), Sonnet gộp đối tượng vào hành vi (\"ghi mức lương tính theo thời gian...\"); "
+              "với điều cấm gold giữ \"Không\" trong hành vi, Sonnet bỏ; gold để tính quy phạm \"unknown\" ở câu Sonnet lấy theo câu dẫn. So khớp lỏng và F1 ô của Sonnet ngang gpt-oss.",
+              "Mọi model dùng cùng prompt `norm-llm-v1`, viết trước hướng dẫn gold; sửa prompt theo quy ước của gold là một thiết kế mới, không làm sau khi đã chạy held-out."]
     main = runs["LLM, ĐK4 (gpt-oss, bộ kiểm chứng v3)"]
     lines += ["", f"Trên {main['double_annotated']['sentences']} câu có hai người gán độc lập: F1 quy phạm chặt ĐK4 {num(main['double_annotated']['strict']['norms']['f1'])}, "
               f"F1 ô chặt ĐK4 {num(main['double_annotated']['strict']['slots']['f1'])}.", ""]
