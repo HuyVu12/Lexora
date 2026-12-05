@@ -87,7 +87,7 @@ def judge_stats():
 
 
 N_OUTCOME = 4 * sum(ALL_SETS[s][2] for s in ("cases", "conflict"))
-OUTCOME_PRIOR, PLAIN_PRIOR, GEN_PRIOR = 0.05, 0.025, 0.006  # USD per answer: 05/12 outcome rate, 23/11 plain rate, gen with margin
+OUTCOME_PRIOR, PLAIN_PRIOR, GEN_PRIOR = 0.05, 0.021, 0.006  # USD per answer measured on generation 1 (05/12): outcome, plain on lookup+validity; gen with margin
 
 
 def projected_total():
@@ -96,7 +96,9 @@ def projected_total():
     (on, oc), (pn, pc) = judge_split()
     gen_rate = gc / gn if gn >= 40 else GEN_PRIOR
     outcome_rate = oc / on if on >= 20 else OUTCOME_PRIOR
-    plain_rate = pc / pn if pn >= 40 else PLAIN_PRIOR
+    batch = [r for f in O.glob(f"judge-plain-{BATCH}-chunks/chunk-*.ledger.jsonl") for r in rows_of(f)]
+    # the running mean of this batch only: complex answers cost ~0.029 to judge, lookup ones ~0.019
+    plain_rate = sum(r.get("cost_usd") or 0 for r in batch) / len(batch) if len(batch) >= 40 else PLAIN_PRIOR
     return (gc + oc + pc + max(0, TOTAL_ANSWERS - gn) * gen_rate + max(0, N_OUTCOME - on) * outcome_rate
             + max(0, TOTAL_ANSWERS - N_OUTCOME - pn) * plain_rate)
 
