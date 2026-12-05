@@ -6,6 +6,9 @@ unit text, sentence, norm); the key (model, validator decision, automatic catego
 to score, which admin and dev accounts can open. Labels are the five of `rejection_audit.LABELS`. Two annotators label
 independently; the comparison gives Cohen's kappa; adjudication records one final label per item. A sheet in the CSV
 layout of `kb-audit-score` can be downloaded for each annotator or for the final labels.
+
+Model-proposed labels (`audit_propose`) are stored like an annotator's under `model:<model>`; account names cannot
+contain ":", so no person can write them. The workspace shows them to every annotator as a proposal per row.
 """
 
 from contextlib import closing
@@ -30,6 +33,12 @@ CREATE TABLE IF NOT EXISTS audit_final (set_id TEXT NOT NULL, item_id TEXT NOT N
     decided_by TEXT NOT NULL, decided_at TEXT NOT NULL, PRIMARY KEY (set_id, item_id));
 """
 SHEET_FIELDS = ("context", "unit_text", "sentence", "norm")
+MODEL_PREFIX = "model:"
+
+
+def read_sheet(path):
+    with Path(path).open(encoding="utf-8-sig", newline="") as handle:
+        return list(csv.DictReader(handle))
 
 
 def _now():
@@ -70,8 +79,7 @@ class AuditStore:
         return self.summary(set_id)
 
     def import_files(self, name, sheet_path, key_path, actor):
-        with Path(sheet_path).open(encoding="utf-8-sig", newline="") as handle:
-            rows = list(csv.DictReader(handle))
+        rows = read_sheet(sheet_path)
         key = json.loads(Path(key_path).read_text(encoding="utf-8"))
         if key.get("audit_version") != AUDIT_VERSION:
             raise ValueError("Tệp khóa không phải của rejection-audit-v1")
@@ -94,13 +102,29 @@ class AuditStore:
             return self._summary(db, self._set(db, set_id))
 
     def workspace(self, set_id, annotator):
-        """The blinded items and this annotator's labels; the key is never part of it."""
+        """The blinded items, this annotator's labels and the model proposals; the key is never part of it."""
         with closing(self._connect()) as db:
             row = self._set(db, set_id)
             mine = {r["item_id"]: {"label": r["label"], "note": r["note"], "updated_at": r["updated_at"]}
                     for r in db.execute("SELECT * FROM audit_labels WHERE set_id = ? AND annotator = ?", (set_id, annotator))}
+            proposals = {r["item_id"]: {"label": r["label"], "note": r["note"], "by": r["annotator_name"]} for r in db.execute(
+                "SELECT * FROM audit_labels WHERE set_id = ? AND annotator LIKE ? ORDER BY annotator", (set_id, MODEL_PREFIX + "%"))}
             summary = self._summary(db, row)
-        return summary | {"labels": list(LABELS), "rows": [item | {"mine": mine.get(item["item_id"])} for item in json.loads(row["items"])]}
+        return summary | {"labels": list(LABELS), "rows": [item | {"mine": mine.get(item["item_id"]), "proposal": proposals.get(item["item_id"])}
+                                                           for item in json.loads(row["items"])]}
+
+    def import_proposals(self, set_id, model, proposals):
+        """Store `{item_id: {"label", "reason"}}` from `audit_propose` as the labels of `model:<model>`; every item must be in the set."""
+        if not model or ":" in model:
+            raise ValueError("Tên model không hợp lệ")
+        with closing(self._connect()) as db:
+            known = {i["item_id"] for i in json.loads(self._set(db, set_id)["items"])}
+        unknown = sorted(set(proposals) - known)
+        if unknown:
+            raise ValueError(f"{len(unknown)} dòng không có trong bảng: {', '.join(unknown[:5])}")
+        for item_id, got in proposals.items():
+            self.save_label(set_id, item_id, MODEL_PREFIX + model, f"Model ({model})", got["label"], got["reason"])
+        return {"imported": len(proposals), "annotator": MODEL_PREFIX + model, "missing": len(known - set(proposals))}
 
     def save_label(self, set_id, item_id, annotator, annotator_name, label, note=""):
         if label not in LABELS:
@@ -148,6 +172,8 @@ class AuditStore:
 
     def accept_agreed(self, set_id, first, second, actor):
         """Final label for every item where both annotators gave the same label and nothing is final yet."""
+        if first.startswith(MODEL_PREFIX) or second.startswith(MODEL_PREFIX):
+            raise ValueError("Chỉ chốt được các dòng hai người cùng gán; nhãn model chỉ là đề xuất")
         with self._lock, closing(self._connect()) as db, db:
             self._set(db, set_id)
             a, b = self._labels(db, set_id, first), self._labels(db, set_id, second)
