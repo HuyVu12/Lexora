@@ -171,19 +171,19 @@
 <!-- 4. Conditions -->
 <section class="fig" id="fig-conditions">
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
-    <div class="box" style="border-top:5px solid var(--dk1)"><span class="tag">DK1 · fixed chunks</span>
+    <div class="box"><span class="tag"><span style="display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--dk1)"></span>DK1 · fixed chunks</span>
       <p style="margin:8px 0 6px;font-size:13.5px;color:var(--ink-2)">128-token windows (overlap 21) cut across units:</p>
       <div class="serif" style="font-size:14px;line-height:1.6;background:#f4f5f5;border-radius:6px;padding:8px">… người lao động. <span style="background:#e4e6e6">2. Hai bên có thể giao kết hợp đồng lao động bằng lời nói đối với hợp đồng có thời hạn dưới 01 tháng, trừ trường</span> <span style="color:var(--muted)">⟨cut⟩</span></div>
       <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">mapped back to the units it overlaps</p></div>
-    <div class="box" style="border-top:5px solid var(--dk2)"><span class="tag">DK2 · structural units</span>
+    <div class="box"><span class="tag"><span style="display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--dk2)"></span>DK2 · structural units</span>
       <p style="margin:8px 0 6px;font-size:13.5px;color:var(--ink-2)">One leaf unit with its document, path and lead-in:</p>
       <div style="font-size:13px;line-height:1.55;background:#f4f5f5;border-radius:6px;padding:8px"><b>Labor Code 2019 › Article 14 › Clause 2</b><br><span class="serif" style="font-size:14px">2. Hai bên có thể giao kết hợp đồng lao động bằng lời nói đối với hợp đồng có thời hạn dưới 01 tháng, trừ trường hợp …</span></div>
       <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">exact source span, whole clause</p></div>
-    <div class="box" style="border-top:5px solid var(--dk3)"><span class="tag">DK3 · KB before validation</span>
+    <div class="box"><span class="tag"><span style="display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--dk3)"></span>DK3 · KB before validation</span>
       <p style="margin:8px 0 6px;font-size:13.5px;color:var(--ink-2)">DK2 record plus every extracted norm line:</p>
       <div style="font-size:13px;line-height:1.55;background:#f4f5f5;border-radius:6px;padding:8px">… clause text …<br><span class="hl actor">Hai bên</span> · <b>may</b> · <span class="hl action">giao kết HĐLĐ bằng lời nói</span> · if <span class="hl condition">dưới 01 tháng</span><br><span style="color:var(--reject)">+ norms the validator would reject</span><br>+ reference and amendment edges</div>
       <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">extractor: gpt-oss-120b (v1), Sonnet (v3)</p></div>
-    <div class="box" style="border-top:5px solid var(--dk4)"><span class="tag">DK4 · KB after validation</span>
+    <div class="box"><span class="tag"><span style="display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--dk4)"></span>DK4 · KB after validation</span>
       <p style="margin:8px 0 6px;font-size:13.5px;color:var(--ink-2)">Only validator-accepted norm lines:</p>
       <div style="font-size:13px;line-height:1.55;background:#f4f5f5;border-radius:6px;padding:8px">… clause text …<br><span class="hl actor">Hai bên</span> · <b>may</b> · <span class="hl action">giao kết HĐLĐ bằng lời nói</span> · if <span class="hl condition">dưới 01 tháng</span><br><span style="color:var(--approve)">✓ accepted by kb-validator-v4</span><br>+ dated edges, superseded units removed</div>
       <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">same text as DK2, fewer and checked norms</p></div>
