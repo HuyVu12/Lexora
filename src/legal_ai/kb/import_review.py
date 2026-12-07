@@ -20,6 +20,7 @@ from legal_ai.common.cache import BoundedCache
 from legal_ai.common.io import canonical, digest
 from legal_ai.extraction.norms import ClaimBuilder, leaf_units, sentences
 from legal_ai.ingestion.parser import parse
+from legal_ai.kb import source_check
 from legal_ai.kb.graph import GRAPH_VERSION, make_graph
 from legal_ai.normalization.text import normalize
 from legal_ai.schemas.contract import VERSION, validate_claim
@@ -186,6 +187,7 @@ class ReviewStore:
             db.execute("CREATE TABLE IF NOT EXISTS revisions (id TEXT PRIMARY KEY, body TEXT NOT NULL)")
             db.execute("CREATE TABLE IF NOT EXISTS drafts (id TEXT PRIMARY KEY, body TEXT NOT NULL)")
             db.execute("CREATE TABLE IF NOT EXISTS review_decisions (draft_id TEXT NOT NULL, item_id TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY (draft_id, item_id))")
+            db.execute("CREATE TABLE IF NOT EXISTS source_checks (kb_id TEXT NOT NULL, document_id TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY (kb_id, document_id))")
             if "kb_id" not in {row[1] for row in db.execute("PRAGMA table_info(revisions)")}:
                 db.execute("ALTER TABLE revisions ADD COLUMN kb_id TEXT")
             for statement in SUMMARY_SCHEMA:
@@ -375,7 +377,22 @@ class ReviewStore:
         with self.connect() as db:
             kb = self._kb(db, kb_id, active=False)
             revisions = [summary for _, summary in self._revision_summaries(db, kb_id)]
-        return self._kb_detail(kb, revisions)
+            checks = [json.loads(body) for body, in db.execute("SELECT body FROM source_checks WHERE kb_id=?", (kb_id,))]
+        detail = self._kb_detail(kb, revisions)
+        # A check names the claims of the revision it read; a later publish means reviewers acted, so it is dropped.
+        return detail | {"source_checks": {c["document_id"]: c for c in checks if c["revision"] == detail["current_revision"]}}
+
+    def check_source(self, kb_id, document_id, fresh_text, manifest, actor, today):
+        """Compare one document of the KB's current revision with a fresh vbpl.vn snapshot; keeps the latest result."""
+        with self.connect() as db:
+            self._kb(db, kb_id, active=False)
+            current = self._current(db, kb_id)
+        result = source_check.compare(current["graph"], document_id, fresh_text, manifest["metadata"], today, is_approved)
+        result |= {"document_id": document_id, "revision": current["id"], "checked_at": now(), "actor": actor,
+                   "site_url": manifest["site_url"], "source_sha256": manifest["source_sha256"]}
+        with self.connect() as db:
+            db.execute("INSERT OR REPLACE INTO source_checks VALUES (?, ?, ?)", (kb_id, document_id, json.dumps(result, ensure_ascii=False)))
+        return result
 
     def knowledge_bases(self):
         with self.connect() as db:

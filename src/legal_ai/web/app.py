@@ -14,7 +14,7 @@ notes. Chat sessions are private to the account that started them.
 import base64
 import binascii
 import contextvars
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import os
 import platform
 import time
@@ -22,7 +22,7 @@ from pathlib import Path
 import json
 import secrets
 import threading
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -30,6 +30,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Resp
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from legal_ai import calculators, contract_check, rules_check
 from legal_ai.auth import SESSION_HOURS, AccountStore, AuthError
 from legal_ai.common.cache import BoundedCache
 from legal_ai.common.io import canonical
@@ -41,6 +42,7 @@ from legal_ai.ingestion.files import MAX_FILE_BYTES, extract_text
 from legal_ai.ingestion.source_library import SourceLibrary
 from legal_ai.ingestion.vbpl_api import document_text, fetch_document, load_snapshot, unwrap
 from legal_ai.kb.import_review import MAX_BYTES, Conflict
+from legal_ai.kb.source_check import vbpl_reference
 from legal_ai.ops import report as results_report
 from legal_ai.ops.monitor import FEATURES, MeteredProvider, OpsStore, actor as call_actor
 from legal_ai.rag.review_chat import ChatService
@@ -78,6 +80,46 @@ class Denied(Exception):
 
 class Body(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+
+Money = Annotated[int, Field(ge=0, le=10 ** 12)]  # whole đồng
+Months = Annotated[int, Field(ge=0, le=1200)]
+
+
+class SeveranceBody(Body):
+    kind: Literal["severance", "job_loss"]
+    months_worked: Months
+    months_insured: Months
+    months_paid: Months
+    salary: Money
+
+
+class OvertimeBody(Body):
+    hourly_wage: Money
+    day_type: Literal["weekday", "weekly_off", "holiday"]
+    day_hours: float = Field(ge=0, le=24)
+    night_hours: float = Field(ge=0, le=24)
+
+
+class LeaveBody(Body):
+    category: Literal["normal", "heavy", "very_heavy"]
+    years_of_service: int = Field(ge=0, le=100)
+    months_this_year: int = Field(ge=1, le=12)
+
+
+class ProbationBody(Body):
+    salary: Money
+    offered: Money | None = None
+
+
+class ContractBody(Body):
+    text: str | None = None
+    filename: str | None = Field(default=None, max_length=200)
+    content_base64: str | None = None
+
+
+class RulesBody(ContractBody):
+    confirm: bool = False
 
 
 class LoginBody(Body):
@@ -156,12 +198,23 @@ class ImportVbplBody(Body):
     confirm: bool = False
 
 
+class RecheckBody(Body):
+    kb_id: str
+    document_id: str
+    confirm: bool = False
+
+
 class PrepareVbplBody(Body):
     vbpl_id: str
     source_sha256: str
     article_ids: list[str]
     target: dict | None = None
     extraction: Literal["rules", "llm"] = "rules"
+
+
+class OcrBody(Body):
+    filename: str
+    content_base64: str
 
 
 class PrepareFileBody(Body):
@@ -289,7 +342,7 @@ class GoldSetBody(Body):
 
 
 class ControlBody(Body):
-    feature: Literal["chat", "extraction", "proposal", "embedding"]
+    feature: Literal["chat", "extraction", "proposal", "embedding", "rules"]
     enabled: bool
     daily_limit: int | None = None
 
@@ -332,12 +385,14 @@ def json_response(value):
 
 
 def create_app(store, port, *, provider=None, source_catalog=None, extractor=None, embedder=None, token=None, frontend_dir=None,
-               catalog_path=None, vbpl_dir=None, proposer=None, experiments_dir="experiments/runs", public_hosts=(), guides_dir="docs/guides"):
+               catalog_path=None, vbpl_dir=None, proposer=None, experiments_dir="experiments/runs", public_hosts=(), guides_dir="docs/guides",
+               statutes=None, rules=None):
     """Build the app for one loopback port and one workspace store; `frontend_dir` is the SvelteKit static build.
 
     `catalog_path` enables the offline document catalog. `vbpl_dir` (only with --allow-vbpl) lets reviewers fetch
     one vbpl.vn document per confirmed request into that snapshot directory. `proposer` (only with --approve-claude)
-    is the structured model provider for question proposals and drafts; each call needs a confirmation."""
+    is the structured model provider for question proposals and drafts; each call needs a confirmation. `rules` (also
+    only with --approve-claude) checks house rules against `statutes`, capped and confirmed per run."""
     token = token or secrets.token_urlsafe(32)
     # Loopback by default. `public_hosts` are exact names served over HTTPS by a reverse proxy (e.g. Caddy): they are
     # accepted as Host, POSTs must come from https://<name>, and session cookies are sent over HTTPS only.
@@ -350,8 +405,8 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
     started_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     # Every model call of the app goes through the dev controls and the call log.
     meter = lambda inner, feature: MeteredProvider(inner, ops, feature) if inner is not None else None
-    provider, extractor, embedder, proposer = (meter(provider, "chat"), meter(extractor, "extraction"),
-                                               meter(embedder, "embedding"), meter(proposer, "proposal"))
+    provider, extractor, embedder, proposer, rules = (meter(provider, "chat"), meter(extractor, "extraction"),
+                                                      meter(embedder, "embedding"), meter(proposer, "proposal"), meter(rules, "rules"))
     chat = ChatService(store, provider, embedder)
     library = SourceLibrary(source_catalog)
     corpora = CorpusStore(store.path)
@@ -551,13 +606,78 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
     def glossary():
         return bilingual()
 
+    @app.post("/api/calc/severance")
+    def calc_severance(body: SeveranceBody, _=Depends(current)):
+        return calculators.severance(**body.model_dump())
+
+    @app.post("/api/calc/overtime")
+    def calc_overtime(body: OvertimeBody, _=Depends(current)):
+        return calculators.overtime(**body.model_dump())
+
+    @app.post("/api/calc/leave")
+    def calc_leave(body: LeaveBody, _=Depends(current)):
+        return calculators.annual_leave(**body.model_dump())
+
+    @app.post("/api/calc/probation")
+    def calc_probation(body: ProbationBody, _=Depends(current)):
+        return calculators.probation(**body.model_dump())
+
+    def statute_lookup():
+        if statutes is None:
+            raise Denied(503, "Máy chủ chưa nạp văn bản cho tra cứu theo ngày (cờ --statutes)")
+        return statutes
+
+    @app.get("/api/statutes")
+    def statute_catalog(_=Depends(current)):
+        lookup = statute_lookup()
+        return {"documents": lookup.catalog(), "source": lookup.source}
+
+    @app.get("/api/statutes/article")
+    def statute_article(document: str = Query(max_length=80), article: str = Query(max_length=12), as_of: date = Query(), _=Depends(current)):
+        try:
+            return statute_lookup().article(document, article, as_of)
+        except KeyError as exc:
+            raise Denied(404, exc.args[0]) from None
+
+    def pasted_or_uploaded(body):
+        if body.content_base64 is None:
+            return body.text or ""
+        try:
+            data = base64.b64decode(body.content_base64, validate=True)
+        except (binascii.Error, ValueError) as exc:
+            raise ValueError("Nội dung tệp không hợp lệ") from exc
+        return extract_text(body.filename or "", data)["text"]
+
+    @app.post("/api/contract/check")
+    def check_contract(body: ContractBody, _=Depends(current)):
+        # The contract is read in memory and never stored or logged: it holds an employee's personal data.
+        return contract_check.check(pasted_or_uploaded(body))
+
+    @app.get("/api/rules")
+    def rules_settings(_=Depends(current)):
+        return {"model": rules.model if rules else None, "effort": rules.effort if rules else None,
+                "calls_left": rules.max_calls - rules.calls if rules else 0, "statutes": statutes is not None}
+
+    @app.post("/api/rules/plan")
+    def rules_plan(body: RulesBody, _=Depends(current)):
+        return rules_check.plan(statute_lookup(), pasted_or_uploaded(body), date.today(), rules.model if rules else None)
+
+    @app.post("/api/rules/check")
+    def rules_run(body: RulesBody, _=Depends(current)):
+        # The house rules go to the model only after the user confirmed the estimate; they are not stored here.
+        if rules is None:
+            raise Denied(503, "Chưa bật kiểm tra nội quy bằng model cho phiên chạy này (khởi động với --rules-model và --approve-claude)")
+        if not body.confirm:
+            raise ValueError("Hãy xác nhận trước khi Lexora gọi model")
+        return rules_check.check(rules, statute_lookup(), pasted_or_uploaded(body), date.today())
+
     @app.get("/api/sources")
     def sources(_=Depends(reviewer)):
         return {"entries": library.entries()}
 
     @app.get("/api/kb")
     def knowledge_base(id: str = Query(), _=Depends(current)):
-        return store.knowledge_base(id)
+        return store.knowledge_base(id) | {"vbpl_enabled": vbpl_dir is not None}
 
     @app.get("/api/kb/graph")
     def knowledge_base_graph(id: str = Query(), _=Depends(current)):
@@ -627,6 +747,50 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
         launch(made)
         return json_response(store.draft_view(made["id"]))
 
+    @app.post("/api/kb/recheck")
+    def recheck_source(body: RecheckBody, account=Depends(reviewer)):
+        """One confirmed vbpl.vn fetch of a base document; reports status changes and approved claims whose text moved."""
+        if vbpl_dir is None:
+            raise ValueError(NO_VBPL)
+        if not body.confirm:
+            raise ValueError("Hãy xác nhận trước khi Lexora gọi vbpl.vn")
+        document = next((d for d in store.knowledge_base(body.kb_id)["documents"] if d["document_id"] == body.document_id), None)
+        if document is None:
+            raise ValueError("Không tìm thấy văn bản này trong phiên bản hiện tại của kho")
+        reference = vbpl_reference(document["source_url"])
+        try:
+            manifest = fetch_document(reference, vbpl_dir)
+        except OSError as exc:
+            raise ValueError(f"Không kết nối được vbpl.vn ({exc.__class__.__name__})") from exc
+        text = vbpl_text(manifest, Path(manifest["local_path"]).read_bytes())
+        return store.check_source(body.kb_id, body.document_id, text, manifest, account["username"], date.today().isoformat())
+
+    ocr_found = []
+
+    def ocr_engine():
+        """The local OCR engine name, probed once per process (it runs a subprocess); None without one."""
+        if not ocr_found:
+            try:
+                from legal_ai.ingestion.ocr import engine
+            except ImportError:
+                engine = lambda: None  # noqa: E731
+            ocr_found.append(engine())
+        return ocr_found[0]
+
+    @app.post("/api/ocr")
+    def ocr_file(body: OcrBody, _=Depends(reviewer)):
+        """Local OCR of a scan or photo; returns a draft text for the reviewer to proofread, stores nothing."""
+        if ocr_engine() is None:
+            raise Denied(503, "Máy chủ chưa có OCR: cài Tesseract với dữ liệu tiếng Việt và phần ocr (pip install -e \".[ocr]\")")
+        try:
+            data = base64.b64decode(body.content_base64, validate=True)
+        except (binascii.Error, ValueError) as exc:
+            raise ValueError("Nội dung tệp không hợp lệ") from exc
+        if not data or len(data) > MAX_FILE_BYTES:
+            raise ValueError("Tệp rỗng hoặc vượt 20 MB")
+        from legal_ai.ingestion.ocr import ocr
+        return ocr(body.filename, data)
+
     @app.post("/api/prepare-file")
     def prepare_file(body: PrepareFileBody, _=Depends(reviewer)):
         try:
@@ -691,6 +855,19 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
         own_chat(body.session_id, account)
         return chat.hide(body.session_id)
 
+    @app.get("/api/chat/export")
+    def chat_export(id: str = Query(), account=Depends(current)):
+        """The conversation as a .docx download (chat-export-v1); built on request, never stored."""
+        own_chat(id, account)
+        try:
+            from legal_ai.rag.chat_export import docx_bytes
+        except ImportError as exc:
+            raise Denied(503, "Máy chủ chưa cài python-docx (pip install -e \".[web]\"); hãy dùng bản in thay thế") from exc
+        moment = datetime.now().astimezone()
+        content = docx_bytes(chat.session(id), moment.strftime("%H:%M %d/%m/%Y"))
+        return Response(content, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                        headers={"Content-Disposition": f'attachment; filename="lexora-hoi-dap-{moment:%Y%m%d-%H%M}.docx"'})
+
     @app.get("/api/chat/source")
     def chat_source(session_id: str = Query(), turn: int = Query(), citation: str = Query(), account=Depends(current)):
         own_chat(session_id, account)
@@ -704,7 +881,8 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
     # Research corpora (reviewers) -------------------------------------------------------
     @app.get("/api/corpora")
     def corpus_list(_=Depends(reviewer)):
-        return {"corpora": corpora.corpora(), "vbpl_enabled": vbpl_dir is not None, "catalog": catalog.info() if catalog else None}
+        return {"corpora": corpora.corpora(), "vbpl_enabled": vbpl_dir is not None, "catalog": catalog.info() if catalog else None,
+                "ocr_engine": ocr_engine()}
 
     @app.post("/api/corpora")
     def corpus_create(body: CorpusCreateBody, account=Depends(reviewer)):
@@ -932,7 +1110,7 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
     def models_in_use():
         return {feature: ({"model": inner.model, "provider": inner._kind, "calls": getattr(inner, "calls", None),
                            "max_calls": getattr(inner, "max_calls", None)} if inner is not None else None)
-                for feature, inner in (("chat", provider), ("extraction", extractor), ("proposal", proposer), ("embedding", embedder))}
+                for feature, inner in (("chat", provider), ("extraction", extractor), ("proposal", proposer), ("embedding", embedder), ("rules", rules))}
 
     @app.get("/api/dev/overview")
     def dev_overview(account=Depends(monitor)):

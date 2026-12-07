@@ -5,7 +5,7 @@
 
 	let { data }: { data: DevSystem } = $props();
 
-	const FEATURES: Feature[] = ['chat', 'extraction', 'proposal', 'embedding'];
+	const FEATURES: Feature[] = ['chat', 'extraction', 'proposal', 'embedding', 'rules'];
 	const size = (bytes: number | null) => (bytes === null ? '-' : bytes > 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${(bytes / 1e3).toFixed(0)} KB`);
 </script>
 

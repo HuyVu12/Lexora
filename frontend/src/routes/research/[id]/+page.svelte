@@ -8,13 +8,13 @@
 	import Term from '#lib/components/Term.svelte';
 	import CatalogSearch from '#lib/components/CatalogSearch.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import { ACCEPT, toBase64 } from '#lib/files.js';
 	import { api } from '#lib/api.js';
 	import { t, formatDate, formatDay } from '#lib/i18n/index.svelte.js';
 	import { session, canReview } from '#lib/session.svelte.js';
 	import { act, notify } from '#lib/toast.svelte.js';
 	import type { CorpusDetail, CorpusDocument, CorpusListing, CorpusVersion } from '#lib/types.js';
 
-	const ACCEPT = '.txt,.html,.htm,.docx,.pdf';
 	const MAX_FILE = 20_000_000;
 	const id = $derived(page.params.id ?? '');
 
@@ -69,13 +69,6 @@
 		busy = false;
 		pending = null;
 		return ok;
-	}
-
-	function toBase64(buffer: ArrayBuffer) {
-		const bytes = new Uint8Array(buffer);
-		let binary = '';
-		for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-		return btoa(binary);
 	}
 
 	async function upload(event: SubmitEvent) {

@@ -182,8 +182,23 @@ export interface KbDetail {
 	data_class: 'private' | 'public';
 	current_revision: string;
 	approved_claims: number;
-	documents: { title: string; source_url: string; synthetic: boolean }[];
+	documents: { document_id: string; title: string; source_url: string; synthetic: boolean }[];
 	revisions: { id: string; created_at: string; reviewer: string | null; reason: string }[];
+	source_checks: Record<string, SourceCheck>;
+	vbpl_enabled: boolean;
+}
+
+/** The latest re-check of one base document against vbpl.vn (`source-check-v1`). */
+export interface SourceCheck {
+	document_id: string;
+	checked_at: string;
+	actor: string;
+	effect_status: string | null;
+	effective_to: string | null;
+	ended: boolean;
+	partly_ended: boolean;
+	changed_units: string[];
+	claims: { id: string; label: string; unit_id: string }[];
 }
 
 export interface Citation {
@@ -309,6 +324,15 @@ export interface CorpusListing {
 	corpora: CorpusSummary[];
 	vbpl_enabled: boolean;
 	catalog: { documents: number; revisions: Record<string, string>; built_at: string } | null;
+	/** Local OCR engine ("Tesseract 5.4.0 (vie)"), or null when the server cannot read scans. */
+	ocr_engine?: string | null;
+}
+
+/** Local OCR of a scan or photo (`ocr-v1`): a draft text the reviewer must proofread page by page. */
+export interface OcrResult {
+	engine: string;
+	text: string;
+	pages: { page: number; text: string; confidence: number; low: boolean; preview: string }[];
 }
 
 export interface CatalogEntry {
@@ -664,7 +688,7 @@ export interface KbRunSummary {
 }
 
 // Monitoring (/api/dev/*): metadata and counts only, never prompts, answers or questions.
-export type Feature = 'chat' | 'extraction' | 'proposal' | 'embedding';
+export type Feature = 'chat' | 'extraction' | 'proposal' | 'embedding' | 'rules';
 export interface FeatureControl {
 	enabled: boolean;
 	daily_limit: number | null;

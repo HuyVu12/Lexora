@@ -21,7 +21,7 @@ from legal_ai.providers import pilot
 from legal_ai.providers.claude_code import ProviderError  # Raised for blocked calls; a subclass of the shared pilot error.
 
 OPS_VERSION = "ops-store-v1"
-FEATURES = ("chat", "extraction", "proposal", "embedding")
+FEATURES = ("chat", "extraction", "proposal", "embedding", "rules")
 CALL_METHODS = ("structured", "complete", "generate", "embed")
 actor = contextvars.ContextVar("lexora_actor", default=None)
 
