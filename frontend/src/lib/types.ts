@@ -907,7 +907,7 @@ export interface AuditRow {
 }
 export interface AuditWorkspace extends AuditSetSummary {
 	labels: AuditLabel[];
-	rows: (AuditRow & { mine: AuditMine | null })[];
+	rows: (AuditRow & { mine: AuditMine | null; proposal: { label: AuditLabel; note: string; by: string } | null })[];
 	can_score: boolean;
 }
 export interface AuditSideLabel {

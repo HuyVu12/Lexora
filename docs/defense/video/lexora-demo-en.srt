@@ -1,0 +1,51 @@
+1
+00:00:00,450 --> 00:00:09,227
+Ask a general AI chatbot about Vietnamese labor law and you get a fluent answer. But does the provision it cites exist, and is it still in force?
+
+2
+00:00:09,938 --> 00:00:29,826
+A 2024 study found that commercial legal AI tools still hallucinated in 17 to 33 percent of answers. Labor law also keeps changing: the decree on fines from 2022 was replaced in 2026. In the end, HR staff still have to look up every provision by hand.
+
+3
+00:00:30,528 --> 00:00:46,306
+Lexora takes a different approach: a structured, verifiable knowledge base. Each legal sentence becomes a norm whose parts are exact quotes, with character offsets and a hash of the official text. And only norms approved by a person are used to answer.
+
+4
+00:00:47,016 --> 00:01:01,006
+Compared with a general chatbot, Lexora always shows the source sentence, filters out repealed provisions, and has a named reviewer. The trade-off: it only answers within the reviewed scope, and someone has to do the review.
+
+5
+00:01:01,718 --> 00:01:12,132
+Here is how it works. A reviewer pastes Articles 24 to 27 of the Labor Code, on probation. The rule-based extractor runs locally and proposes norms.
+
+6
+00:01:13,282 --> 00:01:21,467
+Each part of a norm, the subject, the modality and the action, is highlighted on the source sentence, so the reviewer can check it in seconds.
+
+7
+00:01:22,617 --> 00:01:30,767
+The reviewer approves norms one by one, or a whole Article at once. Sentences that are not norms are marked too, so nothing is skipped.
+
+8
+00:01:31,917 --> 00:01:36,898
+Publishing creates an immutable revision, signed with the reviewer's name and reason.
+
+9
+00:01:38,048 --> 00:01:43,667
+Now an HR officer asks: how long can probation last for a job that needs a college degree?
+
+10
+00:01:44,817 --> 00:01:52,480
+The answer quotes Article 25, Clause 2: no more than 60 days. One click opens the exact sentence in the source.
+
+11
+00:01:53,192 --> 00:02:11,118
+We measured this on held-out questions. On lookups, citations from structural units are almost twice as precise as fixed chunks. Validity filtering cut repealed provisions in the context from 71 percent to zero. Answer correctness, however, did not improve significantly.
+
+12
+00:02:11,832 --> 00:02:29,712
+So, the strengths: every claim is checkable, repealed law is filtered out, and it can run inside a company. The limits: review takes time, the validator misses errors of meaning, and so far it covers only labor law. Next, we plan pilots with HR teams and lawyers.
+
+13
+00:02:30,413 --> 00:02:32,933
+Lexora. Legal answers you can check.

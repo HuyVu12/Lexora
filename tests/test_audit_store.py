@@ -55,6 +55,62 @@ class AuditStoreTests(unittest.TestCase):
         self.assertTrue(sheet.startswith("﻿item_id,context"))
         self.assertIn("R3,Điều 1,Câu 3.,Câu 3,Chủ thể: A,dung_ngu_canh,mượn câu dẫn", sheet)
 
+    def test_model_proposals_are_shown_to_everyone_but_never_accepted_as_final(self):
+        result = self.store.import_proposals(self.set["id"], "claude-opus-5-5", {"R0": {"label": "sai", "reason": "Sai chủ thể"}})
+        self.assertEqual(result, {"imported": 1, "annotator": "model:claude-opus-5-5", "missing": 3})
+        for who in ("vu", "kha"):
+            rows = self.store.workspace(self.set["id"], who)["rows"]
+            self.assertEqual(rows[0]["proposal"], {"label": "sai", "note": "Sai chủ thể", "by": "Model (claude-opus-5-5)"})
+            self.assertIsNone(rows[0]["mine"])
+            self.assertIsNone(rows[1]["proposal"])
+        self.store.save_label(self.set["id"], "R0", "vu", "Vũ", "sai")
+        with self.assertRaisesRegex(ValueError, "hai người"):
+            self.store.accept_agreed(self.set["id"], "vu", "model:claude-opus-5-5", "vu")
+        with self.assertRaisesRegex(ValueError, "không có trong bảng"):
+            self.store.import_proposals(self.set["id"], "m", {"R9": {"label": "sai", "reason": "x"}})
+        with self.assertRaisesRegex(ValueError, "model"):
+            self.store.import_proposals(self.set["id"], "a:b", {})
+
+    def test_propose_reads_only_the_sheet_and_resumes(self):
+        import csv
+        import json
+        from legal_ai.evaluation import audit_propose
+        from legal_ai.providers.pilot import ProviderError
+
+        class Fake:
+            model, effort = "fake-model", "low"
+
+            def __init__(self, fail_on=None):
+                self.seen, self.fail_on = [], fail_on
+
+            def structured(self, system, prompt, schema, purpose):
+                item = json.loads(prompt)
+                self.seen.append(item)
+                if item["unit_text"] == self.fail_on:
+                    raise ProviderError("timeout")
+                return {"output": {"label": "dung", "reason": "Khớp câu"}, "usage": {}, "cost_usd": 0.01, "model": "fake-model", "duration_ms": 5}
+
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        sheet = Path(temp.name) / "sheet.csv"
+        with sheet.open("w", encoding="utf-8-sig", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(ROWS[0]) + ["note"])
+            writer.writeheader()
+            writer.writerows(ROWS)
+        run = Path(temp.name) / "run"
+        first = Fake(fail_on="Câu 2.")
+        self.assertEqual({k: v for k, v in audit_propose.propose(sheet, first, run).items() if k != "usage"},
+                         {"items": 4, "already_done": 0, "proposed": 3, "failed": 1})
+        self.assertEqual(set(first.seen[0]), {"context", "unit_text", "sentence", "norm"})
+        second = Fake()
+        self.assertEqual(audit_propose.propose(sheet, second, run)["already_done"], 3)
+        self.assertEqual([i["unit_text"] for i in second.seen], ["Câu 2."])
+        self.assertEqual(audit_propose.latest(run)["R2"], {"label": "dung", "reason": "Khớp câu"})
+        other = Fake()
+        other.model = "another"
+        with self.assertRaisesRegex(ValueError, "new directory"):
+            audit_propose.propose(sheet, other, run)
+
 
 if __name__ == "__main__":
     unittest.main()

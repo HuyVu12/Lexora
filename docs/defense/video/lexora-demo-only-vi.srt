@@ -1,0 +1,23 @@
+1
+00:00:00,450 --> 00:00:08,681
+Hãy xem cách hoạt động. Người duyệt dán Điều 24 đến Điều 27 của Bộ luật Lao động về thử việc. Bộ tách theo quy tắc chạy ngay trên máy và đề xuất các quy phạm.
+
+2
+00:00:13,704 --> 00:00:20,972
+Mỗi thành phần của quy phạm, gồm chủ thể, tính quy phạm và hành vi, được tô màu ngay trên câu gốc, nên người duyệt kiểm tra chỉ trong vài giây.
+
+3
+00:00:22,122 --> 00:00:29,460
+Người duyệt chấp nhận từng quy phạm, hoặc cả một Điều một lần. Câu nào không phải quy phạm cũng phải được đánh dấu, để không câu nào bị bỏ sót.
+
+4
+00:00:33,832 --> 00:00:37,976
+Khi công bố, kho trở thành một phiên bản bất biến, ghi rõ tên người duyệt và lý do.
+
+5
+00:00:41,179 --> 00:00:45,707
+Giờ một nhân viên nhân sự hỏi: thử việc tối đa bao lâu với công việc cần trình độ cao đẳng?
+
+6
+00:00:46,857 --> 00:00:52,952
+Câu trả lời trích đúng Khoản 2 Điều 25: không quá 60 ngày. Chỉ một cú bấm là thấy câu nguyên văn trong văn bản gốc.

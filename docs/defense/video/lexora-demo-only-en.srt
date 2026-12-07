@@ -1,0 +1,23 @@
+1
+00:00:00,450 --> 00:00:10,864
+Here is how it works. A reviewer pastes Articles 24 to 27 of the Labor Code, on probation. The rule-based extractor runs locally and proposes norms.
+
+2
+00:00:14,346 --> 00:00:22,531
+Each part of a norm, the subject, the modality and the action, is highlighted on the source sentence, so the reviewer can check it in seconds.
+
+3
+00:00:23,681 --> 00:00:31,831
+The reviewer approves norms one by one, or a whole Article at once. Sentences that are not norms are marked too, so nothing is skipped.
+
+4
+00:00:35,646 --> 00:00:40,627
+Publishing creates an immutable revision, signed with the reviewer's name and reason.
+
+5
+00:00:44,486 --> 00:00:50,105
+Now an HR officer asks: how long can probation last for a job that needs a college degree?
+
+6
+00:00:51,255 --> 00:00:58,917
+The answer quotes Article 25, Clause 2: no more than 60 days. One click opens the exact sentence in the source.

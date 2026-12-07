@@ -1998,6 +1998,7 @@ const en: Record<MessageKey, string> = {
 	'audit.label.khong_ro.d': 'Cannot decide; give the reason in the note',
 	'audit.note': 'Note',
 	'audit.notePh': 'Optional; useful when unsure',
+	'audit.proposal': 'Proposal by {by} (preselected; read the reason, change it if you disagree, then save)',
 	'audit.keys': 'Keys 1-5 pick a label, Ctrl+Enter saves and moves on',
 	'audit.save': 'Save',
 	'audit.saveNext': 'Save and next',
