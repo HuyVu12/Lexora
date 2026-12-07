@@ -22,6 +22,7 @@
 	const results: Item = { href: '/research/results', key: 'nav.results', match: (p) => p.startsWith('/research/results') };
 	const monitor: Item = { href: '/dev', key: 'nav.monitor', tour: 'nav-monitor', match: (p) => p.startsWith('/dev') };
 	const users: Item = { href: '/admin/users', key: 'nav.users', match: (p) => p.startsWith('/admin') };
+	const calc: Item = { href: '/calc', key: 'nav.calc', match: (p) => p.startsWith('/calc') };
 	const docs: Item = { href: '/docs', key: 'nav.docs', tour: 'nav-docs', match: (p) => p.startsWith('/docs') };
 	const research: Item[] = [
 		{ href: '/research', key: 'nav.corpora', match: (p) => p.startsWith('/research') && !/^\/research\/(questions|gold|audit|results)/.test(p) },
@@ -32,7 +33,7 @@
 	];
 	// A dev account's work is monitoring, so its two pages stay on the bar.
 	const links = $derived(canReview(account) ? [home, chat, importing] : account?.role === 'dev' ? [home, chat, monitor, results] : [home, chat]);
-	const after = $derived(account ? [docs] : []);
+	const after = $derived(account ? [calc, docs] : []);
 	const manage = $derived([...(account?.role === 'admin' ? [users] : []), ...(account?.role === 'admin' && canMonitor(account) ? [monitor] : [])]);
 	// On phones the bar keeps only Overview and Ask; a dev account's two work pages move into the avatar menu.
 	const phoneMenu = $derived(account?.role === 'dev' ? [monitor, results] : []);
@@ -186,7 +187,9 @@
 							{#each phoneMenu as item (item.href)}
 								<a class="phone-only" href={item.href} aria-current={item.match(page.url.pathname) ? 'page' : undefined}>{t(item.key)}</a>
 							{/each}
-							<a class="phone-only" href={docs.href} aria-current={docs.match(page.url.pathname) ? 'page' : undefined}>{t(docs.key)}</a>
+							{#each [calc, docs] as item (item.href)}
+								<a class="phone-only" href={item.href} aria-current={item.match(page.url.pathname) ? 'page' : undefined}>{t(item.key)}</a>
+							{/each}
 						</div>
 						{#if tours.length}
 							<div class="menu-tours">
@@ -553,6 +556,7 @@
 		/* Phones are for looking things up; authoring and research open from the overview's buttons, admin from the avatar menu. */
 		nav > a[href='/import'],
 		nav > a[href='/research/results'],
+		nav > a[href='/calc'],
 		nav > a[href='/docs'],
 		nav > a[href='/dev'],
 		.research {

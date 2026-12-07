@@ -22,7 +22,7 @@ from pathlib import Path
 import json
 import secrets
 import threading
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -30,6 +30,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Resp
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from legal_ai import calculators
 from legal_ai.auth import SESSION_HOURS, AccountStore, AuthError
 from legal_ai.common.cache import BoundedCache
 from legal_ai.common.io import canonical
@@ -78,6 +79,36 @@ class Denied(Exception):
 
 class Body(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+
+Money = Annotated[int, Field(ge=0, le=10 ** 12)]  # whole đồng
+Months = Annotated[int, Field(ge=0, le=1200)]
+
+
+class SeveranceBody(Body):
+    kind: Literal["severance", "job_loss"]
+    months_worked: Months
+    months_insured: Months
+    months_paid: Months
+    salary: Money
+
+
+class OvertimeBody(Body):
+    hourly_wage: Money
+    day_type: Literal["weekday", "weekly_off", "holiday"]
+    day_hours: float = Field(ge=0, le=24)
+    night_hours: float = Field(ge=0, le=24)
+
+
+class LeaveBody(Body):
+    category: Literal["normal", "heavy", "very_heavy"]
+    years_of_service: int = Field(ge=0, le=100)
+    months_this_year: int = Field(ge=1, le=12)
+
+
+class ProbationBody(Body):
+    salary: Money
+    offered: Money | None = None
 
 
 class LoginBody(Body):
@@ -550,6 +581,22 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
     @app.get("/api/glossary")
     def glossary():
         return bilingual()
+
+    @app.post("/api/calc/severance")
+    def calc_severance(body: SeveranceBody, _=Depends(current)):
+        return calculators.severance(**body.model_dump())
+
+    @app.post("/api/calc/overtime")
+    def calc_overtime(body: OvertimeBody, _=Depends(current)):
+        return calculators.overtime(**body.model_dump())
+
+    @app.post("/api/calc/leave")
+    def calc_leave(body: LeaveBody, _=Depends(current)):
+        return calculators.annual_leave(**body.model_dump())
+
+    @app.post("/api/calc/probation")
+    def calc_probation(body: ProbationBody, _=Depends(current)):
+        return calculators.probation(**body.model_dump())
 
     @app.get("/api/sources")
     def sources(_=Depends(reviewer)):

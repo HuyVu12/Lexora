@@ -79,6 +79,21 @@ class WebApiTests(unittest.TestCase):
         self.approve_all(client, draft)
         return self.post(client, "/api/publish", {"draft_id": draft["id"], "reason": "Đối chiếu nguyên văn"}).json()
 
+    def test_calculators_need_a_session_and_cite_the_statute(self):
+        body = {"kind": "job_loss", "months_worked": 40, "months_insured": 0, "months_paid": 0, "salary": 10_000_000}
+        self.assertEqual(self.post(self.client(), "/api/calc/severance", body).status_code, 401)
+        reader = self.client("nhansu", "reader password 1")
+        result = self.post(reader, "/api/calc/severance", body).json()
+        self.assertEqual(result["amount"], 35_000_000)
+        self.assertIn("45-2019-qh14/chapter-iii/section-3/article-47/clause-1", {c["unit_id"] for c in result["cites"].values()})
+        self.assertEqual(self.post(reader, "/api/calc/overtime", {"hourly_wage": 50_000, "day_type": "holiday", "day_hours": 0, "night_hours": 1}).json()["amount"], 195_000)
+        self.assertEqual(self.post(reader, "/api/calc/leave", {"category": "normal", "years_of_service": 10, "months_this_year": 12}).json()["amount"], 14)
+        self.assertFalse(self.post(reader, "/api/calc/probation", {"salary": 10_000_000, "offered": 8_000_000}).json()["meets"])
+        refused = self.post(reader, "/api/calc/severance", {**body, "months_insured": 50})
+        self.assertEqual(refused.status_code, 400)
+        self.assertIn("bảo hiểm thất nghiệp", refused.json()["error"])
+        self.assertEqual(self.post(reader, "/api/calc/leave", {"category": "normal", "years_of_service": 0, "months_this_year": 13}).status_code, 400)
+
     def test_public_host_behind_https_proxy_needs_https_origin_and_secure_cookie(self):
         app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build, public_hosts=["vlexora.duckdns.org"])
         client = TestClient(app, base_url="https://vlexora.duckdns.org")
