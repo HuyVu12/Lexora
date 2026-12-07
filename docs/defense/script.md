@@ -1,7 +1,7 @@
 # Defense script: Lexora (20 minutes, English)
 
 Slides: `docs/defense/slides/index.html` (open in Chrome or Edge, press F for fullscreen).
-Keys: right arrow or Space for next, left arrow for back, N shows the speaker name, G shows all slides.
+Keys: right arrow or Space for next, left arrow for back, P plays or pauses the video on slide 17, N shows the speaker name, G shows all slides.
 Demo videos: slide 17 embeds `docs/defense/video/lexora-demo-only-en.mp4` (demo steps only).
 The full story videos `lexora-demo-en.mp4` and `lexora-demo-vi.mp4` (problem, demo, results, pros and cons) are for viewing outside the talk.
 Each video has a matching `.srt` subtitle file.
