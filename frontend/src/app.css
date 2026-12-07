@@ -696,7 +696,8 @@ details.tech > :not(summary) {
 	border-color: color-mix(in srgb, var(--reject) 45%, white);
 	color: var(--reject);
 }
-.chip.private {
+.chip.private,
+.chip.attention {
 	border-color: color-mix(in srgb, var(--attention) 45%, white);
 	color: var(--attention);
 }

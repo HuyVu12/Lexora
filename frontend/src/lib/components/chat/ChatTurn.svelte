@@ -117,9 +117,10 @@
 								<button type="button" class="where" data-tour="chat-cite" aria-pressed={isActive(c.id)} aria-label={t('chat.cite.where', { n: k + 1, title: c.title, unit: unitLabel(c.evidence.unit_id) })} onclick={(e) => oncite(index, c.id, e.currentTarget)}>
 									<span class="doc">{c.title}</span>{#if unitLabel(c.evidence.unit_id)}<span class="unit">{unitLabel(c.evidence.unit_id)}</span>{/if}<span class="go"><Icon name="chevron" size={14} /></span>
 								</button>
-								{#if c.synthetic || c.edited || (c.dense_rank && !c.lexical_rank)}
+								{#if c.synthetic || c.edited || c.needs_recheck || (c.dense_rank && !c.lexical_rank)}
 									<p class="tags">
 										{#if c.synthetic}<span class="chip synthetic">{t('common.synthetic')}</span>{/if}
+										{#if c.needs_recheck}<span class="chip attention">{t('chat.recheck')}</span>{/if}
 										{#if c.edited}<span class="chip">{t('chat.edited')}</span>{/if}
 										{#if c.dense_rank && !c.lexical_rank}<span class="chip">{t('chat.byMeaning')}</span>{/if}
 									</p>
@@ -315,6 +316,8 @@
 	}
 	.quote-body {
 		display: grid;
+		/* An auto track grows to its widest line (the nowrap place label) and pushes the quote past a phone screen. */
+		grid-template-columns: minmax(0, 1fr);
 		gap: 5px;
 		min-width: 0;
 		padding-left: 12px;
@@ -553,6 +556,10 @@
 		}
 		.quote-text {
 			font-size: 16px;
+		}
+		/* A long place ("Chương III, Mục 1, Điều 25, khoản 1") is wider than what is left of a phone line. */
+		.where .unit {
+			white-space: normal;
 		}
 	}
 </style>

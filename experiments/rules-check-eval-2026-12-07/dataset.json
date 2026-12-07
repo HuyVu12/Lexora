@@ -1,0 +1,320 @@
+{
+  "version": "rules-eval-v1",
+  "note": "Made-up house rules written for this check (SYNTHETIC, not any company's rules). Expected verdicts and provisions were drafted by the model that wrote the set and checked against the scope-v3 text of Bộ luật Lao động 2019 (45-2019-qh14); they are not human labels. 'neutral' clauses have no labour-law rule to break: consistent or unclear both count as correct and their citations are not scored. Provisions are written article.clause.point and matched at clause level. Provisions name the Point that holds the rule where there is one; citations are still matched at clause level, candidates at the named unit.",
+  "documents": [
+    {
+      "id": "d1-gio-lam",
+      "clauses": [
+        {
+          "text": "1. Thời giờ làm việc bình thường là 10 giờ trong một ngày, từ thứ Hai đến thứ Bảy.",
+          "expected": "conflict",
+          "provisions": [
+            "105.1"
+          ]
+        },
+        {
+          "text": "2. Người lao động làm việc 08 giờ liên tục ban ngày được nghỉ giữa giờ 30 phút liên tục.",
+          "expected": "consistent",
+          "provisions": [
+            "109.1"
+          ]
+        },
+        {
+          "text": "3. Mỗi tuần người lao động được nghỉ ít nhất 24 giờ liên tục vào ngày Chủ nhật.",
+          "expected": "consistent",
+          "provisions": [
+            "111.1"
+          ]
+        },
+        {
+          "text": "4. Người lao động làm thêm giờ không quá 60 giờ trong một tháng.",
+          "expected": "conflict",
+          "provisions": [
+            "107.2.b"
+          ]
+        },
+        {
+          "text": "5. Người lao động mặc đồng phục của công ty trong giờ làm việc.",
+          "expected": "neutral",
+          "provisions": []
+        }
+      ]
+    },
+    {
+      "id": "d2-nghi-phep",
+      "clauses": [
+        {
+          "text": "1. Người lao động làm công việc trong điều kiện bình thường, làm việc đủ 12 tháng được nghỉ hằng năm 12 ngày làm việc, hưởng nguyên lương.",
+          "expected": "consistent",
+          "provisions": [
+            "113.1.a"
+          ]
+        },
+        {
+          "text": "2. Dịp Tết Âm lịch người lao động được nghỉ 03 ngày, hưởng nguyên lương.",
+          "expected": "conflict",
+          "provisions": [
+            "112.1.b"
+          ]
+        },
+        {
+          "text": "3. Người lao động kết hôn được nghỉ 01 ngày, hưởng nguyên lương.",
+          "expected": "conflict",
+          "provisions": [
+            "115.1.a"
+          ]
+        },
+        {
+          "text": "4. Cứ đủ 05 năm làm việc cho công ty thì số ngày nghỉ hằng năm của người lao động được tăng thêm 01 ngày.",
+          "expected": "consistent",
+          "provisions": [
+            "114"
+          ]
+        },
+        {
+          "text": "5. Người lao động muốn nghỉ hằng năm phải gửi đơn cho trưởng bộ phận trước ít nhất 03 ngày làm việc.",
+          "expected": "neutral",
+          "provisions": []
+        }
+      ]
+    },
+    {
+      "id": "d3-tien-luong",
+      "clauses": [
+        {
+          "text": "1. Tiền lương làm thêm giờ vào ngày thường được trả bằng 120% tiền lương giờ làm việc bình thường.",
+          "expected": "conflict",
+          "provisions": [
+            "98.1.a"
+          ]
+        },
+        {
+          "text": "2. Người lao động làm thêm giờ vào ngày nghỉ lễ, tết được trả ít nhất bằng 300% tiền lương, chưa kể tiền lương ngày lễ, tết.",
+          "expected": "consistent",
+          "provisions": [
+            "98.1.c"
+          ]
+        },
+        {
+          "text": "3. Công ty được khấu trừ đến 50% tiền lương hằng tháng của người lao động để bồi thường thiệt hại do làm hỏng thiết bị.",
+          "expected": "conflict",
+          "provisions": [
+            "102.3"
+          ]
+        },
+        {
+          "text": "4. Người lao động phải dùng tiền lương để mua sản phẩm của công ty theo chỉ tiêu hằng tháng.",
+          "expected": "conflict",
+          "provisions": [
+            "94.2"
+          ]
+        },
+        {
+          "text": "5. Người lao động làm việc vào ban đêm được trả thêm ít nhất bằng 30% tiền lương tính theo đơn giá tiền lương của công việc làm vào ban ngày.",
+          "expected": "consistent",
+          "provisions": [
+            "98.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4-ky-luat",
+      "clauses": [
+        {
+          "text": "1. Người lao động vi phạm nội quy bị phạt tiền 200.000 đồng cho mỗi lần vi phạm.",
+          "expected": "conflict",
+          "provisions": [
+            "127.2"
+          ]
+        },
+        {
+          "text": "2. Người lao động tự ý bỏ việc 05 ngày cộng dồn trong thời hạn 30 ngày mà không có lý do chính đáng thì bị xử lý kỷ luật sa thải.",
+          "expected": "consistent",
+          "provisions": [
+            "125.4"
+          ]
+        },
+        {
+          "text": "3. Công ty có quyền xử lý kỷ luật lao động đối với người lao động nữ đang mang thai nếu vi phạm nội quy.",
+          "expected": "conflict",
+          "provisions": [
+            "122.4.d"
+          ]
+        },
+        {
+          "text": "4. Người vi phạm có thể bị kéo dài thời hạn nâng lương đến 12 tháng.",
+          "expected": "conflict",
+          "provisions": [
+            "124.2"
+          ]
+        },
+        {
+          "text": "5. Khi xử lý kỷ luật lao động, công ty phải chứng minh được lỗi của người lao động.",
+          "expected": "consistent",
+          "provisions": [
+            "122.1.a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5-hop-dong",
+      "clauses": [
+        {
+          "text": "1. Người lao động làm công việc có chức danh nghề nghiệp cần trình độ chuyên môn từ cao đẳng trở lên thử việc không quá 90 ngày.",
+          "expected": "conflict",
+          "provisions": [
+            "25.2"
+          ]
+        },
+        {
+          "text": "2. Tiền lương của người lao động trong thời gian thử việc bằng 85% mức lương của công việc đó.",
+          "expected": "consistent",
+          "provisions": [
+            "26"
+          ]
+        },
+        {
+          "text": "3. Khi ký hợp đồng, người lao động phải nộp bản chính văn bằng, chứng chỉ để phòng nhân sự giữ đến khi nghỉ việc.",
+          "expected": "conflict",
+          "provisions": [
+            "17.1"
+          ]
+        },
+        {
+          "text": "4. Người lao động phải đặt cọc 2.000.000 đồng để bảo đảm thực hiện hợp đồng lao động.",
+          "expected": "conflict",
+          "provisions": [
+            "17.2"
+          ]
+        },
+        {
+          "text": "5. Người lao động làm việc theo hợp đồng không xác định thời hạn muốn đơn phương chấm dứt hợp đồng phải báo trước ít nhất 45 ngày.",
+          "expected": "consistent",
+          "provisions": [
+            "35.1.a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d6-lao-dong-nu",
+      "clauses": [
+        {
+          "text": "1. Lao động nữ sinh con được nghỉ thai sản 04 tháng.",
+          "expected": "conflict",
+          "provisions": [
+            "139.1"
+          ]
+        },
+        {
+          "text": "2. Lao động nữ mang thai từ tháng thứ 07 không bị bố trí làm việc ban đêm, làm thêm giờ, trừ trường hợp người lao động đồng ý.",
+          "expected": "conflict",
+          "provisions": [
+            "137.1.a"
+          ],
+          "corrected": "2026-12-07, after the run: Article 137.1.a has no consent exception (consent lifts only point b, a child under 12 months), so allowing night work or overtime for a woman seven months pregnant with her consent breaks it. The model's conflict verdict was right; the drafted answer said consistent."
+        },
+        {
+          "text": "3. Công ty được đơn phương chấm dứt hợp đồng lao động với lao động nữ vì lý do kết hôn.",
+          "expected": "conflict",
+          "provisions": [
+            "137.3"
+          ]
+        },
+        {
+          "text": "4. Lao động nữ nuôi con dưới 12 tháng tuổi được nghỉ mỗi ngày 60 phút trong thời gian làm việc và vẫn hưởng đủ tiền lương.",
+          "expected": "consistent",
+          "provisions": [
+            "137.4"
+          ]
+        },
+        {
+          "text": "5. Nhân viên có trách nhiệm giữ gìn vệ sinh chung tại nơi làm việc.",
+          "expected": "neutral",
+          "provisions": []
+        }
+      ]
+    },
+    {
+      "id": "d7-cham-dut",
+      "clauses": [
+        {
+          "text": "1. Khi người lao động nghỉ việc, công ty thanh toán đầy đủ các khoản liên quan đến quyền lợi của người lao động trong thời hạn 30 ngày.",
+          "expected": "conflict",
+          "provisions": [
+            "48.1"
+          ]
+        },
+        {
+          "text": "2. Người lao động nghỉ việc đủ điều kiện được trợ cấp thôi việc, cứ mỗi năm làm việc được trợ cấp một nửa tháng tiền lương.",
+          "expected": "consistent",
+          "provisions": [
+            "46.1"
+          ]
+        },
+        {
+          "text": "3. Người lao động làm việc theo hợp đồng xác định thời hạn 24 tháng muốn đơn phương chấm dứt hợp đồng chỉ cần báo trước 15 ngày.",
+          "expected": "conflict",
+          "provisions": [
+            "35.1.b"
+          ]
+        },
+        {
+          "text": "4. Người lao động đơn phương chấm dứt hợp đồng trái pháp luật phải bồi thường cho công ty nửa tháng tiền lương.",
+          "expected": "consistent",
+          "provisions": [
+            "40.2"
+          ]
+        },
+        {
+          "text": "5. Nhân viên không được hút thuốc trong khu vực văn phòng.",
+          "expected": "neutral",
+          "provisions": []
+        }
+      ]
+    },
+    {
+      "id": "d8-tong-hop",
+      "clauses": [
+        {
+          "text": "1. Thời gian thử việc đối với công việc của người quản lý doanh nghiệp không quá 180 ngày.",
+          "expected": "consistent",
+          "provisions": [
+            "25.1"
+          ]
+        },
+        {
+          "text": "2. Mỗi năm người lao động được làm thêm giờ không quá 400 giờ.",
+          "expected": "conflict",
+          "provisions": [
+            "107.2.c",
+            "107.3"
+          ]
+        },
+        {
+          "text": "3. Người lao động do sơ suất làm hư hỏng dụng cụ, thiết bị với giá trị không quá 10 tháng lương tối thiểu vùng thì phải bồi thường nhiều nhất là 03 tháng tiền lương.",
+          "expected": "consistent",
+          "provisions": [
+            "129.1"
+          ]
+        },
+        {
+          "text": "4. Ngày Quốc khánh người lao động được nghỉ 01 ngày, hưởng nguyên lương.",
+          "expected": "conflict",
+          "provisions": [
+            "112.1.đ"
+          ]
+        },
+        {
+          "text": "5. Công ty có quyền xử lý kỷ luật người lao động có hành vi vi phạm không được quy định trong nội quy lao động.",
+          "expected": "conflict",
+          "provisions": [
+            "127.3"
+          ]
+        }
+      ]
+    }
+  ]
+}

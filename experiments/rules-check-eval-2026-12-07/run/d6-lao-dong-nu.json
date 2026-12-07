@@ -1,0 +1,111 @@
+{
+  "version": "rules-check-v1",
+  "as_of": "2026-12-07",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "served_by": [
+    "claude-opus-5-5"
+  ],
+  "calls": 1,
+  "cost_usd": 0.2335,
+  "counts": {
+    "consistent": 1,
+    "conflict": 3,
+    "unclear": 1,
+    "error": 0
+  },
+  "errors": [],
+  "clauses": [
+    {
+      "index": 1,
+      "heading": "",
+      "text": "1. Lao động nữ sinh con được nghỉ thai sản 04 tháng.",
+      "verdict": "conflict",
+      "explanation": "Nội quy chỉ cho lao động nữ sinh con nghỉ thai sản 04 tháng. Điều 139 khoản 1 BLLĐ quy định lao động nữ \"được nghỉ thai sản trước và sau khi sinh con là 06 tháng\". Vì vậy nội quy kém có lợi hơn mức tối thiểu cho người lao động.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-x/article-139/clause-1",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương X > Điều 139 > Khoản 1",
+          "text": "Điều 139. Nghỉ thai sản\n1. Lao động nữ được nghỉ thai sản trước và sau khi sinh con là 06 tháng; thời gian nghỉ trước khi sinh không quá 02 tháng.\nTrường hợp lao động nữ sinh đôi trở lên thì tính từ con thứ 02 trở đi, cứ mỗi con, người mẹ được nghỉ thêm 01 tháng."
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 2,
+      "heading": "",
+      "text": "2. Lao động nữ mang thai từ tháng thứ 07 không bị bố trí làm việc ban đêm, làm thêm giờ, trừ trường hợp người lao động đồng ý.",
+      "verdict": "conflict",
+      "explanation": "Nội quy cho phép bố trí lao động nữ mang thai từ tháng thứ 07 làm đêm, làm thêm giờ nếu người lao động đồng ý. Điều 137 khoản 1 điểm a cấm sử dụng người mang thai \"từ tháng thứ 07 hoặc từ tháng thứ 06 nếu làm việc ở vùng cao, vùng sâu...\" làm đêm, làm thêm giờ, đi công tác xa mà không có ngoại lệ đồng ý; ngoại lệ đồng ý chỉ áp dụng cho người nuôi con dưới 12 tháng (điểm b). Nội quy còn bỏ sót trường hợp tháng thứ 06 ở vùng khó khăn và việc đi công tác xa.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-x/article-137/clause-1/point-a",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương X > Điều 137 > Khoản 1 > Điểm a",
+          "text": "Điều 137. Bảo vệ thai sản\n1. Người sử dụng lao động không được sử dụng người lao động làm việc ban đêm, làm thêm giờ và đi công tác xa trong trường hợp sau đây:\na) Mang thai từ tháng thứ 07 hoặc từ tháng thứ 06 nếu làm việc ở vùng cao, vùng sâu, vùng xa, biên giới, hải đảo;"
+        },
+        {
+          "unit_id": "283-2026-nd-cp/chapter-ii/section-2/article-26/clause-2/point-a",
+          "document_id": "283-2026-nd-cp",
+          "document": "Nghị định số 283/2026/NĐ-CP",
+          "path": "Chương II > Mục 2 > Điều 26 > Khoản 2 > Điểm a",
+          "text": "Điều 26. Vi phạm quy định về lao động nữ và bảo đảm bình đẳng giới\n2. Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với người sử dụng lao động có một trong các hành vi sau đây:\na) Sử dụng người lao động mang thai từ tháng thứ 07 hoặc từ tháng thứ 06 nếu làm việc ở vùng cao, vùng sâu, vùng xa, biên giới, hải đảo làm thêm giờ hoặc làm việc ban đêm hoặc đi công tác xa;"
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 3,
+      "heading": "",
+      "text": "3. Công ty được đơn phương chấm dứt hợp đồng lao động với lao động nữ vì lý do kết hôn.",
+      "verdict": "conflict",
+      "explanation": "Nội quy cho phép công ty đơn phương chấm dứt hợp đồng lao động với lao động nữ vì lý do kết hôn. Điều 137 khoản 3 BLLĐ quy định người sử dụng lao động \"không được sa thải hoặc đơn phương chấm dứt hợp đồng lao động... vì lý do kết hôn\". Nội quy đặt ra điều mà pháp luật cấm.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-x/article-137/clause-3",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương X > Điều 137 > Khoản 3",
+          "text": "Điều 137. Bảo vệ thai sản\n3. Người sử dụng lao động không được sa thải hoặc đơn phương chấm dứt hợp đồng lao động đối với người lao động vì lý do kết hôn, mang thai, nghỉ thai sản, nuôi con dưới 12 tháng tuổi, trừ trường hợp người sử dụng lao động là cá nhân chết, bị Tòa án tuyên bố mất năng lực hành vi dân sự, mất tích hoặc đã chết hoặc người sử dụng lao động không phải là cá nhân chấm dứt hoạt động hoặc bị cơ quan chuyên môn về đăng ký kinh doanh thuộc Ủy ban nhân dân cấp tỉnh ra thông báo không có người đại diện theo pháp luật, người được ủy quyền thực hiện quyền và nghĩa vụ của người đại diện theo pháp luật.\nTrường hợp hợp đồng lao động hết hạn trong thời gian lao động nữ mang thai hoặc nuôi con dưới 12 tháng tuổi thì được ưu tiên giao kết hợp đồng lao động mới."
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 4,
+      "heading": "",
+      "text": "4. Lao động nữ nuôi con dưới 12 tháng tuổi được nghỉ mỗi ngày 60 phút trong thời gian làm việc và vẫn hưởng đủ tiền lương.",
+      "verdict": "consistent",
+      "explanation": "Nội quy cho lao động nữ nuôi con dưới 12 tháng tuổi nghỉ 60 phút mỗi ngày và vẫn hưởng đủ lương. Nội dung này trùng với Điều 137 khoản 4: \"nuôi con dưới 12 tháng tuổi được nghỉ mỗi ngày 60 phút... vẫn được hưởng đủ tiền lương\".",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-x/article-137/clause-4",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương X > Điều 137 > Khoản 4",
+          "text": "Điều 137. Bảo vệ thai sản\n4. Lao động nữ trong thời gian hành kinh được nghỉ mỗi ngày 30 phút, trong thời gian nuôi con dưới 12 tháng tuổi được nghỉ mỗi ngày 60 phút trong thời gian làm việc. Thời gian nghỉ vẫn được hưởng đủ tiền lương theo hợp đồng lao động."
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 5,
+      "heading": "",
+      "text": "5. Nhân viên có trách nhiệm giữ gìn vệ sinh chung tại nơi làm việc.",
+      "verdict": "unclear",
+      "explanation": "Nội quy yêu cầu nhân viên giữ gìn vệ sinh chung tại nơi làm việc, đây chủ yếu là nội dung nội bộ. Điều 134 khoản 2 chỉ quy định chung việc người lao động chấp hành nội quy về \"an toàn, vệ sinh lao động\", không quy định cụ thể việc giữ vệ sinh chung. Vì vậy chưa đủ căn cứ để kết luận.",
+      "flags": [],
+      "citations": [],
+      "candidates": 14
+    }
+  ],
+  "prompt_file": "rules-check-v1.md",
+  "prompt_sha256": "2b69f7f5948acb0f8f27a497dd9bc79b86a24e2e863198bf71e5c16853e69e53"
+}

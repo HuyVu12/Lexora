@@ -495,17 +495,21 @@ class ChatService:
                 raise ValueError("Kho “" + kb["name"] + "” đã được lưu trữ; hãy tạo cuộc trò chuyện mới")
             revision_id = binding["revision_id"]
             passages = self._approved_passages(revision_id, binding["kb_id"])
+            changed = self.store.changed_unit_versions(binding["kb_id"])
             kbs.append(kb)
             for passage in passages:
                 e = passage["evidence"]
                 key = (e["normalized_sha256"], e["unit_version_id"], e["start"], e["end"])
                 source = {"kb_id": kb["id"], "kb_name": kb["name"], "revision": revision_id,
                           "claim_id": passage["claim_id"], "edited": passage["edited"]}
+                # The latest vbpl.vn re-check no longer found this exact text: a reviewer must look at it again.
+                recheck = e["unit_version_id"] in changed
                 if key in merged:
                     merged[key]["sources"].append(source)
                     merged[key]["edited"] = merged[key]["edited"] or passage["edited"]
+                    merged[key]["needs_recheck"] = merged[key]["needs_recheck"] or recheck
                 else:
-                    merged[key] = {**passage, "sources": [source]}
+                    merged[key] = {**passage, "sources": [source], "needs_recheck": recheck}
         return list(merged.values()), kbs
 
     def _retrieve(self, passages, kbs, question, semantic):

@@ -1,0 +1,112 @@
+{
+  "version": "rules-check-v2",
+  "as_of": "2026-12-07",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "served_by": [
+    "claude-opus-5-5"
+  ],
+  "calls": 1,
+  "cost_usd": 0.2622,
+  "counts": {
+    "consistent": 2,
+    "conflict": 2,
+    "unclear": 1,
+    "error": 0
+  },
+  "errors": [],
+  "clauses": [
+    {
+      "index": 1,
+      "heading": "",
+      "text": "1. Người lao động làm công việc trong điều kiện bình thường, làm việc đủ 12 tháng được nghỉ hằng năm 12 ngày làm việc, hưởng nguyên lương.",
+      "verdict": "consistent",
+      "explanation": "Nội quy cho người làm công việc trong điều kiện bình thường, làm đủ 12 tháng, được nghỉ hằng năm 12 ngày làm việc, hưởng nguyên lương. Điều 113 khoản 1 điểm a BLLĐ quy định \"12 ngày làm việc đối với người làm công việc trong điều kiện bình thường\". Mức trong nội quy bằng mức luật định.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vii/section-2/article-113/clause-1/point-a",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VII > Mục 2 > Điều 113 > Khoản 1 > Điểm a",
+          "text": "Điều 113. Nghỉ hằng năm\n1. Người lao động làm việc đủ 12 tháng cho một người sử dụng lao động thì được nghỉ hằng năm, hưởng nguyên lương theo hợp đồng lao động như sau:\na) 12 ngày làm việc đối với người làm công việc trong điều kiện bình thường;"
+        }
+      ],
+      "candidates": 24
+    },
+    {
+      "index": 2,
+      "heading": "",
+      "text": "2. Dịp Tết Âm lịch người lao động được nghỉ 03 ngày, hưởng nguyên lương.",
+      "verdict": "conflict",
+      "explanation": "Nội quy chỉ cho nghỉ Tết Âm lịch 03 ngày hưởng nguyên lương. Điều 112 khoản 1 điểm b BLLĐ quy định \"Tết Âm lịch: 05 ngày\". Như vậy nội quy kém có lợi cho người lao động so với mức tối thiểu.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vii/section-2/article-112/clause-1/point-b",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VII > Mục 2 > Điều 112 > Khoản 1 > Điểm b",
+          "text": "Điều 112. Nghỉ lễ, tết\n1. Người lao động được nghỉ làm việc, hưởng nguyên lương trong những ngày lễ, tết sau đây:\nb) Tết Âm lịch: 05 ngày;"
+        }
+      ],
+      "candidates": 27
+    },
+    {
+      "index": 3,
+      "heading": "",
+      "text": "3. Người lao động kết hôn được nghỉ 01 ngày, hưởng nguyên lương.",
+      "verdict": "conflict",
+      "explanation": "Nội quy chỉ cho người lao động kết hôn nghỉ 01 ngày hưởng nguyên lương. Điều 115 khoản 1 điểm a BLLĐ quy định \"Kết hôn: nghỉ 03 ngày\" mà vẫn hưởng nguyên lương. Mức trong nội quy thấp hơn mức luật định.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vii/section-2/article-115/clause-1/point-a",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VII > Mục 2 > Điều 115 > Khoản 1 > Điểm a",
+          "text": "Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n1. Người lao động được nghỉ việc riêng mà vẫn hưởng nguyên lương và phải thông báo với người sử dụng lao động trong trường hợp sau đây:\na) Kết hôn: nghỉ 03 ngày;"
+        }
+      ],
+      "candidates": 25
+    },
+    {
+      "index": 4,
+      "heading": "",
+      "text": "4. Cứ đủ 05 năm làm việc cho công ty thì số ngày nghỉ hằng năm của người lao động được tăng thêm 01 ngày.",
+      "verdict": "consistent",
+      "explanation": "Nội quy quy định cứ đủ 05 năm làm việc cho công ty thì được tăng thêm 01 ngày nghỉ hằng năm. Điều 114 BLLĐ quy định \"Cứ đủ 05 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm... được tăng thêm tương ứng 01 ngày\". Nội dung nội quy trùng với luật.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vii/section-2/article-114",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VII > Mục 2 > Điều 114",
+          "text": "Điều 114. Ngày nghỉ hằng năm tăng thêm theo thâm niên làm việc\nCứ đủ 05 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm của người lao động theo quy định tại khoản 1 Điều 113 của Bộ luật này được tăng thêm tương ứng 01 ngày."
+        }
+      ],
+      "candidates": 22
+    },
+    {
+      "index": 5,
+      "heading": "",
+      "text": "5. Người lao động muốn nghỉ hằng năm phải gửi đơn cho trưởng bộ phận trước ít nhất 03 ngày làm việc.",
+      "verdict": "unclear",
+      "explanation": "Nội quy yêu cầu người lao động gửi đơn xin nghỉ hằng năm cho trưởng bộ phận trước ít nhất 03 ngày làm việc. Điều 113 khoản 4 BLLĐ chỉ quy định người sử dụng lao động \"quy định lịch nghỉ hằng năm sau khi tham khảo ý kiến của người lao động\" và hai bên có thể thỏa thuận nghỉ nhiều lần; luật không nêu thời hạn báo trước khi xin nghỉ. Đây là thủ tục nội bộ nên các ứng viên chưa đủ căn cứ để kết luận.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vii/section-2/article-113/clause-4",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VII > Mục 2 > Điều 113 > Khoản 4",
+          "text": "Điều 113. Nghỉ hằng năm\n4. Người sử dụng lao động có trách nhiệm quy định lịch nghỉ hằng năm sau khi tham khảo ý kiến của người lao động và phải thông báo trước cho người lao động biết. Người lao động có thể thỏa thuận với người sử dụng lao động để nghỉ hằng năm thành nhiều lần hoặc nghỉ gộp tối đa 03 năm một lần."
+        }
+      ],
+      "candidates": 28
+    }
+  ],
+  "prompt_file": "rules-check-v1.md",
+  "prompt_sha256": "2b69f7f5948acb0f8f27a497dd9bc79b86a24e2e863198bf71e5c16853e69e53"
+}

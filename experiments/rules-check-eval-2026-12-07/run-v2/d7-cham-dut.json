@@ -1,0 +1,127 @@
+{
+  "version": "rules-check-v2",
+  "as_of": "2026-12-07",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "served_by": [
+    "claude-opus-5-5"
+  ],
+  "calls": 1,
+  "cost_usd": 0.4352,
+  "counts": {
+    "consistent": 2,
+    "conflict": 2,
+    "unclear": 1,
+    "error": 0
+  },
+  "errors": [],
+  "clauses": [
+    {
+      "index": 1,
+      "heading": "",
+      "text": "1. Khi người lao động nghỉ việc, công ty thanh toán đầy đủ các khoản liên quan đến quyền lợi của người lao động trong thời hạn 30 ngày.",
+      "verdict": "conflict",
+      "explanation": "Nội quy cho phép thanh toán trong 30 ngày với mọi trường hợp nghỉ việc. Điều 48 khoản 1 BLLĐ quy định thanh toán \"trong thời hạn 14 ngày làm việc\". Chỉ trong các trường hợp nêu tại điểm a–d mới \"có thể kéo dài nhưng không được quá 30 ngày\". Vì vậy nội quy kém có lợi hơn mức tối thiểu.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-3/article-48/clause-1/point-a",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 3 > Điều 48 > Khoản 1 > Điểm a",
+          "text": "Điều 48. Trách nhiệm khi chấm dứt hợp đồng lao động\n1. Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt hợp đồng lao động, hai bên có trách nhiệm thanh toán đầy đủ các khoản tiền có liên quan đến quyền lợi của mỗi bên, trừ trường hợp sau đây có thể kéo dài nhưng không được quá 30 ngày:\na) Người sử dụng lao động không phải là cá nhân chấm dứt hoạt động;"
+        },
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-3/article-48/clause-1/point-b",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 3 > Điều 48 > Khoản 1 > Điểm b",
+          "text": "Điều 48. Trách nhiệm khi chấm dứt hợp đồng lao động\n1. Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt hợp đồng lao động, hai bên có trách nhiệm thanh toán đầy đủ các khoản tiền có liên quan đến quyền lợi của mỗi bên, trừ trường hợp sau đây có thể kéo dài nhưng không được quá 30 ngày:\nb) Người sử dụng lao động thay đổi cơ cấu, công nghệ hoặc vì lý do kinh tế;"
+        },
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-3/article-48/clause-1/point-c",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 3 > Điều 48 > Khoản 1 > Điểm c",
+          "text": "Điều 48. Trách nhiệm khi chấm dứt hợp đồng lao động\n1. Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt hợp đồng lao động, hai bên có trách nhiệm thanh toán đầy đủ các khoản tiền có liên quan đến quyền lợi của mỗi bên, trừ trường hợp sau đây có thể kéo dài nhưng không được quá 30 ngày:\nc) Chia, tách, hợp nhất, sáp nhập; bán, cho thuê, chuyển đổi loại hình doanh nghiệp; chuyển nhượng quyền sở hữu, quyền sử dụng tài sản của doanh nghiệp, hợp tác xã;"
+        },
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-3/article-48/clause-1/point-d",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 3 > Điều 48 > Khoản 1 > Điểm d",
+          "text": "Điều 48. Trách nhiệm khi chấm dứt hợp đồng lao động\n1. Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt hợp đồng lao động, hai bên có trách nhiệm thanh toán đầy đủ các khoản tiền có liên quan đến quyền lợi của mỗi bên, trừ trường hợp sau đây có thể kéo dài nhưng không được quá 30 ngày:\nd) Do thiên tai, hỏa hoạn, địch họa hoặc dịch bệnh nguy hiểm."
+        }
+      ],
+      "candidates": 48
+    },
+    {
+      "index": 2,
+      "heading": "",
+      "text": "2. Người lao động nghỉ việc đủ điều kiện được trợ cấp thôi việc, cứ mỗi năm làm việc được trợ cấp một nửa tháng tiền lương.",
+      "verdict": "consistent",
+      "explanation": "Nội quy quy định trợ cấp thôi việc mỗi năm làm việc bằng một nửa tháng lương. Mức này khớp với Điều 46 khoản 1 BLLĐ (\"mỗi năm làm việc được trợ cấp một nửa tháng tiền lương\"). Nên ghi rõ điều kiện làm việc thường xuyên từ đủ 12 tháng trở lên.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 3 > Điều 46 > Khoản 1",
+          "text": "Điều 46. Trợ cấp thôi việc\n1. Khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật này thì người sử dụng lao động có trách nhiệm trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên, mỗi năm làm việc được trợ cấp một nửa tháng tiền lương, trừ trường hợp đủ điều kiện hưởng lương hưu theo quy định của pháp luật về bảo hiểm xã hội và trường hợp quy định tại điểm e khoản 1 Điều 36 của Bộ luật này."
+        }
+      ],
+      "candidates": 18
+    },
+    {
+      "index": 3,
+      "heading": "",
+      "text": "3. Người lao động làm việc theo hợp đồng xác định thời hạn 24 tháng muốn đơn phương chấm dứt hợp đồng chỉ cần báo trước 15 ngày.",
+      "verdict": "conflict",
+      "explanation": "Nội quy chỉ yêu cầu báo trước 15 ngày với hợp đồng 24 tháng. Điều 35 khoản 1 điểm b BLLĐ yêu cầu \"ít nhất 30 ngày\" với hợp đồng từ 12 đến 36 tháng. Điều 39 coi việc chấm dứt không đúng Điều 35 là trái pháp luật, nên người lao động làm theo nội quy có nguy cơ bị coi là chấm dứt trái luật và chịu bất lợi.",
+      "flags": [
+        "citation_outside_clause"
+      ],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-b",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 3 > Điều 35 > Khoản 1 > Điểm b",
+          "text": "Điều 35. Quyền đơn phương chấm dứt hợp đồng lao động của người lao động\n1. Người lao động có quyền đơn phương chấm dứt hợp đồng lao động nhưng phải báo trước cho người sử dụng lao động như sau:\nb) Ít nhất 30 ngày nếu làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng;"
+        }
+      ],
+      "candidates": 42
+    },
+    {
+      "index": 4,
+      "heading": "",
+      "text": "4. Người lao động đơn phương chấm dứt hợp đồng trái pháp luật phải bồi thường cho công ty nửa tháng tiền lương.",
+      "verdict": "consistent",
+      "explanation": "Nội quy buộc người lao động bồi thường nửa tháng lương. Điều 40 khoản 2 BLLĐ quy định bồi thường \"nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương... trong những ngày không báo trước\". Nội quy không đặt nghĩa vụ cao hơn luật nên không bất lợi hơn cho người lao động, nhưng thiếu khoản tiền cho những ngày không báo trước, cần cân nhắc bổ sung.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-3/article-40/clause-2",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 3 > Điều 40 > Khoản 2",
+          "text": "Điều 40. Nghĩa vụ của người lao động khi đơn phương chấm dứt hợp đồng lao động trái pháp luật\n2. Phải bồi thường cho người sử dụng lao động nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước."
+        }
+      ],
+      "candidates": 36
+    },
+    {
+      "index": 5,
+      "heading": "",
+      "text": "5. Nhân viên không được hút thuốc trong khu vực văn phòng.",
+      "verdict": "unclear",
+      "explanation": "Nội quy cấm hút thuốc trong khu vực văn phòng. Không ứng viên nào quy định về việc hút thuốc tại nơi làm việc. Đây là quy định nội bộ, chưa đủ căn cứ để đánh giá.",
+      "flags": [],
+      "citations": [],
+      "candidates": 36
+    }
+  ],
+  "prompt_file": "rules-check-v1.md",
+  "prompt_sha256": "2b69f7f5948acb0f8f27a497dd9bc79b86a24e2e863198bf71e5c16853e69e53"
+}

@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from legal_ai.kb.import_review import ReviewStore
 from legal_ai.kb.source_check import vbpl_reference
+from legal_ai.rag.review_chat import ChatService
 
 URL = "https://vbpl.vn/van-ban/chi-tiet/139264"
 SOURCE = ("Điều 1. Ví dụ tổng hợp, không phải luật thật\n"
@@ -59,14 +60,40 @@ class SourceCheckTests(unittest.TestCase):
         partly = self.check(metadata={"effect_status": {"code": "HHL1P", "name": "Hết hiệu lực một phần"}, "effective_to": None})
         self.assertEqual((partly["ended"], partly["partly_ended"]), (False, True))
 
-    def test_the_latest_check_shows_on_the_base_until_the_next_publish(self):
-        self.check()
-        latest = self.check(metadata=IN_FORCE | {"effective_to": "2026-12-01"})
-        self.assertEqual(self.store.knowledge_base(self.kb)["source_checks"], {self.document: latest})
+    def publish_another_document(self):
         draft = self.store.prepare("SYNTHETIC - NOT REAL LAW 2", SOURCE.replace("Điều 1.", "Điều 5."), True,
                                    target={"mode": "merge", "kb_id": self.kb})
         decisions = {n["id"]: "approve" for n in draft["graph"]["nodes"] if n["kind"] == "NormClaim" and n["id"].startswith("claim:")}
         self.store.publish(draft["id"], "Reviewer", "Second document", decisions=decisions)
+
+    def test_the_latest_check_stays_on_the_base_after_a_publish_that_kept_the_text(self):
+        self.check()
+        latest = self.check(FULL.replace("thông báo kết quả thử việc", "thông báo bằng văn bản kết quả thử việc"))
+        self.assertEqual(self.store.knowledge_base(self.kb)["source_checks"], {self.document: latest})
+        self.publish_another_document()
+        kept = self.store.knowledge_base(self.kb)["source_checks"][self.document]
+        self.assertTrue(kept["stale"])
+        self.assertEqual(({c["unit_id"] for c in kept["claims"]}, kept["changed_units"]),
+                         ({c["unit_id"] for c in latest["claims"]}, latest["changed_units"]))
+        self.assertEqual(self.store.changed_unit_versions(self.kb), set(latest["changed_unit_versions"]))
+
+    def test_chat_marks_quotes_whose_text_the_latest_check_did_not_find(self):
+        chat = ChatService(self.store)
+        session = chat.start([self.kb])["id"]
+        question = "Người lao động phải thông báo kết quả thử việc không?"
+        self.assertFalse(any(c["needs_recheck"] for c in chat.ask(session, question)["citations"]))
+        self.check(FULL.replace("thông báo kết quả thử việc", "thông báo bằng văn bản kết quả thử việc"))
+        flagged = {c["evidence"]["quote"]: c["needs_recheck"] for c in chat.ask(session, question)["citations"]}
+        self.assertTrue(any(flagged.values()), flagged)
+        self.assertTrue(all(v == ("thử việc" in q) for q, v in flagged.items()), flagged)
+
+    def test_a_check_saved_before_unit_versions_were_kept_ends_at_the_next_publish(self):
+        self.check()
+        with self.store.connect() as db:
+            body = db.execute("SELECT body FROM source_checks").fetchone()[0]
+            db.execute("UPDATE source_checks SET body=?", (body.replace('"changed_unit_versions"', '"old_field"'),))
+        self.assertTrue(self.store.knowledge_base(self.kb)["source_checks"])
+        self.publish_another_document()
         self.assertEqual(self.store.knowledge_base(self.kb)["source_checks"], {})
 
     def test_only_documents_of_the_base_from_vbpl_can_be_checked(self):

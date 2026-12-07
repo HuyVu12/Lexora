@@ -1,0 +1,369 @@
+{
+  "as_of": "2026-12-07",
+  "hits": 35,
+  "clause_hits": 35,
+  "total": 36,
+  "rows": [
+    {
+      "document": "d1-gio-lam",
+      "clause": 1,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-vii/section-1/article-105/clause-1"
+      ],
+      "candidates": 19
+    },
+    {
+      "document": "d1-gio-lam",
+      "clause": 2,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-vii/section-2/article-109/clause-1"
+      ],
+      "candidates": 17
+    },
+    {
+      "document": "d1-gio-lam",
+      "clause": 3,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-vii/section-2/article-111/clause-1"
+      ],
+      "candidates": 19
+    },
+    {
+      "document": "d1-gio-lam",
+      "clause": 4,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-b"
+      ],
+      "candidates": 21
+    },
+    {
+      "document": "d2-nghi-phep",
+      "clause": 1,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-vii/section-2/article-113/clause-1/point-a"
+      ],
+      "candidates": 24
+    },
+    {
+      "document": "d2-nghi-phep",
+      "clause": 2,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-vii/section-2/article-112/clause-1/point-b"
+      ],
+      "candidates": 27
+    },
+    {
+      "document": "d2-nghi-phep",
+      "clause": 3,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-vii/section-2/article-115/clause-1/point-a"
+      ],
+      "candidates": 25
+    },
+    {
+      "document": "d2-nghi-phep",
+      "clause": 4,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-vii/section-2/article-114"
+      ],
+      "candidates": 22
+    },
+    {
+      "document": "d3-tien-luong",
+      "clause": 1,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-vi/article-98/clause-1/point-a"
+      ],
+      "candidates": 22
+    },
+    {
+      "document": "d3-tien-luong",
+      "clause": 2,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-vi/article-98/clause-1/point-c"
+      ],
+      "candidates": 25
+    },
+    {
+      "document": "d3-tien-luong",
+      "clause": 3,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-vi/article-102/clause-3"
+      ],
+      "candidates": 23
+    },
+    {
+      "document": "d3-tien-luong",
+      "clause": 4,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-vi/article-94/clause-2"
+      ],
+      "candidates": 26
+    },
+    {
+      "document": "d3-tien-luong",
+      "clause": 5,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-vi/article-98/clause-2"
+      ],
+      "candidates": 20
+    },
+    {
+      "document": "d4-ky-luat",
+      "clause": 1,
+      "hit": false,
+      "clause_hit": false,
+      "expected": [
+        "45-2019-qh14/chapter-viii/section-1/article-127/clause-2"
+      ],
+      "candidates": 22
+    },
+    {
+      "document": "d4-ky-luat",
+      "clause": 2,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-viii/section-1/article-125/clause-4"
+      ],
+      "candidates": 30
+    },
+    {
+      "document": "d4-ky-luat",
+      "clause": 3,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d"
+      ],
+      "candidates": 27
+    },
+    {
+      "document": "d4-ky-luat",
+      "clause": 4,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-viii/section-1/article-124/clause-2"
+      ],
+      "candidates": 27
+    },
+    {
+      "document": "d4-ky-luat",
+      "clause": 5,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-a"
+      ],
+      "candidates": 26
+    },
+    {
+      "document": "d5-hop-dong",
+      "clause": 1,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-iii/section-1/article-25/clause-2"
+      ],
+      "candidates": 26
+    },
+    {
+      "document": "d5-hop-dong",
+      "clause": 2,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-iii/section-1/article-26"
+      ],
+      "candidates": 21
+    },
+    {
+      "document": "d5-hop-dong",
+      "clause": 3,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-iii/section-1/article-17/clause-1"
+      ],
+      "candidates": 25
+    },
+    {
+      "document": "d5-hop-dong",
+      "clause": 4,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-iii/section-1/article-17/clause-2"
+      ],
+      "candidates": 23
+    },
+    {
+      "document": "d5-hop-dong",
+      "clause": 5,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a"
+      ],
+      "candidates": 44
+    },
+    {
+      "document": "d6-lao-dong-nu",
+      "clause": 1,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-x/article-139/clause-1"
+      ],
+      "candidates": 24
+    },
+    {
+      "document": "d6-lao-dong-nu",
+      "clause": 2,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-x/article-137/clause-1/point-a"
+      ],
+      "candidates": 28
+    },
+    {
+      "document": "d6-lao-dong-nu",
+      "clause": 3,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-x/article-137/clause-3"
+      ],
+      "candidates": 51
+    },
+    {
+      "document": "d6-lao-dong-nu",
+      "clause": 4,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-x/article-137/clause-4"
+      ],
+      "candidates": 34
+    },
+    {
+      "document": "d7-cham-dut",
+      "clause": 1,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-iii/section-3/article-48/clause-1"
+      ],
+      "candidates": 48
+    },
+    {
+      "document": "d7-cham-dut",
+      "clause": 2,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-iii/section-3/article-46/clause-1"
+      ],
+      "candidates": 18
+    },
+    {
+      "document": "d7-cham-dut",
+      "clause": 3,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-b"
+      ],
+      "candidates": 42
+    },
+    {
+      "document": "d7-cham-dut",
+      "clause": 4,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-iii/section-3/article-40/clause-2"
+      ],
+      "candidates": 36
+    },
+    {
+      "document": "d8-tong-hop",
+      "clause": 1,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-iii/section-1/article-25/clause-1"
+      ],
+      "candidates": 34
+    },
+    {
+      "document": "d8-tong-hop",
+      "clause": 2,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-c",
+        "45-2019-qh14/chapter-vii/section-1/article-107/clause-3"
+      ],
+      "candidates": 22
+    },
+    {
+      "document": "d8-tong-hop",
+      "clause": 3,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-viii/section-2/article-129/clause-1"
+      ],
+      "candidates": 25
+    },
+    {
+      "document": "d8-tong-hop",
+      "clause": 4,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-vii/section-2/article-112/clause-1/point-đ"
+      ],
+      "candidates": 25
+    },
+    {
+      "document": "d8-tong-hop",
+      "clause": 5,
+      "hit": true,
+      "clause_hit": true,
+      "expected": [
+        "45-2019-qh14/chapter-viii/section-1/article-127/clause-3"
+      ],
+      "candidates": 43
+    }
+  ]
+}

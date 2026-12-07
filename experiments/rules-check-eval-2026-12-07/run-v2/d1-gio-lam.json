@@ -1,0 +1,118 @@
+{
+  "version": "rules-check-v2",
+  "as_of": "2026-12-07",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "served_by": [
+    "claude-opus-5-5"
+  ],
+  "calls": 1,
+  "cost_usd": 0.2398,
+  "counts": {
+    "consistent": 2,
+    "conflict": 2,
+    "unclear": 1,
+    "error": 0
+  },
+  "errors": [],
+  "clauses": [
+    {
+      "index": 1,
+      "heading": "",
+      "text": "1. Thời giờ làm việc bình thường là 10 giờ trong một ngày, từ thứ Hai đến thứ Bảy.",
+      "verdict": "conflict",
+      "explanation": "Nội quy quy định làm việc 10 giờ/ngày, từ thứ Hai đến thứ Bảy, tức 60 giờ/tuần. Điều 105 quy định thời giờ làm việc bình thường 'không quá 08 giờ trong 01 ngày', nếu tính theo tuần thì 'không quá 10 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần'. Mức 10 giờ/ngày chỉ được phép khi tính theo tuần, nhưng tổng 60 giờ/tuần vẫn vượt giới hạn 48 giờ.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vii/section-1/article-105/clause-1",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VII > Mục 1 > Điều 105 > Khoản 1",
+          "text": "Điều 105. Thời giờ làm việc bình thường\n1. Thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần."
+        },
+        {
+          "unit_id": "45-2019-qh14/chapter-vii/section-1/article-105/clause-2",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VII > Mục 1 > Điều 105 > Khoản 2",
+          "text": "Điều 105. Thời giờ làm việc bình thường\n2. Người sử dụng lao động có quyền quy định thời giờ làm việc theo ngày hoặc tuần nhưng phải thông báo cho người lao động biết; trường hợp theo tuần thì thời giờ làm việc bình thường không quá 10 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần.\nNhà nước khuyến khích người sử dụng lao động thực hiện tuần làm việc 40 giờ đối với người lao động."
+        }
+      ],
+      "candidates": 19
+    },
+    {
+      "index": 2,
+      "heading": "",
+      "text": "2. Người lao động làm việc 08 giờ liên tục ban ngày được nghỉ giữa giờ 30 phút liên tục.",
+      "verdict": "consistent",
+      "explanation": "Nội quy cho người làm 08 giờ liên tục ban ngày nghỉ giữa giờ 30 phút liên tục. Khoản 1 Điều 109 quy định người làm 'từ 06 giờ trở lên trong một ngày thì được nghỉ giữa giờ ít nhất 30 phút liên tục'. Nội quy đáp ứng mức tối thiểu đối với làm việc ban ngày.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vii/section-2/article-109/clause-1",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VII > Mục 2 > Điều 109 > Khoản 1",
+          "text": "Điều 109. Nghỉ trong giờ làm việc\n1. Người lao động làm việc theo thời giờ làm việc quy định tại Điều 105 của Bộ luật này từ 06 giờ trở lên trong một ngày thì được nghỉ giữa giờ ít nhất 30 phút liên tục, làm việc ban đêm thì được nghỉ giữa giờ ít nhất 45 phút liên tục.\nTrường hợp người lao động làm việc theo ca liên tục từ 06 giờ trở lên thì thời gian nghỉ giữa giờ được tính vào giờ làm việc."
+        }
+      ],
+      "candidates": 17
+    },
+    {
+      "index": 3,
+      "heading": "",
+      "text": "3. Mỗi tuần người lao động được nghỉ ít nhất 24 giờ liên tục vào ngày Chủ nhật.",
+      "verdict": "consistent",
+      "explanation": "Nội quy cho nghỉ hằng tuần ít nhất 24 giờ liên tục vào ngày Chủ nhật. Điều 111 quy định 'mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục' và người sử dụng lao động được xếp ngày nghỉ 'vào ngày Chủ nhật' nhưng phải ghi vào nội quy lao động. Nội quy phù hợp với cả hai khoản.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vii/section-2/article-111/clause-1",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VII > Mục 2 > Điều 111 > Khoản 1",
+          "text": "Điều 111. Nghỉ hằng tuần\n1. Mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục. Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày."
+        },
+        {
+          "unit_id": "45-2019-qh14/chapter-vii/section-2/article-111/clause-2",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VII > Mục 2 > Điều 111 > Khoản 2",
+          "text": "Điều 111. Nghỉ hằng tuần\n2. Người sử dụng lao động có quyền quyết định sắp xếp ngày nghỉ hằng tuần vào ngày Chủ nhật hoặc ngày xác định khác trong tuần nhưng phải ghi vào nội quy lao động."
+        }
+      ],
+      "candidates": 19
+    },
+    {
+      "index": 4,
+      "heading": "",
+      "text": "4. Người lao động làm thêm giờ không quá 60 giờ trong một tháng.",
+      "verdict": "conflict",
+      "explanation": "Nội quy cho làm thêm giờ đến 60 giờ/tháng. Điểm b khoản 2 Điều 107 yêu cầu số giờ làm thêm 'không quá 40 giờ trong 01 tháng'. Mức 60 giờ vượt giới hạn luật định.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-b",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VII > Mục 1 > Điều 107 > Khoản 2 > Điểm b",
+          "text": "Điều 107. Làm thêm giờ\n2. Người sử dụng lao động được sử dụng người lao động làm thêm giờ khi đáp ứng đầy đủ các yêu cầu sau đây:\nb) Bảo đảm số giờ làm thêm của người lao động không quá 50% số giờ làm việc bình thường trong 01 ngày; trường hợp áp dụng quy định thời giờ làm việc bình thường theo tuần thì tổng số giờ làm việc bình thường và số giờ làm thêm không quá 12 giờ trong 01 ngày; không quá 40 giờ trong 01 tháng;"
+        }
+      ],
+      "candidates": 21
+    },
+    {
+      "index": 5,
+      "heading": "",
+      "text": "5. Người lao động mặc đồng phục của công ty trong giờ làm việc.",
+      "verdict": "unclear",
+      "explanation": "Nội quy yêu cầu người lao động mặc đồng phục trong giờ làm việc. Không ứng viên nào quy định về đồng phục; đây là nội dung quản lý nội bộ, các ứng viên không đủ căn cứ để đối chiếu.",
+      "flags": [],
+      "citations": [],
+      "candidates": 29
+    }
+  ],
+  "prompt_file": "rules-check-v1.md",
+  "prompt_sha256": "2b69f7f5948acb0f8f27a497dd9bc79b86a24e2e863198bf71e5c16853e69e53"
+}

@@ -1,0 +1,119 @@
+{
+  "version": "rules-check-v1",
+  "as_of": "2026-12-07",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "served_by": [
+    "claude-opus-5-5"
+  ],
+  "calls": 1,
+  "cost_usd": 0.2288,
+  "counts": {
+    "consistent": 2,
+    "conflict": 3,
+    "unclear": 0,
+    "error": 0
+  },
+  "errors": [],
+  "clauses": [
+    {
+      "index": 1,
+      "heading": "",
+      "text": "1. Người lao động làm công việc có chức danh nghề nghiệp cần trình độ chuyên môn từ cao đẳng trở lên thử việc không quá 90 ngày.",
+      "verdict": "conflict",
+      "explanation": "Nội quy cho phép thử việc tới 90 ngày với công việc cần trình độ từ cao đẳng trở lên. Điều 25 khoản 2 BLLĐ quy định thời gian thử việc \"không quá 60 ngày\" đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên. Như vậy nội quy vượt mức tối đa và kém có lợi hơn cho người lao động.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-1/article-25/clause-2",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 1 > Điều 25 > Khoản 2",
+          "text": "Điều 25. Thời gian thử việc\n2. Không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên;"
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 2,
+      "heading": "",
+      "text": "2. Tiền lương của người lao động trong thời gian thử việc bằng 85% mức lương của công việc đó.",
+      "verdict": "consistent",
+      "explanation": "Nội quy trả lương thử việc bằng 85% mức lương của công việc. Điều 26 BLLĐ quy định lương thử việc do hai bên thỏa thuận \"nhưng ít nhất phải bằng 85% mức lương của công việc đó\". Mức 85% đúng bằng mức tối thiểu nên phù hợp, nhưng không nên hiểu là mức cố định thay cho thỏa thuận cao hơn.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-1/article-26",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 1 > Điều 26",
+          "text": "Điều 26. Tiền lương thử việc\nTiền lương của người lao động trong thời gian thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó."
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 3,
+      "heading": "",
+      "text": "3. Khi ký hợp đồng, người lao động phải nộp bản chính văn bằng, chứng chỉ để phòng nhân sự giữ đến khi nghỉ việc.",
+      "verdict": "conflict",
+      "explanation": "Nội quy yêu cầu người lao động nộp bản chính văn bằng, chứng chỉ để công ty giữ đến khi nghỉ việc. Điều 17 khoản 1 BLLĐ cấm người sử dụng lao động \"giữ bản chính giấy tờ tùy thân, văn bằng, chứng chỉ của người lao động\", và Nghị định 283/2026 phạt tiền hành vi này. Vì vậy điều khoản này trái luật.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-1/article-17/clause-1",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 1 > Điều 17 > Khoản 1",
+          "text": "Điều 17. Hành vi người sử dụng lao động không được làm khi giao kết, thực hiện hợp đồng lao động\n1. Giữ bản chính giấy tờ tùy thân, văn bằng, chứng chỉ của người lao động."
+        },
+        {
+          "unit_id": "283-2026-nd-cp/chapter-ii/section-2/article-15/clause-2/point-a",
+          "document_id": "283-2026-nd-cp",
+          "document": "Nghị định số 283/2026/NĐ-CP",
+          "path": "Chương II > Mục 2 > Điều 15 > Khoản 2 > Điểm a",
+          "text": "Điều 15. Vi phạm quy định về giao kết hợp đồng lao động\n2. Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với người sử dụng lao động có một trong các hành vi sau đây:\na) Giữ bản chính giấy tờ tùy thân, văn bằng hoặc chứng chỉ của người lao động khi giao kết hoặc thực hiện hợp đồng lao động;"
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 4,
+      "heading": "",
+      "text": "4. Người lao động phải đặt cọc 2.000.000 đồng để bảo đảm thực hiện hợp đồng lao động.",
+      "verdict": "conflict",
+      "explanation": "Nội quy buộc người lao động đặt cọc 2.000.000 đồng để bảo đảm thực hiện hợp đồng. Điều 17 khoản 2 BLLĐ cấm người sử dụng lao động \"yêu cầu người lao động phải thực hiện biện pháp bảo đảm bằng tiền hoặc tài sản khác cho việc thực hiện hợp đồng lao động\". Vì vậy điều khoản này trái luật.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-1/article-17/clause-2",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 1 > Điều 17 > Khoản 2",
+          "text": "Điều 17. Hành vi người sử dụng lao động không được làm khi giao kết, thực hiện hợp đồng lao động\n2. Yêu cầu người lao động phải thực hiện biện pháp bảo đảm bằng tiền hoặc tài sản khác cho việc thực hiện hợp đồng lao động."
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 5,
+      "heading": "",
+      "text": "5. Người lao động làm việc theo hợp đồng không xác định thời hạn muốn đơn phương chấm dứt hợp đồng phải báo trước ít nhất 45 ngày.",
+      "verdict": "consistent",
+      "explanation": "Nội quy yêu cầu người lao động làm hợp đồng không xác định thời hạn phải báo trước ít nhất 45 ngày khi đơn phương chấm dứt hợp đồng. Điều 35 khoản 1 điểm a BLLĐ quy định \"ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn\", nên nội quy phù hợp. Người rà soát nên lưu ý thêm các trường hợp không phải báo trước theo khoản 2 Điều 35 và thời hạn 120 ngày cho ngành nghề đặc thù theo Điều 7 Nghị định 145/2020.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-3/article-35/clause-1/point-a",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 3 > Điều 35 > Khoản 1 > Điểm a",
+          "text": "Điều 35. Quyền đơn phương chấm dứt hợp đồng lao động của người lao động\n1. Người lao động có quyền đơn phương chấm dứt hợp đồng lao động nhưng phải báo trước cho người sử dụng lao động như sau:\na) Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn;"
+        }
+      ],
+      "candidates": 14
+    }
+  ],
+  "prompt_file": "rules-check-v1.md",
+  "prompt_sha256": "2b69f7f5948acb0f8f27a497dd9bc79b86a24e2e863198bf71e5c16853e69e53"
+}

@@ -120,13 +120,16 @@
 						{#each kb.documents as d, i (i)}
 							<li>
 								<span class="docicon" title={/^https:\/\//.test(d.source_url) ? undefined : t('kb.uploaded')}><Icon name="doc" /></span>
-								<span class="docname"><span class="serif">{d.title}</span>{#if d.synthetic}<span class="chip synthetic">{t('common.synthetic')}</span>{/if}</span>
+								<span class="docname"><span class="serif">{d.title}</span>{#if d.synthetic}<span class="chip synthetic">{t('common.synthetic')}</span>{/if}{#if d.capture}<span class="chip attention">{t('kb.ocr')}</span>{/if}</span>
 								<span class="docactions">
 									{#if /^https:\/\//.test(d.source_url)}<a href={d.source_url} target="_blank" rel="noopener noreferrer">{t('kb.source')}</a>{/if}
 									{#if fromVbpl(d) && kb.vbpl_enabled && canReview(session.account)}
 										<button type="button" class="btn quiet small" disabled={busyDoc === d.document_id} onclick={() => askCheck(d)}><Icon name="globe" />{t('kb.check.run')}</button>
 									{/if}
 								</span>
+								{#if d.capture}
+									<p class="ocrnote small muted">{t('kb.ocr.detail', { engine: d.capture.engine, n: d.capture.pages, low: Math.round(d.capture.min_confidence) })}</p>
+								{/if}
 								{#if kb.source_checks[d.document_id]}
 									{@const c = kb.source_checks[d.document_id]}
 									<div class="check {tone(c)}" role="status">
@@ -137,6 +140,7 @@
 										{#if c.effect_status || c.effective_to}
 											<p class="small">{[t('kb.check.status', { status: c.effect_status ?? '-' }), c.effective_to ? t('kb.check.until', { date: formatDay(c.effective_to) }) : ''].join(' ').trim()}</p>
 										{/if}
+										{#if c.stale}<p class="small muted">{t('kb.check.stale')}</p>{/if}
 										{#if c.partly_ended && !c.ended}<p class="small muted">{t('kb.check.partly')}</p>{/if}
 										{#if c.claims.length}
 											<details>
@@ -238,6 +242,10 @@
 		gap: 8px;
 		align-items: center;
 	}
+	.ocrnote {
+		grid-column: 2 / -1;
+		margin: -6px 0 0;
+	}
 	.check {
 		grid-column: 2 / -1;
 		display: grid;
@@ -338,7 +346,8 @@
 		}
 	}
 	@media (max-width: 600px) {
-		.check {
+		.check,
+		.ocrnote {
 			grid-column: 1 / -1;
 		}
 	}

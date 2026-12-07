@@ -20,6 +20,12 @@ VM e2-micro (Debian 13) dùng chung với 9Router và trang học `goc-hoc`; Lex
 Cờ khởi động: `--public-host vlexora.duckdns.org --bind 172.18.0.1 --port 8770 --allow-vbpl --router-model MODEL_OSS_120B --extract-model MODEL_OSS_120B --approve-router` (ngân sách 300 lượt trả lời, 200 lượt tách quy phạm mỗi lần khởi động).
 Đề xuất nhãn bằng model cần Claude Code nên không bật trên VM; 152 câu của bộ câu hỏi v1 đã có đề xuất lưu sẵn.
 
+Công cụ cho nhân sự (từ 07/12):
+- Tra cứu theo ngày (`/lookup`) đọc bộ văn bản scope v3 và các cạnh sửa đổi từ đường dẫn mặc định, tính từ `~/lexora/app`: `data/normalized/experiment-scope-v3-v48feefc6d53b` và `data/kb/amendments-scope-v3-v48feefc6d53b-v2` (chép từ máy cá nhân, khoảng 6 MB).
+- Xuất cuộc hỏi đáp ra Word cần `python-docx` trong `~/lexora/venv` (`venv/bin/pip install python-docx==1.2.0`).
+- Không cài Tesseract: VM chỉ có 1 GB RAM dùng chung, một trang OCR cần vài trăm MB; không có engine thì app tự ẩn OCR.
+- Soát nội quy cần Claude Code (`--rules-model`) nên không bật trên VM; trang `/rules` vẫn ước tính được số lượt gọi.
+
 ## Thao tác thường gặp
 
 ```sh

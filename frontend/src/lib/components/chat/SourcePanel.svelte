@@ -54,7 +54,9 @@
 
 	const crumb = (p: ChatSource['path'][number]) => {
 		const key = `unit.${p.unit_type}` as MessageKey;
-		const name = `${t(key)} ${p.label ?? ''}`.trim();
+		// Chapter labels are stored in lower case ("iii"); statutes and unitLabel write Chương III.
+		const label = p.unit_type === 'chapter' ? (p.label ?? '').toUpperCase() : (p.label ?? '');
+		const name = `${t(key)} ${label}`.trim();
 		const head = name.charAt(0).toUpperCase() + name.slice(1);
 		return p.heading ? `${head}. ${p.heading}` : head;
 	};
@@ -83,6 +85,7 @@
 		<p class="kbs small">
 			<span>{t('chat.inKb', { names: kbNames })}</span>
 			{#if citation.synthetic}<span class="chip synthetic">{t('common.synthetic')}</span>{/if}
+			{#if citation.needs_recheck}<span class="chip attention">{t('chat.recheck')}</span>{/if}
 			{#if citation.edited}<span class="chip">{t('chat.edited')}</span>{/if}
 			{#if citation.dense_rank && !citation.lexical_rank}<span class="chip">{t('chat.byMeaning')}</span>{/if}
 		</p>

@@ -74,6 +74,12 @@
 		if (!aiAllowed) extraction = 'rules';
 	});
 
+	// Recorded with the published document so readers know its text came from OCR.
+	const ocrNote = (r: OcrResult) => {
+		const scores = r.pages.map((p) => p.confidence);
+		return { engine: r.engine, pages: scores.length, mean_confidence: scores.reduce((a, b) => a + b, 0) / scores.length, min_confidence: Math.min(...scores) };
+	};
+
 	function pickFile(event: Event) {
 		file = (event.currentTarget as HTMLInputElement).files?.[0] ?? null;
 		ocr = null;
@@ -144,7 +150,7 @@
 			else if (source === 'catalog' || source === 'link')
 				made = await api('/api/prepare-vbpl', { vbpl_id: fetched!.vbpl_id, source_sha256: fetched!.source_sha256, article_ids: chosen, target, extraction });
 			else if (source === 'file' && useOcr)
-				made = await api('/api/prepare', { title, text: ocrTexts.join(''), synthetic, target, extraction });
+				made = await api('/api/prepare', { title, text: ocrTexts.join(''), synthetic, target, extraction, ocr: ocrNote(ocr!) });
 			else if (source === 'file')
 				made = await api('/api/prepare-file', { filename: file!.name, content_base64: toBase64(await file!.arrayBuffer()), title, synthetic, target, extraction });
 			else made = await api('/api/prepare', { title, text, synthetic, target, extraction });
