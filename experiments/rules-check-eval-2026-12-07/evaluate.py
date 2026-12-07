@@ -2,8 +2,8 @@
 
   python evaluate.py provisions                      # print the expected provisions' text, to check the answers
   python evaluate.py candidates                      # free: is the expected provision among the candidates? (candidates-<version>.json)
-  python evaluate.py run --approve-claude            # 8 real calls (one per document), results kept in run/
-  python evaluate.py score                           # verdict accuracy and citation hits from run/, writes results.md
+  python evaluate.py run --approve-claude [--out run-v2]   # 8 real calls (one per document), kept in run/ (or --out)
+  python evaluate.py score [--out run-v2]            # verdict accuracy and citation hits, score.json (or score-<out>.json)
 
 Run from the repository root (or a worktree) with the data paths given by --root; as_of is fixed so results repeat.
 """
@@ -84,12 +84,12 @@ def candidates(root):
     return rows
 
 
-def run(root, approve):
+def run(root, approve, name):
     if not approve:
         raise SystemExit("A real run needs --approve-claude (8 calls to " + MODEL + ")")
     from legal_ai.providers.claude_code import ClaudeCodeProvider
     data, lookup = load(root)
-    out = HERE / "run"
+    out = HERE / name
     out.mkdir(exist_ok=False)
     plans = [rules_check.plan(lookup, text_of(d), AS_OF, MODEL) for d in data["documents"]]
     calls = sum(p["calls"] for p in plans)
@@ -103,13 +103,14 @@ def run(root, approve):
     (out / "plan.json").write_text(json.dumps(plans, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def score(root):
+def score(root, name):
     data, lookup = load(root)
-    # The paid run used rules-check-v1 (one Point per Clause); its recall is the v1 measurement, not today's code.
-    recall = json.loads((HERE / "candidates-v1.json").read_text(encoding="utf-8"))
+    # Recall is the measurement for the version the run used (run/ is rules-check-v1), not necessarily today's code.
+    version = json.loads((HERE / name / "plan.json").read_text(encoding="utf-8"))[0]["version"]
+    recall = json.loads((HERE / f"candidates-{version.rsplit('-', 1)[1]}.json").read_text(encoding="utf-8"))
     rows, cost = [], 0.0
     for doc in data["documents"]:
-        result = json.loads((HERE / "run" / f"{doc['id']}.json").read_text(encoding="utf-8"))
+        result = json.loads((HERE / name / f"{doc['id']}.json").read_text(encoding="utf-8"))
         cost += result["cost_usd"] or 0
         for c, got in zip(doc["clauses"], result["clauses"]):
             ok = got["verdict"] in ({"consistent", "unclear"} if c["expected"] == "neutral" else {c["expected"]})
@@ -126,13 +127,13 @@ def score(root):
         by[kind] = {"n": len(part), "correct": sum(r["correct"] for r in part),
                     "unclear": sum(r["verdict"] == "unclear" for r in part)}
     scored = [r for r in rows if r["cites_expected"] is not None]
-    summary = {"version": "rules-eval-v1", "model": MODEL, "effort": EFFORT, "as_of": AS_OF, "clauses": len(rows),
+    summary = {"version": "rules-eval-v1", "check_version": version, "model": MODEL, "effort": EFFORT, "as_of": AS_OF, "clauses": len(rows),
                "correct": count(lambda r: r["correct"]), "by_expected": by,
                "missed_conflicts": count(lambda r: r["expected"] == "conflict" and r["verdict"] == "consistent"),
                "false_conflicts": count(lambda r: r["expected"] != "conflict" and r["verdict"] == "conflict"),
                "cites_expected": sum(r["cites_expected"] for r in scored), "cites_scored": len(scored),
                "candidate_recall": [recall["hits"], recall["total"]], "cost_usd": round(cost, 4), "rows": rows}
-    (HERE / "score.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    (HERE / ("score.json" if name == "run" else f"score-{name}.json")).write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({k: v for k, v in summary.items() if k != "rows"}, ensure_ascii=False, indent=1))
     for r in rows:
         if not r["correct"] or r["cites_expected"] is False:
@@ -144,7 +145,8 @@ if __name__ == "__main__":
     parser.add_argument("step", choices=["provisions", "candidates", "run", "score"])
     parser.add_argument("--root", type=Path, default=Path.cwd(), help="folder holding data/ (the main checkout)")
     parser.add_argument("--approve-claude", action="store_true")
+    parser.add_argument("--out", default="run", help="run folder under this directory")
     args = parser.parse_args()
     root = args.root.resolve()
     {"provisions": lambda: provisions(root), "candidates": lambda: candidates(root),
-     "run": lambda: run(root, args.approve_claude), "score": lambda: score(root)}[args.step]()
+     "run": lambda: run(root, args.approve_claude, args.out), "score": lambda: score(root, args.out)}[args.step]()

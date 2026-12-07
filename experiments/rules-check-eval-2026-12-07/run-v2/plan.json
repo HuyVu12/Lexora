@@ -1,0 +1,114 @@
+[
+  {
+    "version": "rules-check-v2",
+    "as_of": "2026-12-07",
+    "clauses": 5,
+    "calls": 1,
+    "model": "claude-opus-5-5",
+    "input_tokens": 28638,
+    "output_tokens": 1750,
+    "cost_usd": 0.2641,
+    "price_per_million": {
+      "input": 4.0,
+      "output": 20.0
+    }
+  },
+  {
+    "version": "rules-check-v2",
+    "as_of": "2026-12-07",
+    "clauses": 5,
+    "calls": 1,
+    "model": "claude-opus-5-5",
+    "input_tokens": 31154,
+    "output_tokens": 1750,
+    "cost_usd": 0.2842,
+    "price_per_million": {
+      "input": 4.0,
+      "output": 20.0
+    }
+  },
+  {
+    "version": "rules-check-v2",
+    "as_of": "2026-12-07",
+    "clauses": 5,
+    "calls": 1,
+    "model": "claude-opus-5-5",
+    "input_tokens": 38468,
+    "output_tokens": 1750,
+    "cost_usd": 0.3427,
+    "price_per_million": {
+      "input": 4.0,
+      "output": 20.0
+    }
+  },
+  {
+    "version": "rules-check-v2",
+    "as_of": "2026-12-07",
+    "clauses": 5,
+    "calls": 1,
+    "model": "claude-opus-5-5",
+    "input_tokens": 41240,
+    "output_tokens": 1750,
+    "cost_usd": 0.3649,
+    "price_per_million": {
+      "input": 4.0,
+      "output": 20.0
+    }
+  },
+  {
+    "version": "rules-check-v2",
+    "as_of": "2026-12-07",
+    "clauses": 5,
+    "calls": 1,
+    "model": "claude-opus-5-5",
+    "input_tokens": 37850,
+    "output_tokens": 1750,
+    "cost_usd": 0.3378,
+    "price_per_million": {
+      "input": 4.0,
+      "output": 20.0
+    }
+  },
+  {
+    "version": "rules-check-v2",
+    "as_of": "2026-12-07",
+    "clauses": 5,
+    "calls": 1,
+    "model": "claude-opus-5-5",
+    "input_tokens": 43193,
+    "output_tokens": 1750,
+    "cost_usd": 0.3805,
+    "price_per_million": {
+      "input": 4.0,
+      "output": 20.0
+    }
+  },
+  {
+    "version": "rules-check-v2",
+    "as_of": "2026-12-07",
+    "clauses": 5,
+    "calls": 1,
+    "model": "claude-opus-5-5",
+    "input_tokens": 51495,
+    "output_tokens": 1750,
+    "cost_usd": 0.447,
+    "price_per_million": {
+      "input": 4.0,
+      "output": 20.0
+    }
+  },
+  {
+    "version": "rules-check-v2",
+    "as_of": "2026-12-07",
+    "clauses": 5,
+    "calls": 1,
+    "model": "claude-opus-5-5",
+    "input_tokens": 35412,
+    "output_tokens": 1750,
+    "cost_usd": 0.3183,
+    "price_per_million": {
+      "input": 4.0,
+      "output": 20.0
+    }
+  }
+]

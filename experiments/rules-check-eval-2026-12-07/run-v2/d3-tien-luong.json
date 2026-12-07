@@ -1,0 +1,119 @@
+{
+  "version": "rules-check-v2",
+  "as_of": "2026-12-07",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "served_by": [
+    "claude-opus-5-5"
+  ],
+  "calls": 1,
+  "cost_usd": 0.2995,
+  "counts": {
+    "consistent": 2,
+    "conflict": 3,
+    "unclear": 0,
+    "error": 0
+  },
+  "errors": [],
+  "clauses": [
+    {
+      "index": 1,
+      "heading": "",
+      "text": "1. Tiền lương làm thêm giờ vào ngày thường được trả bằng 120% tiền lương giờ làm việc bình thường.",
+      "verdict": "conflict",
+      "explanation": "Nội quy trả tiền làm thêm giờ ngày thường bằng 120% tiền lương giờ bình thường. Luật quy định \"vào ngày thường, ít nhất bằng 150%\". Mức 120% thấp hơn mức tối thiểu nên kém có lợi hơn cho người lao động.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vi/article-98/clause-1/point-a",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VI > Điều 98 > Khoản 1 > Điểm a",
+          "text": "Điều 98. Tiền lương làm thêm giờ, làm việc vào ban đêm\n1. Người lao động làm thêm giờ được trả lương tính theo đơn giá tiền lương hoặc tiền lương thực trả theo công việc đang làm như sau:\na) Vào ngày thường, ít nhất bằng 150%;"
+        },
+        {
+          "unit_id": "145-2020-nd-cp/chapter-vi/section-2/article-55/clause-1/point-b",
+          "document_id": "145-2020-nd-cp",
+          "document": "Nghị định số 145/2020/NĐ-CP",
+          "path": "Chương VI > Mục 2 > Điều 55 > Khoản 1 > Điểm b",
+          "text": "Điều 55. Tiền lương làm thêm giờ\n1. Đối với người lao động hưởng lương theo thời gian, được trả lương làm thêm giờ khi làm việc ngoài thời giờ làm việc bình thường do người sử dụng lao động quy định theo Điều 105 của Bộ luật Lao động và được tính theo công thức sau:\nTiền lương làm thêm giờ\n=\nTiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường\nx\nMức ít nhất 150% hoặc 200% hoặc 300%\nx\nSố giờ  làm thêm\nTrong đó:\nb) Mức ít nhất bằng 150% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường, áp dụng đối với giờ làm thêm vào ngày thường; mức ít nhất bằng 200% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường, áp dụng đối với giờ làm thêm vào ngày nghỉ hằng tuần; mức ít nhất bằng 300% so với tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường, áp dụng đối với giờ làm thêm vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương, chưa kể tiền lương của ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương đối với người lao động hưởng lương ngày."
+        }
+      ],
+      "candidates": 22
+    },
+    {
+      "index": 2,
+      "heading": "",
+      "text": "2. Người lao động làm thêm giờ vào ngày nghỉ lễ, tết được trả ít nhất bằng 300% tiền lương, chưa kể tiền lương ngày lễ, tết.",
+      "verdict": "consistent",
+      "explanation": "Nội quy trả ít nhất 300% cho giờ làm thêm vào ngày nghỉ lễ, tết, chưa kể tiền lương ngày lễ, tết. Luật quy định \"ít nhất bằng 300% chưa kể tiền lương ngày lễ, tết\" (đối với người hưởng lương ngày). Nội quy bằng mức luật định, thậm chí không giới hạn ở người hưởng lương ngày.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vi/article-98/clause-1/point-c",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VI > Điều 98 > Khoản 1 > Điểm c",
+          "text": "Điều 98. Tiền lương làm thêm giờ, làm việc vào ban đêm\n1. Người lao động làm thêm giờ được trả lương tính theo đơn giá tiền lương hoặc tiền lương thực trả theo công việc đang làm như sau:\nc) Vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương, ít nhất bằng 300% chưa kể tiền lương ngày lễ, tết, ngày nghỉ có hưởng lương đối với người lao động hưởng lương ngày."
+        }
+      ],
+      "candidates": 25
+    },
+    {
+      "index": 3,
+      "heading": "",
+      "text": "3. Công ty được khấu trừ đến 50% tiền lương hằng tháng của người lao động để bồi thường thiệt hại do làm hỏng thiết bị.",
+      "verdict": "conflict",
+      "explanation": "Nội quy cho phép khấu trừ đến 50% tiền lương hằng tháng để bồi thường thiệt hại do làm hỏng thiết bị. Luật quy định mức khấu trừ hằng tháng \"không được quá 30% tiền lương thực trả hằng tháng\" (sau khi trích nộp bảo hiểm, thuế). Mức 50% vượt giới hạn này.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vi/article-102/clause-3",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VI > Điều 102 > Khoản 3",
+          "text": "Điều 102. Khấu trừ tiền lương\n3. Mức khấu trừ tiền lương hằng tháng không được quá 30% tiền lương thực trả hằng tháng của người lao động sau khi trích nộp các khoản bảo hiểm xã hội bắt buộc, bảo hiểm y tế, bảo hiểm thất nghiệp, thuế thu nhập cá nhân."
+        }
+      ],
+      "candidates": 23
+    },
+    {
+      "index": 4,
+      "heading": "",
+      "text": "4. Người lao động phải dùng tiền lương để mua sản phẩm của công ty theo chỉ tiêu hằng tháng.",
+      "verdict": "conflict",
+      "explanation": "Nội quy bắt người lao động dùng tiền lương mua sản phẩm của công ty theo chỉ tiêu hằng tháng. Luật quy định người sử dụng lao động \"không được ép buộc người lao động chi tiêu lương vào việc mua hàng hóa\" của mình. Đây là điều pháp luật cấm.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vi/article-94/clause-2",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VI > Điều 94 > Khoản 2",
+          "text": "Điều 94. Nguyên tắc trả lương\n2. Người sử dụng lao động không được hạn chế hoặc can thiệp vào quyền tự quyết chi tiêu lương của người lao động; không được ép buộc người lao động chi tiêu lương vào việc mua hàng hóa, sử dụng dịch vụ của người sử dụng lao động hoặc của đơn vị khác mà người sử dụng lao động chỉ định."
+        }
+      ],
+      "candidates": 26
+    },
+    {
+      "index": 5,
+      "heading": "",
+      "text": "5. Người lao động làm việc vào ban đêm được trả thêm ít nhất bằng 30% tiền lương tính theo đơn giá tiền lương của công việc làm vào ban ngày.",
+      "verdict": "consistent",
+      "explanation": "Nội quy trả thêm ít nhất 30% tiền lương cho người làm việc ban đêm. Luật quy định \"được trả thêm ít nhất bằng 30%\", tính theo đơn giá tiền lương hoặc tiền lương thực trả của ngày làm việc bình thường. Mức trả bằng luật định, nhưng người rà soát nên xem cụm \"công việc làm vào ban ngày\" có trùng với căn cứ tính của luật không.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vi/article-98/clause-2",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VI > Điều 98 > Khoản 2",
+          "text": "Điều 98. Tiền lương làm thêm giờ, làm việc vào ban đêm\n2. Người lao động làm việc vào ban đêm thì được trả thêm ít nhất bằng 30% tiền lương tính theo đơn giá tiền lương hoặc tiền lương thực trả theo công việc của ngày làm việc bình thường."
+        }
+      ],
+      "candidates": 20
+    }
+  ],
+  "prompt_file": "rules-check-v1.md",
+  "prompt_sha256": "2b69f7f5948acb0f8f27a497dd9bc79b86a24e2e863198bf71e5c16853e69e53"
+}
