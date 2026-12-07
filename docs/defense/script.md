@@ -2,7 +2,7 @@
 
 Slides: `docs/defense/slides/index.html` (open in Chrome or Edge, press F for fullscreen).
 Keys: right arrow or Space for next, left arrow for back, N shows the speaker name, G shows all slides.
-Demo video (fallback for slide 17): `docs/defense/video/lexora-demo.mp4`, English subtitles in `lexora-demo.srt`.
+Demo videos (fallback for slide 17): `docs/defense/video/lexora-demo-en.mp4` (English UI and narration) and `lexora-demo-vi.mp4` (Vietnamese UI and narration), each with a matching `.srt` subtitle file.
 
 Split: Kha presents slides 1-10 (problem, idea, knowledge base, RQ1, RQ2), Vũ presents slides 11-21 (RQ3, demo, business, conclusion).
 Target time: Kha about 9.5 minutes, Vũ about 10.5 minutes.
@@ -215,7 +215,7 @@ Every sentence must be covered before we can publish.
 After publishing, a reader asks in Vietnamese, and the answer cites Article 25, Clause 2: no more than 60 days for a job that needs a college degree.
 Clicking the citation opens the exact quote.
 
-> VN: Nếu mạng hoặc app lỗi, mở `docs/defense/video/lexora-demo.mp4` (2 phút 27 giây, có tiếng và phụ đề) và nói "here is a recording of the same flow".
+> VN: Nếu mạng hoặc app lỗi, mở `docs/defense/video/lexora-demo-en.mp4` (2 phút 20 giây, có tiếng và phụ đề; bản tiếng Việt là `lexora-demo-vi.mp4`) và nói "here is a recording of the same flow".
 > Chuẩn bị trước: chạy `demo-build` ra store mới, đăng nhập sẵn, mở sẵn tab Import.
 > Không demo trang Monitor hay Research nếu thiếu thời gian.
 

@@ -1,0 +1,47 @@
+1
+00:00:00,768 --> 00:00:10,265
+Đây là video giới thiệu ngắn về Lexora, hệ thống hỏi đáp pháp luật lao động Việt Nam, nơi mọi câu trả lời đều truy được về một trích dẫn nguyên văn trong văn bản gốc.
+
+2
+00:00:11,280 --> 00:00:18,432
+Một người duyệt thuộc bộ phận pháp chế đăng nhập. Lexora có bốn vai trò: quản trị, người duyệt, người tra cứu và nhà phát triển.
+
+3
+00:00:21,202 --> 00:00:35,575
+Đầu tiên, chúng ta nhập văn bản. Ở đây, chúng ta dán Điều 24 đến Điều 27 của Bộ luật Lao động năm 2019 về thử việc, rồi tạo một kho tri thức công khai mới. Bộ tách theo quy tắc chạy ngay trên máy, không gọi mô hình nào.
+
+4
+00:00:41,544 --> 00:00:51,552
+Lexora chia văn bản thành Điều, Khoản, Điểm, rồi đề xuất các quy phạm. Mỗi thành phần của quy phạm, gồm chủ thể, tính quy phạm, hành vi và điều kiện, được tô màu ngay trên câu gốc.
+
+5
+00:00:53,324 --> 00:01:01,706
+Người duyệt chấp nhận hoặc từ chối từng quy phạm, hoặc sửa bằng cách chọn đúng các chữ trong văn bản. Các quy phạm còn lại của một Điều có thể được duyệt trong một bước.
+
+6
+00:01:06,641 --> 00:01:14,083
+Mọi câu đều phải được xử lý. Câu nào chưa có quy phạm thì cần thêm quy phạm, hoặc đánh dấu không phải quy phạm, trước khi công bố kho.
+
+7
+00:01:15,091 --> 00:01:22,823
+Ở màn xem trước, người duyệt ghi lại những gì đã kiểm tra rồi công bố. Kho tri thức trở thành một phiên bản bất biến, có tên người duyệt.
+
+8
+00:01:27,213 --> 00:01:35,816
+Đồ thị tri thức cho thấy các quy phạm đã duyệt, các chủ thể và tham chiếu chéo. Tham chiếu nào chưa xác định được thì được ghi rõ, không bao giờ bị bịa ra.
+
+9
+00:01:38,467 --> 00:01:45,955
+Bây giờ, chúng ta đặt câu hỏi như một nhân viên nhân sự: thời gian thử việc tối đa là bao lâu với công việc cần trình độ cao đẳng?
+
+10
+00:01:49,598 --> 00:01:58,770
+Câu trả lời chỉ dùng các quy phạm đã được duyệt. Mỗi ý đều dẫn tới Điều và Khoản tương ứng, và khi bấm vào trích dẫn, câu nguyên văn trong văn bản gốc sẽ hiện ra.
+
+11
+00:01:59,775 --> 00:02:07,879
+Với phần nghiên cứu, trang kết quả báo cáo thực nghiệm bốn điều kiện, từ chia đoạn cố định đến kho tri thức đã kiểm chứng, kèm kiểm định thống kê theo cặp.
+
+12
+00:02:10,259 --> 00:02:15,228
+Lexora. Có cấu trúc, kiểm chứng được, và do con người duyệt. Cảm ơn các bạn đã theo dõi.
