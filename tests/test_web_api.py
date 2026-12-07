@@ -470,6 +470,34 @@ class WebApiTests(unittest.TestCase):
         self.assertEqual(made.status_code, 200, made.text)
         self.assertEqual(made.json()["title"], "Tệp DOCX")
 
+    def test_recheck_a_base_document_on_vbpl_needs_a_reviewer_the_flag_and_a_confirmation(self):
+        law = "Điều 1. Thử việc\n1. Người lao động phải thông báo kết quả thử việc cho người sử dụng lao động.\n"
+        url = "https://vbpl.vn/van-ban/chi-tiet/139264"
+        draft = self.store.prepare("Bộ luật Giả định (Điều 1)", law, False, url, target={"mode": "new", "name": "Kho vbpl", "data_class": "public"})
+        self.store.publish(draft["id"], "phapche", "Đối chiếu", decisions={n["id"]: "approve" for n in draft["graph"]["nodes"] if n["kind"] == "NormClaim"})
+        kb = self.store.knowledge_bases()[0]["id"]
+        document = self.store.knowledge_base(kb)["documents"][0]["document_id"]
+        changed = law.replace("thông báo", "thông báo bằng văn bản")
+        raw = json.dumps({"success": True, "data": {"id": "139264", "documentContent": {"content": "".join(f"<p>{line}</p>" for line in changed.splitlines())}}}, ensure_ascii=False).encode("utf-8")
+        snapshot = Path(self.temp.name) / "document.json"
+        snapshot.write_bytes(raw)
+        manifest = {"source_sha256": digest(raw), "site_url": url, "local_path": str(snapshot),
+                    "metadata": {"vbpl_id": "139264", "is_translation": False, "effect_status": {"code": "HHL", "name": "Hết hiệu lực toàn bộ"}, "effective_to": "2026-12-01"}}
+        body = {"kb_id": kb, "document_id": document, "confirm": True}
+        reviewer = self.client("phapche", "review password 1")
+        self.assertIn("--allow-vbpl", self.post(reviewer, "/api/kb/recheck", body).json()["error"])
+        self.app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build, vbpl_dir=Path(self.temp.name) / "vbpl")
+        reviewer, reader = self.client("phapche", "review password 1"), self.client("nhansu", "reader password 1")
+        with mock.patch("legal_ai.web.app.fetch_document", return_value=manifest) as fetch:
+            self.assertEqual(self.post(reader, "/api/kb/recheck", body).status_code, 403)
+            self.assertEqual(self.post(reviewer, "/api/kb/recheck", body | {"confirm": False}).status_code, 400)
+            self.assertEqual(fetch.call_count, 0)
+            result = self.post(reviewer, "/api/kb/recheck", body)
+        self.assertEqual(result.status_code, 200, result.text)
+        self.assertEqual(fetch.call_args.args[0], "139264")
+        self.assertEqual((result.json()["ended"], result.json()["actor"], len(result.json()["claims"]) > 0), (True, "phapche", True))
+        self.assertEqual(reader.get("/api/kb", params={"id": kb}).json()["source_checks"][document]["effect_status"], "Hết hiệu lực toàn bộ")
+
     def _frozen_corpus(self, client):
         corpus = self.post(client, "/api/corpora", {"name": "Câu hỏi"}).json()
         self.post(client, "/api/corpus/file", {"corpus_id": corpus["id"], "filename": "luat.txt", "content_base64": base64.b64encode(SOURCE.encode("utf-8")).decode()})

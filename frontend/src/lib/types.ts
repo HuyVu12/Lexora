@@ -182,8 +182,23 @@ export interface KbDetail {
 	data_class: 'private' | 'public';
 	current_revision: string;
 	approved_claims: number;
-	documents: { title: string; source_url: string; synthetic: boolean }[];
+	documents: { document_id: string; title: string; source_url: string; synthetic: boolean }[];
 	revisions: { id: string; created_at: string; reviewer: string | null; reason: string }[];
+	source_checks: Record<string, SourceCheck>;
+	vbpl_enabled: boolean;
+}
+
+/** The latest re-check of one base document against vbpl.vn (`source-check-v1`). */
+export interface SourceCheck {
+	document_id: string;
+	checked_at: string;
+	actor: string;
+	effect_status: string | null;
+	effective_to: string | null;
+	ended: boolean;
+	partly_ended: boolean;
+	changed_units: string[];
+	claims: { id: string; label: string; unit_id: string }[];
 }
 
 export interface Citation {

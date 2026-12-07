@@ -42,6 +42,7 @@ from legal_ai.ingestion.files import MAX_FILE_BYTES, extract_text
 from legal_ai.ingestion.source_library import SourceLibrary
 from legal_ai.ingestion.vbpl_api import document_text, fetch_document, load_snapshot, unwrap
 from legal_ai.kb.import_review import MAX_BYTES, Conflict
+from legal_ai.kb.source_check import vbpl_reference
 from legal_ai.ops import report as results_report
 from legal_ai.ops.monitor import FEATURES, MeteredProvider, OpsStore, actor as call_actor
 from legal_ai.rag.review_chat import ChatService
@@ -190,6 +191,12 @@ class AccountUpdateBody(Body):
 
 class ImportVbplBody(Body):
     reference: str
+    confirm: bool = False
+
+
+class RecheckBody(Body):
+    kb_id: str
+    document_id: str
     confirm: bool = False
 
 
@@ -639,7 +646,7 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
 
     @app.get("/api/kb")
     def knowledge_base(id: str = Query(), _=Depends(current)):
-        return store.knowledge_base(id)
+        return store.knowledge_base(id) | {"vbpl_enabled": vbpl_dir is not None}
 
     @app.get("/api/kb/graph")
     def knowledge_base_graph(id: str = Query(), _=Depends(current)):
@@ -708,6 +715,24 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
         made = store.prepare(title, text, False, manifest["site_url"], target=body.target, **options(body))
         launch(made)
         return json_response(store.draft_view(made["id"]))
+
+    @app.post("/api/kb/recheck")
+    def recheck_source(body: RecheckBody, account=Depends(reviewer)):
+        """One confirmed vbpl.vn fetch of a base document; reports status changes and approved claims whose text moved."""
+        if vbpl_dir is None:
+            raise ValueError(NO_VBPL)
+        if not body.confirm:
+            raise ValueError("Hãy xác nhận trước khi Lexora gọi vbpl.vn")
+        document = next((d for d in store.knowledge_base(body.kb_id)["documents"] if d["document_id"] == body.document_id), None)
+        if document is None:
+            raise ValueError("Không tìm thấy văn bản này trong phiên bản hiện tại của kho")
+        reference = vbpl_reference(document["source_url"])
+        try:
+            manifest = fetch_document(reference, vbpl_dir)
+        except OSError as exc:
+            raise ValueError(f"Không kết nối được vbpl.vn ({exc.__class__.__name__})") from exc
+        text = vbpl_text(manifest, Path(manifest["local_path"]).read_bytes())
+        return store.check_source(body.kb_id, body.document_id, text, manifest, account["username"], date.today().isoformat())
 
     @app.post("/api/prepare-file")
     def prepare_file(body: PrepareFileBody, _=Depends(reviewer)):
