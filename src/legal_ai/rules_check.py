@@ -31,9 +31,11 @@ CORE = "45-2019-qh14"  # Bộ luật Lao động 2019
 # Listed Claude API prices in USD per million (input, output) tokens, cached 2026-11-03; a Claude Code login on a
 # subscription is billed differently, so this is an upper estimate. Unknown models get no cost estimate.
 PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
-# shortcut: Vietnamese at ~3 characters per token and a fixed output allowance (thinking included); calibrate from
-# real calls (the ledger keeps their usage) once a few runs exist.
-CHARS_PER_TOKEN, OUTPUT_PER_CALL, OUTPUT_PER_CLAUSE = 3, 2000, 300
+# Calibrated on one real call (2026-12-07, Opus 5.5, 5 clauses, experiments/runs/rules-check-smoke-2026-12-07):
+# 35.9k characters became 23.1k input tokens (~1.5 per token with Claude Code's own overhead), all written to the
+# 1-hour prompt cache, which bills twice the input price; output was 1.6k tokens with thinking.
+# shortcut: one calibration call; refit from the ledgers once a few real runs exist.
+CHARS_PER_TOKEN, CACHE_WRITE, OUTPUT_PER_CALL, OUTPUT_PER_CLAUSE = 1.5, 2.0, 1000, 150
 
 _START = re.compile(r"^\s*(?:(?:chương|mục|điều)\s+[\divxlc]+\b|\d+(?:\.\d+)*\s*[.)]|[a-zđ]\)|[-–•+*]\s)", re.IGNORECASE)
 _HEADING = re.compile(r"^\s*(?:chương|mục|điều)\s+[\divxlc]+\b", re.IGNORECASE)
@@ -143,7 +145,7 @@ def plan(lookup, text, as_of, model=None):
     input_tokens = math.ceil(sum(len(system) + len(request) for _, request in requests) / CHARS_PER_TOKEN)
     output_tokens = OUTPUT_PER_CALL * len(requests) + OUTPUT_PER_CLAUSE * len(clauses)
     price = PRICES.get(model)
-    cost = round((input_tokens * price[0] + output_tokens * price[1]) / 1e6, 4) if price else None
+    cost = round((input_tokens * price[0] * CACHE_WRITE + output_tokens * price[1]) / 1e6, 4) if price else None
     return {"version": VERSION, "as_of": str(as_of), "clauses": len(clauses), "calls": len(requests), "model": model,
             "input_tokens": input_tokens, "output_tokens": output_tokens, "cost_usd": cost,
             "price_per_million": {"input": price[0], "output": price[1]} if price else None}

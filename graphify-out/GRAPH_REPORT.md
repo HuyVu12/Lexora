@@ -1,17 +1,17 @@
 # Graph Report - feat-benefit-calculator  (2026-12-07)
 
 ## Corpus Check
-- 642 files · ~2,019,343 words
+- 642 files · ~2,019,379 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 37 file(s) not represented in the graph (top: .jsonl 16, .csv 13, (none) 6)
 
 ## Summary
-- 5972 nodes · 13201 edges · 297 communities (200 shown, 97 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 441 edges (avg confidence: 0.89)
+- 5972 nodes · 13199 edges · 301 communities (202 shown, 99 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 440 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ed58cbfc`
+- Built from commit: `9029a072`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,7 +31,7 @@
 - answer_run / answer grading / outcome_judge (no silent drops)
 - lib/types.ts
 - corpus-store-v1 (frozen corpus versions with bundle hash)
-- test_lightning_embed.py
+- noise.py
 - json
 - ProviderError
 - Catalog
@@ -68,7 +68,7 @@
 - amendment_check.py
 - tours/index.ts
 - MessageKey
-- questions.py
+- json_response
 - graph/+page.svelte
 - stats.py
 - Chương 4. Thực nghiệm và đánh giá
@@ -148,7 +148,7 @@
 - outline
 - make_graph
 - orchestrate.py
-- budget_report.py
+- Guides
 - test_calculators.py
 - argparse
 - Kế hoạch nghiên cứu từ 11/11 đến 20/12/2026
@@ -164,7 +164,7 @@
 - AmendingUnitTests
 - CoverageTests
 - ContractCheckTests
-- csv
+- re
 - amendment_graph.py
 - MaterializeTests
 - Ontology của Lexora (`ontology-v1`)
@@ -173,7 +173,7 @@
 - Bảng số liệu WP2, WP3 (chạy thử, 11/11/2026)
 - Workflow
 - ProviderTests
-- BoundedCache
+- DenseIndex
 - ProviderError
 - features/README.md
 - _BlockText
@@ -200,7 +200,7 @@
 - embed_lightning.sh
 - VbplSnapshotTests
 - Server
-- ĐK1/ĐK2: truy xuất cố định và theo cấu trúc
+- BM25
 - Recall theo ngân sách token và đóng gói theo Điều (chạy thử, 11/11/2026)
 - Chương 1. Tổng quan
 - Bảng kiểm cạnh sửa đổi của corpus v3 (tạo lại 16/11/2026)
@@ -213,8 +213,8 @@
 - BootstrapTests
 - QuestionTests
 - RuleCoverageTests
-- Conflict
-- revision_summary
+- .publish
+- .knowledge_bases
 - Hướng dẫn gán nhãn bộ câu hỏi
 - Runbook demo Lexora
 - Corpus nghiên cứu và gán nhãn bộ câu hỏi
@@ -230,16 +230,19 @@
 - Lexora — Kế hoạch kiến trúc và kỹ thuật chi tiết
 - Bộ tình huống tranh chấp lao động thực tế v1
 - Rà soát nhãn bằng model (12/11/2026)
+- BoundedCache
 - render
 - tsconfig.json
 - RouterProvider
 - Tìm kiếm ngữ nghĩa bằng BGE-M3 chạy trên Lightning Studio
 - 8. Index và retrieval
-- re
+- test_lightning_embed.py
 - Đồng thuận nhãn của Kha với nhãn AI, bộ câu hỏi thực nghiệm v1 (15/11/2026)
+- gold_notes.py
 - Bộ câu hỏi nháp: quy định đan xen giữa nhiều văn bản (conflict-v1)
 - Nhập bộ hiệu lực và bộ cần liên kết lên máy chủ gán nhãn (24/11/2026)
 - term-tip.js
+- index_page
 - Kiến trúc Lexora
 - Hướng dẫn gán nhãn bộ tình huống v1
 - So sánh model trích xuất kho tri thức (ĐK3/ĐK4)
@@ -305,20 +308,20 @@
 6. `main()` - 99 edges
 7. `write_json()` - 92 edges
 8. `run()` - 92 edges
-9. `ReviewStore` - 83 edges
+9. `ReviewStore` - 82 edges
 10. `api()` - 70 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Đã làm` --references--> `BM25`  [INFERRED]
-  docs/planning/dk1-dk2-retrieval-2026-11-07.md → src/legal_ai/retrieval/bm25.py
-- `9.1 Đơn vị index` --references--> `approved_passages()`  [INFERRED]
-  docs/features/knowledge-base-workflow.md → src/legal_ai/rag/review_chat.py
 - `Điều bị chặn khi trích Điều vào corpus v3` --references--> `excerpt()`  [INFERRED]
   experiments/amendment-check-v3/README.md → src/legal_ai/ingestion/excerpt.py
-- `Architecture` --references--> `MeteredProvider`  [INFERRED]
-  CLAUDE.md → src/legal_ai/ops/monitor.py
-- `Architecture` --references--> `create_app()`  [INFERRED]
-  CLAUDE.md → src/legal_ai/web/app.py
+- `9.1 Đơn vị index` --references--> `approved_passages()`  [INFERRED]
+  docs/features/knowledge-base-workflow.md → src/legal_ai/rag/review_chat.py
+- `Architecture` --references--> `ocr()`  [INFERRED]
+  CLAUDE.md → src/legal_ai/ingestion/ocr.py
+- `Architecture` --references--> `StatuteLookup`  [INFERRED]
+  CLAUDE.md → src/legal_ai/kb/lookup.py
+- `Architecture` --references--> `SourceLibrary`  [INFERRED]
+  CLAUDE.md → src/legal_ai/ingestion/source_library.py
 
 ## Import Cycles
 - None detected.
@@ -328,7 +331,7 @@
 - **DK3 to DK4 norm KB flow (extraction, inheritance, validation)** — legal_ai_extraction_readme_norm_rules_v2, legal_ai_extraction_readme_norm_llm_v1, legal_ai_extraction_readme_claims_inherit_v1, legal_ai_validation_readme_kb_validator_v3_v4 [INFERRED 0.85]
 - **Validity pipeline (amendment edges, unit status, record filter)** — legal_ai_kb_readme_amendment_rules_v2, legal_ai_kb_readme_unit_status_v2, legal_ai_kb_readme_amendment_check_v1, legal_ai_evaluation_readme_validity_filter [INFERRED 0.85]
 
-## Communities (297 total, 97 thin omitted)
+## Communities (301 total, 99 thin omitted)
 
 ### Community 0 - "extraction_gold.py"
 Cohesion: 0.10
@@ -339,7 +342,7 @@ Cohesion: 0.50
 Nodes (4): kb-keys-gen-run-v1 (model-written retrieval keys, kb-model-keys-v1), claims-inherit-v1 (lead-in slot inheritance), kb-keys-v1 / kb-keys-v2 (index-only search keys), kb-validator-v3 / kb-validator-v4 (DK3 to DK4 claim validation)
 
 ### Community 4 - "pathlib"
-Cohesion: 0.04
+Cohesion: 0.05
 Nodes (6): load_scorer(), Fixture, CliTests, synthetic_lookup(), bundle(), EvidenceMetricsTests
 
 ### Community 5 - "app.py"
@@ -373,13 +376,13 @@ Nodes (59): ACCEPT, IMAGE_ACCEPT, toBase64(), CorpusDetail, CorpusVersion, busy,
 Cohesion: 0.03
 Nodes (86): chosenList, found, foundList, known, query, Row, rows, searchBox (+78 more)
 
-### Community 15 - "test_lightning_embed.py"
-Cohesion: 0.11
-Nodes (10): averaged(), main(), module(), runs(), copy(), files(), main(), sha256() (+2 more)
+### Community 15 - "noise.py"
+Cohesion: 0.43
+Nodes (4): averaged(), main(), module(), runs()
 
 ### Community 16 - "json"
 Cohesion: 0.04
-Nodes (23): build(), A_8_3(), A_VL(), add(), main(), main(), main(), amended_pairs() (+15 more)
+Nodes (25): build(), A_8_3(), A_VL(), add(), main(), load(), main(), minimal() (+17 more)
 
 ### Community 17 - "ProviderError"
 Cohesion: 0.10
@@ -423,8 +426,8 @@ Cohesion: 0.07
 Nodes (24): clearAppState(), account, after, chat, docs, home, importing, inResearch (+16 more)
 
 ### Community 31 - "rules_check.py"
-Cohesion: 0.09
-Nodes (20): _ranker(), rank(), rank(), fold(), BM25, search(), tokens(), rrf() (+12 more)
+Cohesion: 0.13
+Nodes (13): fold(), short_title(), _batches(), candidates(), check(), call(), _index(), plan() (+5 more)
 
 ### Community 32 - "PageGuide.svelte"
 Cohesion: 0.03
@@ -491,8 +494,8 @@ Cohesion: 0.25
 Nodes (7): norm-llm-v1 (verbatim-only LLM slot extraction), norm-rules-v2 (typed norm components, cue-sentence candidates), entity-viewer.html (Sơ đồ quy phạm và thực thể), Norm-centered graph view (source left, norm center, slots right), REVIEWED_ENTITY_LINK edge (entities linked only when reviewer confirms), viewer.html (Cấu trúc văn bản và dẫn chiếu), Structure and reference graph view (Document, LegalUnit, ReferenceMention, NormClaim)
 
 ### Community 45 - "create_app"
-Cohesion: 0.02
-Nodes (52): create_app(), admin(), audit_score(), audit_sheet(), bad_request(), chat_ask(), chat_hide(), chat_rename() (+44 more)
+Cohesion: 0.03
+Nodes (48): create_app(), admin(), audit_score(), audit_sheet(), bad_request(), chat_ask(), chat_hide(), chat_rename() (+40 more)
 
 ### Community 46 - "Đồ thị tri thức cho tình huống phức tạp và văn bản chồng chéo (10/11/2026)"
 Cohesion: 0.05
@@ -531,9 +534,9 @@ Nodes (23): busy, {
 		review
 	}, decide(), editing, field, newModality, note, rows (+15 more)
 
-### Community 52 - "questions.py"
-Cohesion: 0.09
-Nodes (12): agreement(), article(), main(), same(), load(), main(), minimal(), load() (+4 more)
+### Community 52 - "json_response"
+Cohesion: 0.17
+Nodes (13): draft(), extract(), knowledge_base_graph(), render(), launch(), options(), prepare(), prepare_file() (+5 more)
 
 ### Community 53 - "graph/+page.svelte"
 Cohesion: 0.07
@@ -556,8 +559,8 @@ Cohesion: 0.07
 Nodes (22): article_of(), batches(), bundle_info(), calibrate(), clean_keys(), estimate(), group_id(), input_tokens() (+14 more)
 
 ### Community 58 - "import_review.py"
-Cohesion: 0.06
-Nodes (24): build(), rule_candidates(), _parsed(), _heading(), parse(), _quote_balanced(), _quoted_lines(), build_pilot() (+16 more)
+Cohesion: 0.05
+Nodes (26): build(), rule_candidates(), _parsed(), _heading(), parse(), _quote_balanced(), _quoted_lines(), build_pilot() (+18 more)
 
 ### Community 59 - "Chương 3. Phân tích và xây dựng hệ thống"
 Cohesion: 0.06
@@ -576,8 +579,8 @@ Cohesion: 0.13
 Nodes (6): body(), Clock, fake_encode(), IdleTests, ServiceTests, encode()
 
 ### Community 63 - "ChatService"
-Cohesion: 0.09
-Nodes (6): ChatService, covered(), heading(), FakeEmbedder, HybridRetrievalTests, embed()
+Cohesion: 0.07
+Nodes (7): ChatService, covered(), default_title(), heading(), FakeEmbedder, HybridRetrievalTests, embed()
 
 ### Community 64 - "kb_run.py"
 Cohesion: 0.09
@@ -643,12 +646,12 @@ Cohesion: 0.28
 Nodes (11): f(), held_out(), load(), main(), pool(), questions(), status_counts(), write_md() (+3 more)
 
 ### Community 78 - "proposals.py"
-Cohesion: 0.10
-Nodes (18): _path_label(), unit_path(), ProviderError, candidates(), draft_questions(), draft_schema(), label_schema(), _parents() (+10 more)
+Cohesion: 0.11
+Nodes (17): _path_label(), unit_path(), ProviderError, candidates(), draft_questions(), draft_schema(), label_schema(), _parents() (+9 more)
 
 ### Community 79 - "ReviewStore"
-Cohesion: 0.10
-Nodes (6): draft_summary(), empty_graph(), finish_graph(), now(), ReviewStore, put()
+Cohesion: 0.13
+Nodes (3): draft_summary(), now(), put()
 
 ### Community 80 - "Reranker"
 Cohesion: 0.09
@@ -707,8 +710,8 @@ Cohesion: 0.12
 Nodes (11): barWidth, box, { days, series, label }, every, pad, Series, slot, ticks (+3 more)
 
 ### Community 94 - "test_ocr.py"
-Cohesion: 0.09
-Nodes (10): _entry(), Guides, _split(), InstallTests, encoded(), FakeTesseract, Output, OcrTests (+2 more)
+Cohesion: 0.17
+Nodes (5): encoded(), FakeTesseract, Output, OcrTests, page_image()
 
 ### Community 95 - "TreePackingTests"
 Cohesion: 0.14
@@ -719,8 +722,8 @@ Cohesion: 0.13
 Nodes (7): _Bound, check_mode(), _cost(), Packer, add(), cost_of(), PackerTests
 
 ### Community 98 - "corpus.py"
-Cohesion: 0.07
-Nodes (10): main(), read_only(), rows(), main(), read_only(), rows(), build_catalog(), _iso() (+2 more)
+Cohesion: 0.06
+Nodes (14): agreement(), article(), main(), same(), main(), read_only(), rows(), main() (+6 more)
 
 ### Community 99 - "7. Các gói việc"
 Cohesion: 0.13
@@ -755,12 +758,12 @@ Cohesion: 0.19
 Nodes (3): RulesCheckTests, script(), StandIn
 
 ### Community 107 - "report"
-Cohesion: 0.11
-Nodes (17): clean_notes(), experiment_runs(), main_run(), _pairs(), _pct(), render_html(), report_data(), dev_experiments() (+9 more)
+Cohesion: 0.08
+Nodes (23): _int(), load_runs(), _num(), svg(), tables(), write_report(), clean_notes(), experiment_runs() (+15 more)
 
 ### Community 108 - "ReviewChatTests"
-Cohesion: 0.12
-Nodes (5): query_terms(), retrieve(), validate_generation(), FakeProvider, ReviewChatTests
+Cohesion: 0.15
+Nodes (3): validate_generation(), FakeProvider, ReviewChatTests
 
 ### Community 109 - "preflight.py"
 Cohesion: 0.10
@@ -771,8 +774,8 @@ Cohesion: 0.20
 Nodes (12): _cost(), _explained(), _injection(), markdown(), _pct(), reason_label(), _reasoning_tokens(), run_signature() (+4 more)
 
 ### Community 111 - ".draft_view"
-Cohesion: 0.10
-Nodes (11): claim_origin(), coverage_gaps(), entity_suggestions(), evidence_map(), graph_parts(), label_key(), machine_claim(), primary_anchor() (+3 more)
+Cohesion: 0.12
+Nodes (10): claim_origin(), coverage_gaps(), evidence_map(), graph_parts(), machine_claim(), primary_anchor(), ReviewStore, anchor() (+2 more)
 
 ### Community 112 - "AiExtractionTests"
 Cohesion: 0.18
@@ -813,6 +816,10 @@ Nodes (11): _article_of(), articles(), candidates(), extract(), one(), materiali
 Cohesion: 0.20
 Nodes (4): extract_norms(), validate_record(), fixture(), NormTests
 
+### Community 121 - "_ranker"
+Cohesion: 0.15
+Nodes (6): _ranker(), rank(), rank(), rrf(), DenseRunTests, FakeEmbedder
+
 ### Community 122 - "label-review-2026-11-15/merge.py"
 Cohesion: 0.19
 Nodes (8): Checker, load(), main(), path(), minimal(), run_validators(), short_document(), stale_pairs()
@@ -830,16 +837,16 @@ Cohesion: 0.12
 Nodes (16): 1.1 Dữ liệu, 1.2 ĐK3/ĐK4: kho tri thức do LLM trích xuất, 1.2b So sánh model trích xuất qua 9Router, 1.2c Lượt trích xuất 9Router đã xong (08/11/2026), 1.3 RQ1: gold set trích xuất, 1.4 RQ2: chèn lỗi có chủ đích, 1.5 RQ3: truy xuất, sinh câu trả lời, chấm điểm, 1.6 Kiểm thử (+8 more)
 
 ### Community 127 - "re"
-Cohesion: 0.08
-Nodes (13): _decode(), _docx(), extract_text(), _html(), _lines(), _pdf(), extract_paragraphs(), legal_html() (+5 more)
+Cohesion: 0.12
+Nodes (10): _decode(), _docx(), extract_text(), _html(), _lines(), _pdf(), docx(), FileTests (+2 more)
 
 ### Community 128 - "gold/[id]/+page.svelte"
 Cohesion: 0.08
 Nodes (29): GoldItem, GoldSample, busy, confirmSample, current, done, error, id (+21 more)
 
 ### Community 129 - "outline"
-Cohesion: 0.09
-Nodes (21): excerpt(), _heading(), outline(), _spans(), _structural(), outline_ids(), draft(), extract() (+13 more)
+Cohesion: 0.17
+Nodes (8): excerpt(), _heading(), outline(), _spans(), _structural(), outline_ids(), prepare_vbpl(), ExcerptTests
 
 ### Community 130 - "make_graph"
 Cohesion: 0.22
@@ -849,17 +856,17 @@ Nodes (7): is_semantic(), claim_label(), make_graph(), detect_references(), chec
 Cohesion: 0.07
 Nodes (31): cli(), gen_stats(), held_out(), judge_split(), judge_stats(), merged(), phase_gen(), stream() (+23 more)
 
-### Community 132 - "budget_report.py"
-Cohesion: 0.36
-Nodes (6): _int(), load_runs(), _num(), svg(), tables(), write_report()
+### Community 132 - "Guides"
+Cohesion: 0.27
+Nodes (4): _entry(), Guides, _split(), ProjectDocsTests
 
 ### Community 133 - "test_calculators.py"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (4): article_block(), CitationTests, OvertimeTests, ProbationTests
 
 ### Community 134 - "argparse"
-Cohesion: 0.11
-Nodes (15): main(), compare(), condition_values(), main(), compare(), main(), mean(), per_question() (+7 more)
+Cohesion: 0.09
+Nodes (23): main(), compare(), condition_values(), main(), compare(), main(), mean(), per_question() (+15 more)
 
 ### Community 135 - "Kế hoạch nghiên cứu từ 11/11 đến 20/12/2026"
 Cohesion: 0.08
@@ -882,8 +889,8 @@ Cohesion: 0.22
 Nodes (3): fingerprint(), OntologyTests, plain()
 
 ### Community 141 - "review_chat.py"
-Cohesion: 0.08
-Nodes (15): fuse(), default_title(), dense_floor(), gated(), hybrid_retrieve(), lexical_scores(), passage_index(), passage_terms() (+7 more)
+Cohesion: 0.10
+Nodes (17): fuse(), dense_floor(), gated(), hybrid_retrieve(), lexical_scores(), passage_index(), passage_terms(), passage_text() (+9 more)
 
 ### Community 142 - "Knowledge graph — bản pilot để review"
 Cohesion: 0.25
@@ -893,9 +900,9 @@ Nodes (8): Dữ liệu graph, Knowledge graph — bản pilot để review, Lo�
 Cohesion: 0.11
 Nodes (5): Chạy thử truy xuất (kiểm tra công cụ, không phải kết quả), filter_valid(), RecordFilter, AmendingUnitTests, RulesV2Tests
 
-### Community 148 - "csv"
-Cohesion: 0.08
-Nodes (21): main(), minimal(), main(), read(), main(), doc_label(), effect_line(), lead_context() (+13 more)
+### Community 148 - "re"
+Cohesion: 0.04
+Nodes (28): main(), minimal(), main(), read(), main(), amended_pairs(), expired_pairs(), load() (+20 more)
 
 ### Community 149 - "amendment_graph.py"
 Cohesion: 0.16
@@ -928,10 +935,6 @@ Nodes (12): 1. Read the repository rules, 2. Examine the changes, 3. Stage the f
 ### Community 156 - "ProviderTests"
 Cohesion: 0.24
 Nodes (3): CachedProvider, ProviderTests, transport()
-
-### Community 157 - "BoundedCache"
-Cohesion: 0.09
-Nodes (4): BoundedCache, DenseIndex, passage_text(), BoundedCacheTests
 
 ### Community 159 - "features/README.md"
 Cohesion: 0.15
@@ -1005,9 +1008,9 @@ Nodes (7): share, tone, { used, limit, label }, bar, { days, values, label, tone
 Cohesion: 0.20
 Nodes (10): BUNDLE, CONFIGS, LABELS, OUT, PYTHONPATH, PYTHONUNBUFFERED, run_one(), embed_lightning.sh script (+2 more)
 
-### Community 184 - "ĐK1/ĐK2: truy xuất cố định và theo cấu trúc"
-Cohesion: 0.40
-Nodes (4): Kết quả thăm dò trên 10 câu thí điểm, Việc chặn tiếp theo, ĐK1/ĐK2: truy xuất cố định và theo cấu trúc, Đã làm
+### Community 184 - "BM25"
+Cohesion: 0.19
+Nodes (7): Kết quả thăm dò trên 10 câu thí điểm, Việc chặn tiếp theo, ĐK1/ĐK2: truy xuất cố định và theo cấu trúc, Đã làm, BM25, search(), BM25Tests
 
 ### Community 185 - "Recall theo ngân sách token và đóng gói theo Điều (chạy thử, 11/11/2026)"
 Cohesion: 0.20
@@ -1036,6 +1039,10 @@ Nodes (3): BootstrapTests, ReportTests, run_of()
 ### Community 195 - "QuestionTests"
 Cohesion: 0.31
 Nodes (3): dice(), machine(), QuestionTests
+
+### Community 197 - ".publish"
+Cohesion: 0.13
+Nodes (6): Phạm vi thực thi, Conflict, empty_graph(), entity_suggestions(), finish_graph(), label_key()
 
 ### Community 199 - "Hướng dẫn gán nhãn bộ câu hỏi"
 Cohesion: 0.22
@@ -1093,9 +1100,9 @@ Nodes (6): Dùng hằng ngày, Lưu ý, Người dùng thấy gì khi Studio t�
 Cohesion: 0.29
 Nodes (7): 8.1. Tách hồ sơ demo và thực nghiệm, 8.2. Chunking và embedding text, 8.3. Tokenization tiếng Việt và lexical search, 8.4. Dense + RRF, 8.5. Reranking và chọn bằng chứng, 8.6. Mở rộng dẫn chiếu có giới hạn, 8. Index và retrieval
 
-### Community 221 - "re"
+### Community 221 - "test_lightning_embed.py"
 Cohesion: 0.05
-Nodes (20): decisions(), main(), load(), main(), plan(), decisions(), main(), app_items() (+12 more)
+Nodes (18): decisions(), main(), load(), main(), plan(), decisions(), main(), copy() (+10 more)
 
 ### Community 222 - "Đồng thuận nhãn của Kha với nhãn AI, bộ câu hỏi thực nghiệm v1 (15/11/2026)"
 Cohesion: 0.29
@@ -1112,6 +1119,10 @@ Nodes (6): Ghi chú, Máy chủ (`ssh gcp`), Máy cá nhân (PowerShell, tại t
 ### Community 226 - "term-tip.js"
 Cohesion: 0.52
 Nodes (5): el(), exampleNode(), fill(), place(), show()
+
+### Community 227 - "index_page"
+Cohesion: 0.50
+Nodes (4): index(), index_page(), static(), _mime()
 
 ### Community 235 - "Kiến trúc Lexora"
 Cohesion: 0.33
@@ -1187,23 +1198,23 @@ Nodes (3): Commands, graphify, Project
 
 ## Knowledge Gaps
 - **49 isolated node(s):** `BUNDLE`, `CONFIGS`, `LABELS`, `OUT`, `PYTHONPATH` (+44 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2868 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **97 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2867 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **99 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `digest()` connect `digest` to `extraction_gold.py`, `make_graph`, `pathlib`, `argparse`, `OptionBTests`, `review_chat.py`, `test_lightning_embed.py`, `ProviderError`, `csv`, `write_jsonl`, `amendment_graph.py`, `MaterializeTests`, `QuestionStore`, `AccountStore`, `write_json`, `ProviderError`, `BoundedCache`, `rules_check.py`, `ProviderTests`, `CorpusStore`, `LocalEmbedder`, `error_injection.py`, `questions.py`, `stats.py`, `GoldStore`, `keys_run.py`, `import_review.py`, `kb_run.py`, `legal_chain.py`, `snapshot`, `proposals.py`, `ReviewStore`, `Reranker`, `KbKeys`, `read_jsonl`, `kb_run.py`, `re`, `Packer`, `ImportReviewTests`, `corpus.py`, `run`, `.draft_view`, `KeysRunTests`, `rejection_audit.py`, `relation_run.py`, `WebApiTests`, `SourceLibrary`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+- **Why does `digest()` connect `digest` to `extraction_gold.py`, `make_graph`, `pathlib`, `argparse`, `OptionBTests`, `review_chat.py`, `ProviderError`, `re`, `write_jsonl`, `amendment_graph.py`, `MaterializeTests`, `QuestionStore`, `AccountStore`, `write_json`, `ProviderError`, `DenseIndex`, `rules_check.py`, `ProviderTests`, `CorpusStore`, `LocalEmbedder`, `error_injection.py`, `stats.py`, `GoldStore`, `keys_run.py`, `import_review.py`, `kb_run.py`, `legal_chain.py`, `.publish`, `snapshot`, `proposals.py`, `Reranker`, `KbKeys`, `read_jsonl`, `kb_run.py`, `test_lightning_embed.py`, `Packer`, `ImportReviewTests`, `corpus.py`, `run`, `.draft_view`, `KeysRunTests`, `rejection_audit.py`, `relation_run.py`, `WebApiTests`, `SourceLibrary`?**
+  _High betweenness centrality (0.049) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `digest()` (e.g. with `.test_import_chosen_articles_from_vbpl_and_files_into_a_base()` and `.test_recheck_a_base_document_on_vbpl_needs_a_reviewer_the_flag_and_a_confirmation()`) actually correct?**
   _`digest()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `BUNDLE`, `CONFIGS`, `LABELS` to the rest of the system?**
   _49 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `extraction_gold.py` be split into smaller, more focused modules?**
   _Cohesion score 0.1006006006006006 - nodes in this community are weakly interconnected._
-- **Why does `create_app()` connect `create_app` to `outline`, `app.py`, `ocr`, `Catalog`, `write_jsonl`, `QuestionStore`, `AccountStore`, `BoundedCache`, `CorpusStore`, `SourceCheckTests`, `AuditStore`, `digest`, `GoldStore`, `ChatService`, `models_in_use`, `calculators.py`, `OpsStore`, `analyze.py`, `proposals.py`, `glossary.py`, `chat_export.py`, `re`, `test_ocr.py`, `corpus.py`, `setup.py`, `report`, `kb_compare.py`, `WebApiTests`, `SourceLibrary`, `re`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+- **Why does `create_app()` connect `create_app` to `outline`, `Guides`, `app.py`, `ocr`, `Catalog`, `re`, `write_jsonl`, `QuestionStore`, `AccountStore`, `CorpusStore`, `SourceCheckTests`, `AuditStore`, `digest`, `json_response`, `GoldStore`, `ChatService`, `models_in_use`, `calculators.py`, `OpsStore`, `analyze.py`, `proposals.py`, `glossary.py`, `BoundedCache`, `chat_export.py`, `corpus.py`, `index_page`, `setup.py`, `report`, `kb_compare.py`, `WebApiTests`, `SourceLibrary`, `re`?**
+  _High betweenness centrality (0.037) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `create_app()` (e.g. with `Architecture` and `Các bước chuyển đổi đề xuất`) actually correct?**
   _`create_app()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `pathlib` be split into smaller, more focused modules?**
-  _Cohesion score 0.04351204351204351 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.04690854443967368 - nodes in this community are weakly interconnected._
