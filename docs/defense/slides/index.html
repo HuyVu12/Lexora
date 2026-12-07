@@ -345,13 +345,10 @@
 
 <!-- 17 -->
 <section class="slide" data-speaker="Vu">
-  <div class="kicker" data-a><span class="n">08</span> Live demo</div>
+  <div class="kicker" data-a><span class="n">08</span> Demo</div>
   <h2 data-a>Demo · import → review → publish → ask</h2>
-  <div class="grid3" style="gap:28px">
-    <div data-a><img class="shot" src="assets/img/shot-graph.png" alt="Knowledge graph"><p class="muted" style="font-size:21px;margin:12px 0 0">Knowledge graph of a reviewed base</p></div>
-    <div data-a><img class="shot" src="assets/img/shot-results.png" alt="Results page"><p class="muted" style="font-size:21px;margin:12px 0 0">Research results, main run T19</p></div>
-    <div data-a><img class="shot" src="assets/img/shot-dev.png" alt="Monitoring"><p class="muted" style="font-size:21px;margin:12px 0 0">Monitoring of model calls and limits</p></div>
-  </div>
+  <div data-a style="display:flex;justify-content:center"><video class="shot" src="../video/lexora-demo-only-en.mp4" controls preload="auto" style="width:auto;height:720px;max-width:100%"></video></div>
+  <p class="muted" data-a style="font-size:21px;margin:14px 0 0;text-align:center">Recorded on the real app with a fresh demo store; slow steps are sped up.</p>
 </section>
 
 <!-- 18 -->
@@ -504,6 +501,7 @@
     }
     let sp = slide.querySelector('.speaker');
     if (!sp) { sp = document.createElement('div'); sp.className = 'speaker'; sp.textContent = `Speaker: ${slide.dataset.speaker || ''}`; slide.appendChild(sp); }
+    document.querySelectorAll('video').forEach((v) => { if (!slide.contains(v)) v.pause(); });
     const parts = slide.querySelectorAll('[data-a]');
     countUp(slide);
     if (reduce || instant) return;
@@ -517,12 +515,13 @@
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(slides.length - 1);
     else if (e.key === 'f' || e.key === 'F') (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+    else if (e.key === 'p' || e.key === 'P') { const v = slides[index].querySelector('video'); if (v) v.paused ? v.play() : v.pause(); }
     else if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('notes');
     else if (e.key === 'g' || e.key === 'G') { document.body.classList.toggle('grid-mode'); slides.forEach((s) => s.classList.toggle('active', document.body.classList.contains('grid-mode') || s === slides[index])); fit(); }
   });
   deck.addEventListener('click', (e) => {
     if (document.body.classList.contains('grid-mode')) { const s = e.target.closest('.slide'); if (s) { document.body.classList.remove('grid-mode'); slides.forEach((x) => x.classList.remove('active')); index = slides.indexOf(s); fit(); go(index); } return; }
-    if (e.target.closest('a, button')) return;
+    if (e.target.closest('a, button, video')) return;
     go(index + (e.clientX > innerWidth / 3 ? 1 : -1));
   });
   go((parseInt(location.hash.slice(1), 10) || 1) - 1);

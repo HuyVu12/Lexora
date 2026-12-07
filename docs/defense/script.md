@@ -2,7 +2,9 @@
 
 Slides: `docs/defense/slides/index.html` (open in Chrome or Edge, press F for fullscreen).
 Keys: right arrow or Space for next, left arrow for back, N shows the speaker name, G shows all slides.
-Demo videos (fallback for slide 17): `docs/defense/video/lexora-demo-en.mp4` (English UI and narration) and `lexora-demo-vi.mp4` (Vietnamese UI and narration), each with a matching `.srt` subtitle file.
+Demo videos: slide 17 embeds `docs/defense/video/lexora-demo-only-en.mp4` (demo steps only).
+The full story videos `lexora-demo-en.mp4` and `lexora-demo-vi.mp4` (problem, demo, results, pros and cons) are for viewing outside the talk.
+Each video has a matching `.srt` subtitle file.
 
 Split: Kha presents slides 1-10 (problem, idea, knowledge base, RQ1, RQ2), Vũ presents slides 11-21 (RQ3, demo, business, conclusion).
 Target time: Kha about 9.5 minutes, Vũ about 10.5 minutes.
@@ -196,27 +198,22 @@ On the right is the chat: it uses only approved passages, and each answer links 
 
 > VN: Đi nhanh, vì slide sau là demo.
 
-## Slide 17. Live demo (Vũ, 2:15, total 17:15)
+## Slide 17. Demo video (Vũ, 2:15, total 17:15)
 
-Let me show the whole flow: import, review, publish and ask.
+Let me show the whole flow on the real app: import, review, publish and ask.
 
-Live demo steps (on the local app with a fresh demo store, signed in as the reviewer):
+Press P to play the embedded video (`docs/defense/video/lexora-demo-only-en.mp4`, 59 seconds, English narration).
+It plays on the slide; P again pauses it, and the arrow keys still move between slides.
 
-1. Import: paste Articles 24-27 of the Labor Code 2019, create a new public base, choose rule extraction, press Extract norms.
-2. Review: click norm 1, point at Subject, Permission and Action on the sentence, approve it, then approve the remaining norms per Article.
-3. Coverage: mark the two sentences without a norm as "not a norm".
-4. Publish: Preview changes, write what you checked, tick the confirmation, Publish to the base.
-5. Ask: in Ask, ask "Thử việc tối đa bao lâu với công việc cần trình độ cao đẳng?", then click citation 1 to open the exact quote.
+After the video, say:
+What you just saw is the whole loop.
+Every part of a norm points to the exact source sentence, every sentence must be covered before publishing, and the answer cites Article 25, Clause 2 with one click to the exact quote.
+This is why the citation and validity gains in RQ3 can be checked by a reader, not only by us.
 
-While clicking, say:
-The reviewer imports the text and the rules propose norms.
-Each part of a norm is highlighted on the exact source sentence.
-Every sentence must be covered before we can publish.
-After publishing, a reader asks in Vietnamese, and the answer cites Article 25, Clause 2: no more than 60 days for a job that needs a college degree.
-Clicking the citation opens the exact quote.
-
-> VN: Nếu mạng hoặc app lỗi, mở `docs/defense/video/lexora-demo-en.mp4` (2 phút 33 giây, có tiếng và phụ đề, đi từ vấn đề tới demo, kết quả, ưu nhược điểm; bản tiếng Việt là `lexora-demo-vi.mp4`) và nói "here is a recording of the same flow".
-> Chuẩn bị trước: chạy `demo-build` ra store mới, đăng nhập sẵn, mở sẵn tab Import.
+> VN: Slide 17 phát video demo rút gọn có sẵn trên slide, bấm P để phát hoặc dừng, không cần mạng hay chạy app.
+> Video 59 giây, nói thêm khoảng 1 phút để giữ đúng 2:15.
+> File MP4 không có trong git: trước buổi bảo vệ kiểm tra `docs/defense/video/lexora-demo-only-en.mp4` có trên máy chiếu (bản tiếng Việt là `lexora-demo-only-vi.mp4`, 53 giây).
+> Nếu hội đồng muốn xem tận tay, chạy `demo-build` ra store mới và làm lại 5 bước: nhập Điều 24-27, duyệt, phủ mọi câu, công bố, hỏi "Thử việc tối đa bao lâu với công việc cần trình độ cao đẳng?".
 > Không demo trang Monitor hay Research nếu thiếu thời gian.
 
 ## Slide 18. Business model (Vũ, 0:50, total 18:05)
