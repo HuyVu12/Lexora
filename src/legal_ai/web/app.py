@@ -798,6 +798,19 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
         own_chat(body.session_id, account)
         return chat.hide(body.session_id)
 
+    @app.get("/api/chat/export")
+    def chat_export(id: str = Query(), account=Depends(current)):
+        """The conversation as a .docx download (chat-export-v1); built on request, never stored."""
+        own_chat(id, account)
+        try:
+            from legal_ai.rag.chat_export import docx_bytes
+        except ImportError as exc:
+            raise Denied(503, "Máy chủ chưa cài python-docx (pip install -e \".[web]\"); hãy dùng bản in thay thế") from exc
+        moment = datetime.now().astimezone()
+        content = docx_bytes(chat.session(id), moment.strftime("%H:%M %d/%m/%Y"))
+        return Response(content, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                        headers={"Content-Disposition": f'attachment; filename="lexora-hoi-dap-{moment:%Y%m%d-%H%M}.docx"'})
+
     @app.get("/api/chat/source")
     def chat_source(session_id: str = Query(), turn: int = Query(), citation: str = Query(), account=Depends(current)):
         own_chat(session_id, account)

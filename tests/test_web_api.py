@@ -315,6 +315,20 @@ class WebApiTests(unittest.TestCase):
         self.assertEqual(other.get("/api/chat/session", params={"id": session["id"]}).status_code, 404)
         self.assertEqual(self.post(other, "/api/chat/ask", {"session_id": session["id"], "question": "x"}).status_code, 404)
 
+    def test_chat_export_is_a_docx_for_the_owner_with_every_quote(self):
+        import io, zipfile
+        published = self.publish(self.client("phapche", "review password 1"))
+        reader, other = self.client("nhansu", "reader password 1"), self.client("admin", "admin password 1")
+        session = self.post(reader, "/api/chat/start", {"kb_ids": [published["kb_id"]]}).json()
+        answer = self.post(reader, "/api/chat/ask", {"session_id": session["id"], "question": "thông báo kết quả thử việc"}).json()
+        self.assertEqual(other.get("/api/chat/export", params={"id": session["id"]}).status_code, 404)
+        exported = reader.get("/api/chat/export", params={"id": session["id"]})
+        self.assertEqual(exported.status_code, 200, exported.text)
+        self.assertIn('attachment; filename="lexora-hoi-dap-', exported.headers["content-disposition"])
+        body = zipfile.ZipFile(io.BytesIO(exported.content)).read("word/document.xml").decode("utf-8")
+        for text in ("Câu hỏi 1: thông báo kết quả thử việc", "không phải ý kiến tư vấn pháp lý", answer["citations"][0]["evidence"]["quote"]):
+            self.assertIn(text, body)
+
     def test_chat_rename_hide_source_and_suggestions_follow_ownership(self):
         published = self.publish(self.client("phapche", "review password 1"))
         reader, other = self.client("nhansu", "reader password 1"), self.client("admin", "admin password 1")

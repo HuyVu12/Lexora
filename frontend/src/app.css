@@ -925,3 +925,14 @@ details.tech > :not(summary) {
 		font-size: 24px;
 	}
 }
+
+/* Printing (the chat export page): only the document, on white. */
+@media print {
+	.topbar,
+	.no-print {
+		display: none !important;
+	}
+	body {
+		background: #fff;
+	}
+}
