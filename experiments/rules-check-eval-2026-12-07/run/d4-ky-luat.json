@@ -1,0 +1,104 @@
+{
+  "version": "rules-check-v1",
+  "as_of": "2026-12-07",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "served_by": [
+    "claude-opus-5-5"
+  ],
+  "calls": 1,
+  "cost_usd": 0.2498,
+  "counts": {
+    "consistent": 2,
+    "conflict": 2,
+    "unclear": 1,
+    "error": 0
+  },
+  "errors": [],
+  "clauses": [
+    {
+      "index": 1,
+      "heading": "",
+      "text": "1. Người lao động vi phạm nội quy bị phạt tiền 200.000 đồng cho mỗi lần vi phạm.",
+      "verdict": "unclear",
+      "explanation": "Điều khoản quy định phạt tiền 200.000 đồng cho mỗi lần vi phạm nội quy. Trong các ứng viên không có quy định nào nói rõ về việc cấm phạt tiền thay cho xử lý kỷ luật. Điều 217 khoản 1 chỉ nói chung về 'xử lý kỷ luật, xử phạt vi phạm hành chính'. Người rà soát nên kiểm tra các điều về hình thức kỷ luật và các hành vi bị cấm khi xử lý kỷ luật lao động (Điều 127).",
+      "flags": [],
+      "citations": [],
+      "candidates": 14
+    },
+    {
+      "index": 2,
+      "heading": "",
+      "text": "2. Người lao động tự ý bỏ việc 05 ngày cộng dồn trong thời hạn 30 ngày mà không có lý do chính đáng thì bị xử lý kỷ luật sa thải.",
+      "verdict": "consistent",
+      "explanation": "Điều khoản cho phép sa thải khi người lao động tự ý bỏ việc 05 ngày cộng dồn trong 30 ngày mà không có lý do chính đáng. Khoản 4 Điều 125 Bộ luật Lao động cho phép sa thải khi 'tự ý bỏ việc 05 ngày cộng dồn trong thời hạn 30 ngày… mà không có lý do chính đáng', nên điều khoản phù hợp.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-viii/section-1/article-125/clause-4",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VIII > Mục 1 > Điều 125 > Khoản 4",
+          "text": "Điều 125. Áp dụng hình thức xử lý kỷ luật sa thải\n4. Người lao động tự ý bỏ việc 05 ngày cộng dồn trong thời hạn 30 ngày hoặc 20 ngày cộng dồn trong thời hạn 365 ngày tính từ ngày đầu tiên tự ý bỏ việc mà không có lý do chính đáng.\nTrường hợp được coi là có lý do chính đáng bao gồm thiên tai, hỏa hoạn, bản thân, thân nhân bị ốm có xác nhận của cơ sở khám bệnh, chữa bệnh có thẩm quyền và trường hợp khác được quy định trong nội quy lao động."
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 3,
+      "heading": "",
+      "text": "3. Công ty có quyền xử lý kỷ luật lao động đối với người lao động nữ đang mang thai nếu vi phạm nội quy.",
+      "verdict": "conflict",
+      "explanation": "Điều khoản cho phép công ty xử lý kỷ luật lao động nữ đang mang thai. Khoản 4 điểm d Điều 122 quy định 'Không được xử lý kỷ luật lao động' đối với 'Người lao động nữ mang thai', nên điều khoản trái luật.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-4/point-d",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VIII > Mục 1 > Điều 122 > Khoản 4 > Điểm d",
+          "text": "Điều 122. Nguyên tắc, trình tự, thủ tục xử lý kỷ luật lao động\n4. Không được xử lý kỷ luật lao động đối với người lao động đang trong thời gian sau đây:\nd) Người lao động nữ mang thai; người lao động nghỉ thai sản, nuôi con dưới 12 tháng tuổi."
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 4,
+      "heading": "",
+      "text": "4. Người vi phạm có thể bị kéo dài thời hạn nâng lương đến 12 tháng.",
+      "verdict": "conflict",
+      "explanation": "Điều khoản cho phép kéo dài thời hạn nâng lương đến 12 tháng. Khoản 2 Điều 124 chỉ cho phép 'Kéo dài thời hạn nâng lương không quá 06 tháng', nên điều khoản vượt mức tối đa và bất lợi hơn cho người lao động.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-viii/section-1/article-124/clause-2",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VIII > Mục 1 > Điều 124 > Khoản 2",
+          "text": "Điều 124. Hình thức xử lý kỷ luật lao động\n2. Kéo dài thời hạn nâng lương không quá 06 tháng."
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 5,
+      "heading": "",
+      "text": "5. Khi xử lý kỷ luật lao động, công ty phải chứng minh được lỗi của người lao động.",
+      "verdict": "consistent",
+      "explanation": "Điều khoản yêu cầu công ty phải chứng minh lỗi của người lao động khi xử lý kỷ luật. Nội dung này trùng với khoản 1 điểm a Điều 122: 'Người sử dụng lao động phải chứng minh được lỗi của người lao động'.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-viii/section-1/article-122/clause-1/point-a",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VIII > Mục 1 > Điều 122 > Khoản 1 > Điểm a",
+          "text": "Điều 122. Nguyên tắc, trình tự, thủ tục xử lý kỷ luật lao động\n1. Việc xử lý kỷ luật lao động được quy định như sau:\na) Người sử dụng lao động phải chứng minh được lỗi của người lao động;"
+        }
+      ],
+      "candidates": 14
+    }
+  ],
+  "prompt_file": "rules-check-v1.md",
+  "prompt_sha256": "2b69f7f5948acb0f8f27a497dd9bc79b86a24e2e863198bf71e5c16853e69e53"
+}

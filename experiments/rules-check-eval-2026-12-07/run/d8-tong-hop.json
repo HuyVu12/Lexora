@@ -1,0 +1,126 @@
+{
+  "version": "rules-check-v1",
+  "as_of": "2026-12-07",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "served_by": [
+    "claude-opus-5-5"
+  ],
+  "calls": 1,
+  "cost_usd": 0.2119,
+  "counts": {
+    "consistent": 2,
+    "conflict": 3,
+    "unclear": 0,
+    "error": 0
+  },
+  "errors": [],
+  "clauses": [
+    {
+      "index": 1,
+      "heading": "",
+      "text": "1. Thời gian thử việc đối với công việc của người quản lý doanh nghiệp không quá 180 ngày.",
+      "verdict": "consistent",
+      "explanation": "Nội quy đặt thời gian thử việc của người quản lý doanh nghiệp tối đa 180 ngày. Điều 25 khoản 1 BLLĐ quy định \"không quá 180 ngày đối với công việc của người quản lý doanh nghiệp\". Mức trong nội quy trùng với giới hạn luật định nên phù hợp.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-1/article-25/clause-1",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 1 > Điều 25 > Khoản 1",
+          "text": "Điều 25. Thời gian thử việc\n1. Không quá 180 ngày đối với công việc của người quản lý doanh nghiệp theo quy định của Luật Doanh nghiệp, Luật Quản lý, sử dụng vốn nhà nước đầu tư vào sản xuất, kinh doanh tại doanh nghiệp;"
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 2,
+      "heading": "",
+      "text": "2. Mỗi năm người lao động được làm thêm giờ không quá 400 giờ.",
+      "verdict": "conflict",
+      "explanation": "Nội quy cho phép làm thêm tới 400 giờ mỗi năm. Điều 107 BLLĐ giới hạn \"không quá 200 giờ trong 01 năm\", và trong một số ngành, nghề, trường hợp đặc biệt cũng chỉ \"không quá 300 giờ trong 01 năm\". Mức 400 giờ vượt cả giới hạn tối đa nên trái luật.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vii/section-1/article-107/clause-2/point-c",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VII > Mục 1 > Điều 107 > Khoản 2 > Điểm c",
+          "text": "Điều 107. Làm thêm giờ\n2. Người sử dụng lao động được sử dụng người lao động làm thêm giờ khi đáp ứng đầy đủ các yêu cầu sau đây:\nc) Bảo đảm số giờ làm thêm của người lao động không quá 200 giờ trong 01 năm, trừ trường hợp quy định tại khoản 3 Điều này."
+        },
+        {
+          "unit_id": "45-2019-qh14/chapter-vii/section-1/article-107/clause-3/point-đ",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VII > Mục 1 > Điều 107 > Khoản 3 > Điểm đ",
+          "text": "Điều 107. Làm thêm giờ\n3. Người sử dụng lao động được sử dụng người lao động làm thêm không quá 300 giờ trong 01 năm trong một số ngành, nghề, công việc hoặc trường hợp sau đây:\nđ) Trường hợp khác do Chính phủ quy định."
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 3,
+      "heading": "",
+      "text": "3. Người lao động do sơ suất làm hư hỏng dụng cụ, thiết bị với giá trị không quá 10 tháng lương tối thiểu vùng thì phải bồi thường nhiều nhất là 03 tháng tiền lương.",
+      "verdict": "consistent",
+      "explanation": "Nội quy quy định người lao động do sơ suất làm hư hỏng tài sản trị giá không quá 10 tháng lương tối thiểu vùng thì bồi thường nhiều nhất 03 tháng tiền lương. Điều 129 khoản 1 BLLĐ cũng quy định \"phải bồi thường nhiều nhất là 03 tháng tiền lương\" cho trường hợp này. Lưu ý: luật chỉ áp dụng khi thiệt hại \"không nghiêm trọng\" và có kèm cách khấu trừ hằng tháng vào lương; nội quy không nhắc hai điểm này, nhưng mức trần bồi thường là phù hợp.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-viii/section-2/article-129/clause-1",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VIII > Mục 2 > Điều 129 > Khoản 1",
+          "text": "Điều 129. Bồi thường thiệt hại\n1. Người lao động làm hư hỏng dụng cụ, thiết bị hoặc có hành vi khác gây thiệt hại tài sản của người sử dụng lao động thì phải bồi thường theo quy định của pháp luật hoặc nội quy lao động của người sử dụng lao động.\nTrường hợp người lao động gây thiệt hại không nghiêm trọng do sơ suất với giá trị không quá 10 tháng lương tối thiểu vùng do Chính phủ công bố được áp dụng tại nơi người lao động làm việc thì người lao động phải bồi thường nhiều nhất là 03 tháng tiền lương và bị khấu trừ hằng tháng vào lương theo quy định tại khoản 3 Điều 102 của Bộ luật này."
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 4,
+      "heading": "",
+      "text": "4. Ngày Quốc khánh người lao động được nghỉ 01 ngày, hưởng nguyên lương.",
+      "verdict": "conflict",
+      "explanation": "Nội quy chỉ cho nghỉ 01 ngày dịp Quốc khánh. Điều 112 BLLĐ quy định \"Quốc khánh: 02 ngày (ngày 02 tháng 9 dương lịch và 01 ngày liền kề trước hoặc sau)\". Nội quy cho nghỉ ít hơn mức tối thiểu nên kém có lợi cho người lao động.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-vii/section-2/article-112/clause-1/point-đ",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VII > Mục 2 > Điều 112 > Khoản 1 > Điểm đ",
+          "text": "Điều 112. Nghỉ lễ, tết\n1. Người lao động được nghỉ làm việc, hưởng nguyên lương trong những ngày lễ, tết sau đây:\nđ) Quốc khánh: 02 ngày (ngày 02 tháng 9 dương lịch và 01 ngày liền kề trước hoặc sau);"
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 5,
+      "heading": "",
+      "text": "5. Công ty có quyền xử lý kỷ luật người lao động có hành vi vi phạm không được quy định trong nội quy lao động.",
+      "verdict": "conflict",
+      "explanation": "Nội quy cho công ty quyền kỷ luật cả những hành vi không có trong nội quy lao động. Điều 127 khoản 3 BLLĐ nghiêm cấm xử lý kỷ luật \"đối với người lao động có hành vi vi phạm không được quy định trong nội quy lao động\" (trừ khi có trong hợp đồng hoặc pháp luật), và Nghị định 283/2026 phạt tiền hành vi này. Điều khoản đặt ra điều pháp luật cấm.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-viii/section-1/article-127/clause-3",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương VIII > Mục 1 > Điều 127 > Khoản 3",
+          "text": "Điều 127. Các hành vi bị nghiêm cấm khi xử lý kỷ luật lao động\n3. Xử lý kỷ luật lao động đối với người lao động có hành vi vi phạm không được quy định trong nội quy lao động hoặc không thỏa thuận trong hợp đồng lao động đã giao kết hoặc pháp luật về lao động không có quy định."
+        },
+        {
+          "unit_id": "283-2026-nd-cp/chapter-ii/section-2/article-25/clause-3/point-d",
+          "document_id": "283-2026-nd-cp",
+          "document": "Nghị định số 283/2026/NĐ-CP",
+          "path": "Chương II > Mục 2 > Điều 25 > Khoản 3 > Điểm d",
+          "text": "Điều 25. Vi phạm quy định về kỷ luật lao động, trách nhiệm vật chất\n3. Phạt tiền từ 20.000.000 đồng đến 40.000.000 đồng đối với người sử dụng lao động khi có một trong các hành vi sau đây:\nd) Xử lý kỷ luật lao động đối với người lao động có hành vi vi phạm không được quy định trong nội quy lao động hoặc không thỏa thuận trong hợp đồng lao động đã giao kết hoặc pháp luật về lao động không quy định;"
+        }
+      ],
+      "candidates": 14
+    }
+  ],
+  "prompt_file": "rules-check-v1.md",
+  "prompt_sha256": "2b69f7f5948acb0f8f27a497dd9bc79b86a24e2e863198bf71e5c16853e69e53"
+}

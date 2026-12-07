@@ -1,0 +1,96 @@
+{
+  "version": "rules-check-v1",
+  "as_of": "2026-12-07",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "served_by": [
+    "claude-opus-5-5"
+  ],
+  "calls": 1,
+  "cost_usd": 0.2904,
+  "counts": {
+    "consistent": 2,
+    "conflict": 1,
+    "unclear": 2,
+    "error": 0
+  },
+  "errors": [],
+  "clauses": [
+    {
+      "index": 1,
+      "heading": "",
+      "text": "1. Khi người lao động nghỉ việc, công ty thanh toán đầy đủ các khoản liên quan đến quyền lợi của người lao động trong thời hạn 30 ngày.",
+      "verdict": "conflict",
+      "explanation": "Nội quy cho công ty thanh toán quyền lợi trong 30 ngày với mọi trường hợp. Điều 48 quy định thời hạn là \"14 ngày làm việc kể từ ngày chấm dứt hợp đồng lao động\", chỉ một số trường hợp (như thay đổi cơ cấu, công nghệ, lý do kinh tế) mới \"có thể kéo dài nhưng không được quá 30 ngày\". Lấy 30 ngày làm mức chung là kém có lợi hơn cho người lao động.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-3/article-48/clause-1/point-b",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 3 > Điều 48 > Khoản 1 > Điểm b",
+          "text": "Điều 48. Trách nhiệm khi chấm dứt hợp đồng lao động\n1. Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt hợp đồng lao động, hai bên có trách nhiệm thanh toán đầy đủ các khoản tiền có liên quan đến quyền lợi của mỗi bên, trừ trường hợp sau đây có thể kéo dài nhưng không được quá 30 ngày:\nb) Người sử dụng lao động thay đổi cơ cấu, công nghệ hoặc vì lý do kinh tế;"
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 2,
+      "heading": "",
+      "text": "2. Người lao động nghỉ việc đủ điều kiện được trợ cấp thôi việc, cứ mỗi năm làm việc được trợ cấp một nửa tháng tiền lương.",
+      "verdict": "consistent",
+      "explanation": "Nội quy cho trợ cấp thôi việc mỗi năm làm việc một nửa tháng tiền lương. Điều 46 khoản 1 quy định \"mỗi năm làm việc được trợ cấp một nửa tháng tiền lương\" cho người đủ điều kiện, nên mức trong nội quy bằng mức luật định.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-3/article-46/clause-1",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 3 > Điều 46 > Khoản 1",
+          "text": "Điều 46. Trợ cấp thôi việc\n1. Khi hợp đồng lao động chấm dứt theo quy định tại các khoản 1, 2, 3, 4, 6, 7, 9 và 10 Điều 34 của Bộ luật này thì người sử dụng lao động có trách nhiệm trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên cho mình từ đủ 12 tháng trở lên, mỗi năm làm việc được trợ cấp một nửa tháng tiền lương, trừ trường hợp đủ điều kiện hưởng lương hưu theo quy định của pháp luật về bảo hiểm xã hội và trường hợp quy định tại điểm e khoản 1 Điều 36 của Bộ luật này."
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 3,
+      "heading": "",
+      "text": "3. Người lao động làm việc theo hợp đồng xác định thời hạn 24 tháng muốn đơn phương chấm dứt hợp đồng chỉ cần báo trước 15 ngày.",
+      "verdict": "unclear",
+      "explanation": "Nội quy cho người lao động có hợp đồng 24 tháng chỉ cần báo trước 15 ngày khi đơn phương chấm dứt. Trong các ứng viên của điều này, điểm c khoản 1 Điều 35 chỉ áp dụng cho hợp đồng \"dưới 12 tháng\", Điều 36 nói về người sử dụng lao động, Điều 7 Nghị định 145 nói về ngành nghề đặc thù. Không ứng viên nào quy định trực tiếp thời hạn báo trước của người lao động có hợp đồng 12–36 tháng, nên cần đối chiếu thêm Điều 35 khoản 1 điểm b.",
+      "flags": [],
+      "citations": [],
+      "candidates": 14
+    },
+    {
+      "index": 4,
+      "heading": "",
+      "text": "4. Người lao động đơn phương chấm dứt hợp đồng trái pháp luật phải bồi thường cho công ty nửa tháng tiền lương.",
+      "verdict": "consistent",
+      "explanation": "Nội quy buộc người lao động chấm dứt hợp đồng trái luật bồi thường nửa tháng tiền lương. Điều 40 khoản 2 quy định bồi thường \"nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương ... trong những ngày không báo trước\". Nội quy đòi ít hơn mức luật định nên không bất lợi cho người lao động, nhưng người rà soát nên xem việc bỏ khoản thứ hai có đúng ý của công ty không.",
+      "flags": [],
+      "citations": [
+        {
+          "unit_id": "45-2019-qh14/chapter-iii/section-3/article-40/clause-2",
+          "document_id": "45-2019-qh14",
+          "document": "Bộ Luật lao động số 45/2019/QH14",
+          "path": "Chương III > Mục 3 > Điều 40 > Khoản 2",
+          "text": "Điều 40. Nghĩa vụ của người lao động khi đơn phương chấm dứt hợp đồng lao động trái pháp luật\n2. Phải bồi thường cho người sử dụng lao động nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước."
+        }
+      ],
+      "candidates": 14
+    },
+    {
+      "index": 5,
+      "heading": "",
+      "text": "5. Nhân viên không được hút thuốc trong khu vực văn phòng.",
+      "verdict": "unclear",
+      "explanation": "Nội quy cấm hút thuốc trong khu vực văn phòng. Các ứng viên nói về thẩm quyền xử phạt, trọng tài, thỏa ước lao động tập thể…, không ứng viên nào nói về việc hút thuốc nơi làm việc. Đây là nội dung nội bộ, chưa đủ căn cứ để đánh giá.",
+      "flags": [],
+      "citations": [],
+      "candidates": 14
+    }
+  ],
+  "prompt_file": "rules-check-v1.md",
+  "prompt_sha256": "2b69f7f5948acb0f8f27a497dd9bc79b86a24e2e863198bf71e5c16853e69e53"
+}

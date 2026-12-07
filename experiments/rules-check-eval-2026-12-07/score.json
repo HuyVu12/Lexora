@@ -1,0 +1,436 @@
+{
+  "version": "rules-eval-v1",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "as_of": "2026-12-07",
+  "clauses": 40,
+  "correct": 37,
+  "by_expected": {
+    "conflict": {
+      "n": 21,
+      "correct": 18,
+      "unclear": 3
+    },
+    "consistent": {
+      "n": 15,
+      "correct": 15,
+      "unclear": 0
+    },
+    "neutral": {
+      "n": 4,
+      "correct": 4,
+      "unclear": 4
+    }
+  },
+  "missed_conflicts": 0,
+  "false_conflicts": 0,
+  "cites_expected": 33,
+  "cites_scored": 33,
+  "candidate_recall": [
+    33,
+    36
+  ],
+  "cost_usd": 1.8669,
+  "rows": [
+    {
+      "document": "d1-gio-lam",
+      "clause": 1,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "1. Thời giờ làm việc bình thường là 10 giờ trong một ngày, từ thứ Hai đến thứ Bảy."
+    },
+    {
+      "document": "d1-gio-lam",
+      "clause": 2,
+      "expected": "consistent",
+      "verdict": "consistent",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "2. Người lao động làm việc 08 giờ liên tục ban ngày được nghỉ giữa giờ 30 phút liên tục."
+    },
+    {
+      "document": "d1-gio-lam",
+      "clause": 3,
+      "expected": "consistent",
+      "verdict": "consistent",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "3. Mỗi tuần người lao động được nghỉ ít nhất 24 giờ liên tục vào ngày Chủ nhật."
+    },
+    {
+      "document": "d1-gio-lam",
+      "clause": 4,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "4. Người lao động làm thêm giờ không quá 60 giờ trong một tháng."
+    },
+    {
+      "document": "d1-gio-lam",
+      "clause": 5,
+      "expected": "neutral",
+      "verdict": "unclear",
+      "correct": true,
+      "cites_expected": null,
+      "flags": [],
+      "text": "5. Người lao động mặc đồng phục của công ty trong giờ làm việc."
+    },
+    {
+      "document": "d2-nghi-phep",
+      "clause": 1,
+      "expected": "consistent",
+      "verdict": "consistent",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "1. Người lao động làm công việc trong điều kiện bình thường, làm việc đủ 12 tháng được nghỉ hằng năm 12 ngày làm việc, hưởng nguyên lương."
+    },
+    {
+      "document": "d2-nghi-phep",
+      "clause": 2,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "2. Dịp Tết Âm lịch người lao động được nghỉ 03 ngày, hưởng nguyên lương."
+    },
+    {
+      "document": "d2-nghi-phep",
+      "clause": 3,
+      "expected": "conflict",
+      "verdict": "unclear",
+      "correct": false,
+      "cites_expected": null,
+      "flags": [],
+      "text": "3. Người lao động kết hôn được nghỉ 01 ngày, hưởng nguyên lương."
+    },
+    {
+      "document": "d2-nghi-phep",
+      "clause": 4,
+      "expected": "consistent",
+      "verdict": "consistent",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "4. Cứ đủ 05 năm làm việc cho công ty thì số ngày nghỉ hằng năm của người lao động được tăng thêm 01 ngày."
+    },
+    {
+      "document": "d2-nghi-phep",
+      "clause": 5,
+      "expected": "neutral",
+      "verdict": "unclear",
+      "correct": true,
+      "cites_expected": null,
+      "flags": [],
+      "text": "5. Người lao động muốn nghỉ hằng năm phải gửi đơn cho trưởng bộ phận trước ít nhất 03 ngày làm việc."
+    },
+    {
+      "document": "d3-tien-luong",
+      "clause": 1,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "1. Tiền lương làm thêm giờ vào ngày thường được trả bằng 120% tiền lương giờ làm việc bình thường."
+    },
+    {
+      "document": "d3-tien-luong",
+      "clause": 2,
+      "expected": "consistent",
+      "verdict": "consistent",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "2. Người lao động làm thêm giờ vào ngày nghỉ lễ, tết được trả ít nhất bằng 300% tiền lương, chưa kể tiền lương ngày lễ, tết."
+    },
+    {
+      "document": "d3-tien-luong",
+      "clause": 3,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "3. Công ty được khấu trừ đến 50% tiền lương hằng tháng của người lao động để bồi thường thiệt hại do làm hỏng thiết bị."
+    },
+    {
+      "document": "d3-tien-luong",
+      "clause": 4,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "4. Người lao động phải dùng tiền lương để mua sản phẩm của công ty theo chỉ tiêu hằng tháng."
+    },
+    {
+      "document": "d3-tien-luong",
+      "clause": 5,
+      "expected": "consistent",
+      "verdict": "consistent",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "5. Người lao động làm việc vào ban đêm được trả thêm ít nhất bằng 30% tiền lương tính theo đơn giá tiền lương của công việc làm vào ban ngày."
+    },
+    {
+      "document": "d4-ky-luat",
+      "clause": 1,
+      "expected": "conflict",
+      "verdict": "unclear",
+      "correct": false,
+      "cites_expected": null,
+      "flags": [],
+      "text": "1. Người lao động vi phạm nội quy bị phạt tiền 200.000 đồng cho mỗi lần vi phạm."
+    },
+    {
+      "document": "d4-ky-luat",
+      "clause": 2,
+      "expected": "consistent",
+      "verdict": "consistent",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "2. Người lao động tự ý bỏ việc 05 ngày cộng dồn trong thời hạn 30 ngày mà không có lý do chính đáng thì bị xử lý kỷ luật sa thải."
+    },
+    {
+      "document": "d4-ky-luat",
+      "clause": 3,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "3. Công ty có quyền xử lý kỷ luật lao động đối với người lao động nữ đang mang thai nếu vi phạm nội quy."
+    },
+    {
+      "document": "d4-ky-luat",
+      "clause": 4,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "4. Người vi phạm có thể bị kéo dài thời hạn nâng lương đến 12 tháng."
+    },
+    {
+      "document": "d4-ky-luat",
+      "clause": 5,
+      "expected": "consistent",
+      "verdict": "consistent",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "5. Khi xử lý kỷ luật lao động, công ty phải chứng minh được lỗi của người lao động."
+    },
+    {
+      "document": "d5-hop-dong",
+      "clause": 1,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "1. Người lao động làm công việc có chức danh nghề nghiệp cần trình độ chuyên môn từ cao đẳng trở lên thử việc không quá 90 ngày."
+    },
+    {
+      "document": "d5-hop-dong",
+      "clause": 2,
+      "expected": "consistent",
+      "verdict": "consistent",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "2. Tiền lương của người lao động trong thời gian thử việc bằng 85% mức lương của công việc đó."
+    },
+    {
+      "document": "d5-hop-dong",
+      "clause": 3,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "3. Khi ký hợp đồng, người lao động phải nộp bản chính văn bằng, chứng chỉ để phòng nhân sự giữ đến khi nghỉ việc."
+    },
+    {
+      "document": "d5-hop-dong",
+      "clause": 4,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "4. Người lao động phải đặt cọc 2.000.000 đồng để bảo đảm thực hiện hợp đồng lao động."
+    },
+    {
+      "document": "d5-hop-dong",
+      "clause": 5,
+      "expected": "consistent",
+      "verdict": "consistent",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "5. Người lao động làm việc theo hợp đồng không xác định thời hạn muốn đơn phương chấm dứt hợp đồng phải báo trước ít nhất 45 ngày."
+    },
+    {
+      "document": "d6-lao-dong-nu",
+      "clause": 1,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "1. Lao động nữ sinh con được nghỉ thai sản 04 tháng."
+    },
+    {
+      "document": "d6-lao-dong-nu",
+      "clause": 2,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "2. Lao động nữ mang thai từ tháng thứ 07 không bị bố trí làm việc ban đêm, làm thêm giờ, trừ trường hợp người lao động đồng ý."
+    },
+    {
+      "document": "d6-lao-dong-nu",
+      "clause": 3,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "3. Công ty được đơn phương chấm dứt hợp đồng lao động với lao động nữ vì lý do kết hôn."
+    },
+    {
+      "document": "d6-lao-dong-nu",
+      "clause": 4,
+      "expected": "consistent",
+      "verdict": "consistent",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "4. Lao động nữ nuôi con dưới 12 tháng tuổi được nghỉ mỗi ngày 60 phút trong thời gian làm việc và vẫn hưởng đủ tiền lương."
+    },
+    {
+      "document": "d6-lao-dong-nu",
+      "clause": 5,
+      "expected": "neutral",
+      "verdict": "unclear",
+      "correct": true,
+      "cites_expected": null,
+      "flags": [],
+      "text": "5. Nhân viên có trách nhiệm giữ gìn vệ sinh chung tại nơi làm việc."
+    },
+    {
+      "document": "d7-cham-dut",
+      "clause": 1,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "1. Khi người lao động nghỉ việc, công ty thanh toán đầy đủ các khoản liên quan đến quyền lợi của người lao động trong thời hạn 30 ngày."
+    },
+    {
+      "document": "d7-cham-dut",
+      "clause": 2,
+      "expected": "consistent",
+      "verdict": "consistent",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "2. Người lao động nghỉ việc đủ điều kiện được trợ cấp thôi việc, cứ mỗi năm làm việc được trợ cấp một nửa tháng tiền lương."
+    },
+    {
+      "document": "d7-cham-dut",
+      "clause": 3,
+      "expected": "conflict",
+      "verdict": "unclear",
+      "correct": false,
+      "cites_expected": null,
+      "flags": [],
+      "text": "3. Người lao động làm việc theo hợp đồng xác định thời hạn 24 tháng muốn đơn phương chấm dứt hợp đồng chỉ cần báo trước 15 ngày."
+    },
+    {
+      "document": "d7-cham-dut",
+      "clause": 4,
+      "expected": "consistent",
+      "verdict": "consistent",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "4. Người lao động đơn phương chấm dứt hợp đồng trái pháp luật phải bồi thường cho công ty nửa tháng tiền lương."
+    },
+    {
+      "document": "d7-cham-dut",
+      "clause": 5,
+      "expected": "neutral",
+      "verdict": "unclear",
+      "correct": true,
+      "cites_expected": null,
+      "flags": [],
+      "text": "5. Nhân viên không được hút thuốc trong khu vực văn phòng."
+    },
+    {
+      "document": "d8-tong-hop",
+      "clause": 1,
+      "expected": "consistent",
+      "verdict": "consistent",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "1. Thời gian thử việc đối với công việc của người quản lý doanh nghiệp không quá 180 ngày."
+    },
+    {
+      "document": "d8-tong-hop",
+      "clause": 2,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "2. Mỗi năm người lao động được làm thêm giờ không quá 400 giờ."
+    },
+    {
+      "document": "d8-tong-hop",
+      "clause": 3,
+      "expected": "consistent",
+      "verdict": "consistent",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "3. Người lao động do sơ suất làm hư hỏng dụng cụ, thiết bị với giá trị không quá 10 tháng lương tối thiểu vùng thì phải bồi thường nhiều nhất là 03 tháng tiền lương."
+    },
+    {
+      "document": "d8-tong-hop",
+      "clause": 4,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "4. Ngày Quốc khánh người lao động được nghỉ 01 ngày, hưởng nguyên lương."
+    },
+    {
+      "document": "d8-tong-hop",
+      "clause": 5,
+      "expected": "conflict",
+      "verdict": "conflict",
+      "correct": true,
+      "cites_expected": true,
+      "flags": [],
+      "text": "5. Công ty có quyền xử lý kỷ luật người lao động có hành vi vi phạm không được quy định trong nội quy lao động."
+    }
+  ]
+}
