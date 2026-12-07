@@ -11,7 +11,7 @@
 	import { tourStatus, startTour, toursFor } from '#lib/tour/tour.svelte.js';
 	import type { MessageKey } from '#lib/i18n/vi.js';
 
-	// Three everyday links stay on the bar; the four research pages share one menu; account management and
+	// Three everyday links stay on the bar; the tools for HR work share one menu, the four research pages another; account management and
 	// monitoring live in the avatar menu, so even an admin sees a short bar.
 	// `tour` is the item's data-tour id, the anchor the step-by-step tours point at.
 	type Item = { href: string; key: MessageKey; match: (p: string) => boolean; tour?: string };
@@ -22,7 +22,10 @@
 	const results: Item = { href: '/research/results', key: 'nav.results', match: (p) => p.startsWith('/research/results') };
 	const monitor: Item = { href: '/dev', key: 'nav.monitor', tour: 'nav-monitor', match: (p) => p.startsWith('/dev') };
 	const users: Item = { href: '/admin/users', key: 'nav.users', match: (p) => p.startsWith('/admin') };
-	const calc: Item = { href: '/calc', key: 'nav.calc', match: (p) => p.startsWith('/calc') };
+	const tools: Item[] = [
+		{ href: '/calc', key: 'nav.calc', match: (p) => p.startsWith('/calc') },
+		{ href: '/lookup', key: 'nav.lookup', match: (p) => p.startsWith('/lookup') }
+	];
 	const docs: Item = { href: '/docs', key: 'nav.docs', tour: 'nav-docs', match: (p) => p.startsWith('/docs') };
 	const research: Item[] = [
 		{ href: '/research', key: 'nav.corpora', match: (p) => p.startsWith('/research') && !/^\/research\/(questions|gold|audit|results)/.test(p) },
@@ -33,11 +36,12 @@
 	];
 	// A dev account's work is monitoring, so its two pages stay on the bar.
 	const links = $derived(canReview(account) ? [home, chat, importing] : account?.role === 'dev' ? [home, chat, monitor, results] : [home, chat]);
-	const after = $derived(account ? [calc, docs] : []);
+	const after = $derived(account ? [docs] : []);
 	const manage = $derived([...(account?.role === 'admin' ? [users] : []), ...(account?.role === 'admin' && canMonitor(account) ? [monitor] : [])]);
 	// On phones the bar keeps only Overview and Ask; a dev account's two work pages move into the avatar menu.
 	const phoneMenu = $derived(account?.role === 'dev' ? [monitor, results] : []);
 	const inResearch = $derived(research.some((item) => item.match(page.url.pathname)));
+	const inTools = $derived(tools.some((item) => item.match(page.url.pathname)));
 	// The avatar menu shows one "step-by-step guides" item; it swaps the menu's content for the tour picker.
 	const tours = $derived(toursFor(account?.role ?? null));
 	const toursSeen = $derived(tours.filter((x) => tourStatus(x.id) === 'done').length);
@@ -51,9 +55,9 @@
 		requestAnimationFrame(() => document.querySelector<HTMLElement>('#user-menu .tour-open')?.focus());
 	}
 
-	let open = $state<'' | 'research' | 'user'>('');
+	let open = $state<'' | 'tools' | 'research' | 'user'>('');
 	afterNavigate(() => (open = ''));
-	const toggle = (menu: 'research' | 'user') => {
+	const toggle = (menu: 'tools' | 'research' | 'user') => {
 		userView = 'main';
 		open = open === menu ? '' : menu;
 	};
@@ -137,6 +141,17 @@
 			{#each links as item (item.href)}
 				<a href={item.href} data-tour={item.tour} aria-current={item.match(page.url.pathname) ? 'page' : undefined}>{t(item.key)}</a>
 			{/each}
+			<div class="has-menu tools">
+				<button type="button" id="tools-button" class="nav-button" class:current={inTools} aria-expanded={open === 'tools'}
+					aria-controls="tools-menu" onclick={() => toggle('tools')}>{t('nav.zone.tools')}<Icon name="chevron" size={16} /></button>
+				{#if open === 'tools'}
+					<div class="drop" id="tools-menu" in:pop={{ origin: 'top left' }} out:popOut>
+						{#each tools as item (item.href)}
+							<a href={item.href} aria-current={item.match(page.url.pathname) ? 'page' : undefined}>{t(item.key)}</a>
+						{/each}
+					</div>
+				{/if}
+			</div>
 			{#if canReview(account)}
 				<div class="has-menu research">
 					<button type="button" id="research-button" data-tour="nav-research" class="nav-button" class:current={inResearch} aria-expanded={open === 'research'}
@@ -187,7 +202,7 @@
 							{#each phoneMenu as item (item.href)}
 								<a class="phone-only" href={item.href} aria-current={item.match(page.url.pathname) ? 'page' : undefined}>{t(item.key)}</a>
 							{/each}
-							{#each [calc, docs] as item (item.href)}
+							{#each [...tools, docs] as item (item.href)}
 								<a class="phone-only" href={item.href} aria-current={item.match(page.url.pathname) ? 'page' : undefined}>{t(item.key)}</a>
 							{/each}
 						</div>
@@ -556,9 +571,9 @@
 		/* Phones are for looking things up; authoring and research open from the overview's buttons, admin from the avatar menu. */
 		nav > a[href='/import'],
 		nav > a[href='/research/results'],
-		nav > a[href='/calc'],
 		nav > a[href='/docs'],
 		nav > a[href='/dev'],
+		.tools,
 		.research {
 			display: none;
 		}

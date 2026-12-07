@@ -4,6 +4,10 @@ the background extraction job. Kept free of FastAPI so they import without the `
 
 from pathlib import Path
 
+# The frozen research scope v3 (configs/experiment-scope-v3.json) and its amendment edges (configs/experiments/validity).
+DEFAULT_STATUTES = "data/normalized/experiment-scope-v3-v48feefc6d53b"
+DEFAULT_AMENDMENTS = "data/kb/amendments-scope-v3-v48feefc6d53b-v2"
+
 
 def add_arguments(parser, default_port):
     parser.add_argument("--store", default="data/kb/import-demo.sqlite")
@@ -27,6 +31,8 @@ def add_arguments(parser, default_port):
     parser.add_argument("--extract-claude-effort", default="medium", choices=["low", "medium", "high", "xhigh", "max"])
     parser.add_argument("--extract-claude-max-calls", type=int, default=40, help="Call budget of this run for Claude Code extraction")
     parser.add_argument("--catalog", help="Offline document catalog (catalog-v1 SQLite); default data/catalog/catalog-v1.sqlite when present")
+    parser.add_argument("--statutes", help=f"Frozen contract bundle for the date lookup; default {DEFAULT_STATUTES} when present")
+    parser.add_argument("--amendments", help=f"amendment-rules-v2 edges directory for the date lookup; default {DEFAULT_AMENDMENTS} when present")
     parser.add_argument("--allow-vbpl", action="store_true", help="Let reviewers fetch one vbpl.vn document per confirmed request")
     parser.add_argument("--vbpl-dir", default="data/raw/vbpl", help="Snapshot directory for fetched vbpl.vn documents")
     parser.add_argument("--proposal-model", help="Model for question proposals and drafts through the local claude CLI, e.g. claude-opus-5-5")
@@ -115,6 +121,16 @@ def sources(args):
     default = Path("data/catalog/catalog-v1.sqlite")
     catalog = args.catalog or (str(default) if default.is_file() else None)
     return catalog, (args.vbpl_dir if args.allow_vbpl else None)
+
+
+def statutes(args):
+    """The StatuteLookup for the date lookup page, or None when no bundle is given or present by default."""
+    bundle = args.statutes or (DEFAULT_STATUTES if Path(DEFAULT_STATUTES, "units.jsonl").is_file() else None)
+    if not bundle:
+        return None
+    edges = args.amendments or (DEFAULT_AMENDMENTS if Path(DEFAULT_AMENDMENTS, "edges.jsonl").is_file() else None)
+    from legal_ai.kb.lookup import StatuteLookup
+    return StatuteLookup(bundle, edges)
 
 
 def proposer(args, parser):

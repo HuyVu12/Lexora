@@ -4,7 +4,7 @@ import argparse
 import sys
 
 from legal_ai.kb.import_review import ReviewStore
-from legal_ai.web.setup import add_arguments, proposer, providers, sources
+from legal_ai.web.setup import add_arguments, proposer, providers, sources, statutes
 
 
 def main():
@@ -29,7 +29,7 @@ def main():
     question_model = proposer(args, parser)
     app = create_app(store, args.port, provider=provider, source_catalog=args.source_catalog, extractor=extractor,
                      embedder=embedder, frontend_dir=args.frontend, catalog_path=catalog_path, vbpl_dir=vbpl_dir,
-                     proposer=question_model, public_hosts=args.public_host)
+                     proposer=question_model, public_hosts=args.public_host, statutes=statutes(args))
     if extractor is not None and hasattr(extractor, "structured"):
         print(f"Claude Code: up to {extractor.max_calls} extraction calls with {extractor.model} ({extractor.effort})", flush=True)
     if question_model:

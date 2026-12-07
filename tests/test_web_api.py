@@ -94,6 +94,25 @@ class WebApiTests(unittest.TestCase):
         self.assertIn("bảo hiểm thất nghiệp", refused.json()["error"])
         self.assertEqual(self.post(reader, "/api/calc/leave", {"category": "normal", "years_of_service": 0, "months_this_year": 13}).status_code, 400)
 
+    def test_statute_lookup_by_date_needs_a_session_and_a_loaded_bundle(self):
+        sys.path.insert(0, str(ROOT / "tests"))
+        from test_lookup import synthetic_lookup
+        reader = self.client("nhansu", "reader password 1")
+        self.assertEqual(reader.get("/api/statutes").status_code, 503, "no bundle, no lookup")
+        root = Path(self.temp.name) / "statutes"
+        root.mkdir()
+        app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build, statutes=synthetic_lookup(root))
+        anonymous = TestClient(app, base_url=BASE)
+        self.clients.append(anonymous)
+        self.assertEqual(anonymous.get("/api/statutes").status_code, 401)
+        self.post(anonymous, "/api/auth/login", {"username": "nhansu", "password": "reader password 1"})
+        self.assertEqual(anonymous.get("/api/statutes").json()["documents"][0]["document_id"], "1-2020-nd-cp")
+        params = {"document": "1-2020-nd-cp", "article": "1", "as_of": "2021-07-01"}
+        article = anonymous.get("/api/statutes/article", params=params).json()
+        self.assertIn("amended", {u["status"] for u in article["units"]})
+        self.assertEqual(anonymous.get("/api/statutes/article", params={**params, "article": "99"}).status_code, 404)
+        self.assertEqual(anonymous.get("/api/statutes/article", params={**params, "as_of": "07/01/2021"}).status_code, 400)
+
     def test_public_host_behind_https_proxy_needs_https_origin_and_secure_cookie(self):
         app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build, public_hosts=["vlexora.duckdns.org"])
         client = TestClient(app, base_url="https://vlexora.duckdns.org")

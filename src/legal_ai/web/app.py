@@ -14,7 +14,7 @@ notes. Chat sessions are private to the account that started them.
 import base64
 import binascii
 import contextvars
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import os
 import platform
 import time
@@ -363,7 +363,8 @@ def json_response(value):
 
 
 def create_app(store, port, *, provider=None, source_catalog=None, extractor=None, embedder=None, token=None, frontend_dir=None,
-               catalog_path=None, vbpl_dir=None, proposer=None, experiments_dir="experiments/runs", public_hosts=(), guides_dir="docs/guides"):
+               catalog_path=None, vbpl_dir=None, proposer=None, experiments_dir="experiments/runs", public_hosts=(), guides_dir="docs/guides",
+               statutes=None):
     """Build the app for one loopback port and one workspace store; `frontend_dir` is the SvelteKit static build.
 
     `catalog_path` enables the offline document catalog. `vbpl_dir` (only with --allow-vbpl) lets reviewers fetch
@@ -597,6 +598,23 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
     @app.post("/api/calc/probation")
     def calc_probation(body: ProbationBody, _=Depends(current)):
         return calculators.probation(**body.model_dump())
+
+    def statute_lookup():
+        if statutes is None:
+            raise Denied(503, "Máy chủ chưa nạp văn bản cho tra cứu theo ngày (cờ --statutes)")
+        return statutes
+
+    @app.get("/api/statutes")
+    def statute_catalog(_=Depends(current)):
+        lookup = statute_lookup()
+        return {"documents": lookup.catalog(), "source": lookup.source}
+
+    @app.get("/api/statutes/article")
+    def statute_article(document: str = Query(max_length=80), article: str = Query(max_length=12), as_of: date = Query(), _=Depends(current)):
+        try:
+            return statute_lookup().article(document, article, as_of)
+        except KeyError as exc:
+            raise Denied(404, exc.args[0]) from None
 
     @app.get("/api/sources")
     def sources(_=Depends(reviewer)):
