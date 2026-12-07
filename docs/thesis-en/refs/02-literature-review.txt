@@ -1,0 +1,18 @@
+gao2023survey | Y. Gao et al., "Retrieval-augmented generation for large language models: A survey," arXiv:2312.10997, 2023.
+robertson2009bm25 | S. Robertson and H. Zaragoza, "The probabilistic relevance framework: BM25 and beyond," Foundations and Trends in Information Retrieval, vol. 3, no. 4, pp. 333-389, 2009.
+karpukhin2020dense | V. Karpukhin et al., "Dense passage retrieval for open-domain question answering," in Proc. EMNLP, 2020.
+chen2024bgem3 | J. Chen, S. Xiao, P. Zhang, K. Luo, D. Lian, and Z. Liu, "BGE M3-Embedding: Multi-lingual, multi-functionality, multi-granularity text embeddings through self-knowledge distillation," arXiv:2402.03216, 2024.
+cormack2009rrf | G. V. Cormack, C. L. A. Clarke, and S. Buettcher, "Reciprocal rank fusion outperforms Condorcet and individual rank learning methods," in Proc. ACM SIGIR, 2009.
+zhang2025qwen3 | Y. Zhang et al., "Qwen3 Embedding: Advancing text embedding and reranking through foundation models," arXiv:2506.05176, 2025.
+hogan2021knowledge | A. Hogan et al., "Knowledge graphs," ACM Computing Surveys, vol. 54, no. 4, 2021.
+cohen1960kappa | J. Cohen, "A coefficient of agreement for nominal scales," Educational and Psychological Measurement, vol. 20, no. 1, pp. 37-46, 1960.
+landis1977agreement | J. R. Landis and G. G. Koch, "The measurement of observer agreement for categorical data," Biometrics, vol. 33, no. 1, pp. 159-174, 1977.
+es2023ragas | S. Es, J. James, L. Espinosa-Anke, and S. Schockaert, "RAGAS: Automated evaluation of retrieval augmented generation," arXiv:2309.15217, 2023.
+zheng2023judge | L. Zheng et al., "Judging LLM-as-a-judge with MT-Bench and Chatbot Arena," in NeurIPS Datasets and Benchmarks, 2023.
+efron1993bootstrap | B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. Chapman & Hall, 1993.
+mcnemar1947note | Q. McNemar, "Note on the sampling error of the difference between correlated proportions or percentages," Psychometrika, vol. 12, no. 2, pp. 153-157, 1947.
+chalkidis2022lexglue | I. Chalkidis et al., "LexGLUE: A benchmark dataset for legal language understanding in English," in Proc. ACL, 2022.
+vbplweb2026 | Ministry of Justice of Vietnam, "National Database of Legal Documents (Co so du lieu quoc gia ve phap luat)," https://vbpl.vn, accessed Dec. 2026.
+luatvietnamweb2026 | LuatVietnam, "He thong van ban phap luat Viet Nam" (home page and AI Luat assistant), https://luatvietnam.vn, accessed Dec. 2026.
+harveyweb2026 | Harvey, "AI for legal research guide," https://www.harvey.ai/blog/ai-for-legal-research-guide, accessed Dec. 2026.
+lexisweb2026 | LexisNexis, "How Lexis+ AI delivers linked legal citations," https://lexisnexis.co.uk/insights/how-lexis-ai-delivers-hallucination-free-linked-legal-citations/index.html, accessed Dec. 2026.
