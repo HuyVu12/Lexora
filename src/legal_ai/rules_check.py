@@ -23,7 +23,7 @@ from legal_ai.providers.claude_code import ProviderError
 from legal_ai.research.proposals import short_title
 from legal_ai.retrieval.bm25 import BM25, tokens
 
-VERSION = "rules-check-v1"
+VERSION = "rules-check-v2"  # v2: every Point of a chosen Clause is a candidate (v1 showed one)
 PROMPT = Path(__file__).resolve().parents[2] / "prompts" / "rules-check-v1.md"
 VERDICTS = ("consistent", "conflict", "unclear")
 BATCH, CORE_K, OTHER_K, MAX_CLAUSES, MAX_CHARS, MIN_CHARS, PARALLEL = 5, 10, 4, 40, 60_000, 30, 4
@@ -74,7 +74,8 @@ def split(text):
 
 @lru_cache(maxsize=4)
 def _index(lookup, as_of):
-    """(refs, BM25) over the leaf units of `lookup` (a StatuteLookup) in force on `as_of`, built once per date."""
+    """(refs, BM25, groups) over the leaf units of `lookup` (a StatuteLookup) in force on `as_of`, built once per date;
+    `groups` maps a key to its refs in document order."""
     parents = {u["parent_id"] for u in lookup.units}
     refs = []
     for unit in lookup.units:
@@ -88,12 +89,15 @@ def _index(lookup, as_of):
         # Points of one Clause share a key, so one Clause does not fill every slot.
         key = unit["parent_id"] if unit["unit_type"] == "point" else unit["unit_id"]
         refs.append({"unit_id": unit["unit_id"], "document_id": unit["document_id"], "key": key, "document": short_title(document.get("title") or unit["document_id"]),
-                     "path": path, "text": "\n".join(lead + [unit["text"].strip()])})
-    return refs, BM25([tokens(fold(r["path"] + " " + r["text"])) for r in refs])
+                     "path": path, "text": "\n".join(lead + [unit["text"].strip()]), "lead": "\n".join(lead)})
+    groups = {}
+    for i, ref in enumerate(refs):
+        groups.setdefault(ref["key"], []).append(i)
+    return refs, BM25([tokens(fold(r["path"] + " " + r["text"])) for r in refs]), groups
 
 
 def candidates(lookup, clause, as_of):
-    refs, index = _index(lookup, str(as_of))
+    refs, index, groups = _index(lookup, str(as_of))
     picked, keys, left = [], set(), {True: CORE_K, False: OTHER_K}
     for i, _ in index.rank(tokens(fold(clause["heading"] + " " + clause["text"]))):
         ref, core = refs[i], refs[i]["document_id"] == CORE
@@ -101,10 +105,24 @@ def candidates(lookup, clause, as_of):
             continue
         keys.add(ref["key"])
         left[core] -= 1
-        picked.append({k: v for k, v in ref.items() if k != "key"})
+        # A Clause counts once, but all its Points are shown: the best-ranked one is often a sibling of the one that
+        # holds the rule (Điều 115.1.b "con kết hôn" outranked 115.1.a "kết hôn: nghỉ 03 ngày").
+        picked.extend({k: v for k, v in refs[j].items() if k != "key"} for j in groups[ref["key"]])
         if not any(left.values()):
             break
     return picked
+
+
+def _listed(cands):
+    """Candidates as the model reads them: the Article heading and Clause lead once, then each Point of that Clause."""
+    lines, lead = [], None
+    for c in cands:
+        if c["lead"] and c["lead"] == lead:
+            lines.append(f"[{c['unit_id']}] {c['text'][len(c['lead']):].strip()}")
+        else:
+            lines.append(f"\n[{c['unit_id']}] {c['path']}, {c['document']}\n{c['text']}")
+        lead = c["lead"]
+    return "\n".join(lines).strip()
 
 
 def _batches(clauses):
@@ -114,7 +132,7 @@ def _batches(clauses):
 def _request(batch, found):
     parts = []
     for clause in batch:
-        cands = "\n\n".join(f"[{c['unit_id']}] {c['path']}, {c['document']}\n{c['text']}" for c in found[clause["index"]])
+        cands = _listed(found[clause["index"]])
         context = f" (thuộc: {clause['heading']})" if clause["heading"] else ""
         parts.append(f"Điều khoản nội quy [{clause['index']}]{context}:\n{clause['text']}\n\n"
                      f"Quy định ứng viên cho [{clause['index']}]:\n\n{cands or '(không có ứng viên nào khớp từ khóa)'}")
@@ -203,7 +221,7 @@ def check(provider, lookup, text, as_of):
             served.add(answer.get("model"))
         for clause in batch:
             verdict = verdicts[clause["index"]]
-            refs = {c["unit_id"]: c for c in found[clause["index"]]}
+            refs = {c["unit_id"]: {k: v for k, v in c.items() if k != "lead"} for c in found[clause["index"]]}
             results.append(clause | {k: v for k, v in verdict.items() if k != "unit_ids"}
                            | {"citations": [refs[u] for u in verdict["unit_ids"]], "candidates": len(refs)})
     counts = {v: sum(1 for r in results if r["verdict"] == v) for v in (*VERDICTS, "error")}

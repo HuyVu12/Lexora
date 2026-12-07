@@ -1,4 +1,4 @@
-"""rules-check-v1: house rules against the statutes with a stand-in model. Synthetic texts only; no model call."""
+"""rules-check-v2: house rules against the statutes with a stand-in model. Synthetic texts only; no model call."""
 
 from pathlib import Path
 import sys
@@ -61,6 +61,14 @@ class RulesCheckTests(unittest.TestCase):
         self.assertIn(LEAVE, [c["unit_id"] for c in rules_check.candidates(self.lookup, clause, "2021-01-01")])
         # Điều 3 was repealed on 2021-07-01, so a check after that never offers it.
         self.assertNotIn(LEAVE, [c["unit_id"] for c in rules_check.candidates(self.lookup, clause, "2022-01-01")])
+
+    def test_a_chosen_point_brings_every_point_of_its_clause_with_the_lead_written_once(self):
+        clause = {"index": 1, "heading": "", "text": "Công ty trả lương theo tuần khi làm việc theo giờ."}
+        found = [c["unit_id"] for c in rules_check.candidates(self.lookup, clause, "2021-01-01")]
+        points = [UNIT + "article-2/clause-2/point-a", UNIT + "article-2/clause-2/point-b"]
+        self.assertEqual([u for u in found if u in points], points, "both Points, in document order")
+        listed = rules_check._listed(rules_check.candidates(self.lookup, clause, "2021-01-01"))
+        self.assertEqual(listed.count("trừ trường hợp hai bên có thỏa thuận khác"), 1, listed)
 
     def test_verdicts_cite_exact_bundle_text_and_unsupported_ones_become_unclear(self):
         def script(index, allowed):
