@@ -79,6 +79,92 @@ class WebApiTests(unittest.TestCase):
         self.approve_all(client, draft)
         return self.post(client, "/api/publish", {"draft_id": draft["id"], "reason": "Đối chiếu nguyên văn"}).json()
 
+    def test_calculators_need_a_session_and_cite_the_statute(self):
+        body = {"kind": "job_loss", "months_worked": 40, "months_insured": 0, "months_paid": 0, "salary": 10_000_000}
+        self.assertEqual(self.post(self.client(), "/api/calc/severance", body).status_code, 401)
+        reader = self.client("nhansu", "reader password 1")
+        result = self.post(reader, "/api/calc/severance", body).json()
+        self.assertEqual(result["amount"], 35_000_000)
+        self.assertIn("45-2019-qh14/chapter-iii/section-3/article-47/clause-1", {c["unit_id"] for c in result["cites"].values()})
+        self.assertEqual(self.post(reader, "/api/calc/overtime", {"hourly_wage": 50_000, "day_type": "holiday", "day_hours": 0, "night_hours": 1}).json()["amount"], 195_000)
+        self.assertEqual(self.post(reader, "/api/calc/leave", {"category": "normal", "years_of_service": 10, "months_this_year": 12}).json()["amount"], 14)
+        self.assertFalse(self.post(reader, "/api/calc/probation", {"salary": 10_000_000, "offered": 8_000_000}).json()["meets"])
+        refused = self.post(reader, "/api/calc/severance", {**body, "months_insured": 50})
+        self.assertEqual(refused.status_code, 400)
+        self.assertIn("bảo hiểm thất nghiệp", refused.json()["error"])
+        self.assertEqual(self.post(reader, "/api/calc/leave", {"category": "normal", "years_of_service": 0, "months_this_year": 13}).status_code, 400)
+
+    def test_statute_lookup_by_date_needs_a_session_and_a_loaded_bundle(self):
+        sys.path.insert(0, str(ROOT / "tests"))
+        from test_lookup import synthetic_lookup
+        reader = self.client("nhansu", "reader password 1")
+        self.assertEqual(reader.get("/api/statutes").status_code, 503, "no bundle, no lookup")
+        root = Path(self.temp.name) / "statutes"
+        root.mkdir()
+        app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build, statutes=synthetic_lookup(root))
+        anonymous = TestClient(app, base_url=BASE)
+        self.clients.append(anonymous)
+        self.assertEqual(anonymous.get("/api/statutes").status_code, 401)
+        self.post(anonymous, "/api/auth/login", {"username": "nhansu", "password": "reader password 1"})
+        self.assertEqual(anonymous.get("/api/statutes").json()["documents"][0]["document_id"], "1-2020-nd-cp")
+        params = {"document": "1-2020-nd-cp", "article": "1", "as_of": "2021-07-01"}
+        article = anonymous.get("/api/statutes/article", params=params).json()
+        self.assertIn("amended", {u["status"] for u in article["units"]})
+        self.assertEqual(anonymous.get("/api/statutes/article", params={**params, "article": "99"}).status_code, 404)
+        self.assertEqual(anonymous.get("/api/statutes/article", params={**params, "as_of": "07/01/2021"}).status_code, 400)
+
+    def test_contract_check_reads_text_or_a_file(self):
+        text = "Bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp\nThời gian thử việc 30 ngày, lương bằng 80%\n"
+        self.assertEqual(self.post(self.client(), "/api/contract/check", {"text": text}).status_code, 401)
+        reader = self.client("nhansu", "reader password 1")
+        pasted = self.post(reader, "/api/contract/check", {"text": text}).json()
+        self.assertTrue(next(i for i in pasted["items"] if i["key"] == "i")["found"])
+        self.assertEqual([w["key"] for w in pasted["warnings"]], ["probation_pay"])
+        upload = {"filename": "contract.txt", "content_base64": base64.b64encode(text.encode("utf-8")).decode()}
+        self.assertEqual(self.post(reader, "/api/contract/check", upload).json()["found"], pasted["found"])
+        self.assertEqual(self.post(reader, "/api/contract/check", {"filename": "x.exe", "content_base64": "AAAA"}).status_code, 400)
+        self.assertEqual(self.post(reader, "/api/contract/check", {"text": " "}).status_code, 400)
+
+    def test_house_rules_check_needs_the_run_model_and_a_confirmation_and_is_logged(self):
+        sys.path.insert(0, str(ROOT / "tests"))
+        from test_lookup import synthetic_lookup
+
+        class Checker:
+            model, effort, max_calls, calls = "stand-in", "low", 3, 0
+
+            def __init__(self):
+                self.ledger = []
+
+            def structured(self, system, prompt, schema, purpose="structured"):
+                self.calls += 1
+                item = schema["properties"]["findings"]["items"]["properties"]
+                cite = item["unit_ids"]["items"]["enum"][:1]
+                output = {"findings": [{"clause": i, "verdict": "conflict", "unit_ids": cite, "explanation": "e"} for i in item["clause"]["enum"]]}
+                return {"output": output, "usage": {"input_tokens": 40, "output_tokens": 9}, "cost_usd": 0.02, "model": "stand-in"}
+
+        rules = {"text": "Điều 1. Tiền lương\n1. Công ty trả lương bằng tiền mặt mỗi tháng một lần vào ngày cố định.\n"}
+        root = Path(self.temp.name) / "statutes"
+        root.mkdir()
+        lookup = synthetic_lookup(root)
+        self.app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build, statutes=lookup)
+        reader = self.client("nhansu", "reader password 1")
+        self.assertEqual(reader.get("/api/rules").json()["model"], None)
+        self.assertEqual((self.post(reader, "/api/rules/plan", rules).json()["calls"], self.post(reader, "/api/rules/plan", rules).json()["cost_usd"]), (1, None))
+        self.assertEqual(self.post(reader, "/api/rules/check", rules | {"confirm": True}).status_code, 503, "no --rules-model, no check")
+
+        checker = Checker()
+        AccountStore(self.store.path).create("dev", "Giám sát", "dev", "watch password 1")
+        self.app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build, statutes=lookup, rules=checker)
+        reader = self.client("nhansu", "reader password 1")
+        self.assertEqual(reader.get("/api/rules").json()["calls_left"], 3)
+        self.assertEqual((self.post(reader, "/api/rules/check", rules).status_code, checker.calls), (400, 0))
+        result = self.post(reader, "/api/rules/check", rules | {"confirm": True}).json()
+        self.assertEqual((result["counts"]["conflict"], checker.calls, result["cost_usd"]), (1, 1, 0.02))
+        self.assertTrue(result["clauses"][0]["citations"][0]["text"])
+        dev = self.client("dev", "watch password 1")
+        self.assertEqual(dev.get("/api/dev/overview").json()["today"]["by_feature"]["rules"], 1)
+        self.assertEqual(dev.get("/api/dev/calls").json()["recent"][0]["actor"], "nhansu", "the worker thread keeps who asked")
+
     def test_public_host_behind_https_proxy_needs_https_origin_and_secure_cookie(self):
         app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build, public_hosts=["vlexora.duckdns.org"])
         client = TestClient(app, base_url="https://vlexora.duckdns.org")
@@ -269,6 +355,20 @@ class WebApiTests(unittest.TestCase):
         self.assertEqual(other.get("/api/chat/session", params={"id": session["id"]}).status_code, 404)
         self.assertEqual(self.post(other, "/api/chat/ask", {"session_id": session["id"], "question": "x"}).status_code, 404)
 
+    def test_chat_export_is_a_docx_for_the_owner_with_every_quote(self):
+        import io, zipfile
+        published = self.publish(self.client("phapche", "review password 1"))
+        reader, other = self.client("nhansu", "reader password 1"), self.client("admin", "admin password 1")
+        session = self.post(reader, "/api/chat/start", {"kb_ids": [published["kb_id"]]}).json()
+        answer = self.post(reader, "/api/chat/ask", {"session_id": session["id"], "question": "thông báo kết quả thử việc"}).json()
+        self.assertEqual(other.get("/api/chat/export", params={"id": session["id"]}).status_code, 404)
+        exported = reader.get("/api/chat/export", params={"id": session["id"]})
+        self.assertEqual(exported.status_code, 200, exported.text)
+        self.assertIn('attachment; filename="lexora-hoi-dap-', exported.headers["content-disposition"])
+        body = zipfile.ZipFile(io.BytesIO(exported.content)).read("word/document.xml").decode("utf-8")
+        for text in ("Câu hỏi 1: thông báo kết quả thử việc", "không phải ý kiến tư vấn pháp lý", answer["citations"][0]["evidence"]["quote"]):
+            self.assertIn(text, body)
+
     def test_chat_rename_hide_source_and_suggestions_follow_ownership(self):
         published = self.publish(self.client("phapche", "review password 1"))
         reader, other = self.client("nhansu", "reader password 1"), self.client("admin", "admin password 1")
@@ -423,6 +523,50 @@ class WebApiTests(unittest.TestCase):
         made = self.post(reviewer, "/api/prepare-file", upload)
         self.assertEqual(made.status_code, 200, made.text)
         self.assertEqual(made.json()["title"], "Tệp DOCX")
+
+    def test_recheck_a_base_document_on_vbpl_needs_a_reviewer_the_flag_and_a_confirmation(self):
+        law = "Điều 1. Thử việc\n1. Người lao động phải thông báo kết quả thử việc cho người sử dụng lao động.\n"
+        url = "https://vbpl.vn/van-ban/chi-tiet/139264"
+        draft = self.store.prepare("Bộ luật Giả định (Điều 1)", law, False, url, target={"mode": "new", "name": "Kho vbpl", "data_class": "public"})
+        self.store.publish(draft["id"], "phapche", "Đối chiếu", decisions={n["id"]: "approve" for n in draft["graph"]["nodes"] if n["kind"] == "NormClaim"})
+        kb = self.store.knowledge_bases()[0]["id"]
+        document = self.store.knowledge_base(kb)["documents"][0]["document_id"]
+        changed = law.replace("thông báo", "thông báo bằng văn bản")
+        raw = json.dumps({"success": True, "data": {"id": "139264", "documentContent": {"content": "".join(f"<p>{line}</p>" for line in changed.splitlines())}}}, ensure_ascii=False).encode("utf-8")
+        snapshot = Path(self.temp.name) / "document.json"
+        snapshot.write_bytes(raw)
+        manifest = {"source_sha256": digest(raw), "site_url": url, "local_path": str(snapshot),
+                    "metadata": {"vbpl_id": "139264", "is_translation": False, "effect_status": {"code": "HHL", "name": "Hết hiệu lực toàn bộ"}, "effective_to": "2026-12-01"}}
+        body = {"kb_id": kb, "document_id": document, "confirm": True}
+        reviewer = self.client("phapche", "review password 1")
+        self.assertIn("--allow-vbpl", self.post(reviewer, "/api/kb/recheck", body).json()["error"])
+        self.app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build, vbpl_dir=Path(self.temp.name) / "vbpl")
+        reviewer, reader = self.client("phapche", "review password 1"), self.client("nhansu", "reader password 1")
+        with mock.patch("legal_ai.web.app.fetch_document", return_value=manifest) as fetch:
+            self.assertEqual(self.post(reader, "/api/kb/recheck", body).status_code, 403)
+            self.assertEqual(self.post(reviewer, "/api/kb/recheck", body | {"confirm": False}).status_code, 400)
+            self.assertEqual(fetch.call_count, 0)
+            result = self.post(reviewer, "/api/kb/recheck", body)
+        self.assertEqual(result.status_code, 200, result.text)
+        self.assertEqual(fetch.call_args.args[0], "139264")
+        self.assertEqual((result.json()["ended"], result.json()["actor"], len(result.json()["claims"]) > 0), (True, "phapche", True))
+        self.assertEqual(reader.get("/api/kb", params={"id": kb}).json()["source_checks"][document]["effect_status"], "Hết hiệu lực toàn bộ")
+
+    def test_ocr_needs_a_reviewer_and_a_local_engine_and_returns_text_to_proofread(self):
+        body = {"filename": "scan.png", "content_base64": base64.b64encode(b"image bytes").decode()}
+        reviewer, reader = self.client("phapche", "review password 1"), self.client("nhansu", "reader password 1")
+        self.assertEqual(self.post(reader, "/api/ocr", body).status_code, 403)
+        with mock.patch("legal_ai.ingestion.ocr.engine", return_value=None):
+            self.assertEqual(reviewer.get("/api/corpora").json()["ocr_engine"], None)
+            self.assertIn("Tesseract", self.post(reviewer, "/api/ocr", body).json()["error"])
+        self.app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build)
+        reviewer = self.client("phapche", "review password 1")
+        read = {"version": "ocr-v1", "engine": "Tesseract 5 (vie)", "pages": [], "text": "Điều 1. Thử việc\n"}
+        with mock.patch("legal_ai.ingestion.ocr.engine", return_value="Tesseract 5 (vie)"), mock.patch("legal_ai.ingestion.ocr.ocr", return_value=read) as run:
+            self.assertEqual(reviewer.get("/api/corpora").json()["ocr_engine"], "Tesseract 5 (vie)")
+            self.assertEqual(self.post(reviewer, "/api/ocr", body | {"content_base64": "%%%"}).status_code, 400)
+            self.assertEqual(self.post(reviewer, "/api/ocr", body).json(), read)
+        self.assertEqual(run.call_args.args, ("scan.png", b"image bytes"))
 
     def _frozen_corpus(self, client):
         corpus = self.post(client, "/api/corpora", {"name": "Câu hỏi"}).json()

@@ -14,7 +14,7 @@
 
 	let { data, reload, showSystem = false }: { data: DevOverview; reload: () => void; showSystem?: boolean } = $props();
 
-	const FEATURES: Feature[] = ['chat', 'extraction', 'proposal', 'embedding'];
+	const FEATURES: Feature[] = ['chat', 'extraction', 'proposal', 'embedding', 'rules'];
 	const num = (v: number) => v.toLocaleString();
 	const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 	const featureName = (f: Feature) => t(`dev.feature.${f}` as MessageKey);

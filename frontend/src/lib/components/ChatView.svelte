@@ -433,6 +433,9 @@
 					<p class="bar-scope"><span class="scope-names">{scopeNames.join(', ')}</span><span class="dot" aria-hidden="true"></span><Term key="revision">{t('chat.frozen')}</Term></p>
 				{/if}
 			</div>
+			{#if chat?.turns.length}
+				<a class="icon-btn" href="/chat/{chat.id}/print" aria-label={t('export.open')} title={t('export.open')}><Icon name="download" size={20} /></a>
+			{/if}
 			<button type="button" class="icon-btn narrow-only" aria-label={t('chat.new')} onclick={newChat} data-tour="chat-new"><Icon name="plus" size={20} /></button>
 		</header>
 

@@ -104,7 +104,7 @@ def _pdf(data):
         raise ValueError("Không đọc được tệp PDF") from exc
     text = _lines("\n".join(pages))
     if len(re.sub(r"\s", "", text)) < 20 * max(1, len(pages)):  # Scans yield next to nothing per page.
-        raise ValueError("PDF gần như không có lớp chữ (có thể là bản scan); hãy OCR hoặc dùng bản DOCX/TXT/HTML")
+        raise ValueError("PDF gần như không có lớp chữ (có thể là bản scan); hãy chọn “Đọc chữ bằng OCR” hoặc dùng bản DOCX/TXT/HTML")
     return text
 
 

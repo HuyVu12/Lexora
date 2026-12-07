@@ -82,6 +82,13 @@
 			background: rgb(20 22 24 / 0);
 		}
 	}
+	dialog > .heading {
+		margin: 0 0 10px;
+	}
+	/* Paragraphs passed in as children (what is sent, the cost, a note) need air between them. */
+	dialog > :global(p + p) {
+		margin-top: 10px;
+	}
 	.actions {
 		justify-content: flex-end;
 		gap: 10px;

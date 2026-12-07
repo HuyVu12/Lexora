@@ -16,7 +16,7 @@ Trang chỉ hiện số đếm và metadata, không bao giờ hiện nội dung 
 
 ## 2. Những gì được ghi lại (`ops-store-v1`, cùng tệp SQLite của workspace)
 
-- `model_calls`: mỗi lượt gọi model của app (trả lời bằng model, tách quy phạm, đề xuất nhãn, embedding) gồm thời điểm, tính năng, mục đích, nhà cung cấp, model, tài khoản kích hoạt, kết quả (thành công, lỗi, bị chặn), mã lỗi, số request, token vào/ra/suy luận, chi phí niêm yết, thời gian.
+- `model_calls`: mỗi lượt gọi model của app (trả lời bằng model, tách quy phạm, đề xuất nhãn, embedding, soát nội quy) gồm thời điểm, tính năng, mục đích, nhà cung cấp, model, tài khoản kích hoạt, kết quả (thành công, lỗi, bị chặn), mã lỗi, số request, token vào/ra/suy luận, chi phí niêm yết, thời gian.
 - `usage_events`: đăng nhập (thành công, sai mật khẩu, bị khóa) và câu hỏi (chế độ, có tìm theo ngữ nghĩa, trạng thái, số trích dẫn, số kho, thời gian trả lời).
 - `ops_settings`, `ops_changes`: hạn mức, công tắc, ghi chú báo cáo và lịch sử thay đổi (ai, lúc nào, trước và sau).
 - Các lượt chạy bằng dòng lệnh (`kb-extract`, `answer-run`...) không đi qua app; tab Thực nghiệm đọc chúng từ `experiments/runs/`.

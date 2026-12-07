@@ -11,8 +11,8 @@ dependencies = []
 
 [project.optional-dependencies]
 # Web layer (FastAPI). The core pipeline stays standard-library only.
-# pypdf reads PDFs with a text layer on import (approved 2026-11-07).
-web = ["fastapi==0.162.0", "uvicorn==0.54.0", "pydantic==2.14.3", "pypdf==7.0.0"]
+# pypdf reads PDFs with a text layer on import (approved 2026-11-07); python-docx writes chat exports (approved 2026-12-07).
+web = ["fastapi==0.162.0", "uvicorn==0.54.0", "pydantic==2.14.3", "pypdf==7.0.0", "python-docx==1.2.0"]
 # One-off conversion of the th1nhng0 Parquet metadata into the local SQLite catalog (approved 2026-11-07).
 catalog = ["pyarrow==26.0.1"]
 # TestClient for tests/test_web_api.py.
@@ -21,6 +21,8 @@ web-test = ["httpx2==2.16.0"]
 embeddings = ["sentence-transformers==6.2.0", "torch==2.15.0"]
 # The same BGE-M3 weights on an Intel GPU through OpenVINO, `run-retrieval --embed-device openvino-gpu` (approved 2026-11-23).
 openvino = ["openvino==2026.4.1"]
+# OCR of scanned statutes with a local Tesseract 5 and its Vietnamese data (approved 2026-12-07); Pillow comes with pytesseract.
+ocr = ["pytesseract==0.3.13", "pillow==13.0.0"]
 
 [project.scripts]
 lexora = "legal_ai.cli:main"
