@@ -246,6 +246,7 @@ Structural units make cited passages about twice as precise and cut the verifica
 Unit-level validity removes superseded provisions from the context entirely.
 We found no significant gain in correctness, and automatic validation is blind to meaning.
 Our roadmap is a pilot with HR teams, lawyer review partners, semantic validation, an extraction prompt aligned with the gold guide, PostgreSQL with pgvector, more legal domains and an on-premise package.
+After the results lock we also built working prototypes of tools for HR staff, such as a benefit calculator, contract and house-rules checks and OCR for scans; they are not evaluated yet, so we make no claim about them.
 
 > VN: Câu đầu là câu quan trọng nhất của cả bài, nói chậm.
 

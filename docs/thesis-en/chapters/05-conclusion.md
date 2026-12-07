@@ -73,6 +73,21 @@ Table: Product roadmap {#tbl:roadmap}
 | 5. Coverage | Q3-Q4 | More legal domains (for example social insurance and enterprise law), automated change tracking of source documents |
 | 6. Deployment options | Q4 | On-premise package with an open-weight model, installation guide and update channel |
 
+**Prototype tools built after the results lock.**
+After the result files were frozen on 5 December 2026, the team built seven tools for HR and legal staff on top of the same evidence base.
+They run in the code base as working prototypes, but none of them was evaluated: no number in Chapter 4 uses them, and their value is a question for phase 2.
+Each keeps the rule of the main system that every statement points to an exact statute quote.
+
+- **Statutory benefit calculator.** Severance and job-loss allowance, overtime pay, annual leave and probation pay by fixed rules, each step citing a scope v3 unit and its verbatim quote.
+- **Point-in-time lookup.** One Article as it stood on a chosen date, with unit-level statuses and the amendments that apply, from the same validity layer as DK4.
+- **Labour contract check.** The ten main contents of Article 21(1) of the Labour Code and the probation limits, found by cue words in a contract that is read in memory and never stored.
+- **Source re-check.** A base document is fetched again from vbpl.vn on request; Lexora shows its reported effect status and flags approved claims whose unit text no longer appears verbatim, a manual first step toward the change tracking of phase 5.
+- **Conversation export.** A Word file and a print page of one conversation with every cited quote, its unit ID and the not-legal-advice note.
+- **OCR for scans and photos.** A local Tesseract engine with Vietnamese data reads scanned PDFs and photos; the reviewer must proofread every page beside its image before a draft is made, because evidence offsets anchor to the corrected text.
+- **House rules check.** Each clause of a company's house rules is compared with candidate provisions in force by a capped, confirmed Claude call that may cite only those candidates; the estimated calls and cost are shown before anything is sent, and the verdicts are suggestions for review.
+
+Before any claim about these tools, each needs its own evaluation: calculator results against worked examples checked by a lawyer, the contract and house-rules checks against labelled documents, the character error rate of OCR on real scans, and the share of re-check flags that were real changes.
+
 **Future research.** Next experiments should use labels from lawyers, larger held-out sets, a second human grader, and a re-run of extraction with prompts aligned to the gold conventions as a new, separately reported design.
 
 ## 5.5. Conclusion
