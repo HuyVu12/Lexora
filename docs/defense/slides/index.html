@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexora · Graduation thesis defense</title>
+<!-- Self-contained deck: open this file in Chrome or Edge. Keys: → / Space next, ← back, Home / End, F fullscreen, G grid. -->
+<link rel="stylesheet" href="assets/lexora.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #151719; overflow: hidden; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .viewport { position: fixed; inset: 0; display: grid; place-items: center; }
+  .deck { width: 1920px; height: 1080px; position: relative; transform-origin: center; }
+  .slide { position: absolute; inset: 0; background: #f7f7f5; padding: 92px 120px 110px; display: none; flex-direction: column; overflow: hidden; }
+  .slide.active { display: flex; }
+  .slide > .body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding-bottom: 20px; }
+  .slide > .body > .grid2 { flex: 0 1 auto; }
+  .slide::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--hl-actor), var(--hl-action), var(--hl-object), var(--hl-condition), var(--hl-measure)); opacity: .9; }
+  .kicker { font: 600 22px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: flex; gap: 18px; align-items: center; }
+  .kicker .n { color: var(--ink); }
+  h1, h2 { font-family: var(--serif); font-weight: 600; color: var(--ink); margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: 64px; line-height: 1.08; margin: 18px 0 34px; max-width: 1500px; }
+  h2 em { font-style: normal; background: linear-gradient(transparent 62%, var(--hl-actor) 62%); }
+  p, li { font-size: 30px; line-height: 1.45; color: var(--ink-2); }
+  .lead { font-size: 34px; line-height: 1.45; color: var(--ink-2); max-width: 1400px; margin: 0; }
+  .muted { color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; flex: 1; min-height: 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .card { background: #fff; border: 1.5px solid var(--rule); border-radius: 14px; padding: 30px 32px; box-shadow: 0 1px 2px rgb(20 22 24 / .05), 0 10px 30px rgb(20 22 24 / .05); }
+  .card h3 { font: 600 30px/1.2 var(--sans); margin: 0 0 10px; color: var(--ink); }
+  .card p { font-size: 27px; margin: 0; }
+  .num { font: 600 92px/1 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .num small { font-size: 36px; color: var(--muted); font-family: var(--sans); font-weight: 500; }
+  .label { font-size: 25px; color: var(--muted); margin-top: 10px; line-height: 1.35; }
+  .foot { position: absolute; left: 120px; right: 120px; bottom: 34px; display: flex; justify-content: space-between; font-size: 19px; color: var(--muted); }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .shot { border-radius: 12px; box-shadow: 0 2px 6px rgb(20 22 24 / .12), 0 24px 60px rgb(20 22 24 / .18); width: 100%; display: block; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 8px 20px; font-size: 22px; font-weight: 600; background: #fff; border: 1.5px solid var(--rule-strong); }
+  .dk { display: inline-block; width: 18px; height: 18px; border-radius: 4px; }
+  .callout { border-left: 6px solid var(--ink); padding: 6px 0 6px 26px; font-size: 30px; color: var(--ink); }
+  .callout.warn { border-color: var(--attention); }
+  .callout.ok { border-color: var(--approve); }
+  ul.clean { list-style: none; padding: 0; margin: 0; }
+  ul.clean li { padding-left: 38px; position: relative; margin-bottom: 14px; }
+  ul.clean li::before { content: ''; position: absolute; left: 4px; top: 17px; width: 14px; height: 14px; border-radius: 3px; background: var(--ink); }
+  table.t { border-collapse: collapse; width: 100%; font-size: 26px; }
+  table.t th { text-align: left; font-size: 19px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 10px 14px; border-bottom: 2px solid var(--ink); }
+  table.t td { padding: 12px 14px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+  table.t td.r, table.t th.r { text-align: right; }
+  .flow { display: flex; align-items: stretch; gap: 14px; }
+  .flow .box { flex: 1; font-size: 22px; padding: 18px 18px; border-radius: 12px; }
+  .flow .box b { font-size: 24px; margin-bottom: 4px; }
+  .flow .box small { font-size: 18px; }
+  .flow .arrow { font-size: 34px; flex: 0 0 26px; }
+  .lane { border: 2px dashed var(--rule-strong); border-radius: 18px; padding: 22px 24px 24px; background: rgb(255 255 255 / .5); }
+  .lane + .lane { margin-top: 22px; }
+  .lane .tag { font-size: 18px; margin-bottom: 14px; display: block; }
+  .sentence { font: 400 46px/1.85 var(--serif); color: var(--ink); }
+  .sentence .hl { background: transparent; padding: 2px 6px; border-radius: 6px; }
+  .sentence .cue { outline: 3px solid transparent; border-radius: 26px; padding: 0 10px; }
+  .slotrow { display: grid; grid-template-columns: 220px 1fr 140px; align-items: center; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 26px; }
+  .slotrow .sw { display: inline-block; width: 22px; height: 22px; border-radius: 5px; margin-right: 12px; vertical-align: -3px; }
+  .speaker { position: absolute; top: 40px; right: 120px; font-size: 18px; color: var(--muted); display: none; }
+  body.notes .speaker { display: block; }
+  /* title slide */
+  .title-slide { background: #fff; justify-content: center; }
+  .title-slide h1 { font-size: 76px; line-height: 1.12; max-width: 1520px; margin: 36px 0 44px; }
+  .title-slide .meta { display: grid; grid-template-columns: auto 1fr; gap: 10px 36px; font-size: 28px; color: var(--ink-2); }
+  .title-slide .meta b { color: var(--ink); font-weight: 600; }
+  .grid-mode .deck { transform: none !important; width: auto; height: auto; display: grid; grid-template-columns: repeat(4, 480px); gap: 18px; padding: 18px; }
+  .grid-mode .viewport { overflow: auto; place-items: start center; }
+  .grid-mode .slide { display: flex; position: relative; width: 1920px; height: 1080px; transform: scale(.25); transform-origin: top left; margin: 0 -1440px -810px 0; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="viewport"><div class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide title-slide" data-speaker="Kha + Vu">
+  <div style="display:flex;align-items:center;gap:34px" data-a>
+    <img src="assets/img/vku-logo.png" alt="VKU" style="height:118px">
+    <div><div class="kicker" style="letter-spacing:.08em">Vietnam-Korea University of Information and Communication Technology</div>
+      <div style="font-size:24px;color:var(--muted);margin-top:10px">Faculty of Computer Science · Graduation thesis defense · December 2026</div></div>
+  </div>
+  <h1 data-a>Research and Development of a Legal Question Answering System Based on RAG with a <em style="font-style:normal;background:linear-gradient(transparent 64%, var(--hl-action) 64%)">Structured and Verifiable</em> Legal Knowledge Base</h1>
+  <div class="meta" data-a>
+    <span class="muted">Students</span><span><b>Nguyen Thanh Kha</b> (22IT130) · <b>Nguyen Tran Huy Vu</b> (22IT346)</span>
+    <span class="muted">Supervisor</span><span><b>Dr. Ho Phan Hieu</b></span>
+    <span class="muted">Product</span><span><b>Lexora</b> · Vietnamese labor law · vlexora.duckdns.org</span>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-speaker="Kha">
+  <div class="kicker" data-a><span class="n">01</span> The problem</div>
+  <h2 data-a>HR staff need answers they can <em>check</em>, not answers that only sound right</h2>
+  <div class="grid3" style="margin-top:10px">
+    <div class="card" data-a><div class="num" data-count="17" data-suffix="-33%">0</div><div class="label">of answers from commercial legal AI tools were hallucinated in a US study (Magesh et al., 2024)</div></div>
+    <div class="card" data-a><h3>Fluent is not grounded</h3><p>An LLM can cite an Article that does not exist, mix up two decrees, or quote a provision that was replaced last year.</p></div>
+    <div class="card" data-a><h3>The cost of being wrong</h3><p>Probation pay, overtime, termination: an HR officer who acts on a wrong answer exposes the company to fines and disputes.</p></div>
+  </div>
+  <p class="callout" style="margin-top:46px" data-a>Question: can we build a legal QA system where <b>every claim is traceable to an exact quote</b>, and measure whether that structure actually helps?</p>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-speaker="Kha">
+  <div class="kicker" data-a><span class="n">01</span> Why labor law is hard</div>
+  <h2 data-a>One question, many documents, and the law keeps changing</h2>
+  <div class="grid2" style="align-items:center">
+    <div>
+      <ul class="clean">
+        <li data-a><b>Spread out:</b> the Labor Code 2019 is detailed by decrees and circulars, and amended by later laws.</li>
+        <li data-a><b>Hierarchical:</b> Chapter › Article › Clause › Point; the meaning of a point often sits in its lead-in sentence.</li>
+        <li data-a><b>Time-dependent:</b> Decree 12/2022 on administrative fines was replaced by Decree 283/2026; an old fine is now a wrong answer.</li>
+      </ul>
+    </div>
+    <div class="card" data-a style="padding:36px 40px">
+      <div class="tag" style="font-size:18px">Example: probation pay below 85%</div>
+      <div style="display:grid;gap:16px;margin-top:20px;font-size:25px">
+        <div class="box"><b>Labor Code 2019, Article 26</b><small style="font-size:20px">probation salary at least 85% of the job's salary</small></div>
+        <div class="box" style="opacity:.55;text-decoration:line-through"><b>Decree 12/2022</b><small style="font-size:20px">fine for paying less (superseded)</small></div>
+        <div class="box human"><b>Decree 283/2026, Article 7</b><small style="font-size:20px">current fine; an organisation pays double</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-speaker="Kha" data-fx="norm">
+  <div class="kicker" data-a><span class="n">02</span> Our idea</div>
+  <h2 data-a>Turn each legal sentence into a norm whose every part is an <em>exact quote</em></h2>
+  <div class="card" style="padding:34px 44px" data-a>
+    <div class="tag" style="font-size:18px">Labor Code 2019 · Article 14 · Clause 2</div>
+    <div class="sentence" id="normSentence">2. <span class="hl" data-c="--hl-actor">Hai bên</span> <span class="cue">có thể</span> <span class="hl" data-c="--hl-action">giao kết hợp đồng lao động bằng lời nói</span> <span class="hl" data-c="--hl-condition">đối với hợp đồng có thời hạn dưới 01 tháng</span>, <span class="hl" data-c="--hl-party">trừ trường hợp quy định tại khoản 2 Điều 18, …</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:48px;margin-top:30px">
+    <div id="slotRows">
+      <div class="slotrow"><span><span class="sw" style="background:var(--hl-actor)"></span>Subject</span><span>Hai bên (both parties)</span><span class="mono">3-10</span></div>
+      <div class="slotrow"><span><span class="sw" style="outline:2px solid var(--ink)"></span>Modality</span><span>có thể → <b>permission</b></span><span class="mono">11-17</span></div>
+      <div class="slotrow"><span><span class="sw" style="background:var(--hl-action)"></span>Action</span><span>conclude a labor contract orally</span><span class="mono">18-57</span></div>
+      <div class="slotrow"><span><span class="sw" style="background:var(--hl-condition)"></span>Condition</span><span>term of less than 01 month</span><span class="mono">58-100</span></div>
+    </div>
+    <div style="display:grid;gap:18px;align-content:start">
+      <div class="callout" data-a style="font-size:27px">Valid only if <b>quote = text[start:end]</b> and the source <b>SHA-256</b> matches.</div>
+      <div class="callout warn" data-a style="font-size:27px">Stays <b>needs_review</b> until a human reviewer approves it. Only approved norms answer questions.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-speaker="Kha">
+  <div class="kicker" data-a><span class="n">02</span> Research questions</div>
+  <h2 data-a>Three questions, four conditions that change one factor at a time</h2>
+  <div class="grid3" style="margin-bottom:34px">
+    <div class="card" data-a><div class="pill">RQ1</div><h3 style="margin-top:16px">Extraction</h3><p>How accurately can an LLM extract structured norms, compared with rules?</p></div>
+    <div class="card" data-a><div class="pill">RQ2</div><h3 style="margin-top:16px">Validation</h3><p>Which errors does the automatic validator catch, and which does it miss?</p></div>
+    <div class="card" data-a><div class="pill">RQ3</div><h3 style="margin-top:16px">Retrieval and answers</h3><p>Does the representation of knowledge change retrieval, correctness and citations?</p></div>
+  </div>
+  <div class="grid4">
+    <div class="card" data-a><h3><span class="dk" style="background:var(--dk1);margin-right:12px"></span>DK1</h3><p>Fixed 128-token chunks</p></div>
+    <div class="card" data-a><h3><span class="dk" style="background:var(--dk2);margin-right:12px"></span>DK2</h3><p>Structural leaf units with path and lead-in</p></div>
+    <div class="card" data-a><h3><span class="dk" style="background:var(--dk3);margin-right:12px"></span>DK3</h3><p>+ LLM-extracted norms, before validation</p></div>
+    <div class="card" data-a><h3><span class="dk" style="background:var(--dk4);margin-right:12px"></span>DK4</h3><p>+ only validated norms, unit-level validity</p></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-speaker="Kha" data-fx="flow">
+  <div class="kicker" data-a><span class="n">03</span> System architecture</div>
+  <h2 data-a style="margin-bottom:26px">From an official text to a cited answer</h2>
+  <div class="lane" data-a><span class="tag">Knowledge-base construction · offline, versioned</span>
+    <div class="flow">
+      <div class="box"><b>Sources</b><small>vbpl.vn, catalog, upload</small></div><div class="arrow">→</div>
+      <div class="box"><b>Snapshot</b><small>bytes + SHA-256</small></div><div class="arrow">→</div>
+      <div class="box"><b>Parse</b><small>Chapter › Point units</small></div><div class="arrow">→</div>
+      <div class="box"><b>Extract</b><small>rules or LLM, verbatim</small></div><div class="arrow">→</div>
+      <div class="box check"><b>Validate</b><small>quote, hash, references</small></div><div class="arrow">→</div>
+      <div class="box human"><b>Review</b><small>human approves</small></div><div class="arrow">→</div>
+      <div class="box dark"><b>KB revision</b><small>immutable</small></div>
+    </div>
+  </div>
+  <div class="lane" data-a><span class="tag">Question answering · approved evidence only</span>
+    <div class="flow">
+      <div class="box"><b>Question</b><small>Vietnamese</small></div><div class="arrow">→</div>
+      <div class="box"><b>Retrieve</b><small>BM25 + BGE-M3, RRF, rerank</small></div><div class="arrow">→</div>
+      <div class="box"><b>Validity filter</b><small>drop superseded units</small></div><div class="arrow">→</div>
+      <div class="box"><b>Pack</b><small>3,000-token budget</small></div><div class="arrow">→</div>
+      <div class="box check"><b>Generate + check</b><small>citations must be in the bundle</small></div><div class="arrow">→</div>
+      <div class="box dark"><b>Cited answer</b><small>click to see the quote</small></div>
+    </div>
+  </div>
+  <div class="lane" data-a style="padding-bottom:20px"><span class="tag">Web application · FastAPI + SvelteKit · roles admin, reviewer, reader, dev · deployed on a GCP VM</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-speaker="Kha">
+  <div class="kicker" data-a><span class="n">03</span> Building the knowledge base</div>
+  <h2 data-a>Every step leaves a versioned, checkable artifact</h2>
+  <div class="grid2">
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="box" data-a style="font-size:25px"><b style="font-size:27px">1 · Pinned snapshot</b><small style="font-size:21px">immutable source bytes and their SHA-256</small></div>
+      <div class="box" data-a style="font-size:25px"><b style="font-size:27px">2 · Normalized text and units</b><small style="font-size:21px">all offsets anchor here; a change creates a new version</small></div>
+      <div class="box" data-a style="font-size:25px"><b style="font-size:27px">3 · Candidate norms</b><small style="font-size:21px">rule baseline and LLM values that must be found verbatim in the sentence</small></div>
+      <div class="box" data-a style="font-size:25px"><b style="font-size:27px">4 · Lead-in inheritance</b><small style="font-size:21px">empty slots of a point are filled from its parent's lead-in sentence</small></div>
+    </div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="box check" data-a style="font-size:25px"><b style="font-size:27px">5 · Validator v4</b><small style="font-size:21px">DK3 keeps every norm, DK4 keeps only accepted norms</small></div>
+      <div class="box" data-a style="font-size:25px;border-style:dashed"><b style="font-size:27px">Amendment edges</b><small style="font-size:21px">replaces / amends / repeals, dated per unit, from pinned snapshots</small></div>
+      <div class="box human" data-a style="font-size:25px"><b style="font-size:27px">6 · Human review</b><small style="font-size:21px">approve, reject or edit on the exact quote; every sentence needs a norm or "no norm"</small></div>
+      <div class="box dark" data-a style="font-size:25px"><b style="font-size:27px">7 · Published revision</b><small style="font-size:21px">named reviewer and reason; a stale draft is refused</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-speaker="Kha">
+  <div class="kicker" data-a><span class="n">04</span> Evaluation data</div>
+  <h2 data-a>Two frozen scopes, five question sets, one gold set</h2>
+  <div class="grid4" style="margin-bottom:38px">
+    <div class="card" data-a><div class="num" data-count="94">0</div><div class="label">Articles in scope v1 (5 documents) for the lookup set</div></div>
+    <div class="card" data-a><div class="num" data-count="14">0</div><div class="label">documents in scope v3 for the hard sets and the validity set</div></div>
+    <div class="card" data-a><div class="num" data-count="272">0</div><div class="label">frozen questions, 82 held out for the main run</div></div>
+    <div class="card" data-a><div class="num" data-count="290">0</div><div class="label">gold sentences from 40 Articles for RQ1, adjudicated by both of us</div></div>
+  </div>
+  <table class="t" data-a>
+    <thead><tr><th>Set</th><th>Scope</th><th>Asks for</th><th class="r">Questions</th><th class="r">Held-out</th></tr></thead>
+    <tbody>
+      <tr><td><b>Lookup</b></td><td>v1</td><td>a single provision</td><td class="r">152</td><td class="r">46</td></tr>
+      <tr><td><b>Cases</b></td><td>v3</td><td>a real situation with several issues</td><td class="r">35</td><td class="r">9</td></tr>
+      <tr><td><b>Conflict</b></td><td>v3</td><td>two provisions that interact</td><td class="r">25</td><td class="r">8</td></tr>
+      <tr><td><b>Complex</b></td><td>v3</td><td>evidence across Articles or documents</td><td class="r">30</td><td class="r">10</td></tr>
+      <tr><td><b>Validity</b></td><td>v3</td><td>the provision in force on a date</td><td class="r">30</td><td class="r">9</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-speaker="Kha" data-fx="bars">
+  <div class="kicker" data-a><span class="n">05</span> RQ1 · Extraction quality</div>
+  <h2 data-a>LLMs beat rules by far, but strict norm-level F1 stays modest</h2>
+  <div class="chart" id="c-rq1" data-a></div>
+  <p class="muted" data-a style="font-size:24px;margin-top:14px">Same prompt for every model. Sonnet's low strict norm F1 is mostly a convention mismatch with the gold guide (e.g. it merges the object into the action); its slot F1 is on par with gpt-oss.</p>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-speaker="Kha" data-fx="bars">
+  <div class="kicker" data-a><span class="n">05</span> RQ2 · Validation effectiveness</div>
+  <h2 data-a>The validator catches technical errors, <em>not</em> semantic ones</h2>
+  <div class="chart" id="c-rq2" data-a></div>
+  <p class="callout warn" data-a style="font-size:26px;margin-top:10px">Dropping a negation, a condition or an exception passes the validator: <b>1 of 75</b> caught. That is why human review stays in the loop.</p>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-speaker="Vu">
+  <div class="kicker" data-a><span class="n">06</span> RQ3 · Main run T19</div>
+  <h2 data-a>A fair comparison: only the representation changes</h2>
+  <div class="grid2" style="grid-template-columns:1.1fr 1fr">
+    <ul class="clean">
+      <li data-a>Same corpus, questions, retriever (BM25 + BGE-M3, RRF k = 60, Qwen3 reranker) and a <b>3,000-token</b> budget.</li>
+      <li data-a>Answers by <b>Claude Haiku 5.5</b>, judged blind by <b>Claude Sonnet 5.5</b>; held-out questions frozen on 05/12/2026.</li>
+      <li data-a><b>Paired bootstrap</b>, 10,000 rounds clustered by paraphrase family, <b>Holm</b> correction over the four main pairs.</li>
+      <li data-a>Automatic <b>preflight</b> checks refuse a run whose conditions differ in anything else.</li>
+    </ul>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="card" data-a><h3>Retrieval</h3><p>Full-article evidence recall at 3,000 tokens</p></div>
+      <div class="card" data-a><h3>Answers</h3><p>Judge correctness (0-1) and share fully correct</p></div>
+      <div class="card" data-a><h3>Citations</h3><p>Character-level citation precision and verification load (tokens per claim)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-speaker="Vu" data-fx="bars">
+  <div class="kicker" data-a><span class="n">06</span> RQ3 · Hard sets pooled (27 questions)</div>
+  <h2 data-a>Structure makes citations more precise; correctness differences are not significant</h2>
+  <div class="chart" id="c-rq3" data-a></div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-speaker="Vu">
+  <div class="kicker" data-a><span class="n">06</span> RQ3 · Lookup and validity sets</div>
+  <h2 data-a>Validity tracking removes outdated law from the context</h2>
+  <div class="grid2">
+    <div class="card" data-a style="display:flex;flex-direction:column;justify-content:center">
+      <div class="tag" style="font-size:18px">Validity set · questions with a superseded unit in context (7)</div>
+      <div style="display:flex;gap:56px;align-items:flex-end;margin-top:26px">
+        <div><div class="num" style="color:var(--muted)" data-count="0.714" data-dec="3">0</div><div class="label">DK1, DK2, DK3</div></div>
+        <div class="arrow" style="font-size:60px;padding-bottom:40px">→</div>
+        <div><div class="num" style="color:var(--approve);font-size:140px">0.000</div><div class="label">DK4 · Holm p &lt; 0.001</div></div>
+      </div>
+    </div>
+    <div class="card" data-a>
+      <div class="tag" style="font-size:18px">Lookup set · 46 questions</div>
+      <table class="t" style="margin-top:14px;font-size:25px">
+        <thead><tr><th>Metric</th><th class="r">DK1</th><th class="r">DK2</th><th class="r">DK4</th></tr></thead>
+        <tbody>
+          <tr><td>Correctness</td><td class="r">0.946</td><td class="r">0.967</td><td class="r">0.978</td></tr>
+          <tr><td>Citation precision</td><td class="r">0.103</td><td class="r"><b>0.195</b></td><td class="r"><b>0.208</b></td></tr>
+          <tr><td>Tokens per claim to verify</td><td class="r">206.2</td><td class="r"><b>141.1</b></td><td class="r"><b>137.3</b></td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="font-size:22px;margin:16px 0 0">Bold: significant against DK1 after Holm. Lookup questions are near the ceiling for every condition.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-speaker="Vu">
+  <div class="kicker" data-a><span class="n">06</span> How much can we trust these numbers?</div>
+  <h2 data-a>We measured the noise before drawing conclusions</h2>
+  <div class="grid3">
+    <div class="card" data-a><h3>Generation noise</h3><p>Haiku answered every question a second time. Hard-set correctness: run 1 <b>0.519 / 0.574 / 0.611 / 0.556</b>, run 2 <b>0.519 / 0.593 / 0.556 / 0.593</b>. DK3 and DK4 swap places.</p></div>
+    <div class="card" data-a><h3>Human vs. judge</h3><div class="num" style="font-size:80px;margin:6px 0" data-count="0.70" data-dec="2">0</div><p>Cohen's kappa on correctness between Vu's blind grades of 32 answers and Sonnet. Sonnet is stricter on support.</p></div>
+    <div class="card" data-a><h3>What survives</h3><p>On the mean of both runs no correctness pair is significant; citation precision of DK2 and DK4 over DK1 stays significant.</p></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-speaker="Vu" data-fx="bars">
+  <div class="kicker" data-a><span class="n">07</span> Error analysis</div>
+  <h2 data-a>DK1 loses context; most other "errors" are generation noise</h2>
+  <div class="grid2" style="grid-template-columns:1.35fr 1fr;align-items:center">
+    <div class="chart" id="c-err" data-a></div>
+    <ul class="clean">
+      <li data-a>18 held-out questions where conditions disagree, 30 failures.</li>
+      <li data-a><b>8 of 13</b> DK1 failures: the fixed chunk holds the right unit but cut in half.</li>
+      <li data-a><b>11 of 15</b> generation errors flip in the second run.</li>
+      <li data-a>One systematic miss: DK3/DK4 lose Decree 283/2026 Article 7 Clause 1 (organisation fine doubled) on a validity question.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-speaker="Vu">
+  <div class="kicker" data-a><span class="n">08</span> The product</div>
+  <h2 data-a>Reviewers check norms on the text; readers get cited answers</h2>
+  <div class="grid2" style="gap:40px">
+    <div data-a><img class="shot" src="assets/img/shot-review.png" alt="Claim review workbench"><p class="muted" style="font-size:22px;margin:14px 0 0">Review workbench: each slot is highlighted on the source sentence.</p></div>
+    <div data-a><img class="shot" src="assets/img/shot-chat.png" alt="Cited chat answer"><p class="muted" style="font-size:22px;margin:14px 0 0">Chat: only approved passages, each linked to its Article and Clause.</p></div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-speaker="Vu">
+  <div class="kicker" data-a><span class="n">08</span> Demo</div>
+  <h2 data-a>Demo · import → review → publish → ask</h2>
+  <div data-a style="display:flex;justify-content:center"><video class="shot" src="../video/lexora-demo-only-en.mp4" controls preload="auto" style="width:auto;height:720px;max-width:100%"></video></div>
+  <p class="muted" data-a style="font-size:21px;margin:14px 0 0;text-align:center">Recorded on the real app with a fresh demo store; slow steps are sped up.</p>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-speaker="Vu">
+  <div class="kicker" data-a><span class="n">09</span> Business model</div>
+  <h2 data-a>A review-first assistant for corporate legal and HR teams</h2>
+  <div class="grid3">
+    <div class="card" data-a><h3>Customers</h3><p>In-house legal (reviewers) and HR staff (readers) of Vietnamese enterprises; later law firms and HR service providers.</p></div>
+    <div class="card" data-a><h3>Value</h3><p>Answers checkable in seconds against the exact wording; reviewed, dated knowledge; outdated provisions filtered out.</p></div>
+    <div class="card" data-a><h3>Revenue hypotheses</h3><p>Per-seat subscription, on-premise licence for firms that cannot send data out, lawyer-reviewed knowledge packs.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:30px;gap:30px;flex:0">
+    <div class="card" data-a><h3><span class="dk" style="background:var(--approve);margin-right:12px"></span>Strengths</h3><p>Exact-quote evidence, human review gate, validity filtering, runs on a small VM.</p></div>
+    <div class="card" data-a><h3><span class="dk" style="background:var(--attention);margin-right:12px"></span>Risks</h3><p>No lawyer on the team yet, pilot scale, willingness to pay unvalidated: next step is a pilot with a few HR teams.</p></div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-speaker="Vu">
+  <div class="kicker" data-a><span class="n">10</span> Limitations</div>
+  <h2 data-a>What these results do not show</h2>
+  <div class="grid2" style="gap:56px">
+    <ul class="clean">
+      <li data-a><b>Small held-out sets</b> (8 to 46 questions): only large effects can reach significance.</li>
+      <li data-a><b>Labels by two non-lawyers</b>, partly single-annotator, drafted by models and then adjudicated.</li>
+      <li data-a><b>Model judge</b>; judge noise (a second grading) not measured.</li>
+    </ul>
+    <ul class="clean">
+      <li data-a><b>Main extraction model</b> gpt-oss-120b has the lowest strict norm F1 of the models checked; the prompt predates the gold guide.</li>
+      <li data-a><b>Semantic errors</b> pass the validator.</li>
+      <li data-a><b>Rejection audit</b> (104 rows) still being labelled by both of us.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-speaker="Vu">
+  <div class="kicker" data-a><span class="n">11</span> Conclusion</div>
+  <h2 data-a>Structure buys precision and freshness, not yet correctness</h2>
+  <div class="grid3" style="margin-bottom:34px">
+    <div class="card" data-a><h3><span class="dk" style="background:var(--dk2);margin-right:12px"></span>Citations</h3><p>Structural units make cited passages about twice as precise and cut verification load by about a third on lookups.</p></div>
+    <div class="card" data-a><h3><span class="dk" style="background:var(--dk4);margin-right:12px"></span>Validity</h3><p>Unit-level validity removes superseded provisions from the context entirely.</p></div>
+    <div class="card" data-a><h3><span class="dk" style="background:var(--dk3);margin-right:12px"></span>Honest negatives</h3><p>No significant gain in correctness; automatic validation is blind to meaning.</p></div>
+  </div>
+  <div class="card" data-a><h3>Roadmap</h3><p>Pilot with HR teams · lawyer review partners · semantic validation · extraction prompt aligned to the gold guide · PostgreSQL + pgvector · more legal domains · on-premise package.</p><p style="margin-top:14px">Prototyped after the results lock, not yet evaluated: benefit calculator · point-in-time lookup · contract and house-rules checks · source re-check · OCR · conversation export.</p></div>
+</section>
+
+<!-- 21 -->
+<section class="slide title-slide" data-speaker="Kha + Vu" style="align-items:flex-start">
+  <div class="kicker" data-a>Thank you</div>
+  <h1 data-a style="font-size:110px;margin:24px 0 30px">Questions?</h1>
+  <p class="lead" data-a>Lexora · <b>vlexora.duckdns.org</b> · every number in this deck comes from the frozen run files in the repository.</p>
+  <div style="display:flex;gap:16px;margin-top:44px" data-a>
+    <span class="pill"><span class="dk" style="background:var(--dk1)"></span>DK1 chunks</span>
+    <span class="pill"><span class="dk" style="background:var(--dk2)"></span>DK2 units</span>
+    <span class="pill"><span class="dk" style="background:var(--dk3)"></span>DK3 KB</span>
+    <span class="pill"><span class="dk" style="background:var(--dk4)"></span>DK4 validated KB</span>
+  </div>
+</section>
+
+</div></div>
+
+<script src="assets/anime.umd.min.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+  // Numbers copied from docs/results/ket-qua-rq-2026-12-05.md (05/12/2026).
+  const C = LexoraCharts;
+  C.grouped('#c-rq1', { groups: ['Rules norm-rules-v2', 'gpt-oss-120b (main)', 'gemma4:31b', 'Claude Opus 5.5', 'Claude Sonnet 5.5'],
+    series: [{ name: 'Slot F1, strict', color: '#2f5fc4', values: [0.050, 0.355, 0.486, 0.594, 0.381] }, { name: 'Norm F1, strict', color: '#2a2d30', values: [0.021, 0.130, 0.249, 0.315, 0.038] }, { name: 'Norm F1, lenient', color: '#9fb6e6', values: [0.139, 0.349, 0.320, 0.484, 0.321] }],
+    max: 0.7, ticks: [0, 0.2, 0.4, 0.6], width: 1680, height: 600, fs: 1.6, barMax: 90, fmt: (v) => v.toFixed(3) });
+  C.hbars('#c-rq2', { rows: ['Wrong unit or version', 'Edited quote or number', 'Fabricated actor / modality cue, bad form', 'Action from another sentence', 'Dropped negation, condition or exception'],
+    series: [{ name: 'v3, gpt-oss KB', color: '#8d9399', values: [100, 100, 100, 100, 1.3] }, { name: 'v4 + inheritance, gpt-oss KB', color: '#2f5fc4', values: [100, 100, 97.2, 100, 1.3] }, { name: 'v4 + inheritance, Sonnet KB', color: '#1f7342', values: [100, 100, 95.0, 100, 1.1] }],
+    width: 1680, height: 600, fs: 1.45 });
+  C.grouped('#c-rq3', { groups: ['Full-article recall', 'Correctness (0-1)', 'Fully correct', 'Citation precision'],
+    series: [{ name: 'DK1', color: 'var(--dk1)', values: [0.578, 0.519, 0.185, 0.212] }, { name: 'DK2', color: 'var(--dk2)', values: [0.667, 0.574, 0.259, 0.335] }, { name: 'DK3', color: 'var(--dk3)', values: [0.665, 0.611, 0.296, 0.328] }, { name: 'DK4', color: 'var(--dk4)', values: [0.668, 0.556, 0.185, 0.336] }],
+    max: 0.8, ticks: [0, 0.2, 0.4, 0.6, 0.8], width: 1680, height: 640, fs: 1.55, barMax: 90, fmt: (v) => v.toFixed(2), marks: [{ group: 3, from: 0, to: 1, label: '+0.123, Holm p = 0.008' }],
+    note: 'Not significant after Holm: recall, correctness, fully correct.' });
+  C.stacked('#c-err', { groups: ['DK1', 'DK2', 'DK3', 'DK4'],
+    series: [{ name: 'Retrieval miss', color: '#b3261e', values: [0, 1, 1, 1] }, { name: 'Cut context', color: '#c47f17', values: [8, 0, 0, 0] }, { name: 'Generation', color: '#2f5fc4', values: [4, 5, 2, 4] }, { name: 'Wrong refusal', color: '#8d9399', values: [1, 1, 1, 1] }],
+    width: 960, height: 640, fs: 1.45 });
+
+  // wrap everything after the title in .body so it is centred between the title and the footer
+  for (const slide of document.querySelectorAll('.slide:not(.title-slide)')) {
+    const h2 = slide.querySelector(':scope > h2'), body = document.createElement('div');
+    body.className = 'body';
+    while (h2.nextSibling) body.appendChild(h2.nextSibling);
+    slide.appendChild(body);
+  }
+  const { animate, stagger, utils } = anime;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slides = [...document.querySelectorAll('.slide')];
+  const deck = document.getElementById('deck');
+  let index = 0;
+
+  function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); deck.style.transform = document.body.classList.contains('grid-mode') ? '' : `scale(${s})`; }
+  addEventListener('resize', fit); fit();
+
+  const fx = {
+    norm(slide) {
+      const spans = [...slide.querySelectorAll('#normSentence .hl')], cue = slide.querySelector('#normSentence .cue'), rows = [...slide.querySelectorAll('.slotrow')];
+      utils.set(rows, { opacity: 0, translateX: -20 });
+      spans.forEach((el) => (el.style.backgroundColor = 'transparent'));
+      cue.style.outlineColor = 'transparent';
+      const order = [spans[0], cue, spans[1], spans[2]];
+      order.forEach((el, i) => {
+        const delay = 700 + i * 520;
+        if (el === cue) animate(el, { outlineColor: ['rgba(34,36,38,0)', 'rgba(34,36,38,1)'], duration: 420, delay, ease: 'outQuad' });
+        else animate(el, { backgroundColor: ['rgba(255,255,255,0)', getComputedStyle(document.documentElement).getPropertyValue(el.dataset.c).trim()], duration: 420, delay, ease: 'outQuad' });
+        animate(rows[i], { opacity: [0, 1], translateX: [-20, 0], duration: 460, delay: delay + 120, ease: 'outExpo' });
+      });
+      animate(spans[3], { backgroundColor: ['rgba(255,255,255,0)', getComputedStyle(document.documentElement).getPropertyValue('--hl-party').trim()], duration: 420, delay: 700 + 4 * 520, ease: 'outQuad' });
+    },
+    flow(slide) {
+      slide.querySelectorAll('.flow').forEach((row, r) => {
+        const items = row.querySelectorAll('.box, .arrow');
+        animate(items, { opacity: [0, 1], translateX: [-18, 0], delay: stagger(70, { start: 350 + r * 450 }), duration: 520, ease: 'outExpo' });
+      });
+    },
+    bars(slide) {
+      const bars = slide.querySelectorAll('.bar'), hbars = slide.querySelectorAll('.hbar'), vals = slide.querySelectorAll('.val, .mark');
+      if (bars.length) animate(bars, { scaleY: [0, 1], delay: stagger(35, { start: 450 }), duration: 760, ease: 'outExpo' });
+      if (hbars.length) animate(hbars, { scaleX: [0, 1], delay: stagger(45, { start: 450 }), duration: 760, ease: 'outExpo' });
+      animate(vals, { opacity: [0, 1], delay: stagger(15, { start: 900 }), duration: 400, ease: 'outQuad' });
+    },
+  };
+
+  function countUp(slide) {
+    slide.querySelectorAll('[data-count]').forEach((el) => {
+      const target = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suffix = el.dataset.suffix || '';
+      const show = (v) => (el.textContent = v.toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + suffix);
+      if (reduce) return show(target);
+      const o = { v: 0 };
+      animate(o, { v: target, duration: 1300, delay: 450, ease: 'outExpo', onUpdate: () => show(o.v) });
+    });
+  }
+
+  function go(n, instant) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    slides[index].classList.remove('active');
+    index = n;
+    const slide = slides[index];
+    slide.classList.add('active');
+    history.replaceState(null, '', `#${index + 1}`);
+    document.title = `${index + 1}/${slides.length} · Lexora defense`;
+    let foot = slide.querySelector('.foot');
+    if (!foot && !slide.classList.contains('title-slide')) {
+      foot = document.createElement('div'); foot.className = 'foot';
+      foot.innerHTML = `<span>Lexora · structured and verifiable legal QA</span><span>${index + 1} / ${slides.length}</span>`;
+      slide.appendChild(foot);
+    }
+    let sp = slide.querySelector('.speaker');
+    if (!sp) { sp = document.createElement('div'); sp.className = 'speaker'; sp.textContent = `Speaker: ${slide.dataset.speaker || ''}`; slide.appendChild(sp); }
+    document.querySelectorAll('video').forEach((v) => { if (!slide.contains(v)) v.pause(); });
+    const parts = slide.querySelectorAll('[data-a]');
+    countUp(slide);
+    if (reduce || instant) return;
+    animate(parts, { opacity: [0, 1], translateY: [26, 0], delay: stagger(85, { start: 60 }), duration: 640, ease: 'outExpo' });
+    if (slide.dataset.fx) fx[slide.dataset.fx](slide);
+  }
+
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(index + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(index - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+    else if (e.key === 'p' || e.key === 'P') { const v = slides[index].querySelector('video'); if (v) v.paused ? v.play() : v.pause(); }
+    else if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('notes');
+    else if (e.key === 'g' || e.key === 'G') { document.body.classList.toggle('grid-mode'); slides.forEach((s) => s.classList.toggle('active', document.body.classList.contains('grid-mode') || s === slides[index])); fit(); }
+  });
+  deck.addEventListener('click', (e) => {
+    if (document.body.classList.contains('grid-mode')) { const s = e.target.closest('.slide'); if (s) { document.body.classList.remove('grid-mode'); slides.forEach((x) => x.classList.remove('active')); index = slides.indexOf(s); fit(); go(index); } return; }
+    if (e.target.closest('a, button, video')) return;
+    go(index + (e.clientX > innerWidth / 3 ? 1 : -1));
+  });
+  go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>

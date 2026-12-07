@@ -65,7 +65,8 @@
 	function pick(itemId: string) {
 		selected = itemId;
 		const row = ws?.rows.find((r) => r.item_id === itemId);
-		label = row?.mine?.label ?? '';
+		// An unlabelled row starts on the model's proposal; the reviewer keeps or changes it, then saves.
+		label = row?.mine?.label ?? row?.proposal?.label ?? '';
 		note = row?.mine?.note ?? '';
 	}
 
@@ -172,6 +173,13 @@
 									{#each normLines(current.norm) as line, i (i)}<dt>{line.name}</dt><dd>{line.value}</dd>{/each}
 								</dl>
 							</div>
+							{#if current.proposal}
+								<div class="block proposal" data-tour="audit-proposal">
+									<p class="label">{t('audit.proposal', { by: current.proposal.by })}</p>
+									<p class="proposal-label"><span class="verdict {tone(current.proposal.label)}" aria-hidden="true">{ws.labels.indexOf(current.proposal.label) + 1}</span><strong>{labelName(current.proposal.label)}</strong></p>
+									<p class="proposal-reason">{current.proposal.note}</p>
+								</div>
+							{/if}
 						</div>
 					{/key}
 
@@ -266,6 +274,22 @@
 	}
 	.norm dd {
 		margin: 0;
+		overflow-wrap: anywhere;
+	}
+	.proposal {
+		padding: 12px 16px;
+		border: 1px dashed var(--rule-strong);
+		border-radius: var(--r-control);
+	}
+	.proposal-label {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+	}
+	.proposal-reason {
+		margin: 0;
+		color: var(--ink-2);
 		overflow-wrap: anywhere;
 	}
 	.verdicts {

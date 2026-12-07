@@ -291,6 +291,19 @@ def main():
     command.add_argument("--store", required=True)
     command.add_argument("--name", required=True)
     command.add_argument("--actor", required=True)
+    command = commands.add_parser("kb-audit-propose", help="Claude Code proposes one of the five audit labels with a reason for every row of an audit sheet (never the key); resumes")
+    command.add_argument("sheet", help="blinded sheet from kb-audit-sheet")
+    command.add_argument("--output", required=True, help="new directory, or an earlier run of the same sheet, model and prompt")
+    command.add_argument("--model", help="e.g. claude-opus-5-5 (required unless --dry-run)")
+    command.add_argument("--effort", default="medium")
+    command.add_argument("--workers", type=int, default=1)
+    command.add_argument("--max-calls", type=int, default=0, help="call budget of this session (required unless --dry-run)")
+    command.add_argument("--approve-claude", action="store_true")
+    command.add_argument("--dry-run", action="store_true", help="only count calls and prompt size; no model call, nothing written")
+    command = commands.add_parser("kb-audit-proposals-import", help="store a kb-audit-propose run as the proposals of model:<model> on an audit set; offline")
+    command.add_argument("run", help="kb-audit-propose run directory")
+    command.add_argument("--store", required=True)
+    command.add_argument("--set", required=True, help="audit set ID")
     command = commands.add_parser("kb-audit-score", help="share of wrong claims among rejected and accepted ones in a labelled audit sheet; offline")
     command.add_argument("sheet")
     command.add_argument("--key", required=True)
@@ -659,6 +672,22 @@ def main():
         elif args.command == "kb-audit-import":
             from legal_ai.research.audit import AuditStore
             print(json.dumps(AuditStore(args.store).import_files(args.name, args.sheet, args.key, args.actor), ensure_ascii=False, indent=2))
+        elif args.command == "kb-audit-propose":
+            from legal_ai.evaluation import audit_propose
+            if args.dry_run:
+                print(json.dumps(audit_propose.plan(args.sheet), indent=2))
+            else:
+                if not (args.model and args.max_calls and args.approve_claude):
+                    parser.error("kb-audit-propose needs --model, --max-calls and --approve-claude unless --dry-run")
+                from legal_ai.providers.claude_code import ClaudeCodeProvider
+                provider = ClaudeCodeProvider(args.model, args.effort, args.max_calls, approved=args.approve_claude)
+                print(json.dumps(audit_propose.propose(args.sheet, provider, args.output, workers=args.workers,
+                                                       log=lambda line: print(line, flush=True)), indent=2))
+        elif args.command == "kb-audit-proposals-import":
+            from legal_ai.evaluation import audit_propose
+            from legal_ai.research.audit import AuditStore
+            model = json.loads((Path(args.run) / "manifest.json").read_text(encoding="utf-8"))["model"]
+            print(json.dumps(AuditStore(args.store).import_proposals(args.set, model, audit_propose.latest(args.run)), ensure_ascii=False, indent=2))
         elif args.command == "kb-audit-score":
             from legal_ai.evaluation.rejection_audit import agreement as audit_agreement, score_sheet as audit_score
             report = audit_score(args.sheet, args.key)

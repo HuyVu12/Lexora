@@ -46,3 +46,7 @@ tmp/
 /.claude/
 /.agents/
 skills-lock.json
+
+# Generated thesis report (rebuild with docs/thesis-en/build.py --word) and the large demo recording
+/docs/thesis-en/build/
+/docs/defense/video/*.mp4

@@ -1,0 +1,51 @@
+1
+00:00:00,450 --> 00:00:07,253
+Hỏi một chatbot AI về luật lao động, bạn nhận được câu trả lời rất trôi chảy. Nhưng điều luật nó trích có thật không, và còn hiệu lực không?
+
+2
+00:00:07,952 --> 00:00:25,112
+Một nghiên cứu năm 2024 cho thấy các công cụ AI pháp lý thương mại vẫn bịa nội dung trong 17 đến 33 phần trăm câu trả lời. Luật lao động lại thay đổi liên tục: nghị định xử phạt năm 2022 đã bị thay thế năm 2026. Cuối cùng, nhân viên nhân sự vẫn phải tự tra lại từng điều.
+
+3
+00:00:25,825 --> 00:00:39,014
+Lexora chọn cách khác: một kho tri thức có cấu trúc và kiểm chứng được. Mỗi câu luật được tách thành quy phạm, mỗi phần là một trích dẫn nguyên văn, có vị trí ký tự và mã băm của văn bản gốc. Và chỉ những quy phạm đã được con người duyệt mới được dùng để trả lời.
+
+4
+00:00:39,728 --> 00:00:50,537
+So với một chatbot thông thường, Lexora luôn chỉ ra câu gốc, tự loại văn bản hết hiệu lực và có người duyệt chịu trách nhiệm. Đổi lại, nó chỉ trả lời trong phạm vi kho đã duyệt, và cần có người bỏ công duyệt.
+
+5
+00:00:51,249 --> 00:00:59,480
+Hãy xem cách hoạt động. Người duyệt dán Điều 24 đến Điều 27 của Bộ luật Lao động về thử việc. Bộ tách theo quy tắc chạy ngay trên máy và đề xuất các quy phạm.
+
+6
+00:01:00,630 --> 00:01:07,898
+Mỗi thành phần của quy phạm, gồm chủ thể, tính quy phạm và hành vi, được tô màu ngay trên câu gốc, nên người duyệt kiểm tra chỉ trong vài giây.
+
+7
+00:01:09,048 --> 00:01:16,386
+Người duyệt chấp nhận từng quy phạm, hoặc cả một Điều một lần. Câu nào không phải quy phạm cũng phải được đánh dấu, để không câu nào bị bỏ sót.
+
+8
+00:01:17,536 --> 00:01:21,681
+Khi công bố, kho trở thành một phiên bản bất biến, ghi rõ tên người duyệt và lý do.
+
+9
+00:01:22,831 --> 00:01:27,358
+Giờ một nhân viên nhân sự hỏi: thử việc tối đa bao lâu với công việc cần trình độ cao đẳng?
+
+10
+00:01:28,508 --> 00:01:34,604
+Câu trả lời trích đúng Khoản 2 Điều 25: không quá 60 ngày. Chỉ một cú bấm là thấy câu nguyên văn trong văn bản gốc.
+
+11
+00:01:35,308 --> 00:01:50,518
+Chúng tôi đo trên bộ câu hỏi giữ kín. Với câu hỏi tra cứu, trích dẫn theo đơn vị cấu trúc chính xác gần gấp đôi so với chia đoạn cố định. Lọc hiệu lực giảm tỉ lệ văn bản hết hiệu lực trong ngữ cảnh từ 71 phần trăm xuống 0. Tuy vậy, độ đúng của câu trả lời chưa tăng có ý nghĩa thống kê.
+
+12
+00:01:51,225 --> 00:02:06,075
+Tóm lại, điểm mạnh là mọi khẳng định đều kiểm chứng được, văn bản hết hiệu lực bị loại, và có thể chạy ngay trong doanh nghiệp. Hạn chế là việc duyệt tốn thời gian, bộ kiểm tra chưa bắt được lỗi về nghĩa, và hiện mới có luật lao động. Bước tiếp theo là thí điểm với các nhóm nhân sự và luật sư.
+
+13
+00:02:06,782 --> 00:02:09,708
+Lexora. Câu trả lời pháp luật bạn có thể kiểm chứng.

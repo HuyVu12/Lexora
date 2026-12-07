@@ -102,7 +102,7 @@
 				{/each}
 			</div>
 			<span class="spacer"></span>
-			<button type="button" class="btn" disabled={busy || !agreedOpen} onclick={acceptAgreed}>{t('audit.cmp.acceptAgreed', { n: agreedOpen })}</button>
+			{#if !other.startsWith('model:')}<button type="button" class="btn" disabled={busy || !agreedOpen} onclick={acceptAgreed}>{t('audit.cmp.acceptAgreed', { n: agreedOpen })}</button>{/if}
 		</div>
 
 		{#if !shown.length}
