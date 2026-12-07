@@ -127,12 +127,20 @@ class LoginBody(Body):
     password: str
 
 
+class OcrNote(Body):
+    engine: Annotated[str, Field(min_length=1, max_length=80)]
+    pages: Annotated[int, Field(ge=1, le=500)]
+    mean_confidence: Annotated[float, Field(ge=0, le=100)]
+    min_confidence: Annotated[float, Field(ge=0, le=100)]
+
+
 class PrepareBody(Body):
     title: str
     text: str
     synthetic: bool = False
     target: dict | None = None
     extraction: Literal["rules", "llm"] = "rules"
+    ocr: OcrNote | None = None  # the text was read by OCR and proofread on the import page
 
 
 class PrepareSourceBody(Body):
@@ -696,7 +704,8 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
 
     @app.post("/api/prepare")
     def prepare(body: PrepareBody, _=Depends(reviewer)):
-        made = store.prepare(body.title, body.text, body.synthetic, target=body.target, **options(body))
+        capture = {"method": "ocr", **body.ocr.model_dump()} if body.ocr else None
+        made = store.prepare(body.title, body.text, body.synthetic, target=body.target, capture=capture, **options(body))
         launch(made)
         return json_response(store.draft_view(made["id"]))
 

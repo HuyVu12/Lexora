@@ -568,6 +568,20 @@ class WebApiTests(unittest.TestCase):
             self.assertEqual(self.post(reviewer, "/api/ocr", body).json(), read)
         self.assertEqual(run.call_args.args, ("scan.png", b"image bytes"))
 
+    def test_a_document_read_by_ocr_keeps_that_note_once_published(self):
+        reviewer = self.client("phapche", "review password 1")
+        note = {"engine": "Tesseract 5 (vie)", "pages": 2, "mean_confidence": 91.5, "min_confidence": 78.0}
+        target = {"mode": "new", "name": "Kho OCR", "data_class": "public"}
+        bad = self.post(reviewer, "/api/prepare", {"title": "Scan", "text": SOURCE, "target": target, "ocr": note | {"pages": 0}})
+        self.assertEqual(bad.status_code, 400)
+        draft = self.post(reviewer, "/api/prepare", {"title": "Scan", "text": SOURCE, "target": target, "ocr": note}).json()
+        self.approve_all(reviewer, draft)
+        published = self.post(reviewer, "/api/publish", {"draft_id": draft["id"], "reason": "Đã soát từng trang"}).json()
+        kb = reviewer.get("/api/kb", params={"id": published["kb_id"]}).json()
+        self.assertEqual([d["capture"] for d in kb["documents"]], [{"method": "ocr"} | note])
+        typed = self.publish(reviewer)
+        self.assertEqual([d["capture"] for d in reviewer.get("/api/kb", params={"id": typed["kb_id"]}).json()["documents"]], [None])
+
     def _frozen_corpus(self, client):
         corpus = self.post(client, "/api/corpora", {"name": "Câu hỏi"}).json()
         self.post(client, "/api/corpus/file", {"corpus_id": corpus["id"], "filename": "luat.txt", "content_base64": base64.b64encode(SOURCE.encode("utf-8")).decode()})

@@ -139,6 +139,17 @@ DOCUMENT_FIELDS = ("document_id", "title", "source_url", "synthetic", "legal_sta
 REVISION_FIELDS = ("id", "parent", "created_at", "reviewer", "reason")
 
 
+def check_capture(capture):
+    """An OCR note from the import page: engine, page count and word confidences in percent."""
+    def score(value):
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and 0 <= value <= 100
+    if (not isinstance(capture, dict) or set(capture) != {"method", "engine", "pages", "mean_confidence", "min_confidence"}
+            or capture["method"] != "ocr" or not isinstance(capture["engine"], str) or not 0 < len(capture["engine"]) <= 80
+            or type(capture["pages"]) is not int or not 1 <= capture["pages"] <= 500
+            or not score(capture["mean_confidence"]) or not score(capture["min_confidence"])):
+        raise ValueError("Thông tin OCR không hợp lệ")
+
+
 def revision_summary(revision):
     """What KB listings need from a revision, so they never parse its graph again (revisions are immutable)."""
     nodes = revision["graph"]["nodes"]
@@ -188,6 +199,8 @@ class ReviewStore:
             db.execute("CREATE TABLE IF NOT EXISTS drafts (id TEXT PRIMARY KEY, body TEXT NOT NULL)")
             db.execute("CREATE TABLE IF NOT EXISTS review_decisions (draft_id TEXT NOT NULL, item_id TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY (draft_id, item_id))")
             db.execute("CREATE TABLE IF NOT EXISTS source_checks (kb_id TEXT NOT NULL, document_id TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY (kb_id, document_id))")
+            # How a published document's text was captured (OCR); kept beside the graph so the contract stays fixed.
+            db.execute("CREATE TABLE IF NOT EXISTS document_captures (kb_id TEXT NOT NULL, document_id TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY (kb_id, document_id))")
             if "kb_id" not in {row[1] for row in db.execute("PRAGMA table_info(revisions)")}:
                 db.execute("ALTER TABLE revisions ADD COLUMN kb_id TEXT")
             for statement in SUMMARY_SCHEMA:
@@ -378,7 +391,9 @@ class ReviewStore:
             kb = self._kb(db, kb_id, active=False)
             revisions = [summary for _, summary in self._revision_summaries(db, kb_id)]
             checks = [json.loads(body) for body, in db.execute("SELECT body FROM source_checks WHERE kb_id=?", (kb_id,))]
+            captures = {d: json.loads(body) for d, body in db.execute("SELECT document_id, body FROM document_captures WHERE kb_id=?", (kb_id,))}
         detail = self._kb_detail(kb, revisions)
+        detail["documents"] = [d | {"capture": captures.get(d["document_id"])} for d in detail["documents"]]
         current = detail["current_revision"]
         stale = [c for c in checks if c["revision"] != current and "changed_unit_versions" in c]
         if stale:
@@ -450,7 +465,10 @@ class ReviewStore:
 
     # Draft creation -----------------------------------------------------------
 
-    def prepare(self, title, text, synthetic=False, source_url=None, *, target, extraction="rules", extraction_model=None):
+    def prepare(self, title, text, synthetic=False, source_url=None, *, target, extraction="rules", extraction_model=None,
+                capture=None):
+        """`capture` describes OCR'd text ({method: "ocr", engine, pages, mean_confidence, min_confidence}); it is
+        recorded on publish and shown with the document."""
         if source_url is not None:
             from urllib.parse import urlsplit
             parsed_url = urlsplit(source_url)
@@ -464,6 +482,8 @@ class ReviewStore:
             raise ValueError("TXT phải có nội dung UTF-8, không chứa NUL, tối đa 1 MB")
         if extraction not in EXTRACTION_MODES:
             raise ValueError("Cách tách quy phạm không hợp lệ")
+        if capture is not None:
+            check_capture(capture)
         if extraction == "llm" and (not isinstance(extraction_model, str) or not extraction_model.strip()):
             raise ValueError("Chưa bật model tách quy phạm")
         with self.connect() as db:
@@ -497,6 +517,7 @@ class ReviewStore:
                  "created_at": now(), "status": "draft", "raw_text": text,
                  "normalized": normalized, "parser_audit": parsed["audit"], "unassigned_text": parsed["unassigned_text"],
                  "graph": graph, "suggestions": entity_suggestions(graph, existing), "existing_entities": existing,
+                 "capture": capture,
                  "extraction": {"mode": "rules", "state": "done"} if extraction == "rules" else
                                {"mode": "llm", "model": extraction_model.strip(), "state": "queued", "done": 0, "total": 0, "errors": []}}
         with self.connect() as db:
@@ -1059,8 +1080,12 @@ class ReviewStore:
                       "dismissed_gaps": sorted(k for k, v in saved.items() if k.startswith("gap:") and v.get("decision") == "no_norm"),
                       "extraction": {k: v for k, v in (draft.get("extraction") or {}).items() if k != "sentences"},
                       "edited_claims": sorted(rename(k) for k in curated), "raw_sha256": digest(draft["raw_text"]),
-                      "legal_status": "unknown"}
+                      "legal_status": "unknown", "capture": draft.get("capture")}
             revision = self._insert_revision(db, kb_id, base["id"] if base else None, merged, reviewer, reason, review)
+            if draft.get("capture"):
+                document_id = next(n["payload"]["document_id"] for n in final["nodes"] if n["kind"] == "Document")
+                db.execute("INSERT OR REPLACE INTO document_captures VALUES (?, ?, ?)",
+                           (kb_id, document_id, json.dumps(draft["capture"], ensure_ascii=False)))
             draft.update(status="merged", published_revision=revision["id"], kb_id=kb_id)
             self._save_draft(db, draft)
         return revision

@@ -182,10 +182,19 @@ export interface KbDetail {
 	data_class: 'private' | 'public';
 	current_revision: string;
 	approved_claims: number;
-	documents: { document_id: string; title: string; source_url: string; synthetic: boolean }[];
+	documents: { document_id: string; title: string; source_url: string; synthetic: boolean; capture: OcrCapture | null }[];
 	revisions: { id: string; created_at: string; reviewer: string | null; reason: string }[];
 	source_checks: Record<string, SourceCheck>;
 	vbpl_enabled: boolean;
+}
+
+/** How a document's text was read: OCR, proofread page by page on the import page. */
+export interface OcrCapture {
+	method: 'ocr';
+	engine: string;
+	pages: number;
+	mean_confidence: number;
+	min_confidence: number;
 }
 
 /** The latest re-check of one base document against vbpl.vn (`source-check-v1`). */

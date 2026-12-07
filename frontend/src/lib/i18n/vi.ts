@@ -104,6 +104,8 @@ const vi = {
 	'kb.check.units': '{n} đơn vị có câu chữ khác bản trên vbpl.vn, nhưng không có quy phạm đã duyệt nào lấy từ đó.',
 	'kb.check.stale': 'Kiểm tra trên phiên bản trước của kho, đã đối chiếu lại với phiên bản hiện tại.',
 	'kb.check.reimport': 'Nhập bản mới để duyệt lại',
+	'kb.ocr': 'Nhập bằng OCR',
+	'kb.ocr.detail': 'Chữ đọc bằng {engine} từ {n} trang ảnh và đã được soát từng trang; độ tin cậy thấp nhất {low}%. Nên đối chiếu bản gốc khi trích dẫn.',
 	'kb.source': 'Văn bản gốc',
 	'kb.revisionId': 'Mã phiên bản',
 	'kb.published': 'Đã công bố vào kho. Các cuộc trò chuyện đang mở vẫn dùng phiên bản cũ.',

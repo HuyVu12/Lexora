@@ -106,6 +106,8 @@ const en: Record<MessageKey, string> = {
 	'kb.check.units': '{n} units whose wording differs from vbpl.vn, though no approved norm comes from them.',
 	'kb.check.stale': 'Checked on an earlier revision of the base and matched again against the current one.',
 	'kb.check.reimport': 'Import the new version to review again',
+	'kb.ocr': 'Read by OCR',
+	'kb.ocr.detail': 'Text read by {engine} from {n} page images and proofread page by page; lowest confidence {low}%. Compare with the original when quoting.',
 	'kb.source': 'Original document',
 	'kb.revisionId': 'Revision id',
 	'kb.published': 'Published to the base. Open chats keep using the previous revision.',
