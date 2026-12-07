@@ -316,6 +316,8 @@
 	}
 	.quote-body {
 		display: grid;
+		/* An auto track grows to its widest line (the nowrap place label) and pushes the quote past a phone screen. */
+		grid-template-columns: minmax(0, 1fr);
 		gap: 5px;
 		min-width: 0;
 		padding-left: 12px;
@@ -554,6 +556,10 @@
 		}
 		.quote-text {
 			font-size: 16px;
+		}
+		/* A long place ("Chương III, Mục 1, Điều 25, khoản 1") is wider than what is left of a phone line. */
+		.where .unit {
+			white-space: normal;
 		}
 	}
 </style>

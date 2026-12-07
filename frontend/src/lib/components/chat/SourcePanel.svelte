@@ -54,7 +54,9 @@
 
 	const crumb = (p: ChatSource['path'][number]) => {
 		const key = `unit.${p.unit_type}` as MessageKey;
-		const name = `${t(key)} ${p.label ?? ''}`.trim();
+		// Chapter labels are stored in lower case ("iii"); statutes and unitLabel write Chương III.
+		const label = p.unit_type === 'chapter' ? (p.label ?? '').toUpperCase() : (p.label ?? '');
+		const name = `${t(key)} ${label}`.trim();
 		const head = name.charAt(0).toUpperCase() + name.slice(1);
 		return p.heading ? `${head}. ${p.heading}` : head;
 	};
