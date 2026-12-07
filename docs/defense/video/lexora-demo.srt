@@ -1,0 +1,47 @@
+1
+00:00:00,779 --> 00:00:10,853
+This is a short demo of Lexora, a question answering system for Vietnamese labor law, where every answer can be traced to an exact quote in the official text.
+
+2
+00:00:11,862 --> 00:00:19,936
+A reviewer from the legal team signs in. Lexora has four roles: admin, reviewer, reader, and developer.
+
+3
+00:00:20,939 --> 00:00:37,903
+First, we import a document. We paste Articles 24 to 27 of the Labor Code 2019, about probation, and create a new public knowledge base. The rule-based extractor runs locally, with no model call.
+
+4
+00:00:43,070 --> 00:00:57,689
+Lexora splits the text into Articles, Clauses and Points, and proposes norms. Each part of a norm, the subject, the modality, the action and the condition, is highlighted on the exact source sentence.
+
+5
+00:00:58,700 --> 00:01:09,024
+The reviewer approves or rejects each norm, or edits it by selecting the exact words in the text. The remaining norms of an Article can be approved in one step.
+
+6
+00:01:12,019 --> 00:01:21,663
+Every sentence must be covered. A sentence without a norm needs a new norm, or a decision that it is not a norm, before the base can be published.
+
+7
+00:01:22,667 --> 00:01:31,471
+In the preview, the reviewer writes a reason and publishes. The knowledge base becomes an immutable revision, signed by the reviewer.
+
+8
+00:01:34,627 --> 00:01:44,951
+The knowledge graph shows the reviewed norms, their actors and the cross references. References that cannot be resolved stay explicit, they are never invented.
+
+9
+00:01:45,957 --> 00:01:54,886
+Now we ask a question in Vietnamese, as an HR reader would: how long can probation last for a job that needs a college degree?
+
+10
+00:01:56,671 --> 00:02:06,895
+The answer uses only approved norms. Each statement links to its Article and Clause, and clicking a citation opens the exact quote in the source text.
+
+11
+00:02:07,906 --> 00:02:18,255
+For research, the results page reports the four-condition experiment, from fixed chunks to the validated knowledge base, with paired statistics and Holm correction.
+
+12
+00:02:19,269 --> 00:02:26,943
+Lexora. Structured, verifiable, and reviewed by people. Thank you for watching.
