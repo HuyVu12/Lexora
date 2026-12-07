@@ -324,6 +324,15 @@ export interface CorpusListing {
 	corpora: CorpusSummary[];
 	vbpl_enabled: boolean;
 	catalog: { documents: number; revisions: Record<string, string>; built_at: string } | null;
+	/** Local OCR engine ("Tesseract 5.4.0 (vie)"), or null when the server cannot read scans. */
+	ocr_engine?: string | null;
+}
+
+/** Local OCR of a scan or photo (`ocr-v1`): a draft text the reviewer must proofread page by page. */
+export interface OcrResult {
+	engine: string;
+	text: string;
+	pages: { page: number; text: string; confidence: number; low: boolean; preview: string }[];
 }
 
 export interface CatalogEntry {

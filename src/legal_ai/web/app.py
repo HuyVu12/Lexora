@@ -208,6 +208,11 @@ class PrepareVbplBody(Body):
     extraction: Literal["rules", "llm"] = "rules"
 
 
+class OcrBody(Body):
+    filename: str
+    content_base64: str
+
+
 class PrepareFileBody(Body):
     filename: str
     content_base64: str
@@ -734,6 +739,32 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
         text = vbpl_text(manifest, Path(manifest["local_path"]).read_bytes())
         return store.check_source(body.kb_id, body.document_id, text, manifest, account["username"], date.today().isoformat())
 
+    ocr_found = []
+
+    def ocr_engine():
+        """The local OCR engine name, probed once per process (it runs a subprocess); None without one."""
+        if not ocr_found:
+            try:
+                from legal_ai.ingestion.ocr import engine
+            except ImportError:
+                engine = lambda: None  # noqa: E731
+            ocr_found.append(engine())
+        return ocr_found[0]
+
+    @app.post("/api/ocr")
+    def ocr_file(body: OcrBody, _=Depends(reviewer)):
+        """Local OCR of a scan or photo; returns a draft text for the reviewer to proofread, stores nothing."""
+        if ocr_engine() is None:
+            raise Denied(503, "Máy chủ chưa có OCR: cài Tesseract với dữ liệu tiếng Việt và phần ocr (pip install -e \".[ocr]\")")
+        try:
+            data = base64.b64decode(body.content_base64, validate=True)
+        except (binascii.Error, ValueError) as exc:
+            raise ValueError("Nội dung tệp không hợp lệ") from exc
+        if not data or len(data) > MAX_FILE_BYTES:
+            raise ValueError("Tệp rỗng hoặc vượt 20 MB")
+        from legal_ai.ingestion.ocr import ocr
+        return ocr(body.filename, data)
+
     @app.post("/api/prepare-file")
     def prepare_file(body: PrepareFileBody, _=Depends(reviewer)):
         try:
@@ -824,7 +855,8 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
     # Research corpora (reviewers) -------------------------------------------------------
     @app.get("/api/corpora")
     def corpus_list(_=Depends(reviewer)):
-        return {"corpora": corpora.corpora(), "vbpl_enabled": vbpl_dir is not None, "catalog": catalog.info() if catalog else None}
+        return {"corpora": corpora.corpora(), "vbpl_enabled": vbpl_dir is not None, "catalog": catalog.info() if catalog else None,
+                "ocr_engine": ocr_engine()}
 
     @app.post("/api/corpora")
     def corpus_create(body: CorpusCreateBody, account=Depends(reviewer)):

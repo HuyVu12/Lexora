@@ -9,13 +9,14 @@
 	import CatalogSearch from '#lib/components/CatalogSearch.svelte';
 	import ArticlePicker from '#lib/components/ArticlePicker.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
-	import { ACCEPT, toBase64 } from '#lib/files.js';
+	import { ACCEPT, IMAGE_ACCEPT, isImage, toBase64 } from '#lib/files.js';
+	import OcrProof from '#lib/components/OcrProof.svelte';
 	import { api } from '#lib/api.js';
 	import { loadAppState } from '#lib/app-state.svelte.js';
 	import { t, formatDay } from '#lib/i18n/index.svelte.js';
 	import { session, canReview } from '#lib/session.svelte.js';
 	import { notify, act } from '#lib/toast.svelte.js';
-	import type { AppState, CatalogEntry, CorpusListing, SourceEntry, VbplImport } from '#lib/types.js';
+	import type { AppState, CatalogEntry, CorpusListing, OcrResult, SourceEntry, VbplImport } from '#lib/types.js';
 
 	const MAX_FILE = 20_000_000;
 	const MAX_ARTICLES = 60;
@@ -28,6 +29,11 @@
 	let fetched = $state<VbplImport | null>(null);
 	let chosen = $state<string[]>([]);
 	let file = $state<File | null>(null);
+	let useOcr = $state(false);
+	let ocr = $state<OcrResult | null>(null);
+	let ocrTexts = $state<string[]>([]);
+	let proofread = $state(false);
+	let reading = $state(false);
 	let confirmOpen = $state(false);
 	let pending = $state<{ reference: string; label: string } | null>(null);
 	let sourceId = $state('');
@@ -70,6 +76,9 @@
 
 	function pickFile(event: Event) {
 		file = (event.currentTarget as HTMLInputElement).files?.[0] ?? null;
+		ocr = null;
+		proofread = false;
+		useOcr = !!file && isImage(file.name);
 		if (file && file.size > MAX_FILE) {
 			notify({ key: 'corpus.file.tooBig' }, true);
 			file = null;
@@ -97,7 +106,7 @@
 		source === 'catalog' || source === 'link'
 			? !!fetched && chosen.length > 0 && chosen.length <= MAX_ARTICLES
 			: source === 'file'
-				? !!file && !!title.trim()
+				? !!file && !!title.trim() && (!useOcr || (!!ocr && proofread && ocrTexts.join('').trim().length > 0))
 				: true
 	);
 
@@ -108,6 +117,17 @@
 		aiConfirmed = true;
 		(document.getElementById('import-form') as HTMLFormElement | null)?.requestSubmit();
 	};
+
+	// OCR runs locally on the server; its text only becomes a draft after the proofreading step below.
+	async function readScan() {
+		reading = true;
+		proofread = false;
+		await act(async () => {
+			ocr = await api<OcrResult>('/api/ocr', { filename: file!.name, content_base64: toBase64(await file!.arrayBuffer()) });
+			ocrTexts = ocr.pages.map((p) => p.text);
+		});
+		reading = false;
+	}
 
 	async function submit(event: SubmitEvent) {
 		event.preventDefault();
@@ -123,6 +143,8 @@
 			if (source === 'library') made = await api('/api/prepare-source', { source_id: sourceId, target, extraction });
 			else if (source === 'catalog' || source === 'link')
 				made = await api('/api/prepare-vbpl', { vbpl_id: fetched!.vbpl_id, source_sha256: fetched!.source_sha256, article_ids: chosen, target, extraction });
+			else if (source === 'file' && useOcr)
+				made = await api('/api/prepare', { title, text: ocrTexts.join(''), synthetic, target, extraction });
 			else if (source === 'file')
 				made = await api('/api/prepare-file', { filename: file!.name, content_base64: toBase64(await file!.arrayBuffer()), title, synthetic, target, extraction });
 			else made = await api('/api/prepare', { title, text, synthetic, target, extraction });
@@ -160,7 +182,7 @@
 					{#if sources.length}
 						<label class="choice"><input type="radio" name="source" value="library" bind:group={source} /><strong>{t('import.source.library')}</strong><span>{t('import.source.libraryHint')}</span></label>
 					{/if}
-					<label class="choice"><input type="radio" name="source" value="file" bind:group={source} /><strong>{t('import.source.file')}</strong><span>{t('import.source.fileHint')}</span></label>
+					<label class="choice"><input type="radio" name="source" value="file" bind:group={source} /><strong>{t('import.source.file')}</strong><span>{listing?.ocr_engine ? t('ocr.sourceHint') : t('import.source.fileHint')}</span></label>
 					<label class="choice"><input type="radio" name="source" value="paste" bind:group={source} /><strong>{t('import.source.paste')}</strong><span>{t('import.source.pasteHint')}</span></label>
 				</div>
 				{#if source === 'catalog' || source === 'link'}
@@ -195,7 +217,13 @@
 				{:else}
 					<div class="fields">
 						{#if source === 'file'}
-							<label class="field"><span>{t('import.file')}</span><input type="file" accept={ACCEPT} onchange={pickFile} /><span class="hint">{t('import.fileHelp')}</span></label>
+							<label class="field"><span>{t('import.file')}</span><input type="file" accept={listing?.ocr_engine ? `${ACCEPT},${IMAGE_ACCEPT}` : ACCEPT} onchange={pickFile} /><span class="hint">{listing?.ocr_engine ? t('ocr.fileHelp') : t('import.fileHelp')}</span></label>
+							{#if listing?.ocr_engine && file}
+								<label class="check"><input type="checkbox" bind:checked={useOcr} disabled={isImage(file.name)} onchange={() => (ocr = null)} />{t('ocr.use')}</label>
+								{#if useOcr}
+									<div class="row"><button type="button" class="btn" disabled={reading} onclick={readScan}><Icon name="doc" />{ocr ? t('ocr.again') : t('ocr.run')}</button>{#if reading}<span class="small muted" role="status">{t('ocr.reading')}</span>{/if}</div>
+								{/if}
+							{/if}
 						{/if}
 						<label class="field" data-tour="import-doc-title"><span>{t('import.docTitle')}</span><input maxlength="200" required bind:value={title} /></label>
 						{#if source === 'paste'}
@@ -203,6 +231,9 @@
 						{/if}
 						<label class="check"><input type="checkbox" bind:checked={synthetic} />{t('import.synthetic')}</label>
 					</div>
+					{#if source === 'file' && useOcr && ocr}
+						<OcrProof result={ocr} bind:texts={ocrTexts} bind:proofread />
+					{/if}
 				{/if}
 			</fieldset>
 

@@ -21,6 +21,8 @@ web-test = ["httpx2==2.16.0"]
 embeddings = ["sentence-transformers==6.2.0", "torch==2.15.0"]
 # The same BGE-M3 weights on an Intel GPU through OpenVINO, `run-retrieval --embed-device openvino-gpu` (approved 2026-11-23).
 openvino = ["openvino==2026.4.1"]
+# OCR of scanned statutes with a local Tesseract 5 and its Vietnamese data (approved 2026-12-07); Pillow comes with pytesseract.
+ocr = ["pytesseract==0.3.13", "pillow==13.0.0"]
 
 [project.scripts]
 lexora = "legal_ai.cli:main"

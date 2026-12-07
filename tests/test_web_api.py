@@ -512,6 +512,22 @@ class WebApiTests(unittest.TestCase):
         self.assertEqual((result.json()["ended"], result.json()["actor"], len(result.json()["claims"]) > 0), (True, "phapche", True))
         self.assertEqual(reader.get("/api/kb", params={"id": kb}).json()["source_checks"][document]["effect_status"], "Hết hiệu lực toàn bộ")
 
+    def test_ocr_needs_a_reviewer_and_a_local_engine_and_returns_text_to_proofread(self):
+        body = {"filename": "scan.png", "content_base64": base64.b64encode(b"image bytes").decode()}
+        reviewer, reader = self.client("phapche", "review password 1"), self.client("nhansu", "reader password 1")
+        self.assertEqual(self.post(reader, "/api/ocr", body).status_code, 403)
+        with mock.patch("legal_ai.ingestion.ocr.engine", return_value=None):
+            self.assertEqual(reviewer.get("/api/corpora").json()["ocr_engine"], None)
+            self.assertIn("Tesseract", self.post(reviewer, "/api/ocr", body).json()["error"])
+        self.app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build)
+        reviewer = self.client("phapche", "review password 1")
+        read = {"version": "ocr-v1", "engine": "Tesseract 5 (vie)", "pages": [], "text": "Điều 1. Thử việc\n"}
+        with mock.patch("legal_ai.ingestion.ocr.engine", return_value="Tesseract 5 (vie)"), mock.patch("legal_ai.ingestion.ocr.ocr", return_value=read) as run:
+            self.assertEqual(reviewer.get("/api/corpora").json()["ocr_engine"], "Tesseract 5 (vie)")
+            self.assertEqual(self.post(reviewer, "/api/ocr", body | {"content_base64": "%%%"}).status_code, 400)
+            self.assertEqual(self.post(reviewer, "/api/ocr", body).json(), read)
+        self.assertEqual(run.call_args.args, ("scan.png", b"image bytes"))
+
     def _frozen_corpus(self, client):
         corpus = self.post(client, "/api/corpora", {"name": "Câu hỏi"}).json()
         self.post(client, "/api/corpus/file", {"corpus_id": corpus["id"], "filename": "luat.txt", "content_base64": base64.b64encode(SOURCE.encode("utf-8")).decode()})
