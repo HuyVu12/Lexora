@@ -25,7 +25,8 @@
 	const tools: Item[] = [
 		{ href: '/calc', key: 'nav.calc', match: (p) => p.startsWith('/calc') },
 		{ href: '/lookup', key: 'nav.lookup', match: (p) => p.startsWith('/lookup') },
-		{ href: '/contract', key: 'nav.contract', match: (p) => p.startsWith('/contract') }
+		{ href: '/contract', key: 'nav.contract', match: (p) => p.startsWith('/contract') },
+		{ href: '/rules', key: 'nav.rules', match: (p) => p.startsWith('/rules') }
 	];
 	const docs: Item = { href: '/docs', key: 'nav.docs', tour: 'nav-docs', match: (p) => p.startsWith('/docs') };
 	const research: Item[] = [

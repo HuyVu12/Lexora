@@ -7,7 +7,7 @@
 
 	let { data }: { data: DevCalls } = $props();
 
-	const FEATURES: Feature[] = ['chat', 'extraction', 'proposal', 'embedding'];
+	const FEATURES: Feature[] = ['chat', 'extraction', 'proposal', 'embedding', 'rules'];
 	const num = (v: number) => v.toLocaleString();
 	const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 	const seconds = (ms: number | null) => (ms === null ? '-' : ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1)} s`);
@@ -19,7 +19,7 @@
 		{ key: 'error', label: t('dev.status.error'), color: 'var(--reject)', values: sum((f) => f.error) },
 		{ key: 'blocked', label: t('dev.status.blocked'), color: 'var(--attention)', values: sum((f) => f.blocked) }
 	]);
-	const featureColors: Record<Feature, string> = { chat: 'var(--flag)', extraction: 'var(--graphite)', proposal: '#7a5bb5', embedding: 'var(--approve)' };
+	const featureColors: Record<Feature, string> = { chat: 'var(--flag)', extraction: 'var(--graphite)', proposal: '#7a5bb5', embedding: 'var(--approve)', rules: '#b5735b' };
 	const byFeature = $derived(FEATURES.map((f) => ({ key: f, label: t(`dev.feature.${f}` as MessageKey), color: featureColors[f],
 		values: data.daily.map((d) => d.features[f].ok + d.features[f].error) })));
 	const error = (code: string) => t(`results.error.${code}` as MessageKey) ?? t(`dev.code.${code}` as MessageKey) ?? code;

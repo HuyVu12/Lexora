@@ -30,7 +30,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Resp
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from legal_ai import calculators, contract_check
+from legal_ai import calculators, contract_check, rules_check
 from legal_ai.auth import SESSION_HOURS, AccountStore, AuthError
 from legal_ai.common.cache import BoundedCache
 from legal_ai.common.io import canonical
@@ -116,6 +116,10 @@ class ContractBody(Body):
     text: str | None = None
     filename: str | None = Field(default=None, max_length=200)
     content_base64: str | None = None
+
+
+class RulesBody(ContractBody):
+    confirm: bool = False
 
 
 class LoginBody(Body):
@@ -338,7 +342,7 @@ class GoldSetBody(Body):
 
 
 class ControlBody(Body):
-    feature: Literal["chat", "extraction", "proposal", "embedding"]
+    feature: Literal["chat", "extraction", "proposal", "embedding", "rules"]
     enabled: bool
     daily_limit: int | None = None
 
@@ -382,12 +386,13 @@ def json_response(value):
 
 def create_app(store, port, *, provider=None, source_catalog=None, extractor=None, embedder=None, token=None, frontend_dir=None,
                catalog_path=None, vbpl_dir=None, proposer=None, experiments_dir="experiments/runs", public_hosts=(), guides_dir="docs/guides",
-               statutes=None):
+               statutes=None, rules=None):
     """Build the app for one loopback port and one workspace store; `frontend_dir` is the SvelteKit static build.
 
     `catalog_path` enables the offline document catalog. `vbpl_dir` (only with --allow-vbpl) lets reviewers fetch
     one vbpl.vn document per confirmed request into that snapshot directory. `proposer` (only with --approve-claude)
-    is the structured model provider for question proposals and drafts; each call needs a confirmation."""
+    is the structured model provider for question proposals and drafts; each call needs a confirmation. `rules` (also
+    only with --approve-claude) checks house rules against `statutes`, capped and confirmed per run."""
     token = token or secrets.token_urlsafe(32)
     # Loopback by default. `public_hosts` are exact names served over HTTPS by a reverse proxy (e.g. Caddy): they are
     # accepted as Host, POSTs must come from https://<name>, and session cookies are sent over HTTPS only.
@@ -400,8 +405,8 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
     started_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     # Every model call of the app goes through the dev controls and the call log.
     meter = lambda inner, feature: MeteredProvider(inner, ops, feature) if inner is not None else None
-    provider, extractor, embedder, proposer = (meter(provider, "chat"), meter(extractor, "extraction"),
-                                               meter(embedder, "embedding"), meter(proposer, "proposal"))
+    provider, extractor, embedder, proposer, rules = (meter(provider, "chat"), meter(extractor, "extraction"),
+                                                      meter(embedder, "embedding"), meter(proposer, "proposal"), meter(rules, "rules"))
     chat = ChatService(store, provider, embedder)
     library = SourceLibrary(source_catalog)
     corpora = CorpusStore(store.path)
@@ -634,16 +639,37 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
         except KeyError as exc:
             raise Denied(404, exc.args[0]) from None
 
+    def pasted_or_uploaded(body):
+        if body.content_base64 is None:
+            return body.text or ""
+        try:
+            data = base64.b64decode(body.content_base64, validate=True)
+        except (binascii.Error, ValueError) as exc:
+            raise ValueError("Nội dung tệp không hợp lệ") from exc
+        return extract_text(body.filename or "", data)["text"]
+
     @app.post("/api/contract/check")
     def check_contract(body: ContractBody, _=Depends(current)):
         # The contract is read in memory and never stored or logged: it holds an employee's personal data.
-        if body.content_base64 is not None:
-            try:
-                data = base64.b64decode(body.content_base64, validate=True)
-            except (binascii.Error, ValueError) as exc:
-                raise ValueError("Nội dung tệp không hợp lệ") from exc
-            return contract_check.check(extract_text(body.filename or "", data)["text"])
-        return contract_check.check(body.text or "")
+        return contract_check.check(pasted_or_uploaded(body))
+
+    @app.get("/api/rules")
+    def rules_settings(_=Depends(current)):
+        return {"model": rules.model if rules else None, "effort": rules.effort if rules else None,
+                "calls_left": rules.max_calls - rules.calls if rules else 0, "statutes": statutes is not None}
+
+    @app.post("/api/rules/plan")
+    def rules_plan(body: RulesBody, _=Depends(current)):
+        return rules_check.plan(statute_lookup(), pasted_or_uploaded(body), date.today(), rules.model if rules else None)
+
+    @app.post("/api/rules/check")
+    def rules_run(body: RulesBody, _=Depends(current)):
+        # The house rules go to the model only after the user confirmed the estimate; they are not stored here.
+        if rules is None:
+            raise Denied(503, "Chưa bật kiểm tra nội quy bằng model cho phiên chạy này (khởi động với --rules-model và --approve-claude)")
+        if not body.confirm:
+            raise ValueError("Hãy xác nhận trước khi Lexora gọi model")
+        return rules_check.check(rules, statute_lookup(), pasted_or_uploaded(body), date.today())
 
     @app.get("/api/sources")
     def sources(_=Depends(reviewer)):
@@ -1084,7 +1110,7 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
     def models_in_use():
         return {feature: ({"model": inner.model, "provider": inner._kind, "calls": getattr(inner, "calls", None),
                            "max_calls": getattr(inner, "max_calls", None)} if inner is not None else None)
-                for feature, inner in (("chat", provider), ("extraction", extractor), ("proposal", proposer), ("embedding", embedder))}
+                for feature, inner in (("chat", provider), ("extraction", extractor), ("proposal", proposer), ("embedding", embedder), ("rules", rules))}
 
     @app.get("/api/dev/overview")
     def dev_overview(account=Depends(monitor)):

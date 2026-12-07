@@ -688,7 +688,7 @@ export interface KbRunSummary {
 }
 
 // Monitoring (/api/dev/*): metadata and counts only, never prompts, answers or questions.
-export type Feature = 'chat' | 'extraction' | 'proposal' | 'embedding';
+export type Feature = 'chat' | 'extraction' | 'proposal' | 'embedding' | 'rules';
 export interface FeatureControl {
 	enabled: boolean;
 	daily_limit: number | null;

@@ -125,6 +125,46 @@ class WebApiTests(unittest.TestCase):
         self.assertEqual(self.post(reader, "/api/contract/check", {"filename": "x.exe", "content_base64": "AAAA"}).status_code, 400)
         self.assertEqual(self.post(reader, "/api/contract/check", {"text": " "}).status_code, 400)
 
+    def test_house_rules_check_needs_the_run_model_and_a_confirmation_and_is_logged(self):
+        sys.path.insert(0, str(ROOT / "tests"))
+        from test_lookup import synthetic_lookup
+
+        class Checker:
+            model, effort, max_calls, calls = "stand-in", "low", 3, 0
+
+            def __init__(self):
+                self.ledger = []
+
+            def structured(self, system, prompt, schema, purpose="structured"):
+                self.calls += 1
+                item = schema["properties"]["findings"]["items"]["properties"]
+                cite = item["unit_ids"]["items"]["enum"][:1]
+                output = {"findings": [{"clause": i, "verdict": "conflict", "unit_ids": cite, "explanation": "e"} for i in item["clause"]["enum"]]}
+                return {"output": output, "usage": {"input_tokens": 40, "output_tokens": 9}, "cost_usd": 0.02, "model": "stand-in"}
+
+        rules = {"text": "Điều 1. Tiền lương\n1. Công ty trả lương bằng tiền mặt mỗi tháng một lần vào ngày cố định.\n"}
+        root = Path(self.temp.name) / "statutes"
+        root.mkdir()
+        lookup = synthetic_lookup(root)
+        self.app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build, statutes=lookup)
+        reader = self.client("nhansu", "reader password 1")
+        self.assertEqual(reader.get("/api/rules").json()["model"], None)
+        self.assertEqual((self.post(reader, "/api/rules/plan", rules).json()["calls"], self.post(reader, "/api/rules/plan", rules).json()["cost_usd"]), (1, None))
+        self.assertEqual(self.post(reader, "/api/rules/check", rules | {"confirm": True}).status_code, 503, "no --rules-model, no check")
+
+        checker = Checker()
+        AccountStore(self.store.path).create("dev", "Giám sát", "dev", "watch password 1")
+        self.app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build, statutes=lookup, rules=checker)
+        reader = self.client("nhansu", "reader password 1")
+        self.assertEqual(reader.get("/api/rules").json()["calls_left"], 3)
+        self.assertEqual((self.post(reader, "/api/rules/check", rules).status_code, checker.calls), (400, 0))
+        result = self.post(reader, "/api/rules/check", rules | {"confirm": True}).json()
+        self.assertEqual((result["counts"]["conflict"], checker.calls, result["cost_usd"]), (1, 1, 0.02))
+        self.assertTrue(result["clauses"][0]["citations"][0]["text"])
+        dev = self.client("dev", "watch password 1")
+        self.assertEqual(dev.get("/api/dev/overview").json()["today"]["by_feature"]["rules"], 1)
+        self.assertEqual(dev.get("/api/dev/calls").json()["recent"][0]["actor"], "nhansu", "the worker thread keeps who asked")
+
     def test_public_host_behind_https_proxy_needs_https_origin_and_secure_cookie(self):
         app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build, public_hosts=["vlexora.duckdns.org"])
         client = TestClient(app, base_url="https://vlexora.duckdns.org")
