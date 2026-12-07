@@ -159,7 +159,7 @@ class IdleTests(unittest.TestCase):
 
 def find_bash():
     # On Windows `bash` on PATH may be the WSL launcher; prefer Git for Windows' bash.
-    for candidate in (r"C:\Program Files\Gitinash.exe", shutil.which("bash")):
+    for candidate in (r"C:\Program Files\Git\bin\bash.exe", shutil.which("bash")):
         if candidate and Path(candidate).exists():
             probe = subprocess.run([candidate, "-c", "command -v awk >/dev/null && echo ok"], capture_output=True, text=True)
             if probe.stdout.strip() == "ok":
