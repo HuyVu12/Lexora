@@ -83,6 +83,7 @@
 		<p class="kbs small">
 			<span>{t('chat.inKb', { names: kbNames })}</span>
 			{#if citation.synthetic}<span class="chip synthetic">{t('common.synthetic')}</span>{/if}
+			{#if citation.needs_recheck}<span class="chip attention">{t('chat.recheck')}</span>{/if}
 			{#if citation.edited}<span class="chip">{t('chat.edited')}</span>{/if}
 			{#if citation.dense_rank && !citation.lexical_rank}<span class="chip">{t('chat.byMeaning')}</span>{/if}
 		</p>

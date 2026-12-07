@@ -379,8 +379,23 @@ class ReviewStore:
             revisions = [summary for _, summary in self._revision_summaries(db, kb_id)]
             checks = [json.loads(body) for body, in db.execute("SELECT body FROM source_checks WHERE kb_id=?", (kb_id,))]
         detail = self._kb_detail(kb, revisions)
-        # A check names the claims of the revision it read; a later publish means reviewers acted, so it is dropped.
-        return detail | {"source_checks": {c["document_id"]: c for c in checks if c["revision"] == detail["current_revision"]}}
+        current = detail["current_revision"]
+        stale = [c for c in checks if c["revision"] != current and "changed_unit_versions" in c]
+        if stale:
+            # A check read an earlier revision: re-apply its changed units to the current one, so a publish that did
+            # not touch the changed text keeps the warning and a re-imported unit clears it.
+            graph = self.revision(current, kb_id)["graph"]
+            for c in stale:
+                c.update(source_check.flagged(graph, c["changed_unit_versions"], is_approved), stale=True)
+        # Checks made before source-check kept unit versions name only the claims of the revision they read.
+        return detail | {"source_checks": {c["document_id"]: c for c in checks
+                                           if c["revision"] == current or "changed_unit_versions" in c}}
+
+    def changed_unit_versions(self, kb_id):
+        """Unit versions of the KB whose exact text the latest vbpl.vn re-check of their document did not find."""
+        with self.connect() as db:
+            rows = db.execute("SELECT body FROM source_checks WHERE kb_id=?", (kb_id,)).fetchall()
+        return {v for body, in rows for v in json.loads(body).get("changed_unit_versions", [])}
 
     def check_source(self, kb_id, document_id, fresh_text, manifest, actor, today):
         """Compare one document of the KB's current revision with a fresh vbpl.vn snapshot; keeps the latest result."""

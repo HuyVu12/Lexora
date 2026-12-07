@@ -57,7 +57,7 @@ def docx_bytes(session, exported_at):
             quote = doc.add_paragraph(f"“{citation['evidence']['quote']}”")
             quote.paragraph_format.left_indent = Pt(18)
             kbs = "; ".join(f"{s.get('kb_name')} ({(s.get('revision') or '')[:12]})" for s in citation.get("sources", []))
-            flags = [text for flag, text in (("edited", "trích dẫn do người duyệt chỉnh"), ("synthetic", "dữ liệu giả định")) if citation.get(flag)]
+            flags = [text for flag, text in (("needs_recheck", "cần duyệt lại: câu chữ khác bản mới trên vbpl.vn"), ("edited", "trích dẫn do người duyệt chỉnh"), ("synthetic", "dữ liệu giả định")) if citation.get(flag)]
             line = doc.add_paragraph()
             line.paragraph_format.left_indent = Pt(18)
             _muted(line, " · ".join([f"Mã đơn vị {citation['evidence']['unit_id']}", f"Kho {kbs}", *flags]))

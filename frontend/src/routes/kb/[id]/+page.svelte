@@ -137,6 +137,7 @@
 										{#if c.effect_status || c.effective_to}
 											<p class="small">{[t('kb.check.status', { status: c.effect_status ?? '-' }), c.effective_to ? t('kb.check.until', { date: formatDay(c.effective_to) }) : ''].join(' ').trim()}</p>
 										{/if}
+										{#if c.stale}<p class="small muted">{t('kb.check.stale')}</p>{/if}
 										{#if c.partly_ended && !c.ended}<p class="small muted">{t('kb.check.partly')}</p>{/if}
 										{#if c.claims.length}
 											<details>

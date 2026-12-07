@@ -199,6 +199,8 @@ export interface SourceCheck {
 	partly_ended: boolean;
 	changed_units: string[];
 	claims: { id: string; label: string; unit_id: string }[];
+	/** Made on an earlier revision and matched again against the current one. */
+	stale?: boolean;
 }
 
 export interface Citation {
@@ -208,6 +210,8 @@ export interface Citation {
 	scope: { quote: string }[];
 	sources: { kb_name: string; revision: string }[];
 	edited: boolean;
+	/** The latest vbpl.vn re-check of its document no longer found this exact text (older turns lack it). */
+	needs_recheck?: boolean;
 	synthetic: boolean;
 	source_url: string;
 	similarity?: number | null;

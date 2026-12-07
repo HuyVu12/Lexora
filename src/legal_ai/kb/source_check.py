@@ -35,15 +35,26 @@ def compare(graph, document_id, fresh_text, metadata, today, approved):
     units = [n["payload"] for n in graph["nodes"] if n["kind"] == "LegalUnit" and n["payload"]["document_id"] == document_id]
     if not units:
         raise ValueError("Không tìm thấy văn bản này trong phiên bản hiện tại của kho")
-    changed = {u["unit_version_id"]: u for u in units if u["text"] not in text}
-    claims = []
-    for node in graph["nodes"]:
-        hit = [changed[v] for v in node["payload"].get("source_unit_version_ids", []) if v in changed] if approved(node) else []
-        if hit:
-            claims.append({"id": node["id"], "label": node["label"], "unit_id": hit[0]["unit_id"]})
+    changed = sorted(u["unit_version_id"] for u in units if u["text"] not in text)
     status = metadata.get("effect_status") or {}
     end = metadata.get("effective_to")
     return {"version": VERSION, "checked_at": today, "effect_status": status.get("name"),
             "effective_to": end, "ended": status.get("code") == ENDED or bool(end and end <= today),
             "partly_ended": status.get("code") == PARTLY_ENDED, "units_checked": len(units),
-            "changed_units": [u["unit_id"] for u in units if u["unit_version_id"] in changed], "claims": claims}
+            "changed_unit_versions": changed, **flagged(graph, changed, approved)}
+
+
+def flagged(graph, changed_versions, approved):
+    """The units of `graph` whose exact text vbpl.vn no longer has, and the approved claims built on them.
+
+    Unit versions are content-addressed, so a later revision that still carries the old text keeps its flags, while
+    a re-imported unit (new text, new version ID) drops them."""
+    changed = set(changed_versions)
+    units = {n["payload"]["unit_version_id"]: n["payload"] for n in graph["nodes"]
+             if n["kind"] == "LegalUnit" and n["payload"]["unit_version_id"] in changed}
+    claims = []
+    for node in graph["nodes"]:
+        hit = [units[v] for v in node["payload"].get("source_unit_version_ids", []) if v in units] if approved(node) else []
+        if hit:
+            claims.append({"id": node["id"], "label": node["label"], "unit_id": hit[0]["unit_id"]})
+    return {"changed_units": [u["unit_id"] for u in units.values()], "claims": claims}
