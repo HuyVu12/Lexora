@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lexora report figures</title>
+<!-- Source of the report diagrams and charts; render.cjs screenshots each <section class="fig"> to ../figures/<id>.png -->
+<link rel="stylesheet" href="../../defense/slides/assets/lexora.css">
+<style>
+  body { margin: 0; background: #fff; font: 15px/1.45 var(--sans); color: var(--ink); }
+  .fig { width: 1200px; padding: 28px 32px; box-sizing: border-box; background: #fff; margin-bottom: 40px; }
+  .fig h3 { font: 600 13px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  .lane { border: 1.5px dashed var(--rule-strong); border-radius: 12px; padding: 14px 16px 16px; position: relative; }
+  .lane + .lane { margin-top: 14px; }
+  .row { display: flex; align-items: stretch; gap: 8px; }
+  .row > .box { flex: 1; }
+  .row > .arrow { flex: 0 0 18px; }
+  .serif { font-family: var(--serif); }
+  svg text { font-family: var(--sans); }
+  #fig-norm-example, #fig-conditions { width: 900px; }
+  #fig-architecture { width: 1060px; } #fig-architecture .row > .box { min-width: 0; }
+  .caption-note { color: var(--muted); font-size: 13px; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Architecture -->
+<section class="fig" id="fig-architecture">
+  <div class="lane">
+    <h3>Knowledge-base construction (offline, versioned)</h3>
+    <div class="row">
+      <div class="box"><b>Official sources</b><small>vbpl.vn gateway (one approved document per request), offline catalog, file upload</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><b>Snapshot</b><small>immutable bytes, SHA-256, access date</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><b>Normalize + parse</b><small>normalized text; Chapter / Article / Clause / Point units with offsets</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><b>Extract norms</b><small>rules baseline; LLM slot values that must be found verbatim</small></div>
+      <div class="arrow">→</div>
+      <div class="box check"><b>Validate</b><small>schema, references, quote = text[start:end], hash, lead-in inheritance</small></div>
+      <div class="arrow">→</div>
+      <div class="box human"><b>Human review</b><small>approve, reject, edit on the exact quote; cover every sentence</small></div>
+      <div class="arrow">→</div>
+      <div class="box dark"><b>KB revision</b><small>immutable, published by a named reviewer</small></div>
+    </div>
+  </div>
+  <div class="lane">
+    <h3>Question answering (approved evidence only)</h3>
+    <div class="row">
+      <div class="box"><b>Question</b><small>Vietnamese, from a reader</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><b>Retrieve</b><small>BM25 (accent-insensitive) + BGE-M3 dense, RRF fusion, reranking</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><b>Validity filter</b><small>dated amendment edges remove superseded units</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><b>Pack context</b><small>token budget, structural records with lead-in</small></div>
+      <div class="arrow">→</div>
+      <div class="box check"><b>Generate + check</b><small>extractive by default; LLM statements must cite quotes in the bundle</small></div>
+      <div class="arrow">→</div>
+      <div class="box dark"><b>Cited answer</b><small>every claim links to its exact source span</small></div>
+    </div>
+  </div>
+  <div class="lane">
+    <h3>Web application and research layer</h3>
+    <div class="row">
+      <div class="box"><b>SvelteKit SPA</b><small>review workbench, chat, knowledge graph, guided tours, Vietnamese / English</small></div>
+      <div class="box"><b>FastAPI + Pydantic</b><small>sessions, roles (admin, reviewer, reader, dev), loopback and origin gates</small></div>
+      <div class="box"><b>Research tools</b><small>frozen corpora, question sets, gold set, rejection audit, results</small></div>
+      <div class="box"><b>Monitoring</b><small>model-call metadata, daily limits, supervisor report</small></div>
+      <div class="box"><b>SQLite stores</b><small>KB revisions, accounts, corpora, questions, ops log</small></div>
+      <div class="box"><b>Model providers</b><small>Claude Code, 9Router, local BGE-M3; one fixed model per run</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Pipeline -->
+<section class="fig" id="fig-pipeline">
+  <svg viewBox="0 0 1136 470" width="1136" height="470">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8d9399"/></marker></defs>
+    <g font-size="14">
+      <!-- top row -->
+      <g transform="translate(0,20)">
+        <rect width="170" height="92" rx="8" fill="#fff" stroke="#b6babb" stroke-width="1.5"/>
+        <text x="14" y="28" font-weight="600">1 Pinned snapshot</text><text x="14" y="52" fill="#595e63" font-size="12.5">source bytes + SHA-256</text><text x="14" y="70" fill="#595e63" font-size="12.5">configs/sources-*.json</text>
+      </g>
+      <g transform="translate(232,20)">
+        <rect width="170" height="92" rx="8" fill="#fff" stroke="#b6babb" stroke-width="1.5"/>
+        <text x="14" y="28" font-weight="600">2 Normalized text</text><text x="14" y="52" fill="#595e63" font-size="12.5">offsets anchor here;</text><text x="14" y="70" fill="#595e63" font-size="12.5">a change = new version</text>
+      </g>
+      <g transform="translate(464,20)">
+        <rect width="170" height="92" rx="8" fill="#fff" stroke="#b6babb" stroke-width="1.5"/>
+        <text x="14" y="28" font-weight="600">3 Legal units</text><text x="14" y="52" fill="#595e63" font-size="12.5">Chapter, Article,</text><text x="14" y="70" fill="#595e63" font-size="12.5">Clause, Point + parent</text>
+      </g>
+      <g transform="translate(696,20)">
+        <rect width="190" height="92" rx="8" fill="#fff" stroke="#b6babb" stroke-width="1.5"/>
+        <text x="14" y="28" font-weight="600">4 Candidate norms</text><text x="14" y="52" fill="#595e63" font-size="12.5">rules norm-rules-v2</text><text x="14" y="70" fill="#595e63" font-size="12.5">LLM norm-llm-v1 (verbatim)</text>
+      </g>
+      <g transform="translate(948,20)">
+        <rect width="188" height="92" rx="8" fill="#fff" stroke="#b6babb" stroke-width="1.5"/>
+        <text x="14" y="28" font-weight="600">5 Lead-in inheritance</text><text x="14" y="52" fill="#595e63" font-size="12.5">empty slots filled from</text><text x="14" y="70" fill="#595e63" font-size="12.5">the parent lead-in sentence</text>
+      </g>
+      <g stroke="#8d9399" stroke-width="1.6" marker-end="url(#ah)"><line x1="172" y1="66" x2="228" y2="66"/><line x1="404" y1="66" x2="460" y2="66"/><line x1="636" y1="66" x2="692" y2="66"/><line x1="888" y1="66" x2="944" y2="66"/>
+        <path d="M1042 114 L1042 160 L1000 160" fill="none"/></g>
+      <!-- second row -->
+      <g transform="translate(740,140)">
+        <rect width="256" height="112" rx="8" fill="#eaf0fb" stroke="#2f5fc4" stroke-width="1.5"/>
+        <text x="14" y="28" font-weight="600">6 Automatic validator v4</text><text x="14" y="52" fill="#3f4347" font-size="12.5">quote equals unit.text[start:end],</text><text x="14" y="70" fill="#3f4347" font-size="12.5">hash, references, modality cue,</text><text x="14" y="88" fill="#3f4347" font-size="12.5">slot values located in the sentence</text>
+      </g>
+      <g transform="translate(400,140)">
+        <rect width="250" height="52" rx="8" fill="#fff" stroke="#c47f17" stroke-width="1.5"/>
+        <text x="14" y="22" font-weight="600" fill="#8a5300">DK3 knowledge base</text><text x="14" y="41" fill="#595e63" font-size="12.5">all extracted norms</text>
+      </g>
+      <g transform="translate(400,202)">
+        <rect width="250" height="52" rx="8" fill="#fff" stroke="#1f7342" stroke-width="1.5"/>
+        <text x="14" y="22" font-weight="600" fill="#1f7342">DK4 knowledge base</text><text x="14" y="41" fill="#595e63" font-size="12.5">only validator-accepted norms</text>
+      </g>
+      <g stroke="#8d9399" stroke-width="1.6" marker-end="url(#ah)"><line x1="738" y1="180" x2="654" y2="166"/><line x1="738" y1="214" x2="654" y2="228"/></g>
+      <!-- amendment branch -->
+      <g transform="translate(40,140)">
+        <rect width="290" height="112" rx="8" fill="#fff" stroke="#b6babb" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="14" y="28" font-weight="600">Amendment edges</text><text x="14" y="52" fill="#595e63" font-size="12.5">amendment-rules-v2 from pinned</text><text x="14" y="70" fill="#595e63" font-size="12.5">snapshots: replaces, amends, repeals,</text><text x="14" y="88" fill="#595e63" font-size="12.5">dated per unit (validity status)</text>
+      </g>
+      <g stroke="#8d9399" stroke-width="1.6" marker-end="url(#ah)" fill="none"><path d="M330 228 L396 228"/><path d="M185 18 L185 4 L1130 4" stroke-dasharray="4 4" marker-end="none" opacity="0"/></g>
+      <!-- third row: review and publish -->
+      <g transform="translate(400,300)">
+        <rect width="250" height="112" rx="8" fill="#e3f2e8" stroke="#1f7342" stroke-width="1.5"/>
+        <text x="14" y="28" font-weight="600">7 Human review</text><text x="14" y="52" fill="#3f4347" font-size="12.5">approve / reject / edit each norm</text><text x="14" y="70" fill="#3f4347" font-size="12.5">on the exact quote; every sentence</text><text x="14" y="88" fill="#3f4347" font-size="12.5">gets a norm or "no norm"</text>
+      </g>
+      <g transform="translate(740,300)">
+        <rect width="256" height="112" rx="8" fill="#2a2d30"/>
+        <text x="14" y="28" font-weight="600" fill="#fff">8 Published revision</text><text x="14" y="52" fill="#c9ccce" font-size="12.5">immutable, reviewer and reason</text><text x="14" y="70" fill="#c9ccce" font-size="12.5">recorded; a stale draft is refused</text><text x="14" y="88" fill="#c9ccce" font-size="12.5">(HTTP 409)</text>
+      </g>
+      <g stroke="#8d9399" stroke-width="1.6" marker-end="url(#ah)" fill="none"><line x1="525" y1="256" x2="525" y2="296"/><line x1="652" y1="356" x2="736" y2="356"/></g>
+      <text x="40" y="300" fill="#595e63" font-size="12.5">Experiments: DK3 and DK4 are materialized offline</text>
+      <text x="40" y="318" fill="#595e63" font-size="12.5">from stored raw model answers (kb-materialize),</text>
+      <text x="40" y="336" fill="#595e63" font-size="12.5">so no step is re-paid. Product: only reviewed</text>
+      <text x="40" y="354" fill="#595e63" font-size="12.5">revisions are used to answer readers.</text>
+    </g>
+  </svg>
+</section>
+
+<!-- 3. Norm example -->
+<section class="fig" id="fig-norm-example">
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start">
+    <div class="box" style="padding:18px 20px">
+      <span class="tag">Unit 45-2019-qh14 / chapter-iii / section-1 / article-14 / clause-2</span>
+      <p class="serif" style="font-size:19px;line-height:1.9;margin:10px 0 12px">2. <span class="hl actor">Hai bên</span> <span class="hl cue">có thể</span> <span class="hl action">giao kết hợp đồng lao động bằng lời nói</span> <span class="hl condition">đối với hợp đồng có thời hạn dưới 01 tháng</span>, <span class="hl party">trừ trường hợp quy định tại khoản 2 Điều 18, điểm a khoản 1 Điều 145 và khoản 1 Điều 162 của Bộ luật này</span>.</p>
+      <div style="color:var(--muted);font-size:13px;line-height:1.6">
+        Labor Code 2019, Article 14, Clause 2: "Both parties may conclude a labor contract orally for a contract with a term of less than 01 month, except in the cases specified in ..."<br>
+        Document offsets 3846-4054 · normalized SHA-256 <span class="mono">62c41bee6d95…2d84c03</span>
+      </div>
+    </div>
+    <div>
+      <table style="border-collapse:collapse;width:100%;font-size:14px">
+        <thead><tr style="text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em"><th style="padding:6px 8px">Slot</th><th style="padding:6px 8px">Exact quote</th><th style="padding:6px 8px">Offsets</th></tr></thead>
+        <tbody>
+          <tr style="border-top:1px solid var(--rule)"><td style="padding:7px 8px"><span class="legend-dot" style="background:var(--hl-actor)"></span>Subject</td><td style="padding:7px 8px">Hai bên</td><td class="mono" style="padding:7px 8px">3-10</td></tr>
+          <tr style="border-top:1px solid var(--rule)"><td style="padding:7px 8px"><span class="legend-dot" style="outline:1.5px solid var(--ink)"></span>Modality cue</td><td style="padding:7px 8px">có thể → <b>permission</b></td><td class="mono" style="padding:7px 8px">11-17</td></tr>
+          <tr style="border-top:1px solid var(--rule)"><td style="padding:7px 8px"><span class="legend-dot" style="background:var(--hl-action)"></span>Action</td><td style="padding:7px 8px">giao kết hợp đồng lao động bằng lời nói</td><td class="mono" style="padding:7px 8px">18-57</td></tr>
+          <tr style="border-top:1px solid var(--rule)"><td style="padding:7px 8px"><span class="legend-dot" style="background:var(--hl-condition)"></span>Condition</td><td style="padding:7px 8px">đối với hợp đồng có thời hạn dưới 01 tháng</td><td class="mono" style="padding:7px 8px">58-100</td></tr>
+          <tr style="border-top:1px solid var(--rule)"><td style="padding:7px 8px"><span class="legend-dot" style="background:var(--hl-party)"></span>Exception</td><td style="padding:7px 8px">trừ trường hợp quy định tại khoản 2 Điều 18, …</td><td class="mono" style="padding:7px 8px">102-206</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px">
+        <span class="chip">claim kb:27d218d04f224e38</span><span class="chip">kb-validator-v4: accepted</span><span class="chip" style="border-color:var(--attention);color:var(--attention)">needs_review until a human approves</span>
+      </div>
+      <p class="caption-note">Every slot is valid only if its quote equals unit.text[start:end] and the unit hash matches the stored normalized text.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Conditions -->
+<section class="fig" id="fig-conditions">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+    <div class="box" style="border-top:5px solid var(--dk1)"><span class="tag">DK1 · fixed chunks</span>
+      <p style="margin:8px 0 6px;font-size:13.5px;color:var(--ink-2)">128-token windows (overlap 21) cut across units:</p>
+      <div class="serif" style="font-size:14px;line-height:1.6;background:#f4f5f5;border-radius:6px;padding:8px">… người lao động. <span style="background:#e4e6e6">2. Hai bên có thể giao kết hợp đồng lao động bằng lời nói đối với hợp đồng có thời hạn dưới 01 tháng, trừ trường</span> <span style="color:var(--muted)">⟨cut⟩</span></div>
+      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">mapped back to the units it overlaps</p></div>
+    <div class="box" style="border-top:5px solid var(--dk2)"><span class="tag">DK2 · structural units</span>
+      <p style="margin:8px 0 6px;font-size:13.5px;color:var(--ink-2)">One leaf unit with its document, path and lead-in:</p>
+      <div style="font-size:13px;line-height:1.55;background:#f4f5f5;border-radius:6px;padding:8px"><b>Labor Code 2019 › Article 14 › Clause 2</b><br><span class="serif" style="font-size:14px">2. Hai bên có thể giao kết hợp đồng lao động bằng lời nói đối với hợp đồng có thời hạn dưới 01 tháng, trừ trường hợp …</span></div>
+      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">exact source span, whole clause</p></div>
+    <div class="box" style="border-top:5px solid var(--dk3)"><span class="tag">DK3 · KB before validation</span>
+      <p style="margin:8px 0 6px;font-size:13.5px;color:var(--ink-2)">DK2 record plus every extracted norm line:</p>
+      <div style="font-size:13px;line-height:1.55;background:#f4f5f5;border-radius:6px;padding:8px">… clause text …<br><span class="hl actor">Hai bên</span> · <b>may</b> · <span class="hl action">giao kết HĐLĐ bằng lời nói</span> · if <span class="hl condition">dưới 01 tháng</span><br><span style="color:var(--reject)">+ norms the validator would reject</span><br>+ reference and amendment edges</div>
+      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">extractor: gpt-oss-120b (v1), Sonnet (v3)</p></div>
+    <div class="box" style="border-top:5px solid var(--dk4)"><span class="tag">DK4 · KB after validation</span>
+      <p style="margin:8px 0 6px;font-size:13.5px;color:var(--ink-2)">Only validator-accepted norm lines:</p>
+      <div style="font-size:13px;line-height:1.55;background:#f4f5f5;border-radius:6px;padding:8px">… clause text …<br><span class="hl actor">Hai bên</span> · <b>may</b> · <span class="hl action">giao kết HĐLĐ bằng lời nói</span> · if <span class="hl condition">dưới 01 tháng</span><br><span style="color:var(--approve)">✓ accepted by kb-validator-v4</span><br>+ dated edges, superseded units removed</div>
+      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">same text as DK2, fewer and checked norms</p></div>
+  </div>
+  <div class="box" style="margin-top:14px;display:flex;gap:18px;align-items:center;justify-content:center;background:#f4f5f5;border-style:dashed">
+    <span class="tag" style="margin-right:6px">Shared by all four</span>
+    <span>BM25 + BGE-M3</span><span class="arrow">→</span><span>RRF (k = 60, 100 candidates)</span><span class="arrow">→</span><span>Qwen3-Reranker top 30</span><span class="arrow">→</span><span>packing to 3,000 tokens</span><span class="arrow">→</span><span>Claude Haiku 5.5 answer, Claude Sonnet 5.5 judge</span>
+  </div>
+</section>
+
+<!-- 5. Use cases -->
+<section class="fig" id="fig-usecase">
+  <svg viewBox="0 0 1136 600" width="1136" height="600" font-size="14">
+    <defs>
+      <marker id="gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#fff" stroke="#3f4347" stroke-width="1.2"/></marker>
+      <g id="actor" stroke="#222426" stroke-width="2" fill="none"><circle cx="0" cy="-34" r="11"/><line x1="0" y1="-23" x2="0" y2="8"/><line x1="-16" y1="-12" x2="16" y2="-12"/><line x1="0" y1="8" x2="-13" y2="30"/><line x1="0" y1="8" x2="13" y2="30"/></g>
+    </defs>
+    <rect x="200" y="10" width="740" height="580" rx="14" fill="#fafafa" stroke="#b6babb" stroke-width="1.5"/>
+    <text x="220" y="38" font-weight="600" fill="#595e63" font-size="13" letter-spacing="1">LEXORA WEB APPLICATION</text>
+    <!-- groups -->
+    <g stroke-width="1.3">
+      <rect x="226" y="54" width="688" height="140" rx="10" fill="#fff" stroke="#b6babb"/>
+      <rect x="226" y="210" width="688" height="210" rx="10" fill="#f3faf5" stroke="#1f7342"/>
+      <rect x="226" y="436" width="330" height="138" rx="10" fill="#f2f6fd" stroke="#2f5fc4"/>
+      <rect x="584" y="436" width="330" height="138" rx="10" fill="#fff9ef" stroke="#c47f17"/>
+    </g>
+    <g font-size="12" font-weight="600" fill="#595e63" letter-spacing=".5"><text x="240" y="74">READER USE CASES</text><text x="240" y="230" fill="#1f7342">REVIEWER USE CASES</text><text x="240" y="456" fill="#2f5fc4">ADMINISTRATOR</text><text x="598" y="456" fill="#8a5300">DEVELOPER</text></g>
+    <g fill="#fff" stroke="#222426" stroke-width="1.3">
+      <ellipse cx="400" cy="112" rx="150" ry="24"/><ellipse cx="740" cy="112" rx="160" ry="24"/>
+      <ellipse cx="400" cy="162" rx="150" ry="24"/><ellipse cx="740" cy="162" rx="160" ry="24"/>
+      <ellipse cx="400" cy="270" rx="150" ry="24"/><ellipse cx="740" cy="270" rx="160" ry="24"/>
+      <ellipse cx="400" cy="322" rx="150" ry="24"/><ellipse cx="740" cy="322" rx="160" ry="24"/>
+      <ellipse cx="570" cy="378" rx="210" ry="24"/>
+      <ellipse cx="391" cy="510" rx="150" ry="26"/><ellipse cx="749" cy="510" rx="150" ry="26"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="400" y="117">Ask a cited question</text><text x="740" y="117">Open the exact source quote</text>
+      <text x="400" y="167">Manage own chats</text><text x="740" y="167">Browse published bases and graph</text>
+      <text x="400" y="275">Import a source document</text><text x="740" y="275">Review norms on the exact text</text>
+      <text x="400" y="327">Publish a KB revision</text><text x="740" y="327">Label questions, gold set, audit</text>
+      <text x="570" y="383">Freeze research corpora, compare and adjudicate labels</text>
+      <text x="391" y="515">Manage accounts and roles</text><text x="749" y="515">Monitor model calls, set limits</text>
+    </g>
+    <!-- actors -->
+    <use href="#actor" x="90" y="128"/><text x="90" y="180" text-anchor="middle" font-weight="600">Reader</text>
+    <use href="#actor" x="90" y="318"/><text x="90" y="370" text-anchor="middle" font-weight="600">Reviewer</text>
+    <use href="#actor" x="90" y="508"/><text x="90" y="560" text-anchor="middle" font-weight="600">Administrator</text>
+    <use href="#actor" x="1040" y="508"/><text x="1040" y="560" text-anchor="middle" font-weight="600">Developer</text>
+    <g stroke="#8d9399" stroke-width="1.3"><line x1="112" y1="124" x2="226" y2="124"/><line x1="112" y1="314" x2="226" y2="314"/><line x1="112" y1="504" x2="226" y2="504"/><line x1="914" y1="504" x2="1018" y2="504"/></g>
+    <g stroke="#3f4347" stroke-width="1.4" fill="none" marker-end="url(#gen)"><line x1="90" y1="272" x2="90" y2="190"/><line x1="90" y1="462" x2="90" y2="380"/><path d="M1040 462 L1040 124 L114 124" marker-end="none" opacity="0"/></g>
+    <text x="1040" y="584" text-anchor="middle" fill="#595e63" font-size="12">+ reader rights</text>
+    <text x="16" y="594" fill="#595e63" font-size="12">Hollow arrow: inherits every use case of the role above.</text>
+  </svg>
+</section>
+
+<!-- 6. Data model -->
+<section class="fig" id="fig-datamodel">
+  <svg viewBox="0 0 1136 520" width="1136" height="520" font-size="13"></svg>
+  <script>
+    (() => {
+      const ents = {
+        Document: [40, 20, ['document_id', 'title, number, dates', 'source SHA-256', 'normalized text version']],
+        Unit: [40, 230, ['unit_id (path)', 'parent_id', 'type: chapter … point', 'source_start, source_end', 'normalized_sha256']],
+        Claim: [318, 110, ['claim_id', 'modality', 'slots: subject, action,', '  object, condition, …', 'human_review.decision'], 'Claim (norm)'],
+        Evidence: [318, 350, ['unit_id', 'start, end (characters)', 'quote = text[start:end]', 'text hash']],
+        KB: [600, 20, ['kb_id, name', 'data_class: public | private', 'current_revision'], 'Knowledge base'],
+        Revision: [600, 190, ['revision_id, parent', 'reviewer, reason', 'graph hash', 'immutable']],
+        Chat: [600, 370, ['owner account', 'binds 1-5 KB revisions', 'questions, citations'], 'Chat session'],
+        Draft: [882, 190, ['draft_id, base_revision', 'target: new | merge', 'extraction: rules | llm']],
+        Decision: [882, 370, ['item: claim or coverage gap', 'approved | rejected | edited', '  | no_norm', 'curated slot edits'], 'Review decision'],
+      };
+      const W = 230, svg = document.querySelector('#fig-datamodel svg'), ns = 'http://www.w3.org/2000/svg';
+      const el = (t, a, txt) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; };
+      const lines = (d) => el('path', { d, fill: 'none', stroke: '#3f4347', 'stroke-width': 1.4 });
+      const label = (x, y, t, anchor = 'start') => el('text', { x, y, fill: '#595e63', 'font-size': 12, 'text-anchor': anchor }, t);
+      // relations first so boxes sit on top
+      lines('M155 154 V230'); label(161, 172, '1'); label(161, 224, '1..*');
+      lines('M40 290 H18 V350 H40'); label(4, 372, 'parent', 'start');
+      lines('M270 300 L318 200'); label(276, 296, '1'); label(262, 224, '0..*');
+      lines('M433 254 V350'); label(439, 272, '1'); label(439, 344, '1..* (one per slot)');
+      lines('M270 360 H318'); label(276, 354, '1'); label(300, 354, '*');
+      lines('M715 124 V190'); label(721, 142, '1'); label(721, 184, '1..*');
+      lines('M600 240 H548'); label(574, 234, 'contains', 'middle');
+      lines('M882 240 H830'); label(856, 234, 'pins', 'middle');
+      lines('M997 290 V370'); label(1003, 308, '1'); label(1003, 364, '0..*');
+      lines('M715 370 V290'); label(721, 364, '1..5'); label(721, 308, '*');
+      for (const [key, [x, y, fields, title]] of Object.entries(ents)) {
+        const h = 34 + fields.length * 20 + 10, blue = key === 'Claim' || key === 'Evidence';
+        el('rect', { x, y, width: W, height: h, rx: 7, fill: '#fff', stroke: '#b6babb', 'stroke-width': 1.5 });
+        el('path', { d: `M${x} ${y + 7} a7 7 0 0 1 7 -7 h${W - 14} a7 7 0 0 1 7 7 v27 h-${W} z`, fill: blue ? '#2f5fc4' : '#2a2d30' });
+        el('text', { x: x + 12, y: y + 22, fill: '#fff', 'font-weight': 600, 'font-size': 14 }, title || key);
+        fields.forEach((f, i) => el('text', { x: x + 12, y: y + 54 + i * 20, fill: '#3f4347' }, f));
+      }
+    })();
+  </script>
+</section>
+
+<!-- 7-11 charts -->
+<section class="fig" id="chart-rq1"><div class="chart"></div></section>
+<section class="fig" id="chart-rq2"><div class="chart"></div></section>
+<section class="fig" id="chart-rq3"><div class="chart"></div></section>
+<section class="fig" id="chart-validity"><div class="chart"></div></section>
+<section class="fig" id="chart-errors"><div class="chart"></div></section>
+<script>
+  // print size: the SVG diagrams are drawn 1136 wide, so scale their text up for a 16 cm page
+  for (const svg of document.querySelectorAll('#fig-usecase svg')) {
+    svg.querySelectorAll('[font-size]').forEach((e) => e.setAttribute('font-size', (parseFloat(e.getAttribute('font-size')) * 1.3).toFixed(1)));
+  }
+</script>
+<script src="../../defense/slides/assets/charts.js"></script>
+<script>
+  // Numbers copied from docs/results/ket-qua-rq-2026-12-05.md (05/12/2026).
+  const C = LexoraCharts;
+  C.grouped('#chart-rq1 .chart', {
+    heading: 'RQ1 · Extraction quality on the 290-sentence gold set (DK4 knowledge base, same prompt)',
+    groups: ['Rules norm-rules-v2', 'gpt-oss-120b (main)', 'gemma4:31b', 'Claude Opus 5.5', 'Claude Sonnet 5.5 (scope v3)'],
+    series: [{ name: 'Slot F1, strict', color: '#2f5fc4', values: [0.050, 0.355, 0.486, 0.594, 0.381] },
+             { name: 'Norm F1, strict', color: '#2a2d30', values: [0.021, 0.130, 0.249, 0.315, 0.038] },
+             { name: 'Norm F1, lenient', color: '#9fb6e6', values: [0.139, 0.349, 0.320, 0.484, 0.321] }],
+    max: 0.7, ticks: [0, 0.2, 0.4, 0.6], fs: 1.2, width: 1136, height: 460, fmt: (v) => v.toFixed(3),
+  });
+  C.hbars('#chart-rq2 .chart', {
+    heading: 'RQ2 · Share of injected errors the validator detects (30 errors per type)',
+    rows: ['Wrong unit or version', 'Edited quote or number', 'Fabricated actor or modality cue, flipped modality, bad form', 'Action taken from another sentence', 'Dropped negation, condition or exception (semantic)'],
+    series: [{ name: 'v3, gpt-oss KB', color: '#8d9399', values: [100, 100, 100, 100, 1.3] },
+             { name: 'v4 + inheritance, gpt-oss KB (lookup)', color: '#2f5fc4', values: [100, 100, 97.2, 100, 1.3] },
+             { name: 'v4 + inheritance, Sonnet KB (hard sets)', color: '#1f7342', values: [100, 100, 95.0, 100, 1.1] }],
+    fs: 1.2, width: 1136, height: 500, note: 'False rejects on clean norms: 0% in all three configurations (clean norms are taken from DK4 itself, so this is not evidence of precision).',
+  });
+  C.grouped('#chart-rq3 .chart', {
+    heading: 'RQ3 · Three hard sets pooled (cases, conflict, complex; held-out, scope v3)',
+    groups: ['Full-article recall @3,000 tokens', 'Correctness (judge, 0-1)', 'Fully correct (judge)', 'Character citation precision'],
+    series: [{ name: 'DK1', color: 'var(--dk1)', values: [0.578, 0.519, 0.185, 0.212] }, { name: 'DK2', color: 'var(--dk2)', values: [0.667, 0.574, 0.259, 0.335] },
+             { name: 'DK3', color: 'var(--dk3)', values: [0.665, 0.611, 0.296, 0.328] }, { name: 'DK4', color: 'var(--dk4)', values: [0.668, 0.556, 0.185, 0.336] }],
+    max: 0.8, ticks: [0, 0.2, 0.4, 0.6, 0.8], fs: 1.2, width: 1136, height: 460, fmt: (v) => v.toFixed(3),
+    marks: [{ group: 3, from: 0, to: 1, label: 'DK1 → DK2 +0.123, Holm p = 0.008' }],
+    note: 'Correctness and recall differences are not significant after Holm correction; only citation precision DK1 → DK2 is.',
+  });
+  C.grouped('#chart-validity .chart', {
+    heading: 'RQ3 · Validity set (held-out, scope v3)',
+    groups: ['Full-article recall @3,000 tokens', 'Context contains a superseded unit (lower is better; 7 questions)'],
+    series: [{ name: 'DK1', color: 'var(--dk1)', values: [0.696, 0.714] }, { name: 'DK2', color: 'var(--dk2)', values: [0.756, 0.714] },
+             { name: 'DK3', color: 'var(--dk3)', values: [0.867, 0.714] }, { name: 'DK4', color: 'var(--dk4)', values: [0.867, 0.000] }],
+    max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], fs: 1.2, width: 1136, height: 440, fmt: (v) => v.toFixed(3),
+    marks: [{ group: 1, from: 2, to: 3, label: 'DK3 → DK4 -0.714, Holm p < 0.001' }],
+  });
+  C.stacked('#chart-errors .chart', {
+    heading: 'Error analysis · 30 failures on the 18 held-out questions where conditions disagree',
+    groups: ['DK1', 'DK2', 'DK3', 'DK4'],
+    series: [{ name: 'Retrieval miss', color: '#b3261e', values: [0, 1, 1, 1] }, { name: 'Missing context (cut chunk)', color: '#c47f17', values: [8, 0, 0, 0] },
+             { name: 'Generation error', color: '#2f5fc4', values: [4, 5, 2, 4] }, { name: 'Wrong refusal', color: '#8d9399', values: [1, 1, 1, 1] }],
+    fs: 1.2, width: 1136, height: 420, note: '11 of the 15 generation errors flip in the second generation run, i.e. they are generation noise.',
+  });
+</script>
+</body>
+</html>
