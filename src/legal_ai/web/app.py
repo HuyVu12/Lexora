@@ -30,7 +30,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Resp
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from legal_ai import calculators
+from legal_ai import calculators, contract_check
 from legal_ai.auth import SESSION_HOURS, AccountStore, AuthError
 from legal_ai.common.cache import BoundedCache
 from legal_ai.common.io import canonical
@@ -109,6 +109,12 @@ class LeaveBody(Body):
 class ProbationBody(Body):
     salary: Money
     offered: Money | None = None
+
+
+class ContractBody(Body):
+    text: str | None = None
+    filename: str | None = Field(default=None, max_length=200)
+    content_base64: str | None = None
 
 
 class LoginBody(Body):
@@ -615,6 +621,17 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
             return statute_lookup().article(document, article, as_of)
         except KeyError as exc:
             raise Denied(404, exc.args[0]) from None
+
+    @app.post("/api/contract/check")
+    def check_contract(body: ContractBody, _=Depends(current)):
+        # The contract is read in memory and never stored or logged: it holds an employee's personal data.
+        if body.content_base64 is not None:
+            try:
+                data = base64.b64decode(body.content_base64, validate=True)
+            except (binascii.Error, ValueError) as exc:
+                raise ValueError("Nội dung tệp không hợp lệ") from exc
+            return contract_check.check(extract_text(body.filename or "", data)["text"])
+        return contract_check.check(body.text or "")
 
     @app.get("/api/sources")
     def sources(_=Depends(reviewer)):

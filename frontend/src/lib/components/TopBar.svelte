@@ -24,7 +24,8 @@
 	const users: Item = { href: '/admin/users', key: 'nav.users', match: (p) => p.startsWith('/admin') };
 	const tools: Item[] = [
 		{ href: '/calc', key: 'nav.calc', match: (p) => p.startsWith('/calc') },
-		{ href: '/lookup', key: 'nav.lookup', match: (p) => p.startsWith('/lookup') }
+		{ href: '/lookup', key: 'nav.lookup', match: (p) => p.startsWith('/lookup') },
+		{ href: '/contract', key: 'nav.contract', match: (p) => p.startsWith('/contract') }
 	];
 	const docs: Item = { href: '/docs', key: 'nav.docs', tour: 'nav-docs', match: (p) => p.startsWith('/docs') };
 	const research: Item[] = [

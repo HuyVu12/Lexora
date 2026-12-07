@@ -9,6 +9,7 @@
 	import CatalogSearch from '#lib/components/CatalogSearch.svelte';
 	import ArticlePicker from '#lib/components/ArticlePicker.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import { ACCEPT, toBase64 } from '#lib/files.js';
 	import { api } from '#lib/api.js';
 	import { loadAppState } from '#lib/app-state.svelte.js';
 	import { t, formatDay } from '#lib/i18n/index.svelte.js';
@@ -16,7 +17,6 @@
 	import { notify, act } from '#lib/toast.svelte.js';
 	import type { AppState, CatalogEntry, CorpusListing, SourceEntry, VbplImport } from '#lib/types.js';
 
-	const ACCEPT = '.txt,.html,.htm,.docx,.pdf';
 	const MAX_FILE = 20_000_000;
 	const MAX_ARTICLES = 60;
 
@@ -75,13 +75,6 @@
 			file = null;
 		}
 		if (file && !title) title = file.name.replace(/\.[^.]+$/, '');
-	}
-
-	function toBase64(buffer: ArrayBuffer) {
-		const bytes = new Uint8Array(buffer);
-		let binary = '';
-		for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-		return btoa(binary);
 	}
 
 	// vbpl.vn: one confirmed fetch returns the article outline; the draft is cut from the chosen articles.

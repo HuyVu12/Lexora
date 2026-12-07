@@ -113,6 +113,18 @@ class WebApiTests(unittest.TestCase):
         self.assertEqual(anonymous.get("/api/statutes/article", params={**params, "article": "99"}).status_code, 404)
         self.assertEqual(anonymous.get("/api/statutes/article", params={**params, "as_of": "07/01/2021"}).status_code, 400)
 
+    def test_contract_check_reads_text_or_a_file(self):
+        text = "Bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp\nThời gian thử việc 30 ngày, lương bằng 80%\n"
+        self.assertEqual(self.post(self.client(), "/api/contract/check", {"text": text}).status_code, 401)
+        reader = self.client("nhansu", "reader password 1")
+        pasted = self.post(reader, "/api/contract/check", {"text": text}).json()
+        self.assertTrue(next(i for i in pasted["items"] if i["key"] == "i")["found"])
+        self.assertEqual([w["key"] for w in pasted["warnings"]], ["probation_pay"])
+        upload = {"filename": "contract.txt", "content_base64": base64.b64encode(text.encode("utf-8")).decode()}
+        self.assertEqual(self.post(reader, "/api/contract/check", upload).json()["found"], pasted["found"])
+        self.assertEqual(self.post(reader, "/api/contract/check", {"filename": "x.exe", "content_base64": "AAAA"}).status_code, 400)
+        self.assertEqual(self.post(reader, "/api/contract/check", {"text": " "}).status_code, 400)
+
     def test_public_host_behind_https_proxy_needs_https_origin_and_secure_cookie(self):
         app = create_app(self.store, PORT, token="t0ken", frontend_dir=self.build, public_hosts=["vlexora.duckdns.org"])
         client = TestClient(app, base_url="https://vlexora.duckdns.org")
