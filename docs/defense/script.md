@@ -215,7 +215,7 @@ Every sentence must be covered before we can publish.
 After publishing, a reader asks in Vietnamese, and the answer cites Article 25, Clause 2: no more than 60 days for a job that needs a college degree.
 Clicking the citation opens the exact quote.
 
-> VN: Nếu mạng hoặc app lỗi, mở `docs/defense/video/lexora-demo-en.mp4` (2 phút 20 giây, có tiếng và phụ đề; bản tiếng Việt là `lexora-demo-vi.mp4`) và nói "here is a recording of the same flow".
+> VN: Nếu mạng hoặc app lỗi, mở `docs/defense/video/lexora-demo-en.mp4` (2 phút 33 giây, có tiếng và phụ đề, đi từ vấn đề tới demo, kết quả, ưu nhược điểm; bản tiếng Việt là `lexora-demo-vi.mp4`) và nói "here is a recording of the same flow".
 > Chuẩn bị trước: chạy `demo-build` ra store mới, đăng nhập sẵn, mở sẵn tab Import.
 > Không demo trang Monitor hay Research nếu thiếu thời gian.
 

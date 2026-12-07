@@ -1,47 +1,51 @@
 1
-00:00:00,768 --> 00:00:10,265
-Đây là video giới thiệu ngắn về Lexora, hệ thống hỏi đáp pháp luật lao động Việt Nam, nơi mọi câu trả lời đều truy được về một trích dẫn nguyên văn trong văn bản gốc.
+00:00:00,450 --> 00:00:08,821
+Hỏi một chatbot AI về luật lao động, bạn nhận được câu trả lời rất trôi chảy. Nhưng điều luật nó trích có thật không, và còn hiệu lực không?
 
 2
-00:00:11,280 --> 00:00:18,432
-Một người duyệt thuộc bộ phận pháp chế đăng nhập. Lexora có bốn vai trò: quản trị, người duyệt, người tra cứu và nhà phát triển.
+00:00:09,525 --> 00:00:29,889
+Một nghiên cứu năm 2024 cho thấy các công cụ AI pháp lý thương mại vẫn bịa nội dung trong 17 đến 33 phần trăm câu trả lời. Luật lao động lại thay đổi liên tục: nghị định xử phạt năm 2022 đã bị thay thế năm 2026. Cuối cùng, nhân viên nhân sự vẫn phải tự tra lại từng điều.
 
 3
-00:00:21,202 --> 00:00:35,575
-Đầu tiên, chúng ta nhập văn bản. Ở đây, chúng ta dán Điều 24 đến Điều 27 của Bộ luật Lao động năm 2019 về thử việc, rồi tạo một kho tri thức công khai mới. Bộ tách theo quy tắc chạy ngay trên máy, không gọi mô hình nào.
+00:00:30,589 --> 00:00:46,181
+Lexora chọn cách khác: một kho tri thức có cấu trúc và kiểm chứng được. Mỗi câu luật được tách thành quy phạm, mỗi phần là một trích dẫn nguyên văn, có vị trí ký tự và mã băm của văn bản gốc. Và chỉ những quy phạm đã được con người duyệt mới được dùng để trả lời.
 
 4
-00:00:41,544 --> 00:00:51,552
-Lexora chia văn bản thành Điều, Khoản, Điểm, rồi đề xuất các quy phạm. Mỗi thành phần của quy phạm, gồm chủ thể, tính quy phạm, hành vi và điều kiện, được tô màu ngay trên câu gốc.
+00:00:46,896 --> 00:00:59,725
+So với một chatbot thông thường, Lexora luôn chỉ ra câu gốc, tự loại văn bản hết hiệu lực và có người duyệt chịu trách nhiệm. Đổi lại, nó chỉ trả lời trong phạm vi kho đã duyệt, và cần có người bỏ công duyệt.
 
 5
-00:00:53,324 --> 00:01:01,706
-Người duyệt chấp nhận hoặc từ chối từng quy phạm, hoặc sửa bằng cách chọn đúng các chữ trong văn bản. Các quy phạm còn lại của một Điều có thể được duyệt trong một bước.
+00:01:00,439 --> 00:01:10,284
+Hãy xem cách hoạt động. Người duyệt dán Điều 24 đến Điều 27 của Bộ luật Lao động về thử việc. Bộ tách theo quy tắc chạy ngay trên máy và đề xuất các quy phạm.
 
 6
-00:01:06,641 --> 00:01:14,083
-Mọi câu đều phải được xử lý. Câu nào chưa có quy phạm thì cần thêm quy phạm, hoặc đánh dấu không phải quy phạm, trước khi công bố kho.
+00:01:11,434 --> 00:01:19,573
+Mỗi thành phần của quy phạm, gồm chủ thể, tính quy phạm và hành vi, được tô màu ngay trên câu gốc, nên người duyệt kiểm tra chỉ trong vài giây.
 
 7
-00:01:15,091 --> 00:01:22,823
-Ở màn xem trước, người duyệt ghi lại những gì đã kiểm tra rồi công bố. Kho tri thức trở thành một phiên bản bất biến, có tên người duyệt.
+00:01:20,723 --> 00:01:28,560
+Người duyệt chấp nhận từng quy phạm, hoặc cả một Điều một lần. Câu nào không phải quy phạm cũng phải được đánh dấu, để không câu nào bị bỏ sót.
 
 8
-00:01:27,213 --> 00:01:35,816
-Đồ thị tri thức cho thấy các quy phạm đã duyệt, các chủ thể và tham chiếu chéo. Tham chiếu nào chưa xác định được thì được ghi rõ, không bao giờ bị bịa ra.
+00:01:29,710 --> 00:01:34,226
+Khi công bố, kho trở thành một phiên bản bất biến, ghi rõ tên người duyệt và lý do.
 
 9
-00:01:38,467 --> 00:01:45,955
-Bây giờ, chúng ta đặt câu hỏi như một nhân viên nhân sự: thời gian thử việc tối đa là bao lâu với công việc cần trình độ cao đẳng?
+00:01:35,376 --> 00:01:40,287
+Giờ một nhân viên nhân sự hỏi: thử việc tối đa bao lâu với công việc cần trình độ cao đẳng?
 
 10
-00:01:49,598 --> 00:01:58,770
-Câu trả lời chỉ dùng các quy phạm đã được duyệt. Mỗi ý đều dẫn tới Điều và Khoản tương ứng, và khi bấm vào trích dẫn, câu nguyên văn trong văn bản gốc sẽ hiện ra.
+00:01:41,437 --> 00:01:48,647
+Câu trả lời trích đúng Khoản 2 Điều 25: không quá 60 ngày. Chỉ một cú bấm là thấy câu nguyên văn trong văn bản gốc.
 
 11
-00:01:59,775 --> 00:02:07,879
-Với phần nghiên cứu, trang kết quả báo cáo thực nghiệm bốn điều kiện, từ chia đoạn cố định đến kho tri thức đã kiểm chứng, kèm kiểm định thống kê theo cặp.
+00:01:49,378 --> 00:02:06,990
+Chúng tôi đo trên bộ câu hỏi giữ kín. Với câu hỏi tra cứu, trích dẫn theo đơn vị cấu trúc chính xác gần gấp đôi so với chia đoạn cố định. Lọc hiệu lực giảm tỉ lệ văn bản hết hiệu lực trong ngữ cảnh từ 71 phần trăm xuống 0. Tuy vậy, độ đúng của câu trả lời chưa tăng có ý nghĩa thống kê.
 
 12
-00:02:10,259 --> 00:02:15,228
-Lexora. Có cấu trúc, kiểm chứng được, và do con người duyệt. Cảm ơn các bạn đã theo dõi.
+00:02:07,691 --> 00:02:25,164
+Tóm lại, điểm mạnh là mọi khẳng định đều kiểm chứng được, văn bản hết hiệu lực bị loại, và có thể chạy ngay trong doanh nghiệp. Hạn chế là việc duyệt tốn thời gian, bộ kiểm tra chưa bắt được lỗi về nghĩa, và hiện mới có luật lao động. Bước tiếp theo là thí điểm với các nhóm nhân sự và luật sư.
+
+13
+00:02:25,864 --> 00:02:28,720
+Lexora. Câu trả lời pháp luật bạn có thể kiểm chứng.
