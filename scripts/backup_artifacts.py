@@ -30,7 +30,8 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = [("data", "*"), ("experiments/runs", "*"), ("models", "bge-m3-vectors*.sqlite")]
+SOURCES = [("data", "*"), ("experiments/runs", "*"), ("models", "bge-m3-vectors*.sqlite"),
+           ("docs/defense/video", "*.mp4"), (".my_docs", "*")]
 SQLITE_SUFFIXES = (".sqlite", ".sqlite3", ".db")
 
 
