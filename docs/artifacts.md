@@ -1,31 +1,82 @@
-# Tạo phẩm ngoài Git và sao lưu
+# Tạo phẩm ngoài Git, sao lưu và khôi phục
 
-`data/`, `experiments/runs/` và `models/` nằm ngoài Git.
+Mọi thứ không nằm trên GitHub (dữ liệu, các lượt chạy, model, video bảo vệ, `.my_docs/`, store của app) được sao lưu bằng `scripts/backup_artifacts.py`.
 Một số tạo phẩm trong đó tốn tiền gọi model hoặc nhiều giờ máy để tạo lại, nên phải được sao lưu thay vì chạy lại.
+Bản sao lưu chính nằm trên Google Drive: `G:\My Drive\Lexora-artifacts`.
 
 ## Sao lưu
 
 ```powershell
-python scripts/backup_artifacts.py                  # chép tệp mới hoặc đã đổi ra ~/Lexora-artifacts, kèm manifest.json (kích thước, mtime, SHA-256)
-python scripts/backup_artifacts.py --dry-run        # chỉ liệt kê
-python scripts/backup_artifacts.py --dest <thư mục> # đích khác, phải nằm ngoài repo
+python scripts/backup_artifacts.py --dest "G:/My Drive/Lexora-artifacts"   # Google Drive (Drive for desktop tự tải lên)
+python scripts/backup_artifacts.py                                          # bản phụ trên máy, ~/Lexora-artifacts
+python scripts/backup_artifacts.py --dry-run                                # chỉ liệt kê
 ```
 
-Script chép `data/`, `experiments/runs/` và `models/bge-m3-vectors*.sqlite`.
+Script chép mọi tệp chưa được Git theo dõi hoặc bị `.gitignore` bỏ qua (`git ls-files --others`), trừ những thứ cài lại hoặc dựng lại được từ repo (`.venv/`, `frontend/node_modules/`, `frontend/build/`, `graphify-out/`, `.claude/`, `tmp/`, ...) và tệp bí mật (`.env`, `.my_key*`).
+Mỗi lần chạy, script còn ghi `lexora.bundle`, một git bundle của mọi nhánh cục bộ, để khôi phục mã nguồn mà không cần GitHub.
 Tệp SQLite được chép qua API sao lưu của SQLite nên vẫn nhất quán khi đang có tiến trình ghi.
-Không tệp nào trong bản sao lưu bị xóa, nên tệp lỡ xóa trong repo vẫn còn ở đó.
-Chạy lại sau mỗi lượt gọi model hoặc lượt mã hóa dài.
-Thư mục đích nằm trên cùng ổ đĩa với repo, nên bảo vệ trước việc xóa nhầm hoặc clone lại, chưa bảo vệ trước hỏng ổ.
+Chỉ chép tệp mới hoặc đã đổi; không tệp nào trong bản sao lưu bị xóa, nên tệp lỡ xóa trong repo vẫn còn ở đó.
+`manifest.json` ghi kích thước, mtime và SHA-256 của từng tệp đã chép.
+Chạy lại sau mỗi lượt gọi model, lượt mã hóa dài hoặc khi có video mới.
 
-Không sao lưu vì tạo lại nhanh:
+### Bí mật (chỉ lưu dạng mã hóa)
 
-- `models/bge-m3`: trọng số BAAI/bge-m3, tải lại đúng revision ghi trong `configs/experiments/shared.json`.
-- `models/bge-m3-openvino`: chuyển lại từ cùng trọng số khi chạy `run-retrieval --embed-device openvino-gpu` (khoảng 1 phút).
+`.env` (key 9Router, Lightning) và `~/.ssh` (key vào VM GCP `gcp` và Lightning Studio `lightning`) được mã hóa AES-256 bằng OpenSSL (có sẵn trong Git Bash) vào `secrets/` của bản sao lưu.
+Mật khẩu không nằm trong bản sao lưu; giữ nó trong trình quản lý mật khẩu.
+Chạy lại khi một key thay đổi (Git Bash, ở thư mục repo; lệnh hỏi mật khẩu):
 
-## Khôi phục
+```bash
+D="/g/My Drive/Lexora-artifacts/secrets"; mkdir -p "$D"
+openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in .env -out "$D/env.enc"
+tar -C ~ -cf - .ssh | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -out "$D/ssh.tar.enc"
+```
 
-Chép thư mục tương ứng từ bản sao lưu về đúng đường dẫn trong repo, rồi kiểm mã băm với `manifest.json` nếu cần.
+## Khôi phục trên máy khác
+
+Cần: Git, Python 3.11 trở lên (đang dùng 3.14), Node.js 24, Google Drive for desktop đã đồng bộ `Lexora-artifacts`.
+
+1. Lấy mã nguồn, từ GitHub hoặc từ bundle nếu GitHub không dùng được:
+
+   ```powershell
+   git clone https://github.com/HuyVu12/Lexora.git
+   # hoặc: git clone "G:/My Drive/Lexora-artifacts/lexora.bundle" Lexora; cd Lexora; git remote set-url origin https://github.com/HuyVu12/Lexora.git
+   cd Lexora
+   ```
+
+2. Chép tạo phẩm về đúng đường dẫn trong repo (mọi thứ trừ `manifest.json`, `lexora.bundle`, `secrets/`):
+
+   ```powershell
+   robocopy "G:\My Drive\Lexora-artifacts" . /E /XF manifest.json lexora.bundle /XD secrets
+   ```
+
+3. Giải mã bí mật (Git Bash, ở thư mục repo; lệnh hỏi mật khẩu):
+
+   ```bash
+   S="/g/My Drive/Lexora-artifacts/secrets"
+   openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in "$S/env.enc" -out .env
+   openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in "$S/ssh.tar.enc" | tar -C ~ -xf -
+   ```
+
+4. Cài môi trường và dựng giao diện (mục Commands trong `CLAUDE.md`):
+
+   ```powershell
+   python -m venv .venv; .venv\Scripts\python -m pip install -e ".[web,web-test,catalog,embeddings]"
+   cd frontend; npm install; npm run build; cd ..
+   ```
+
+   Tùy chọn: OCR (`winget install --id UB-Mannheim.TesseractOCR`, thêm `vie.traineddata`, `pip install -e ".[ocr]"`), OpenVINO (`pip install -e ".[openvino]"`).
+   Claude Code (`claude`) phải được cài và đăng nhập cho các lệnh có `--approve-claude`.
+
+5. Kiểm tra:
+
+   ```powershell
+   .venv\Scripts\python -m unittest discover -s tests
+   .venv\Scripts\python -m legal_ai.web --store data/kb/<store>.sqlite --port 8766
+   ssh gcp; ssh lightning   # key đã giải mã ở bước 3
+   ```
+
 Bộ đệm vector được khóa theo model, revision, mã băm trọng số, độ dài tối đa và mã băm của chữ, nên chép về là dùng lại được ngay.
+Nếu nghi tệp hỏng, so SHA-256 của nó với `manifest.json`.
 
 ## Tạo phẩm tốn kém
 
