@@ -12,7 +12,8 @@ python scripts/backup_artifacts.py                                          # b�
 python scripts/backup_artifacts.py --dry-run                                # chỉ liệt kê
 ```
 
-Script chép mọi tệp chưa được Git theo dõi hoặc bị `.gitignore` bỏ qua (`git ls-files --others`), trừ những thứ cài lại hoặc dựng lại được từ repo (`.venv/`, `frontend/node_modules/`, `frontend/build/`, `graphify-out/`, `.claude/`, `tmp/`, ...) và tệp bí mật (`.env`, `.my_key*`).
+Script chép mọi tệp chưa được Git theo dõi hoặc bị `.gitignore` bỏ qua (`git ls-files --others`), trừ những thứ cài lại được từ repo (`.venv/`, `frontend/node_modules/`, `frontend/build/`, `frontend/.svelte-kit/`) và tệp bí mật (`.env`, `.my_key*`).
+Script cũng chép bộ nhớ Claude Code của dự án (`~/.claude/projects/C--Users-T14S-Desktop-Lexora/memory`) vào `claude-memory/`.
 Mỗi lần chạy, script còn ghi `lexora.bundle`, một git bundle của mọi nhánh cục bộ, để khôi phục mã nguồn mà không cần GitHub.
 Tệp SQLite được chép qua API sao lưu của SQLite nên vẫn nhất quán khi đang có tiến trình ghi.
 Chỉ chép tệp mới hoặc đã đổi; không tệp nào trong bản sao lưu bị xóa, nên tệp lỡ xóa trong repo vẫn còn ở đó.
@@ -43,11 +44,13 @@ Cần: Git, Python 3.11 trở lên (đang dùng 3.14), Node.js 24, Google Drive 
    cd Lexora
    ```
 
-2. Chép tạo phẩm về đúng đường dẫn trong repo (mọi thứ trừ `manifest.json`, `lexora.bundle`, `secrets/`):
+2. Chép tạo phẩm về đúng đường dẫn trong repo (mọi thứ trừ `manifest.json`, `lexora.bundle`, `secrets/`, `claude-memory/`):
 
    ```powershell
-   robocopy "G:\My Drive\Lexora-artifacts" . /E /XF manifest.json lexora.bundle /XD secrets
+   robocopy "G:\My Drive\Lexora-artifacts" . /E /XF manifest.json lexora.bundle HUONG-DAN-KHOI-PHUC.md /XD secrets claude-memory
    ```
+
+   Bộ nhớ Claude Code: chép `claude-memory/` vào `~/.claude/projects/<thư mục repo, mỗi `:` `\` `/` thay bằng `-`>/memory` (ví dụ `C--Users-T14S-Desktop-Lexora`).
 
 3. Giải mã bí mật (Git Bash, ở thư mục repo; lệnh hỏi mật khẩu):
 
