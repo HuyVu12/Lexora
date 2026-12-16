@@ -28,9 +28,9 @@ For RQ2, we injected 30 errors of each type into clean norms.
 The validator catches all errors designed to be detectable by technical checks in the original configuration (100.0%) and 98.8% and 97.8% in the two configurations used for the main run, with no false rejection of clean norms.
 It catches only 1 of 75 semantic errors, such as a dropped negation, condition or exception; this blind spot is the main limit of automatic validation.
 For RQ3, differences in answer correctness between the four conditions are not statistically significant on any set after Holm correction.
-Citation precision, measured in characters, is significantly higher for DK2 than for DK1 (0.195 against 0.103 on the lookup set, +0.093, Holm p = 0.003; 0.335 against 0.212 on the pooled hard sets, +0.123, Holm p = 0.008).
-On the validity set, DK4 puts a superseded unit into the retrieved context for 0 of the 7 validity questions that have a superseded unit (9 held-out questions in all), against 5 of 7 for DK1 to DK3 (Holm p = 0.001), because validity is tracked at the level of units.
-The rejection audit of the validator, which measures how often rejected norms were actually wrong, gives [[TBD: audit rates]].
+Citation precision, measured in characters, is significantly higher for DK2 than for DK1 (0.195 against 0.103 on the lookup set, +0.093, Holm p 0.003; 0.335 against 0.212 on the pooled hard sets, +0.123, Holm p 0.008).
+On the validity set, DK4 puts a superseded unit into the retrieved context for 0 of the 7 validity questions that have a superseded unit (9 held-out questions in all), against 5 of 7 for DK1 to DK3 (Holm p 0.001), because the dated amendment edges of the knowledge graph track validity at the level of units.
+A rejection audit labeled by one author after the results lock shows that validator v3 rejected too many correct norms (only 24 of 80 rejected norms were wrong), mostly list items whose subject or modal word sits in the lead-in sentence, the case that the validator version of the main run accepts.
 
 **Deployment.**
 The application runs as a FastAPI service with a SvelteKit interface on a cloud virtual machine behind HTTPS, with role-based accounts for administrators, reviewers, readers and developers.

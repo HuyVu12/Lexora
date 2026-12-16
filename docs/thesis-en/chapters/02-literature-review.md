@@ -84,10 +84,7 @@ Table: Functional requirements {#tbl:fr}
 | FR6 | Publish a reviewed draft as a new immutable knowledge-base revision; stale drafts are refused | M |
 | FR7 | Answer questions in chat only from approved claims of the bound knowledge bases, with exact citations | M |
 | FR8 | Refuse or report no evidence when the question is outside the approved evidence | M |
-| FR9 | Show the knowledge base as a graph of norms, entities and cross-references | S |
-| FR10 | Manage research corpora with frozen versions, question sets, labelling by two annotators, comparison and freezing | S |
-| FR11 | Show monitoring of model calls, usage and limits to admin and dev, without prompts or answers | S |
-| FR12 | Offer optional semantic search that fuses with keyword search | C |
+| FR9 | Supporting features: knowledge graph view, research corpora and question annotation, model-call monitoring without prompts, optional semantic search | S |
 
 ### 2.4.2. Non-Functional Requirements
 
@@ -101,9 +98,8 @@ Table: Non-functional requirements {#tbl:nfr}
 | NFR2 | Reproducibility: corpus versions and experiment runs are frozen and hashed; runs write to new directories | M |
 | NFR3 | Security: hashed passwords, expiring sessions, lockout after repeated failures, role checks per route, loopback gates and no request logging | M |
 | NFR4 | Privacy: model-call logs keep metadata only (tokens, cost, duration, status, actor) and never prompts or answers | M |
-| NFR5 | Bilingual interface in Vietnamese and English with typed dictionaries | S |
-| NFR6 | Local-first deployment on a single machine with SQLite storage; shared deployment optional | S |
-| NFR7 | Model calls only with explicit approval, one fixed model per run, a call budget and no automatic retry | M |
+| NFR5 | Bilingual Vietnamese and English interface; local-first deployment with SQLite, shared deployment optional | S |
+| NFR6 | Model calls only with explicit approval, one fixed model per run, a call budget and no automatic retry | M |
 
 ## 2.5. Theoretical Foundations
 
@@ -112,7 +108,7 @@ Table: Non-functional requirements {#tbl:nfr}
 A large language model (LLM) generates text by predicting the next token from knowledge learned in training.
 Asked about a specialized domain, it can produce fluent answers that are false or unsupported, a phenomenon called **hallucination** [@ji2023survey].
 In law, hallucination is especially dangerous because a user can hardly distinguish a real provision from an invented one.
-Even commercial legal research tools that use retrieval have been reported to hallucinate between 17% and 33% of the time in an independent evaluation [@magesh2024hallucination].
+Even commercial legal research tools that use retrieval still hallucinate in an independent evaluation (Section 2.3).
 In addition, the model's knowledge is frozen at training time, while legal documents are amended and replaced continuously.
 
 ### 2.5.2. Retrieval-Augmented Generation
@@ -167,11 +163,8 @@ RRF uses ranks only, so it needs no score normalization between BM25 and cosine 
 We use c = 60 and call the fused BM25 plus BGE-M3 method **hybrid** retrieval.
 The candidate depth per channel was 30 in the first configuration and 100 in the configuration of the main run.
 
-A **reranker** is a model that rescores a short list of candidates jointly with the query, usually more accurately but more slowly than the first stage.
-Reranking is a shared setting of the experiments, applied identically to all four conditions: it rescores the first 30 records of the final ranking and leaves the rest in order.
-Two local candidates were declared in advance, bge-reranker-v2-m3 and Qwen3-Reranker-0.6B [@zhang2025qwen3], with a selection rule on the development questions.
-Both met the rule, with average gains of +0.015 and +0.016 in leaf-complete recall at 3,000 tokens, and Qwen3-Reranker-0.6B was chosen for the main run.
-The difference between the two models is within noise, and the gain was not uniform across conditions and sets, so we treat reranking as a small shared improvement and not as a contribution of this work.
+A **reranker** is a model that rescores a short list of candidates jointly with the query, usually more accurately but more slowly than the first stage [@zhang2025qwen3].
+In this work reranking is a shared setting applied identically to all four conditions (Section 3.8), so we treat it as a small shared improvement and not as a contribution.
 
 ### 2.5.6. Information Extraction with LLMs
 
@@ -198,13 +191,13 @@ Table: Norm components and the slots that implement them {#tbl:norm-slots}
 | Theoretical component | Slots in Lexora |
 |---|---|
 | Subject of the norm | Subject (bearer of the right or duty) |
-| Disposition | Action, Object; normative modality (obligation, prohibition, right, permission) |
-| Hypothesis | Condition, Exception, Time limit |
+| Disposition | Action, Object; normative modality (obligation, prohibition, entitlement, permission) |
+| Hypothesis | Condition, Exception, Deadline |
 | Sanction, consequence | Outcome |
 | Quantitative content | Quantity (amount, days, percentage) |
 | Other parties | Recipient, Beneficiary |
 
-**Normative modality** is recognized through modal cue words: "must" or "has the obligation" (obligation), "must not" or "strictly prohibited" (prohibition), "has the right" (right) and "may" (permission).
+**Normative modality** is recognized through modal cue words: "must" or "has the obligation" (obligation), "must not" or "strictly prohibited" (prohibition), "has the right" (entitlement) and "may" (permission).
 The classification into obligation, prohibition and permission originates in deontic logic.
 
 Vietnamese statutes pose a specific difficulty for sentence-level extraction: many Clauses and Points are bare list items without a subject or modal word, because that information sits in the **lead-in sentence** of the parent Article or Clause.
@@ -219,8 +212,9 @@ In the legal domain, graphs commonly model document structure (document, Article
 Lexora uses a norm-centered knowledge base.
 Values of the subject, object and recipient slots correspond to **entities**.
 A norm is a **typed relation** linking a subject to an action and an object, and its type is the normative modality.
-Condition, exception, time limit, quantity and outcome are **attributes** of the relation.
-Structural relations (a unit belongs to an Article, an Article to a document) and cross-references between Articles are stored separately.
+Condition, exception, deadline, quantity and outcome are **attributes** of the relation.
+Between units, the graph has three kinds of typed edges: **structural** edges (a Point belongs to a Clause, a Clause to an Article, an Article to a document), **reference** edges for resolved cross-references ("as provided in Clause 1 of Article 36"), and **amendment** edges (modify, add, repeal, expire) that carry the effective date of the amending document.
+The graph is used in two ways: retrieval follows reference edges to bring a cited or detailing provision into the context, and the dated amendment edges decide which units are in force on the date of a question.
 Unlike many knowledge graphs, every piece of information carries **verbatim evidence** down to character positions, and the base is organized as **immutable revisions** published by a reviewer.
 We do not use a dedicated graph database; the graph is stored in SQLite and JSON, which is sufficient at this scale.
 
@@ -242,11 +236,10 @@ We compute recall over **canonical unit identifiers**: every record of every con
 Plain recall has a bias: a larger record covers more units and hits more easily without being more useful to the generator.
 We therefore report retrieval at a **fixed token budget** of the packed context.
 
-The primary retrieval metric since the evidence-coverage protocol (`evidence-coverage-v1`) is **leaf-complete recall** at a 3,000-token budget, called full-article recall in some tables.
-Each answer unit is split into its leaf units plus the lead-in sentences of the nodes on its path, and a piece counts only if all its text lies inside the packed context, with a tolerance of at most two characters at the boundary.
+The primary retrieval metric is **leaf-complete recall** at a 3,000-token budget, called full-article recall in some tables.
+Each answer unit is split into its leaf units plus the lead-in sentences of the nodes on its path, and a piece counts only if all its text lies inside the packed context.
 Only the text actually printed in the context is counted, so a fixed-token chunk is credited for its own span only.
 The older recall counts a unit as found when any record carries its identifier, so it measures whether some fragment got in, not whether the evidence is complete.
-We also report the share of questions with complete evidence and sensitivity at 50% and 80% of the characters.
 
 ### 2.6.2. Extraction
 
@@ -282,7 +275,7 @@ Answers of a RAG system are typically assessed on several dimensions [@es2023rag
 For validity questions we also report the rate of answers or contexts that contain **stale** units, that is, units that were amended or repealed at the question date.
 
 Human grading by rubric is the primary standard, and an LLM can serve as a supplementary judge [@zheng2023judge] provided that agreement with human graders is measured and the judge differs from the generator.
-In the main run a different model graded the answers than the one that generated them, and no human grading sample exists yet to measure judge agreement.
+In the main run a different model graded the answers than the one that generated them, and a sample graded by one person measures the agreement of the judge with a human (Section 4.6.4).
 
 ### 2.6.5. Statistical Testing
 
@@ -290,31 +283,33 @@ Comparing two conditions on the **same** questions produces paired measurements.
 For binary per-question outcomes, **McNemar's test** uses only the questions on which the two conditions differ [@mcnemar1947note].
 For continuous or ordinal metrics we use a **paired bootstrap** of the mean difference, resampling questions with replacement [@efron1993bootstrap].
 The main runs use 10,000 bootstrap rounds with a fixed seed, resampling **clusters of paraphrase families** because paraphrases of one problem are not independent.
-Four main pairs are tested (DK1-DK2, DK2-DK3, DK3-DK4, DK1-DK4) and p-values are adjusted with the **Holm** procedure [@holm1979simple]; any other comparison is labelled exploratory.
+Four main pairs are tested (DK1-DK2, DK2-DK3, DK3-DK4, DK1-DK4) and p-values are adjusted with the **Holm** procedure [@holm1979simple]; any other comparison is labeled exploratory.
 Because the held-out sets are small, confidence intervals are wide, so results are reported with intervals and not as single numbers.
 
 ## 2.7. Related Work and Positioning
 
 **Legal language processing.**
-Benchmarks exist for English legal NLP, such as LexGLUE [@chalkidis2022lexglue].
-For Vietnamese, competitions on legal retrieval and question answering have driven systems that retrieve provisions for Vietnamese questions.
-We did not review their papers in detail for this report, so we do not cite them.
-Such benchmarks mainly evaluate the retrieval of provisions and not how knowledge is organized or how well generated answers are grounded.
+Benchmarks for English legal NLP include LexGLUE for legal language understanding [@chalkidis2022lexglue] and LegalBench, whose 162 tasks written by legal professionals measure the legal reasoning of LLMs [@guha2023legalbench].
+For Vietnamese, the ALQAC competition has run statute retrieval, legal entailment and question answering tasks since 2021, inspired by COLIEE for English and Japanese [@nguyen2022alqac].
+Later work trains Vietnamese legal retrievers on large sets of LLM-generated synthetic queries [@pham2024synthetic], and VLQA provides more than 3,000 real citizen questions annotated by legal professionals with the statutory Articles that answer them, with lexical and dense retrieval baselines [@nguyen2025vlqa].
+These resources evaluate whether the right provision is found or the right answer is given; they do not measure how the knowledge is represented, whether a generated statement is grounded in an exact quote, or whether a retrieved provision is still in force.
 
 **Norm extraction from legislation.**
-Extraction of rules, obligations and rights from normative text has been studied with patterns, machine learning and recently LLMs.
-Work we know of mostly uses English text and treats extraction as a stand-alone task, without linking its quality to a downstream question-answering system.
+Rule extraction from regulations has a long tradition of linguistically oriented, rule-based methods, for example the extraction of conditional and deontic rules from the US Code of Federal Regulations with the GATE framework [@wyner2011rule].
+Dragoni et al. combine lexical resources, syntax-based rules and logic-based dependencies between text chunks to extract machine-readable rules from an Australian consumer protection code [@dragoni2018combining].
+In requirements engineering, Sleimi et al. define a conceptual model of semantic legal metadata, such as actor, condition, exception and sanction, and extract it with NLP rules from Luxembourgish legislation [@sleimi2018metadata].
+Their metadata types are close to the slots of a Lexora norm.
+These studies evaluate extraction as a task of its own on English or European texts; we instead require every value to be a verbatim span of a Vietnamese statute and measure how extraction quality propagates to a question answering system.
 
 **RAG for law.**
 Legal RAG systems commonly index text by passage or by provision and let an LLM answer.
 Independent evaluation shows that even commercial tools with retrieval still produce incorrect or unsupported answers [@magesh2024hallucination].
-Approaches that combine knowledge graphs with RAG aim at questions that need synthesis across sources, and we do not evaluate them here.
+LegalBench-RAG traces the context used by LegalBench questions back to exact spans of the source documents and evaluates the retrieval step on its own, which shows that chunking and retrieval choices matter for legal RAG [@pipitone2024legalbenchrag]; its corpus covers contracts and other private-law documents, not statutes.
+Graph-based RAG builds an entity knowledge graph with an LLM and answers questions about a whole corpus from summaries of its communities [@edge2024graphrag]; it targets synthesis across sources, and we do not evaluate it here.
+Our leaf-complete recall is similar in spirit, since it also scores retrieval against exact spans, here the leaf units of a Vietnamese statute.
 
 **Positioning.**
 Compared with these directions, this work differs in three ways.
 1. Knowledge is extracted into norms with **verbatim evidence for every slot**, so it is partly machine-verifiable and traceable to character offsets.
 2. The effect of knowledge organization is measured with a **four-condition controlled design**, in which each condition changes one factor over the same corpus, questions, retriever and generator.
 3. Evaluation spans extraction (RQ1), validation (RQ2) and retrieval and answers (RQ3), on Vietnamese labor law.
-
-These contributions are bounded by a thesis-scale pilot: small question sets, labels from one annotator with model review, and a model judge.
-The chapters that follow report the results with these limits stated.

@@ -21,25 +21,16 @@ We deliberately do not target the general public, because the system gives revie
 
 ### 4.9.2. SWOT Analysis
 
-@tbl:swot and @tbl:swot2 give the SWOT analysis.
+@tbl:swot gives the SWOT analysis.
 
-Table: SWOT analysis of Lexora, strengths and weaknesses {#tbl:swot}
+Table: SWOT analysis of Lexora {#tbl:swot}
 
-| Strengths | Weaknesses |
+| Factor | Main points |
 |---|---|
-| Exact-quote evidence with offsets and hashes for every claim | Pilot scale: 94 Articles in scope v1 and 14 documents in scope v3 |
-| Human review gate before any claim is answerable | Labels by two non-lawyers; extraction F1 modest |
-| Validity filtering removes stale units | Semantic errors (dropped negation or exception) not caught by the validator |
-| Runs locally or on a small VM; standard-library core | Only Vietnamese labor law covered; no user study yet |
-
-Table: SWOT analysis of Lexora, opportunities and threats {#tbl:swot2}
-
-| Opportunities | Threats |
-|---|---|
-| Recurring labor-law changes create demand for maintained, dated knowledge | General-purpose chatbots and established legal databases may add citation features |
-| Firms that cannot send data out may value an on-premise package | Personal-data and professional-liability rules constrain deployment |
-| Reviewed knowledge-base packs can be reused across clients | Dependence on external model providers (price, availability, terms) |
-| Open-weight models reduce provider dependence | Legal text changes faster than a small review team can follow |
+| Strengths | Exact-quote evidence for every claim; human review gate; validity filtering of stale units; runs locally or on a small VM |
+| Weaknesses | Pilot scale; labels by non-lawyers; modest extraction; semantic errors not caught; no user study yet |
+| Opportunities | Frequent labor-law changes; firms that need on-premise use; reviewed packs reusable across clients; open-weight models |
+| Threats | Chatbots and legal databases adding citations; data-protection and liability rules; provider dependence; law changing faster than review |
 
 The most important strength is verifiability, and the most important weakness is review capacity: the system helps only as far as reviewers can approve claims.
 Our results support the first (citation precision gains in Section 4.6) and do not remove the second (Section 4.8).
@@ -56,7 +47,7 @@ Table: Business Model Canvas for Lexora (hypotheses) {#tbl:bmc}
 | Value propositions | Cited, checkable answers on labor law; reviewed and dated knowledge; stale-unit filtering |
 | Channels | Direct pilots with HR teams; HR and legal communities; partnerships with law firms |
 | Customer relationships | Guided onboarding, shared review sessions, update notices when the law changes |
-| Revenue streams | Per-seat subscription; on-premise licence; paid knowledge-base packs (all hypotheses) |
+| Revenue streams | Per-seat subscription; on-premise license; paid knowledge-base packs (all hypotheses) |
 | Key resources | Source library with pinned snapshots, review workbench, evaluation protocol, reviewer time |
 | Key activities | Ingesting new documents, extraction and validation, human review, monitoring answer quality |
 | Key partners | Lawyers as review partners; model providers; hosting provider; official legal sources such as vbpl.vn |
@@ -67,7 +58,7 @@ Table: Business Model Canvas for Lexora (hypotheses) {#tbl:bmc}
 We list three revenue hypotheses and no prices, because we have no evidence on willingness to pay.
 
 1. **Per-seat subscription (H-R1).** A monthly fee per reader seat, with a lower number of reviewer seats. We expect HR teams to pay for time saved on repeated questions. To validate: ask pilot teams whether they would pay, and at what order of magnitude, after four weeks of use.
-2. **On-premise licence (H-R2).** A yearly licence for firms that cannot send questions or documents to external services. This depends on running an open-weight model locally, which we have only partly tested (the main extraction model in the first scope was an open-weight model, but the second scope used a closed model; see Section 4.2).
+2. **On-premise license (H-R2).** A yearly license for firms that cannot send questions or documents to external services. This depends on running an open-weight model locally, which we have only partly tested (the main extraction model in the first scope was an open-weight model, but the second scope used a closed model; see Section 4.2).
 3. **Knowledge-base packs (H-R3).** Paid, lawyer-reviewed packs for a legal domain with regular updates. This only works if lawyers review and sign off, which the current team cannot do.
 
 ### 4.9.5. Cost Structure
@@ -75,12 +66,12 @@ We list three revenue hypotheses and no prices, because we have no evidence on w
 The cost drivers below come from the project itself.
 
 **Model calls.** Calls go through Claude Code or the 9Router provider, with one fixed model per run and a call budget.
-According to `docs/decisions.md`, the main T19 run on the held-out questions cost 10.13 USD, the second generation run 9.92 USD, and together with the human-grading check the model spend of the main run and its checks was 20.05 USD, within a budget of about 30 USD set for the improvement phase.
+According to the project's decision log, the main run on the held-out questions cost 10.13 USD, the second generation run 9.92 USD, and together with the human-grading check the model spend of the main run and its checks was 20.05 USD, within a budget of about 30 USD set for the improvement phase.
 Building the scope v3 knowledge base with Sonnet 5.5 cost 16.97 USD.
 These are costs of a research run on a small corpus, not a forecast of production cost.
 One point matters for scaling: knowledge-base construction is a one-off cost per document version, while answer cost grows with usage.
 
-**Hosting.** The shared annotation deployment runs on one GCP e2-micro VM shared with other services (`docs/deploy-gcp.md`), and the app used about 85 MB of memory when measured.
+**Hosting.** The shared annotation deployment runs on one GCP e2-micro VM shared with other services, and the app used about 85 MB of memory when measured.
 Semantic search uses a BGE-M3 model served from a separate CPU studio over an SSH tunnel.
 We have not measured a production hosting cost, and none is claimed here.
 

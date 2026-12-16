@@ -16,3 +16,12 @@ vbplweb2026 | Ministry of Justice of Vietnam, "National Database of Legal Docume
 luatvietnamweb2026 | LuatVietnam, "He thong van ban phap luat Viet Nam" (home page and AI Luat assistant), https://luatvietnam.vn, accessed Dec. 2026.
 harveyweb2026 | Harvey, "AI for legal research guide," https://www.harvey.ai/blog/ai-for-legal-research-guide, accessed Dec. 2026.
 lexisweb2026 | LexisNexis, "How Lexis+ AI delivers linked legal citations," https://lexisnexis.co.uk/insights/how-lexis-ai-delivers-hallucination-free-linked-legal-citations/index.html, accessed Dec. 2026.
+guha2023legalbench | N. Guha et al., "LegalBench: A collaboratively built benchmark for measuring legal reasoning in large language models," in NeurIPS Datasets and Benchmarks, 2023.
+nguyen2022alqac | H.-T. Nguyen et al., "A summary of the ALQAC 2021 competition," arXiv:2204.10717, 2022.
+pham2024synthetic | S. T. Pham et al., "Improving Vietnamese legal document retrieval using synthetic data," arXiv:2412.00657, 2024.
+nguyen2025vlqa | T.-M. Nguyen et al., "VLQA: The first comprehensive, large, and high-quality Vietnamese dataset for legal question answering," arXiv:2507.19995, 2025.
+wyner2011rule | A. Wyner and W. Peters, "On rule extraction from regulations," in Proc. JURIX, Frontiers in Artificial Intelligence and Applications, vol. 235, IOS Press, 2011, pp. 113-122.
+dragoni2018combining | M. Dragoni, S. Villata, W. Rizzi, and G. Governatori, "Combining natural language processing approaches for rule extraction from legal documents," in AI Approaches to the Complexity of Legal Systems (AICOL), LNCS vol. 10791, Springer, 2018, pp. 287-300.
+sleimi2018metadata | A. Sleimi, N. Sannier, M. Sabetzadeh, L. Briand, and J. Dann, "Automated extraction of semantic legal metadata using natural language processing," in Proc. IEEE Int. Requirements Engineering Conf. (RE), 2018, pp. 124-135.
+pipitone2024legalbenchrag | N. Pipitone and G. Houir Alami, "LegalBench-RAG: A benchmark for retrieval-augmented generation in the legal domain," arXiv:2408.10343, 2024.
+edge2024graphrag | D. Edge et al., "From local to global: A graph RAG approach to query-focused summarization," arXiv:2404.16130, 2024.
