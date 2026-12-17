@@ -354,7 +354,7 @@ Table: Validity set, 9 questions. {#tbl:rq3-validity}
 
 The clearest effect of the whole study is here.
 The metric is computed over the seven of the nine validity questions that have an outdated unit.
-For those seven questions, DK4 placed an outdated unit in the context for 0 of 7 questions, whereas DK1, DK2 and DK3 did so for 5 of 7 (difference -0.714, Holm p 0.001 for DK3 to DK4 and for DK1 to DK4).
+For those seven questions, DK4 placed an outdated unit in the context for 0 of 7 questions, whereas DK1, DK2 and DK3 did so for 5 of 7 (difference -0.714, Holm p below 0.001 for DK3 to DK4 and for DK1 to DK4).
 This is a retrieval-side number that does not depend on the generation run; it reflects that DK4 is the only condition that uses the dated amendment edges of the knowledge graph to decide which units are in force.
 The other validity metrics show no significant differences; the verification load differences between DK1, DK2, DK3 and DK4 are significant for three pairs (Holm p below 0.001, 0.028 and 0.047) but follow no consistent order of conditions.
 
@@ -436,7 +436,7 @@ Table: Outcome of the declared hypotheses. {#tbl:hypotheses}
 |---|---|---|
 | H1: DK2 cites more precisely than DK1 | +0.123 on the pooled hard sets (Holm p 0.008), +0.093 on the lookup set (Holm p 0.003), stable in the second generation | Supported |
 | H2: DK2 recall is non-inferior to DK1 (margin 0.05) | DK2 minus DK1 on the pooled hard sets +0.089, 95% CI -0.024 to +0.194; the lower bound is above -0.05 | Supported |
-| H3: unit-level validity reduces stale provisions | Stale context 0 of 7 for DK4 against 5 of 7 for DK1 to DK3 (Holm p 0.001) | Supported for the retrieved context |
+| H3: unit-level validity reduces stale provisions | Stale context 0 of 7 for DK4 against 5 of 7 for DK1 to DK3 (Holm p below 0.001) | Supported for the retrieved context |
 | H7: recall at least 15% higher for DK2 and DK3 than DK1 | +15.4% (DK2) and +15.1% (DK3) relative; for DK2 the confidence interval of the difference includes zero | Met in size, not significant |
 | H0a, H0b: no difference DK3 against DK2 and DK4 against DK3 | No significant difference in correctness or citation precision for either pair on any set; DK3 has a higher verification load than DK2 | Not rejected |
 

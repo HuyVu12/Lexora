@@ -236,7 +236,7 @@ We compute recall over **canonical unit identifiers**: every record of every con
 Plain recall has a bias: a larger record covers more units and hits more easily without being more useful to the generator.
 We therefore report retrieval at a **fixed token budget** of the packed context.
 
-The primary retrieval metric is **leaf-complete recall** at a 3,000-token budget, called full-article recall in some tables.
+The primary retrieval metric is **leaf-complete recall** at a 3,000-token budget.
 Each answer unit is split into its leaf units plus the lead-in sentences of the nodes on its path, and a piece counts only if all its text lies inside the packed context.
 Only the text actually printed in the context is counted, so a fixed-token chunk is credited for its own span only.
 The older recall counts a unit as found when any record carries its identifier, so it measures whether some fragment got in, not whether the evidence is complete.

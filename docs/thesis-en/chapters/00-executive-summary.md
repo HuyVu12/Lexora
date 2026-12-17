@@ -29,7 +29,7 @@ The validator catches all errors designed to be detectable by technical checks i
 It catches only 1 of 75 semantic errors, such as a dropped negation, condition or exception; this blind spot is the main limit of automatic validation.
 For RQ3, differences in answer correctness between the four conditions are not statistically significant on any set after Holm correction.
 Citation precision, measured in characters, is significantly higher for DK2 than for DK1 (0.195 against 0.103 on the lookup set, +0.093, Holm p 0.003; 0.335 against 0.212 on the pooled hard sets, +0.123, Holm p 0.008).
-On the validity set, DK4 puts a superseded unit into the retrieved context for 0 of the 7 validity questions that have a superseded unit (9 held-out questions in all), against 5 of 7 for DK1 to DK3 (Holm p 0.001), because the dated amendment edges of the knowledge graph track validity at the level of units.
+On the validity set, DK4 puts a superseded unit into the retrieved context for 0 of the 7 validity questions that have a superseded unit (9 held-out questions in all), against 5 of 7 for DK1 to DK3 (Holm p below 0.001), because the dated amendment edges of the knowledge graph track validity at the level of units.
 A rejection audit labeled independently by both authors after the results lock (Cohen's kappa 0.77) and then adjudicated shows that validator v3 rejected too many correct norms (only 24 of 80 rejected norms were wrong), mostly list items whose subject or modal word sits in the lead-in sentence, the case that the validator version of the main run accepts.
 
 **Deployment.**

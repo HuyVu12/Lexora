@@ -128,14 +128,16 @@ Technical errors are caught almost completely: a wrong unit or version, an edite
 But semantic errors are not: when we drop a negation, a condition or an exception, the validator catches only 1 of 75.
 The quote is still exact, so the check passes, but the meaning has changed.
 That is exactly why human review stays in the loop.
+We also both labelled 104 real rejected and kept norms, with a Cohen's kappa of 0.77: only 24 of 80 rejected norms were really wrong, mostly because list items take their subject from the lead-in sentence, which the validator of the main run now accepts.
 Now Vu will present the retrieval and answer results.
 
 > VN: Câu chốt: "validator bắt lỗi kỹ thuật, không bắt lỗi ngữ nghĩa".
+> Kiểm định quy phạm bị loại: hai người gán, kappa 0,77, chỉ 24/80 bị loại là sai thật (Bảng 4.7 và 4.8 trong báo cáo); làm sau khi khóa kết quả và kiểm trên validator v3, không phải v4.
 > Chuyển lời: "Now Vu will present...", Vũ bước lên, Kha bấm sang slide 11 hoặc đưa remote.
 
 ---
 
-## Slide 11. RQ3: main run T19 (Vũ, 0:50, total 10:20)
+## Slide 11. RQ3: main run (Vũ, 0:50, total 10:20)
 
 Thank you, Kha.
 For RQ3 we designed a fair comparison where only the representation changes.
@@ -151,7 +153,7 @@ We measure retrieval recall, answer correctness and citation precision with veri
 ## Slide 12. RQ3: hard sets pooled (Vũ, 1:20, total 11:40)
 
 These are the pooled hard sets, 27 questions.
-Full-article recall rises from 0.578 for DK1 to about 0.67 for the structured conditions.
+Leaf-complete recall rises from 0.578 for DK1 to about 0.67 for the structured conditions.
 Correctness goes from 0.519 for DK1 to between 0.556 and 0.611 for the others.
 However, after Holm correction, the differences in recall and correctness are not significant.
 The one significant result here is citation precision: DK2 is 0.123 higher than DK1, with a Holm p-value of 0.008.
@@ -163,7 +165,7 @@ In other words, structure makes the passages we cite more precise, but on this s
 ## Slide 13. RQ3: lookup and validity sets (Vũ, 1:00, total 12:40)
 
 On the validity set, the clearest effect of the whole study appears.
-For seven questions, DK1, DK2 and DK3 put a superseded unit in the context in 71.4 percent of cases.
+For seven questions, DK1, DK2 and DK3 put a superseded unit in the context for 5 of the 7 questions, 71.4 percent.
 DK4, with unit-level validity, brings this to zero, with a Holm p-value below 0.001.
 On the lookup set of 46 questions, correctness is near the ceiling for every condition.
 But citation precision doubles, from 0.103 for DK1 to 0.195 for DK2 and 0.208 for DK4, and the number of tokens a reader must check per claim drops from 206 to about 140.
@@ -232,7 +234,7 @@ We want to be clear about what these results do not show.
 The held-out sets are small, from 8 to 46 questions, so only large effects can reach significance.
 The labels were made by two non-lawyers, partly by one annotator, from drafts proposed by models.
 The judge is a model, and we have not measured judge noise.
-The main extraction model has the lowest strict norm F1 of the models we checked, semantic errors pass the validator, and the rejection audit of 104 rows is still being labelled.
+The main extraction model has the lowest strict norm F1 of the models we checked, semantic errors pass the validator, and our rejection audit, labelled by both of us with a kappa of 0.77, shows that validator v3 rejected many correct norms.
 
 > VN: Đọc thẳng, không né. Hội đồng đánh giá cao việc tự nêu giới hạn.
 
@@ -265,5 +267,7 @@ We are happy to answer your questions.
 - Who checks the reviewers? Publishing records the signed-in reviewer and a reason, revisions are immutable, and a stale draft is refused.
 - Personal data? Questions and private bases stay on the machine; AI extraction is allowed only for public bases and asks for confirmation.
 - Cost? The main run and the noise check cost about 20 USD in model calls in total (thesis Section 4.9.5).
+- Does the knowledge graph help beyond validity? On a small link-dependent set that both of us checked (16 questions), following reference edges raised evidence recall over DK2 by 0.125 and citation precision by 0.122, but the variant declared for that set did not pass its gate after the check, so we report it as exploratory (thesis Section 4.6.5).
+- Why were 17 of 30 link questions dropped? Our check found drafts built on Decree 152/2020, whose foreign-worker part expired in August 2025 by Decree 219/2025, fines given for individuals where the question asked about a company, and authority questions that named only one of several bodies.
 
 > VN: Nếu không chắc một con số, nói "we report it in Chapter 4 of the thesis" thay vì đoán.
