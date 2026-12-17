@@ -26,7 +26,7 @@ When the retrieved passages do not support an answer, the system must say so ins
 
 The problem has three parts, each tied to one research question.
 
-- **Knowledge extraction:** turning legal sentences into structured records (norms with subject, action, normative modality, condition, consequence and so on), where each piece of information is a verbatim quote with character offsets.
+- **Knowledge extraction:** turning legal sentences into structured records (norms with subject, action, normative modality, condition, outcome and so on), where each piece of information is a verbatim quote with character offsets.
 - **Knowledge validation:** automatically detecting and removing records with schema errors, references that do not exist, quotes that do not match the source, or contradictory modality words, before they enter the knowledge base.
 - **Retrieval and answer generation:** finding the records relevant to a question and generating a cited answer in which every citation belongs to the passages given to the model.
 
@@ -127,21 +127,8 @@ AI, NLP and LLM methods that support building a legal knowledge base and a RAG-b
 
 **Data scope.**
 The data are Vietnamese labor law from the national legal document database (vbpl.vn).
-The experiment uses two frozen scopes, reported separately because they differ in both corpus and extraction model.
-- **Scope v1** has five documents and 94 Articles (@tbl:scope-v1) with 617 units, including 287 Clauses and 213 Points; it serves the lookup question set, and its DK3 and DK4 knowledge bases come from gpt-oss-120b.
-- **Scope v3** has 14 documents, including amending documents, and its corpus was frozen on 11 November 2026; it serves the hard sets (cases, conflict and complex questions) and the validity set.
-
-For scope v3, the knowledge base comes from Claude Sonnet 5.5, and the validity of each unit comes from amendment edges extracted from the pinned snapshots.
-
-Table: Documents of scope v1 {#tbl:scope-v1}
-
-| Document | Main topics in scope |
-|---|---|
-| Labor Code 45/2019/QH14 | Definitions, contracts, probation, termination, wages, working time and rest, discipline, effect |
-| Decree 145/2020/ND-CP | Guidance on contracts, overtime pay, discipline |
-| Decree 293/2025/ND-CP | Regional minimum wage |
-| Circular 10/2020/TT-BLDTBXH | Content of labor contracts |
-| Decree 12/2022/ND-CP | Penalties for probation and wage violations |
+The experiment uses two frozen scopes, reported separately because they differ in both corpus and extraction model (Section 3.4).
+Scope v1 has five documents and 94 Articles and serves the lookup question set; scope v3 has 14 documents, including amending documents, and serves the hard sets (cases, conflict and complex questions) and the validity set.
 
 **Functional scope.**
 Building and validating knowledge, retrieving knowledge, cited question answering, and a web application with roles and annotation tools for the research.
@@ -159,26 +146,17 @@ We detail these limits in Sections 4.8 and 5.3.
 
 ## 1.6. Contributions
 
-1. **A legal knowledge schema with evidence for every slot:** each norm has a modality and slots (subject, action, object, condition, exception, deadline, quantity, consequence and others), and each slot is a verbatim quote with character offsets, so a program can check that no word was invented.
-2. **A reproducible extraction and validation pipeline:** version-locked data, configuration and raw model answers are stored for every run, and the DK3 and DK4 knowledge bases are rebuilt deterministically from the stored outputs.
-3. **A four-step experimental design with automatic fairness checks:** a `preflight` command confirms that the conditions share the corpus, question sets, retrieval configuration and generation configuration before any result is reported.
-4. **Evaluation data for Vietnamese labor law:** a lookup set of 152 questions with paraphrase groups and out-of-scope questions, hard sets and a validity set on scope v3, a gold set of 290 sentences from 40 Articles, and an audit sheet of rejected norms.
-5. **An empirical comparison with honest negative results:** we show where structure helps (citation precision, stale provisions), where it does not (answer correctness, with small samples), and where automatic validation is blind (semantic errors).
-6. **A web application for real users:** reviewers import text, decide on each norm and publish immutable revisions, and readers ask questions over published knowledge bases, where only evidence of approved norms is used to answer.
+1. **A legal knowledge schema with evidence for every slot:** each norm has a modality and slots (subject, action, object, condition, exception, deadline, quantity, outcome and others), and each slot is a verbatim quote with character offsets, so a program can check that no word was invented.
+2. **A validity-aware legal knowledge graph:** structural, reference and dated amendment edges between units, built by rules from pinned snapshots, let retrieval follow cross-references and keep provisions that are no longer in force out of the context.
+3. **A reproducible extraction and validation pipeline:** version-locked data, configuration and raw model answers are stored for every run, and the DK3 and DK4 knowledge bases are rebuilt deterministically from the stored outputs.
+4. **A four-step experimental design with automatic fairness checks:** a `preflight` command confirms that the conditions share the corpus, question sets, retrieval configuration and generation configuration before any result is reported.
+5. **Evaluation data for Vietnamese labor law:** a lookup set of 152 questions with paraphrase groups and out-of-scope questions, hard sets and a validity set on scope v3, a gold set of 290 sentences from 40 Articles, and an audit sheet of rejected norms.
+6. **An empirical comparison that reports negative results:** we show where structure helps (citation precision, stale provisions), where it does not (answer correctness, with small samples), and where automatic validation is blind (semantic errors).
+7. **A web application for real users:** reviewers import text, decide on each norm and publish immutable revisions, and readers ask questions over published knowledge bases, where only evidence of approved norms is used to answer.
 
 ## 1.7. Report Structure
 
-**Chapter 2. Literature Review and Theoretical Foundations** analyzes the market and the need, compares existing solutions, and derives the functional and non-functional requirements.
-It then presents the theory behind the system: LLMs and hallucination, RAG, BM25, dense retrieval with BGE-M3, rank fusion, information extraction with LLMs, the structure of legal norms, knowledge bases and graphs, and knowledge validation.
-It closes with the evaluation metrics and the related work that positions this project.
-
-**Chapter 3. Product Design and Development** describes the product, the system architecture, actors, use cases, the data model and the review workflow.
-It covers data collection, the knowledge schema and ontology, extraction, validation, retrieval and answer generation, the web application and the technologies used.
-
-**Chapter 4. Implementation, Evaluation and Business Model** reports the deployment and the experimental design and datasets.
-It presents the results of RQ1, RQ2 and RQ3, an error analysis, and the threats to validity.
-It also gives the entrepreneurial orientation and the business model.
-
-**Chapter 5. Conclusion and Product Roadmap** summarizes the achievements and the technical and scientific contributions, states the limitations, and proposes the product roadmap and future work.
-
-Chapter 2 now presents the foundations that support these components.
+Chapter 2 reviews the market, existing solutions, requirements, theoretical foundations and related work.
+Chapter 3 describes the design and construction of Lexora, from data collection to the web application.
+Chapter 4 reports the deployment, the experiments for RQ1 to RQ3, the error analysis, the threats to validity and the business model.
+Chapter 5 summarizes the achievements and limitations and gives the product roadmap.

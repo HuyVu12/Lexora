@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Incremental backup of Lexora's git-ignored artifacts that cost money or hours to rebuild.
+"""Incremental backup of everything in the Lexora workspace that is not on GitHub.
 
-What is copied (relative to the repository root):
-  data/                         pinned source snapshots, normalized bundles, KB and app stores
-  experiments/runs/             every run: model extractions, keys, answers, judge grades, retrieval runs
-  models/bge-m3-vectors*.sqlite the BGE-M3 vector cache (hours of encoding)
-What is skipped because it can be rebuilt quickly: models/bge-m3 (weights, downloadable at the pinned revision) and
-models/bge-m3-openvino (converted again from the same weights in about a minute).
+What is copied (relative to the repository root): every untracked or git-ignored file (data/, experiments/runs/,
+models/ incl. weights, defense videos, .my_docs/, .claude/, graphify-out/, ...), except what reinstalls from the
+repository (SKIP) and secrets (SECRETS, kept only encrypted: see docs/artifacts.md), plus Claude Code's memory for this
+project (EXTERNAL, outside the repository).
+It also writes <dest>/lexora.bundle, a git bundle of every local branch, so the code is restorable without GitHub.
 
 A file is copied only when it is new or its size or modification time changed; nothing in the backup is deleted, so
 a file removed by mistake in the repository stays in the backup. Each run writes <dest>/manifest.json with size,
@@ -25,26 +24,39 @@ import json
 import os
 import shutil
 import sqlite3
+import subprocess
 import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = [("data", "*"), ("experiments/runs", "*"), ("models", "bge-m3-vectors*.sqlite")]
+SKIP = (".venv/", "frontend/node_modules/", "frontend/build/", "frontend/.svelte-kit/", "src/lexora_pilot.egg-info/")
+SECRETS = (".env", ".my_key")  # never copied in clear; any file name starting with these is skipped
+EXTERNAL = {"claude-memory": Path.home() / ".claude/projects/C--Users-T14S-Desktop-Lexora/memory"}
 SQLITE_SUFFIXES = (".sqlite", ".sqlite3", ".db")
 
 
+def keep(rel: str) -> bool:
+    name = rel.rsplit("/", 1)[-1]
+    return not (rel.startswith(SKIP) or name.startswith(SECRETS) or "__pycache__/" in rel
+                or name.endswith((".tmp", ".partial", "-journal", "-wal", "-shm")))
+
+
 def files():
-    for folder, pattern in SOURCES:
-        base = ROOT / folder
-        if not base.exists():
-            continue
-        if pattern == "*":
-            for path in base.rglob("*"):
-                if path.is_file() and "__pycache__" not in path.parts and not path.name.endswith((".tmp", "-journal", "-wal", "-shm")):
-                    yield path
-        else:
-            yield from (p for p in base.glob(pattern) if p.is_file())
+    listed = subprocess.run(["git", "ls-files", "-z", "--others"], cwd=ROOT, capture_output=True, check=True).stdout
+    for rel in sorted(listed.decode("utf-8").split("\0")):
+        if rel and keep(rel) and (ROOT / rel).is_file():
+            yield ROOT / rel, rel
+    for name, base in EXTERNAL.items():
+        for path in sorted(base.rglob("*")) if base.is_dir() else []:
+            if path.is_file():
+                yield path, f"{name}/{path.relative_to(base).as_posix()}"
+
+
+def bundle(dest: Path) -> None:
+    tmp = dest / "lexora.bundle.partial"
+    subprocess.run(["git", "bundle", "create", str(tmp), "HEAD", "--branches", "--tags"], cwd=ROOT, check=True, capture_output=True)
+    os.replace(tmp, dest / "lexora.bundle")
 
 
 def sha256(path: Path) -> str:
@@ -85,10 +97,9 @@ def main() -> None:
     copied, skipped, size = [], 0, 0
     started = time.time()
     todo = list(files())
-    for number, src in enumerate(todo, 1):
+    for number, (src, rel) in enumerate(todo, 1):
         if number % 50 == 0 or number == len(todo):
             print(f"PROGRESS {number}/{len(todo)} files", file=sys.stderr, flush=True)  # read by Agent Watch from the log
-        rel = src.relative_to(ROOT).as_posix()
         stat = src.stat()
         dst = dest / rel
         known = manifest["files"].get(rel)
@@ -108,6 +119,7 @@ def main() -> None:
     if not args.dry_run:
         manifest["runs"].append(summary)
         dest.mkdir(parents=True, exist_ok=True)
+        bundle(dest)
         tmp = manifest_path.with_suffix(".tmp")
         tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
         os.replace(tmp, manifest_path)

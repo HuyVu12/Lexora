@@ -2,10 +2,7 @@
 
 ## 5.1. Achievements
 
-We set one general objective and six specific objectives in Section 1.3.
-We summarize the outcome against each.
-
-@tbl:achievements compares the outcome with each specific objective.
+@tbl:achievements compares the outcome with each specific objective of Section 1.3.
 
 Table: Achievement against the specific objectives {#tbl:achievements}
 
@@ -19,27 +16,15 @@ Table: Achievement against the specific objectives {#tbl:achievements}
 | 6. Question sets, gold set and DK1-DK4 comparison | Five frozen question sets, a 290-sentence gold set, and a held-out run of 82 questions per condition |
 
 The objectives were met at pilot scale.
-The research findings are mixed, and we report them as such.
-
-**RQ1.** On the final gold set, the rule baseline reaches a strict slot F1 of 0.050, and the main extraction model (gpt-oss-120b) reaches 0.379 (DK3) and 0.355 (DK4).
-Strict norm-level F1 stays low (0.128 and 0.130), and loose norm-level F1 is 0.340 and 0.349.
-Extraction quality is therefore modest and extracted norms must stay review-only.
-
-**RQ2.** The validator caught 100.0% of injected errors of the technical types in the original store and 97.8-98.8% after the version 4 changes.
-It caught 1.3% (1 of 75) of injected semantic errors in the first store, and 1.1% (1 of 90) in the second.
-The validity filter removed stale units: stale units appeared in the context for 5 of the 7 validity questions that have one (0.714) for DK1 to DK3 and for none (0.000) for DK4 (Holm p 0.001).
-
-**RQ3.** Correctness did not differ significantly between DK1 and DK4 in any question set after Holm correction.
-Citation precision by character improved significantly from DK1 to DK2 on the lookup set (+0.093, p Holm 0.003) and on the pooled hard sets (+0.123, p Holm 0.008), and from DK1 to DK4 on the lookup set (+0.105, p Holm < 0.001).
-The recall hypothesis H7 was met in size (+15.4% relative for DK2 over DK1 on the pooled hard sets) but not in statistical significance.
+The research findings are mixed, and Sections 4.4 to 4.6 give the detailed answers to RQ1 to RQ3: extraction is modest, the validator catches technical but not semantic errors, and structure improves citation precision and removes stale text without a significant gain in correctness.
 
 ## 5.2. Technical and Scientific Contributions
 
 1. **An evidence-anchored knowledge contract.** Every claim is tied to a quote with Unicode offsets and a SHA-256 of the normalized text, and a validator checks it.
 2. **A reproducible four-condition comparison.** DK1-DK4 share the same questions, retrieval settings, generator and judge, with preflight fairness checks and paired bootstrap statistics with Holm correction.
-3. **A validity-aware knowledge base.** Amendment edges built from pinned snapshots allow unit-level filtering of stale text.
+3. **A validity-aware knowledge graph.** Structural, reference and dated amendment edges built by rules from pinned snapshots; the amendment edges produced the clearest effect of the study, removing stale units from the context on the validity set.
 4. **A review-first web application.** Reviewers decide each claim and each uncovered sentence before publication, readers only see approved claims, and a monitoring page logs model use without storing prompts.
-5. **Honest negative results.** The thesis shows where structure helps (citation precision, stale context) and where it does not (correctness), with the semantic-error gap stated openly.
+5. **Negative results reported in full.** Structure improved citation precision and removed stale context but not correctness, and the validator misses semantic errors.
 
 ## 5.3. Limitations
 
@@ -52,12 +37,12 @@ We list the limits that the reader must keep in mind.
 - **Semantic errors.** The validator does not detect dropped negations, conditions or exceptions.
 - **Modest extraction.** Strict norm-level F1 is at most 0.130 for the main model, and the Sonnet 5.5 base differs from the gold conventions.
 - **Judge.** The answer judge is a model; against one human grader the correctness kappa was 0.70 and the supported-claim kappa 0.50, and no second human grader exists.
-- **Pending audit.** The rejected-claim audit sheet of 104 rows had no labels at the time of the results lock.
+- **Audit with one annotator.** The 104-row rejection audit was labeled by one author after the results lock, with model proposals visible (94 of 104 labels equal them), and it covers validator v3, not v4; no agreement can be measured.
 - **Model provider.** The scope v3 knowledge base was built with a closed model, which departs from the open-weight plan in the proposal.
 
 ## 5.4. Product Roadmap and Future Work
 
-The roadmap uses relative quarters from the end of this project and follows `docs/planning/target-stack-2026-11-06.md`, where PostgreSQL was postponed until after the MVP freeze.
+The roadmap uses relative quarters from the end of this project and follows the target stack decided in November 2026, in which PostgreSQL was postponed until after the MVP freeze.
 It is a plan, not a commitment, and its order depends on the pilot results in Section 4.9.6.
 
 @tbl:roadmap gives the roadmap.
@@ -74,19 +59,9 @@ Table: Product roadmap {#tbl:roadmap}
 | 6. Deployment options | Q4 | On-premise package with an open-weight model, installation guide and update channel |
 
 **Prototype tools built after the results lock.**
-After the result files were frozen on 5 December 2026, the team built seven tools for HR and legal staff on top of the same evidence base.
-They run in the code base as working prototypes, but none of them was evaluated: no number in Chapter 4 uses them, and their value is a question for phase 2.
-Each keeps the rule of the main system that every statement points to an exact statute quote.
-
-- **Statutory benefit calculator.** Severance and job-loss allowance, overtime pay, annual leave and probation pay by fixed rules, each step citing a scope v3 unit and its verbatim quote.
-- **Point-in-time lookup.** One Article as it stood on a chosen date, with unit-level statuses and the amendments that apply, from the same validity layer as DK4.
-- **Labour contract check.** The ten main contents of Article 21(1) of the Labour Code and the probation limits, found by cue words in a contract that is read in memory and never stored.
-- **Source re-check.** A base document is fetched again from vbpl.vn on request; Lexora shows its reported effect status and flags approved claims whose unit text no longer appears verbatim, a manual first step toward the change tracking of phase 5.
-- **Conversation export.** A Word file and a print page of one conversation with every cited quote, its unit ID and the not-legal-advice note.
-- **OCR for scans and photos.** A local Tesseract engine with Vietnamese data reads scanned PDFs and photos; the reviewer must proofread every page beside its image before a draft is made, because evidence offsets anchor to the corrected text.
-- **House rules check.** Each clause of a company's house rules is compared with candidate provisions in force by a capped, confirmed Claude call that may cite only those candidates; the estimated calls and cost are shown before anything is sent, and the verdicts are suggestions for review.
-
-Before any claim about these tools, each needs its own evaluation: calculator results against worked examples checked by a lawyer, the contract and house-rules checks against labelled documents, the character error rate of OCR on real scans, and the share of re-check flags that were real changes.
+After the result files were frozen on 5 December 2026, the team built seven prototype tools for HR and legal staff on the same evidence base: a statutory benefit calculator, a point-in-time Article lookup, a labor contract check, a source re-check against vbpl.vn, a conversation export, OCR for scanned documents and a house rules check.
+Each keeps the rule that every statement points to an exact statute quote, but none was evaluated and no number in Chapter 4 uses them.
+Each needs its own evaluation in phase 2, for example calculator results against worked examples checked by a lawyer and the character error rate of OCR on real scans.
 
 **Future research.** Next experiments should use labels from lawyers, larger held-out sets, a second human grader, and a re-run of extraction with prompts aligned to the gold conventions as a new, separately reported design.
 
@@ -94,6 +69,6 @@ Before any claim about these tools, each needs its own evaluation: calculator re
 
 Lexora shows that a labor-law question answering system can keep every statement tied to an exact, hashed quote and gate it behind human review.
 In our pilot, structure did not make answers significantly more correct.
-It did make citations more precise, and validity edges removed stale text from the context.
+It did make citations more precise, and the amendment edges of the knowledge graph removed stale text from the context.
 The validator is reliable for technical errors and blind to semantic ones, and extraction remains modest, so human review is essential and not optional.
 We therefore position Lexora as a review-first assistant for legal and HR staff, and the next step is to test it with real users and lawyers before any wider claim.

@@ -13,7 +13,7 @@ Table: List of abbreviations {#tbl:abbreviations}
 | BMC | Business Model Canvas |
 | CI | Confidence Interval |
 | CSV | Comma-Separated Values |
-| DK1 | Condition 1: fixed-token chunks (from Vietnamese "dieu kien", condition) |
+| DK1 | Condition 1: fixed-token chunks (from Vietnamese "điều kiện", condition) |
 | DK2 | Condition 2: structural leaf units |
 | DK3 | Condition 3: LLM-extracted knowledge base before validation |
 | DK4 | Condition 4: LLM-extracted knowledge base after validation |
