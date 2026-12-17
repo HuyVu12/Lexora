@@ -107,7 +107,7 @@ We test it through hypotheses that were declared before the held-out run.
 
 The pre-registered expectation was that H1 holds, that H2, H3 and H7 are open, and that H0a and H0b show no difference.
 Results are reported honestly even when they do not support a hypothesis.
-The codes follow the research plan and the decision log; H4 to H6 (enumeration questions, error propagation and keys from the knowledge base) belong to a supplementary design that is outside the results reported in Chapter 4.
+The codes follow the research plan and the decision log; H4 to H6 (enumeration questions, error propagation and keys from the knowledge base) belong to a supplementary design that is outside the main results; Section 4.6.5 reports two exploratory runs from it and from the graph.
 
 The four conditions are designed so that each step changes one factor (@tbl:conditions).
 

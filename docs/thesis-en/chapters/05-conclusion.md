@@ -37,7 +37,7 @@ We list the limits that the reader must keep in mind.
 - **Semantic errors.** The validator does not detect dropped negations, conditions or exceptions.
 - **Modest extraction.** Strict norm-level F1 is at most 0.130 for the main model, and the Sonnet 5.5 base differs from the gold conventions.
 - **Judge.** The answer judge is a model; against one human grader the correctness kappa was 0.70 and the supported-claim kappa 0.50, and no second human grader exists.
-- **Audit with one annotator.** The 104-row rejection audit was labeled by one author after the results lock, with model proposals visible (94 of 104 labels equal them), and it covers validator v3, not v4; no agreement can be measured.
+- **Audit after the lock.** The 104-row rejection audit was labeled by both authors after the results lock (kappa 0.77) with model proposals visible (95 of 104 final labels equal them), and it covers validator v3, not v4.
 - **Model provider.** The scope v3 knowledge base was built with a closed model, which departs from the open-weight plan in the proposal.
 
 ## 5.4. Product Roadmap and Future Work
@@ -53,7 +53,7 @@ Table: Product roadmap {#tbl:roadmap}
 |---|---|---|
 | 1. Hardening | Q1 | PostgreSQL storage beside SQLite (pgvector when the base is large enough), backups, access control review |
 | 2. Pilot and user study | Q1-Q2 | Pilot with a few HR teams, measure review throughput, acceptance and time saved, a formal user study |
-| 3. Trust | Q2 | Semantic validation for negation, condition and exception; second human grader and complete audit labels |
+| 3. Trust | Q2 | Semantic validation for negation, condition and exception; second human grader and an audit of validator v4 |
 | 4. Expert review | Q2-Q3 | Lawyer review partners who approve and sign knowledge-base packs |
 | 5. Coverage | Q3-Q4 | More legal domains (for example social insurance and enterprise law), automated change tracking of source documents |
 | 6. Deployment options | Q4 | On-premise package with an open-weight model, installation guide and update channel |
