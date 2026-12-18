@@ -268,7 +268,7 @@ A question without a date is read as asked on the freeze date of corpus v3, 11 N
 Known limits are stated: an instruction with its own effective date is not detected, subject-based expiry statements stay unresolved, and a document marked "partly expired" without an edge for the expired part stays in force at unit level.
 
 **Measuring validation.**
-Two measurements are used: error injection, which corrupts clean DK4 norms with twelve kinds of errors and counts how many are rejected, and a blinded rejection audit of 104 norms (80 rejected, 24 kept), labeled so far by one annotator.
+Two measurements are used: error injection, which corrupts clean DK4 norms with twelve kinds of errors and counts how many are rejected, and a blinded rejection audit of 104 norms (80 rejected, 24 kept), labeled by two annotators and adjudicated.
 Both are described in Section 4.3 and reported in Section 4.5.
 The validator is designed to catch technical errors, not semantic ones, and it does not test contradictions between documents.
 
@@ -313,7 +313,7 @@ Before RQ3 is reported, a preflight tool checks that the four conditions use the
 The primary metric and the statistics are defined in Section 4.2.
 
 **Designs that were tried and not adopted.**
-Model-written retrieval keys, a larger graph expansion and query analysis for enumeration questions were tested under rules declared in advance and left out, because they did not meet those rules.
+Model-written retrieval keys, a larger graph expansion and query analysis for enumeration questions were tested under rules declared in advance and left out, because they did not meet those rules (Section 4.6.5).
 
 ## 3.9. Web Application
 

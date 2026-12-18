@@ -123,7 +123,7 @@ The error-injection procedure inserts 30 errors of each kind, with a fixed seed,
 **Rejection-audit sheet.**
 The sheet holds 104 norms (rejected and accepted ones from four extraction models) with model names and validator outcomes hidden.
 Annotators label each as wrong, correct but paraphrased, correct by lead-in, correct verbatim, or unclear.
-No label existed on 5 December 2026; the first author labeled all 104 rows on 8 December 2026, after the results lock.
+No label existed on 5 December 2026; the first author labeled all 104 rows on 8 December 2026 and the second author on 16 December 2026, each without seeing the other's labels, and the 17 rows on which they differed were adjudicated on 17 December 2026, all after the results lock.
 
 ## 4.4. RQ1: Extraction Quality
 
@@ -238,17 +238,18 @@ Table: Norms that do not match the gold (original gpt-oss base). {#tbl:rq2-gold}
 **Rejection audit.**
 The audit measures the validator's real precision: of the rejected norms, how many are truly wrong.
 The sheet samples scope v1 norms of four extraction models as judged by validator v3, so it describes that validator and not the v4 configuration of the main run.
-@tbl:rq2-audit gives the results from the labels of the first author.
+@tbl:rq2-audit gives the results from the adjudicated labels.
 
-Table: Rejection-audit results, one annotator (validator v3, four models, scope v1). {#tbl:rq2-audit}
+Table: Rejection-audit results, two annotators after adjudication (validator v3, four models, scope v1). {#tbl:rq2-audit}
 
 | Measure | Value |
 |---|---|
-| Cohen's kappa between two annotators | Not available (single annotator) |
+| Cohen's kappa between two annotators, five labels | 0.77 (87 of 104 identical) |
+| Cohen's kappa between two annotators, wrong or not wrong | 0.65 |
 | Rejected norms that are truly wrong | 30.0% (24/80) |
-| Rejected norms that are correct but paraphrased or taken from the lead-in | 57.5% (46/80) |
-| Rejected norms that are correct and verbatim | 12.5% (10/80) |
-| Kept norms that are wrong | 33.3% (8/24) |
+| Rejected norms that are correct but paraphrased or taken from the lead-in | 56.3% (45/80) |
+| Rejected norms that are correct and verbatim | 13.8% (11/80) |
+| Kept norms that are wrong | 29.2% (7/24) |
 
 The overall rate hides large differences between the reasons for rejection (@tbl:rq2-audit-reason).
 
@@ -256,23 +257,28 @@ Table: Rejected norms by the reason validator v3 gave, with the human label. {#t
 
 | Reason for rejection | Rejected | Wrong | Correct, paraphrased | Correct, from lead-in | Correct, verbatim |
 |---|---|---|---|---|---|
-| Value found only in the lead-in of the parent unit | 45 | 8 | 1 | 36 | 0 |
+| Value found only in the lead-in of the parent unit | 45 | 9 | 1 | 35 | 0 |
 | Value not found in the unit or its parents | 25 | 15 | 9 | 0 | 1 |
 | Modality word of another kind | 9 | 0 | 0 | 0 | 9 |
-| Other (schema, integrity, duplicate) | 1 | 1 | 0 | 0 | 0 |
+| Other (schema, integrity, duplicate) | 1 | 0 | 0 | 0 | 1 |
 
 The check for values that cannot be found works as intended: 24 of its 25 rejections are wrong or no longer verbatim.
-The over-rejection comes from the lead-in case: 36 of 45 such norms are correct, because Vietnamese list items take their subject or modal word from the lead-in sentence (Section 2.5.7).
+The over-rejection comes from the lead-in case: 35 of 45 such norms are correct, because Vietnamese list items take their subject or modal word from the lead-in sentence (Section 2.5.7).
 This is the case that validator v4, used in the main run, was changed to accept (Section 3.7), so the human labels confirm that change; the audit was not repeated for v4.
 The modality check is still too strict for the nine norms it rejected, all of which are correct.
-For the main extraction model, gpt-oss-120b, 5 of its 20 rejected norms and 1 of its 6 kept norms are wrong.
-The labels were made with the model-proposed labels of Claude Opus 5.5 visible, and 94 of the 104 labels equal the proposal, so they are not independent of the model; with one annotator and 24 kept norms, the rates are rough estimates.
+For the main extraction model, gpt-oss-120b, 4 of its 20 rejected norms and 1 of its 6 kept norms are wrong.
+The two annotators agree well (kappa 0.77); their 17 differences are mainly about whether a dropped condition, exception or negation changes the meaning, which the guide labels wrong, and about five rejections for the modality word, which adjudication kept as correct.
+Both annotators labeled with the model-proposed labels of Claude Opus 5.5 visible, and 95 of the 104 final labels equal the proposal, so the labels are not independent of the model and the agreement may be higher than it would be without it; with 24 kept norms, the rates are rough estimates.
+
+**Reference edges.**
+The validator checks norms, not the edges of the knowledge graph.
+When candidate pairs for the link-dependent set (Section 4.6.5) were screened, 9 of 61 pairs rested on a reference that the resolver had linked to the wrong document, for example a reference to Article 16 of the Labor Code linked to Decree 145/2020; these pairs were dropped and are counted as edge errors of the graph.
 
 **Answer.**
 The validator catches 98.8% of the planted errors of the kinds it was designed for on the base used by the lookup set and 97.8% on the base used by the hard and validity sets, and it catches almost none of the semantic errors (1 of 75 and 1 of 90), as intended by its design.
 The 0% false-reject rate is not evidence of precision, because the clean norms come from DK4 itself and so already passed the validator.
 The gold comparison shows that most extracted norms, 83.9% of the DK4 norms in gold sentences under strict matching, do not match a gold norm; the validator checks that a norm is anchored and consistent with its source, not that it is the right norm.
-The audit shows that validator v3 was too strict on real extractions: 70.0% of its rejected norms are correct, almost all of them lead-in or modality cases, while the check for values that cannot be found is precise; 8 of 24 kept norms are still wrong.
+The audit shows that validator v3 was too strict on real extractions: 70.0% of its rejected norms are correct, almost all of them lead-in or modality cases, while the check for values that cannot be found is precise; 7 of 24 kept norms are still wrong.
 We therefore treat the expectation as supported for technical errors, and only partly supported for precision: the main source of false rejections is the lead-in case that v4 accepts, which still has to be confirmed by an audit of v4.
 
 ## 4.6. RQ3: Retrieval and Answer Quality
@@ -348,7 +354,7 @@ Table: Validity set, 9 questions. {#tbl:rq3-validity}
 
 The clearest effect of the whole study is here.
 The metric is computed over the seven of the nine validity questions that have an outdated unit.
-For those seven questions, DK4 placed an outdated unit in the context for 0 of 7 questions, whereas DK1, DK2 and DK3 did so for 5 of 7 (difference -0.714, Holm p 0.001 for DK3 to DK4 and for DK1 to DK4).
+For those seven questions, DK4 placed an outdated unit in the context for 0 of 7 questions, whereas DK1, DK2 and DK3 did so for 5 of 7 (difference -0.714, Holm p below 0.001 for DK3 to DK4 and for DK1 to DK4).
 This is a retrieval-side number that does not depend on the generation run; it reflects that DK4 is the only condition that uses the dated amendment edges of the knowledge graph to decide which units are in force.
 The other validity metrics show no significant differences; the verification load differences between DK1, DK2, DK3 and DK4 are significant for three pairs (Holm p below 0.001, 0.028 and 0.047) but follow no consistent order of conditions.
 
@@ -376,9 +382,50 @@ On whether a statement is supported, kappa is 0.50 over 167 statements, and the 
 For citation correctness the human chose "yes" for every statement, so agreement is 98% while kappa is 0 and carries no information.
 The sample has no cases or conflict questions, so the outcome judge is not covered, and a second human grader is not available.
 
+### 4.6.5. Exploratory Analyses of the Graph and of Query Analysis
+
+The analyses in this section are outside the frozen sets and the Holm family of the main pairs, and they are reported as exploratory.
+
+**Link-dependent set (scope v3).**
+The hard sets were not built to need a unit that is reachable only through an edge, so on 23 November 2026 we declared a targeted test before any question was written.
+Each of 30 link questions asks about a unit A that can be answered fully only with a unit B joined to A by a detail-guidance, sanction, internal-reference or amendment edge, where B is worded very differently from A; five control questions need no link.
+An agent drafted the questions from the screened pairs, so the set tests a capability built from the graph itself and is not a sample of user questions.
+The declared gate was that leaf-complete recall at 3,000 tokens of DK3, with the graph variant chosen by a declared rule (following resolved reference edges in both directions from the top ten records), beats DK2 by at least 0.10 on the link questions.
+On the agent drafts the variant passed the gate (+0.146, 95% CI +0.066 to +0.231).
+
+Both authors then checked every question independently for whether B is really needed and whether the reference answer and its units are complete.
+They agreed on 29 of 35 completeness judgments (kappa 0.65) and on 25 of 30 judgments of whether B is needed (kappa 0.21, low because almost every answer was "needed").
+The check removed 17 of the 30 link questions.
+All four amendment questions were wrong: they rest on Decree 152/2020, whose provisions on foreign workers expired on 7 August 2025 by a statement in Decree 219/2025, Article 35, Clause 2, that names its subject rather than its units, the case the amendment rules leave unresolved (Section 3.7).
+Several sanction questions asked about a company while the reference answer gave the fine for an individual, which Decree 283/2026 doubles for organizations, and several authority questions named one of the several bodies that can impose the fine.
+Thirteen link questions were kept by both authors; afterwards, with the result for those 13 known, the authors adjudicated three questions on which they differed and kept them, so we report both subsets (@tbl:rq3-link).
+
+Table: Leaf-complete recall at 3,000 tokens on the link questions; differences with wins and losses. {#tbl:rq3-link}
+
+| Questions | DK1 | DK2 | DK3 | DK3, declared variant | DK3 - DK2 | Variant - DK2 |
+|---|---|---|---|---|---|---|
+| 30 drafts | 0.558 | 0.740 | 0.857 | 0.886 | +0.117 (8/0) | +0.146 (10/2) |
+| 13 kept | 0.615 | 0.803 | 0.880 | 0.871 | +0.077 (3/0) | +0.067 (3/2) |
+| 16 adjudicated | 0.578 | 0.762 | 0.887 | 0.848 | +0.125 (5/0) | +0.086 (4/2) |
+
+On the checked questions the declared variant no longer passes the gate: +0.067 (95% CI -0.026 to +0.179) on 13 questions and +0.086 (-0.005 to +0.188) on 16, by a paired bootstrap over questions.
+The graph of the main design, which follows only reference neighbors that match the question, does better: on the 16 questions it adds 0.125 to DK2 (95% CI +0.036 to +0.234; +0.077, 0.000 to +0.154, on 13) and never loses a question, but this comparison was not the declared one and the subset was fixed after the first result was known, so it is evidence of direction only.
+DK2 stays ahead of DK1 on both subsets (+0.189 on 13 questions, +0.185 on 16), and the control questions reach 1.000 under every condition.
+
+Answers generated on 23 November 2026 with the same generator and judge, before the results lock, give the same picture on the 16 questions.
+Correctness is 0.633 (15 scored), 0.781, 0.750 and 0.813 for DK1 to DK4; only DK1 to DK4 is significant (+0.167, Holm p 0.036), and DK2 to DK3 is not (-0.031).
+Citation precision by character is 0.199, 0.320, 0.443 and 0.428, with DK1 to DK2 (+0.122, Holm p below 0.001), DK2 to DK3 (+0.122, Holm p 0.047) and DK1 to DK4 (+0.230, Holm p below 0.001) significant within this set.
+So on questions that need a linked unit, the graph helps the model cite the right passages more than it helps it reach the right conclusion.
+
+**Query analysis for enumeration questions.**
+DK3-q and DK4-q analyze the question with a model into the normative nature and the actor it asks for and keep only the norms that match.
+On 12 draft enumeration questions on scope v1, labeled by one person against a provisional gold, their leaf-complete recall at 3,000 tokens was 0.375, against 0.783 for DK2 and 0.569 for DK1, because the filter by nature and actor drops the units whose norms were not extracted (the extraction covered about half of the needed units).
+The result is negative and the design was not adopted; the sample is too small for more than that.
+
 **Answer to RQ3.**
 Structure helps the verifiability of answers: DK2, DK3 and DK4 let the model cite more precise passages than DK1 (significant on the lookup set and, for DK2, on the pooled hard sets), at a lower verification load on the lookup set.
 The dated amendment edges of the knowledge graph, applied in DK4, remove outdated units from the context on the validity set, the only large and significant effect.
+On a small link-dependent set checked by both authors, following reference edges raised evidence recall and citation precision over DK2, but the variant declared for that set did not pass its gate after the check, so this remains exploratory.
 We found no significant gain in answer correctness for any condition on any set, after correction for four comparisons and across two generations.
 DK3 and DK4 are almost the same as DK2 in retrieval on the hard sets, so the extracted knowledge adds no measured retrieval benefit beyond the structural units, and the order of DK3 and DK4 is within noise.
 @tbl:hypotheses summarizes the outcome of each declared hypothesis of Section 1.4.
@@ -389,7 +436,7 @@ Table: Outcome of the declared hypotheses. {#tbl:hypotheses}
 |---|---|---|
 | H1: DK2 cites more precisely than DK1 | +0.123 on the pooled hard sets (Holm p 0.008), +0.093 on the lookup set (Holm p 0.003), stable in the second generation | Supported |
 | H2: DK2 recall is non-inferior to DK1 (margin 0.05) | DK2 minus DK1 on the pooled hard sets +0.089, 95% CI -0.024 to +0.194; the lower bound is above -0.05 | Supported |
-| H3: unit-level validity reduces stale provisions | Stale context 0 of 7 for DK4 against 5 of 7 for DK1 to DK3 (Holm p 0.001) | Supported for the retrieved context |
+| H3: unit-level validity reduces stale provisions | Stale context 0 of 7 for DK4 against 5 of 7 for DK1 to DK3 (Holm p below 0.001) | Supported for the retrieved context |
 | H7: recall at least 15% higher for DK2 and DK3 than DK1 | +15.4% (DK2) and +15.1% (DK3) relative; for DK2 the confidence interval of the difference includes zero | Met in size, not significant |
 | H0a, H0b: no difference DK3 against DK2 and DK4 against DK3 | No significant difference in correctness or citation precision for either pair on any set; DK3 has a higher verification load than DK2 | Not rejected |
 
@@ -451,5 +498,5 @@ A manual review of the categories is still open.
 ### 4.8.4. External Validity
 
 - **Narrow scope.** The two scopes (94 Articles of 5 documents, and 14 documents) cover Vietnamese labor law only, and they differ in corpus and extraction model, so their DK3 and DK4 numbers cannot be compared.
-- **Amendment edges.** The validity benefit depends on the quality of the amendment edges of the graph, and edges that expire by content were left unresolved.
+- **Amendment edges.** The validity benefit depends on the quality of the amendment edges of the graph, and expiry statements that name a subject instead of units were left unresolved. The check of the link-dependent set found such a case: the provisions of Decree 152/2020 on foreign workers expired on 7 August 2025 by Decree 219/2025, but the corpus still treats them as in force on later dates. The validity set is not affected, because its questions on Decree 152/2020 are dated before that day or concern its chapter on Vietnamese workers, which did not expire. The 2025 reorganization of local government (the district level was abolished and departments were merged) is also outside the corpus, so units that name those bodies are shown as they were enacted.
 - **Users.** The system has been used only by the research team as annotators; no study with corporate legal or HR staff has been done.
