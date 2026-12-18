@@ -50,3 +50,7 @@ skills-lock.json
 # Generated thesis report (rebuild with docs/thesis-en/build.py --word) and the large demo recording
 /docs/thesis-en/build/
 /docs/defense/video/*.mp4
+/docs/defense/video/goc-*/
+/docs/defense/video/v2/*.mp4
+/docs/defense/video/v2/music/*.ogg
+/docs/defense/video/v2/work/
