@@ -1,42 +1,26 @@
 # Executive Summary
 
 **Problem.**
-Corporate legal and human resources (HR) staff in Vietnam need fast answers to labor law questions, but they cannot act on an answer that has no verifiable source.
-Large language models (LLMs) answer fluently, yet they may cite provisions that do not exist or mix up Articles.
-Retrieval-augmented generation (RAG) reduces this problem, but its quality still depends on how legal text is cut, represented and kept up to date.
+Corporate legal and human resources (HR) staff in Vietnam need fast answers to labor-law questions, but they cannot act on an answer without a verifiable source.
+Large language models (LLMs) answer fluently yet may cite provisions that do not exist, and retrieval-augmented generation (RAG) depends on how legal text is represented and kept up to date.
 
 **Approach.**
-This project builds Lexora, a question answering system for Vietnamese labor law on top of a structured and verifiable legal knowledge base (KB).
-Official texts are snapshotted, normalized and split into Chapters, Articles, Clauses and Points.
-Each legal norm is stored with typed slots (subject, action, object, condition, exception, deadline and others), and each slot is an exact quote with Unicode character offsets and the SHA-256 hash of the normalized source text.
-Norms are extracted by rules or by an LLM, checked by an automatic validator, and published only after a human reviewer decides on them.
-Machine-extracted norms are therefore review-only and are never presented as verified legal facts.
-A web application serves reviewers, who build and publish KB revisions, and readers, who ask cited questions over published revisions.
+Lexora answers questions on Vietnamese labor law from a structured and verifiable knowledge base (KB).
+Official texts are split into Chapters, Articles, Clauses and Points; each legal norm has typed slots (subject, action, condition, exception, deadline and others), and each slot is an exact quote with Unicode character offsets and the SHA-256 hash of the normalized text.
+Norms are extracted by rules or by an LLM, checked by an automatic validator and published only after a human reviewer decides on them.
 
 **Research design.**
-We ask three research questions.
-RQ1 asks how accurately an LLM extracts structured norms.
-RQ2 asks how many errors the validator detects.
-RQ3 asks how the representation of the knowledge affects retrieval and answer quality.
-For RQ3 we compare four conditions that differ in one factor at a time: fixed-token chunks (DK1), structural leaf units (DK2), an LLM-extracted KB before validation (DK3) and after validation (DK4).
-The experiment runs on two frozen scopes that are reported separately: a lookup set on 94 Articles of five documents, and hard sets and a validity set on 14 documents.
+RQ1 asks how accurately an LLM extracts norms, RQ2 how many errors the validator detects, and RQ3 how the representation of the knowledge affects retrieval and answers.
+For RQ3, four conditions change one factor at a time: fixed-token chunks (DK1), structural leaf units (DK2), an LLM-extracted KB before validation (DK3) and after it (DK4), on two frozen scopes reported separately.
 
 **Main results.**
-For RQ1, the rule-based baseline reaches a strict slot F1 of 0.050, while the LLM reaches 0.379 (gpt-oss-120b) on a 290-sentence gold set over 40 Articles.
-Other models give 0.524 (gemma4:31b) and 0.594 (Claude Opus 5.5) under the same prompt, so extraction quality depends strongly on the model.
-For RQ2, we injected 30 errors of each type into clean norms.
-The validator catches all errors designed to be detectable by technical checks in the original configuration (100.0%) and 98.8% and 97.8% in the two configurations used for the main run, with no false rejection of clean norms.
-It catches only 1 of 75 semantic errors, such as a dropped negation, condition or exception; this blind spot is the main limit of automatic validation.
-For RQ3, differences in answer correctness between the four conditions are not statistically significant on any set after Holm correction.
-Citation precision, measured in characters, is significantly higher for DK2 than for DK1 (0.195 against 0.103 on the lookup set, about 1.9 times, Holm p 0.003; 0.335 against 0.212 on the pooled hard sets, +0.123, Holm p 0.008).
-On the validity set, DK4 puts a superseded unit into the retrieved context for 0 of the 7 validity questions that have a superseded unit (9 held-out questions in all), against 5 of 7 for DK1 to DK3, because the dated amendment edges of the knowledge graph track validity at the level of units; with so few questions, and a set built from the same edges, this shows that the filter works rather than how large its effect is.
-A rejection audit labeled independently by both authors after the results lock (Cohen's kappa 0.77 over five labels) and then adjudicated shows that validator v3 rejected too many correct norms (only 24 of 80 rejected norms were wrong), mostly list items whose subject or modal word sits in the lead-in sentence, the case that the validator version of the main run accepts.
+For RQ1, strict slot F1 on a 290-sentence gold set is 0.050 for the rule baseline and 0.379 for gpt-oss-120b; other models reach 0.524 (gemma4:31b) and 0.594 (Claude Opus 5.5) with the same prompt.
+For RQ2, the validator catches 97.8% to 100.0% of planted technical errors with no false rejection of clean norms, but only 1 of 75 semantic errors such as a dropped negation.
+A rejection audit labeled by both authors (Cohen's kappa 0.77) shows that validator v3 also rejected many correct norms: only 24 of 80 rejected norms were wrong.
+For RQ3, no difference in answer correctness is significant on any set after Holm correction.
+Citation precision in characters is significantly higher for DK2 than for DK1 on the lookup set (0.195 against 0.103, about 1.9 times, Holm p 0.003) and on the pooled hard sets.
+On the validity set, the dated amendment edges kept superseded units out of the DK4 context on all 7 questions that have one, against 5 of 7 for DK1 to DK3; with so few questions, and a set built from the same edges, this shows that the filter works rather than how large its effect is.
 
-**Deployment.**
-The application runs as a FastAPI service with a SvelteKit interface on a cloud virtual machine behind HTTPS, with role-based accounts for administrators, reviewers, readers and developers.
-It also includes tools for annotating questions, auditing rejected norms and monitoring model usage.
-
-**Caveat.**
-This is a thesis-scale pilot.
-The test sets are small (8 to 46 held-out questions per set), each question was labeled by a single annotator and reviewed by a model, and second-annotator labeling and agreement measurement are still in progress.
-All numbers are therefore preliminary and should not be read as a validated benchmark or as legal advice.
+**Deployment and caveat.**
+The application runs as a FastAPI service with a SvelteKit interface on a cloud virtual machine, where reviewers publish KB revisions and readers ask cited questions over them.
+This is a thesis-scale pilot with small held-out sets (8 to 46 questions) and labels mostly from one annotator, so all numbers are preliminary, and nothing here is legal advice.
