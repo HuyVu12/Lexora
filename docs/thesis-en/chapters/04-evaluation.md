@@ -14,7 +14,7 @@ Semantic search in the chat uses BGE-M3 served from a separate CPU machine over 
 Because the server is reachable from the Internet, it uses the safeguards of Section 3.9 with random passwords, HTTPS-only cookies and an exact-origin check, and annotators cannot see which model wrote a claim in the rejection audit.
 
 **Demo walkthrough.**
-The figures below follow one complete run on the deployed application, taken from the recorded demo: a reviewer builds a knowledge base from Articles 24 to 27 of the Labor Code 2019 (probation), and an HR officer then asks a question against it.
+The figures below come from the recorded demo on the deployed application: a reviewer builds a knowledge base from Articles 24 to 27 of the Labor Code 2019 (probation), and an HR officer then asks a question against it.
 
 *Step 1: import.*
 The reviewer pastes the text of the four Articles, names the document and chooses to create a new knowledge base (@fig:shot-demo-1).
@@ -381,7 +381,7 @@ Table: One held-out validity question in the main run. {#tbl:rq3-example}
 | Answer | Article 75 of Law 41/2024, correct | Article 75 of Law 41/2024, correct |
 | Outdated unit cited | Yes, in every condition | No |
 
-All four answers name the right article, which is why correctness does not differ, but only DK4 gives the reader no outdated text to check or to rely on by mistake.
+All four answers name the right article, so correctness does not differ, but DK1 to DK3 also put the replaced wording in front of the reader and DK4 does not.
 
 ### 4.6.4. Generation Noise and Judge Reliability
 

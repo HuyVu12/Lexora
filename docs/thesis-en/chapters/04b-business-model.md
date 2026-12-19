@@ -67,7 +67,7 @@ The cost drivers below come from the project itself.
 
 **Model calls.** Calls go through Claude Code or the 9Router provider, with one fixed model per run and a call budget.
 The main run and its checks cost 20.05 USD and building the scope v3 knowledge base with Sonnet 5.5 cost 16.97 USD; these are research costs on a small corpus, not a forecast of production cost.
-One point matters for scaling: knowledge-base construction is a one-off cost per document version, while answer cost grows with usage.
+For scaling, knowledge-base construction is a one-off cost per document version, while answer cost grows with usage.
 
 **Hosting.** The deployment of Section 4.1 runs on one small shared VM (about 85 MB of memory); we have not measured a production hosting cost.
 
