@@ -13,24 +13,49 @@ The store is one SQLite file with a daily backup that keeps 14 copies, and every
 Semantic search in the chat uses BGE-M3 served from a separate CPU machine over an SSH tunnel.
 Because the server is reachable from the Internet, it uses the safeguards of Section 3.9 with random passwords, HTTPS-only cookies and an exact-origin check, and annotators cannot see which model wrote a claim in the rejection audit.
 
-**Main screens.**
-The screenshots below come from the running application.
-The claim review workbench (@fig:shot-review) is the core of the reviewer's work.
-Each extracted norm is shown beside the exact source quote with its slots; the reviewer approves, rejects or edits it, and a knowledge base can be published only when every claim is decided and every uncovered sentence has a claim or a "no norm" decision.
+**Demo walkthrough.**
+The figures below follow one complete run on the deployed application, taken from the recorded demo: a reviewer builds a knowledge base from Articles 24 to 27 of the Labor Code 2019 (probation), and an HR officer then asks a question against it.
 
-![Claim review workbench with a norm and its source quote.](figures/shot-review.png){#fig:shot-review}
+*Step 1: import.*
+The reviewer pastes the text of the four Articles, names the document and chooses to create a new knowledge base (@fig:shot-demo-1).
+The document could also come from the offline catalog with the official text fetched from vbpl.vn, or from an uploaded TXT, HTML, DOCX or PDF file.
+The parser splits the text into Articles, Clauses and Points, and the rule-based extractor proposes norms on the same machine without calling a model.
 
-The chat (@fig:shot-chat) answers from approved claims only.
-In the model-written mode every statement must cite a passage of the provided bundle, and other citations are rejected.
+![Step 1: importing Articles 24 to 27 of the Labor Code 2019 as a new knowledge base.](figures/shot-demo-1-import.png){#fig:shot-demo-1}
 
-![Cited answer in the chat.](figures/shot-chat.png){#fig:shot-chat}
+*Step 2: review on the source text.*
+The workbench lists 10 proposed norms and 2 sentences without a norm (@fig:shot-demo-2).
+Each slot of a norm is highlighted on the source sentence in its own color, for example the subject in yellow and the action in green, and the validator's warnings are shown beside the norm, here that the normative nature needs confirmation.
+The reviewer approves, rejects or edits each norm, or approves the remaining norms of an Article at once.
 
-The knowledge graph page (@fig:shot-graph) draws norms, entities and resolved cross-references; unresolved references stay explicit.
+![Step 2: a proposed norm with its slots highlighted on the source sentence.](figures/shot-demo-2-highlight.png){#fig:shot-demo-2}
+
+*Step 3: every item decided.*
+Publishing stays blocked until every norm is decided and every sentence without a norm has a norm added by the reviewer or a "no norm" decision; in this run all 10 norms were approved and the 2 remaining sentences were marked as not a norm.
+
+*Step 4: publish.*
+The preview shows what the new revision adds, here 1 document, 10 approved norms and 12 new entities, and the reviewer confirms with a statement of what was checked (@fig:shot-demo-4).
+
+![Step 4: the publish preview and the reviewer's confirmation.](figures/shot-demo-4-publish.png){#fig:shot-demo-4}
+
+*Step 5: the published knowledge base.*
+The knowledge base page shows the immutable revision with the reviewer's name, time and reason, and links to the knowledge graph and the chat (@fig:shot-demo-5).
+
+![Step 5: the published knowledge base and its publish history.](figures/shot-demo-5-kb.png){#fig:shot-demo-5}
+
+*Step 6: a cited answer.*
+An HR officer asks how long probation can last for a job that needs a college degree.
+The chat finds three approved passages and puts first Article 25, Clause 2, "no more than 60 days" for jobs that require a college degree or higher; one click opens the cited sentence highlighted inside its Article (@fig:shot-demo-6).
+In the default mode the answer is the approved quotes themselves; in the model-written mode every statement must cite one of these passages, and other citations are rejected.
+
+![Step 6: the cited answer with the source sentence opened beside it.](figures/shot-demo-6-answer.png){#fig:shot-demo-6}
+
+The knowledge graph page (@fig:shot-graph) draws the norms, entities and resolved cross-references of a published base; unresolved references stay explicit.
+The application also has pages for the research corpus with parser review, question annotation, the blinded rejection audit and model-usage monitoring, and tools for HR staff such as looking up an Article at a given date with its validity status.
 
 ![Knowledge graph of a reviewed knowledge base.](figures/shot-graph.png){#fig:shot-graph}
 
-The results page (@fig:shot-results) presents the main run as tables with the paired statistics.
-The application also has pages for the research corpus with parser review, question annotation, the blinded rejection audit and model-usage monitoring.
+The results page (@fig:shot-results) presents the comparison of the four conditions in the main run as tables with the paired statistics, so the numbers of Sections 4.4 to 4.6 can also be browsed in the application.
 
 ![Results page, main-run tab.](figures/shot-results.png){#fig:shot-results}
 
@@ -111,9 +136,7 @@ Ninety questions of the three hard sets, with model labels, were already used to
 The gold set covers 40 Articles sampled with a fixed seed from the v1 scope, 290 sentences, of which 209 contain a norm (256 norms in total).
 The first author labeled all 40 Articles; the second author independently labeled a stratified sample of 12 Articles (101 sentences).
 Model proposals were not used, because the gold scores the extraction models themselves.
-Agreement before adjudication on those 101 sentences was: kappa for "has a norm" 0.517, kappa for the normative nature 0.896 on 42 matched norm pairs, strict norm F1 0.478 and loose 0.582, strict slot F1 0.616 and loose 0.707; 48 of the 101 sentences differed in at least one point.
-All 26 disagreements about whether a sentence has a norm went in one direction and fell into three conventions that the guide had not yet written down.
-On 5 December we adjudicated the 48 differing sentences by those conventions.
+Agreement before adjudication on those 101 sentences was kappa 0.517 for "has a norm", 0.896 for the normative nature and strict norm F1 0.478; the 48 differing sentences fell mostly into three conventions the guide had not yet written down, and were adjudicated by them on 5 December.
 The final gold has 66 sentences marked adjudicated, 53 agreed and 171 single-annotator.
 The adjudication decisions and 18 out-of-sample labels were drafted by Claude Code and accepted by the second author as a package; the first author has not reviewed the conventions.
 
@@ -162,7 +185,7 @@ On the 101 sentences labeled by two people, strict norm F1 of DK4 is 0.122 and s
 
 **Model check.**
 The main extraction model, gpt-oss-120b, was chosen before the gold existed, by sentence coverage and call error rate.
-We re-checked the choice on the final gold with the same prompt and the validator v3 (@tbl:rq1-models, @fig:chart-rq1).
+We re-checked the choice on the final gold with the same prompt and the validator v3 (@tbl:rq1-models).
 
 Table: Extraction model check with the same prompt. {#tbl:rq1-models}
 
@@ -173,8 +196,6 @@ Table: Extraction model check with the same prompt. {#tbl:rq1-models}
 | Claude Opus 5.5 (reference) | 0.594 | 0.594 | 0.315 | 0.315 | 0.484 |
 | Claude Sonnet 5.5 (scope v3 base) | 0.383 | 0.381 | 0.037 | 0.038 | 0.321 |
 
-![Extraction F1 by model.](figures/chart-rq1.png){#fig:chart-rq1}
-
 The Sonnet row is the scope v3 knowledge base; because 219 gold units have identical text in both scopes, its claims were scored after moving sentence positions to scope v1.
 
 **Answer.**
@@ -184,12 +205,9 @@ The validator costs some recall (slot recall 0.344 for DK3 and 0.307 for DK4 in 
 Loose matching shows that many extracted values are close to the gold but not identical.
 
 **Why the numbers are low.**
-Apart from Sonnet's convention-driven score discussed next, gpt-oss-120b has the lowest strict norm F1 of the models we checked.
 All models use one prompt, written before the gold guide, so it does not follow the guide's conventions.
-Sonnet's strict norm F1 of 0.037 is mainly a convention mismatch and not wrong content.
-The gold records a short action and splits off the object (for example "ghi"), while Sonnet merges the object into the action ("ghi mức lương tính theo thời gian..."); for prohibitions the gold keeps "Không" in the action and Sonnet drops it; and where the gold marks the normative nature "unknown", Sonnet takes it from the lead-in.
-Loose matching and slot F1 of Sonnet are on par with gpt-oss.
-Adapting the prompt to the gold's conventions would be a new design and was not done after the held-out run.
+Sonnet's strict norm F1 of 0.037 is mainly such a mismatch: the gold records a short action and splits off the object, while Sonnet merges them, and its loose and slot scores are on par with gpt-oss.
+Adapting the prompt to the gold would be a new design and was not done after the held-out run.
 
 **Caveats.**
 The gold is partly single-annotator (171 of 290 sentences), partly model-drafted at adjudication, and was written by non-lawyers, so it measures agreement with the guide and not legal truth.
@@ -218,9 +236,6 @@ Table: Share of planted errors rejected, by error kind. {#tbl:rq2}
 | Caught, over the designed kinds | | 100.0% | 98.8% | 97.8% |
 | False rejects on clean norms | | 0.0% (385 norms) | 0.0% (385 norms) | 0.0% (4714 norms) |
 
-![Detection rate by injected error group.](figures/chart-rq2.png){#fig:chart-rq2}
-
-@fig:chart-rq2 shows the same rates by error group.
 Validator v4 lets part of the invented or inverted modality errors through when the lead-in carries a different modality word: 3 of the 109 on the gpt-oss base, and 6 of the 120 on the Sonnet base.
 That is the price of fewer false rejects of correct norms.
 
@@ -267,19 +282,17 @@ The over-rejection comes from the lead-in case: 35 of 45 such norms are correct,
 This is the case that validator v4, used in the main run, was changed to accept (Section 3.7), so the human labels confirm that change; the audit was not repeated for v4.
 The modality check is still too strict for the nine norms it rejected, all of which are correct.
 For the main extraction model, gpt-oss-120b, 4 of its 20 rejected norms and 1 of its 6 kept norms are wrong.
-The two annotators agree well (kappa 0.77); their 17 differences are mainly about whether a dropped condition, exception or negation changes the meaning, which the guide labels wrong, and about five rejections for the modality word, which adjudication kept as correct.
+The 17 differences between the two annotators are mainly about whether a dropped condition, exception or negation changes the meaning.
 Both annotators labeled with the model-proposed labels of Claude Opus 5.5 visible, and 95 of the 104 final labels equal the proposal, so the labels are not independent of the model and the agreement may be higher than it would be without it; with 24 kept norms, the rates are rough estimates.
 
 **Reference edges.**
-The validator checks norms, not the edges of the knowledge graph.
-When candidate pairs for the link-dependent set (Section 4.6.5) were screened, 9 of 61 pairs rested on a reference that the resolver had linked to the wrong document, for example a reference to Article 16 of the Labor Code linked to Decree 145/2020; these pairs were dropped and are counted as edge errors of the graph.
+The validator checks norms, not the edges of the knowledge graph: when pairs for the link-dependent set (Section 4.6.5) were screened, 9 of 61 rested on a reference linked to the wrong document.
 
 **Answer.**
-The validator catches 98.8% of the planted errors of the kinds it was designed for on the base used by the lookup set and 97.8% on the base used by the hard and validity sets, and it catches almost none of the semantic errors (1 of 75 and 1 of 90), as intended by its design.
-The 0% false-reject rate is not evidence of precision, because the clean norms come from DK4 itself and so already passed the validator.
-The gold comparison shows that most extracted norms, 83.9% of the DK4 norms in gold sentences under strict matching, do not match a gold norm; the validator checks that a norm is anchored and consistent with its source, not that it is the right norm.
-The audit shows that validator v3 was too strict on real extractions: 70.0% of its rejected norms are correct, almost all of them lead-in or modality cases, while the check for values that cannot be found is precise; 7 of 24 kept norms are still wrong.
-We therefore treat the expectation as supported for technical errors, and only partly supported for precision: the main source of false rejections is the lead-in case that v4 accepts, which still has to be confirmed by an audit of v4.
+The validator catches 98.8% and 97.8% of the planted errors of the kinds it was designed for, and almost none of the semantic errors (1 of 75 and 1 of 90), as intended.
+The 0% false-reject rate is not evidence of precision, because the clean norms already passed the validator, and 83.9% of the DK4 norms in gold sentences do not match a gold norm under strict matching: the validator checks that a norm is anchored to its source, not that it is the right norm.
+The audit shows that validator v3 was too strict on real extractions: 70.0% of its rejected norms are correct, almost all lead-in or modality cases, and 7 of 24 kept norms are still wrong.
+The expectation is therefore supported for technical errors and only partly for precision; the lead-in case that v4 accepts still has to be confirmed by an audit of v4.
 
 ## 4.6. RQ3: Retrieval and Answer Quality
 
@@ -337,7 +350,7 @@ Evidence recall and correctness show no significant difference.
 
 ### 4.6.3. Validity Set (Scope v3)
 
-@tbl:rq3-validity and @fig:chart-validity give the validity set.
+@tbl:rq3-validity gives the validity set.
 
 Table: Validity set, 9 questions. {#tbl:rq3-validity}
 
@@ -350,13 +363,25 @@ Table: Validity set, 9 questions. {#tbl:rq3-validity}
 | Citation precision by character | 0.088 | 0.148 | 0.165 | 0.213 |
 | Verification load (tokens per statement) | 221.7 | 142.1 | 219.3 | 190.7 |
 
-![Stale context and recall on the validity set.](figures/chart-validity.png){#fig:chart-validity}
-
 The clearest effect of the whole study is here.
 The metric is computed over the seven of the nine validity questions that have an outdated unit.
 For those seven questions, DK4 placed an outdated unit in the context for 0 of 7 questions, whereas DK1, DK2 and DK3 did so for 5 of 7 (difference -0.714, Holm p below 0.001 for DK3 to DK4 and for DK1 to DK4).
 This is a retrieval-side number that does not depend on the generation run; it reflects that DK4 is the only condition that uses the dated amendment edges of the knowledge graph to decide which units are in force.
 The other validity metrics show no significant differences; the verification load differences between DK1, DK2, DK3 and DK4 are significant for three pairs (Holm p below 0.001, 0.028 and 0.047) but follow no consistent order of conditions.
+
+**Example.**
+@tbl:rq3-example shows one held-out validity question as the four conditions answered it in the main run: under which article of the Law on Social Insurance is the monthly allowance for occupational accidents and diseases now suspended and resumed?
+Clause 3 of Article 49 of the Law on Occupational Safety and Health 2015 answered this in its original wording by pointing to Articles 64, 113 and 114 of the old Law on Social Insurance, and Article 139 of Law 41/2024 replaced it with a reference to Article 75 of the new law.
+
+Table: One held-out validity question in the main run. {#tbl:rq3-example}
+
+| | DK1, DK2, DK3 | DK4 |
+|---|---|---|
+| Outdated unit in the context | Yes: Article 49, Clause 3 of the 2015 Law, original wording | No |
+| Answer | Article 75 of Law 41/2024, correct | Article 75 of Law 41/2024, correct |
+| Outdated unit cited | Yes, in every condition | No |
+
+All four answers name the right article, which is why correctness does not differ, but only DK4 gives the reader no outdated text to check or to rely on by mistake.
 
 ### 4.6.4. Generation Noise and Judge Reliability
 
@@ -387,18 +412,11 @@ The sample has no cases or conflict questions, so the outcome judge is not cover
 The analyses in this section are outside the frozen sets and the Holm family of the main pairs, and they are reported as exploratory.
 
 **Link-dependent set (scope v3).**
-The hard sets were not built to need a unit that is reachable only through an edge, so on 23 November 2026 we declared a targeted test before any question was written.
-Each of 30 link questions asks about a unit A that can be answered fully only with a unit B joined to A by a detail-guidance, sanction, internal-reference or amendment edge, where B is worded very differently from A; five control questions need no link.
-An agent drafted the questions from the screened pairs, so the set tests a capability built from the graph itself and is not a sample of user questions.
-The declared gate was that leaf-complete recall at 3,000 tokens of DK3, with the graph variant chosen by a declared rule (following resolved reference edges in both directions from the top ten records), beats DK2 by at least 0.10 on the link questions.
-On the agent drafts the variant passed the gate (+0.146, 95% CI +0.066 to +0.231).
-
-Both authors then checked every question independently for whether B is really needed and whether the reference answer and its units are complete.
-They agreed on 29 of 35 completeness judgments (kappa 0.65) and on 25 of 30 judgments of whether B is needed (kappa 0.21, low because almost every answer was "needed").
-The check removed 17 of the 30 link questions.
-All four amendment questions were wrong: they rest on Decree 152/2020, whose provisions on foreign workers expired on 7 August 2025 by a statement in Decree 219/2025, Article 35, Clause 2, that names its subject rather than its units, the case the amendment rules leave unresolved (Section 3.7).
-Several sanction questions asked about a company while the reference answer gave the fine for an individual, which Decree 283/2026 doubles for organizations, and several authority questions named one of the several bodies that can impose the fine.
-Thirteen link questions were kept by both authors; afterwards, with the result for those 13 known, the authors adjudicated three questions on which they differed and kept them, so we report both subsets (@tbl:rq3-link).
+On 23 November 2026, before any question was written, we declared a targeted test of the graph: 30 questions about a unit A that can be answered fully only with a unit B joined to A by a detail-guidance, sanction, internal-reference or amendment edge, plus five control questions that need no link.
+An agent drafted the questions, so the set tests a capability built from the graph and is not a sample of user questions.
+The declared gate was that DK3 with the declared graph variant (following resolved references in both directions from the top ten records) beats DK2 by at least 0.10 in leaf-complete recall at 3,000 tokens; on the drafts it passed (+0.146, 95% CI +0.066 to +0.231).
+Both authors then checked every question (kappa 0.65 on completeness) and removed 17 of the 30: all four amendment questions rested on provisions of Decree 152/2020 that expired by a statement naming their subject, which the amendment rules leave unresolved (Section 3.7), and several sanction and authority questions had an incomplete reference answer.
+Thirteen questions were kept by both authors and three more after adjudication (@tbl:rq3-link).
 
 Table: Leaf-complete recall at 3,000 tokens on the link questions; differences with wins and losses. {#tbl:rq3-link}
 
@@ -408,19 +426,14 @@ Table: Leaf-complete recall at 3,000 tokens on the link questions; differences w
 | 13 kept | 0.615 | 0.803 | 0.880 | 0.871 | +0.077 (3/0) | +0.067 (3/2) |
 | 16 adjudicated | 0.578 | 0.762 | 0.887 | 0.848 | +0.125 (5/0) | +0.086 (4/2) |
 
-On the checked questions the declared variant no longer passes the gate: +0.067 (95% CI -0.026 to +0.179) on 13 questions and +0.086 (-0.005 to +0.188) on 16, by a paired bootstrap over questions.
-The graph of the main design, which follows only reference neighbors that match the question, does better: on the 16 questions it adds 0.125 to DK2 (95% CI +0.036 to +0.234; +0.077, 0.000 to +0.154, on 13) and never loses a question, but this comparison was not the declared one and the subset was fixed after the first result was known, so it is evidence of direction only.
-DK2 stays ahead of DK1 on both subsets (+0.189 on 13 questions, +0.185 on 16), and the control questions reach 1.000 under every condition.
-
-Answers generated on 23 November 2026 with the same generator and judge, before the results lock, give the same picture on the 16 questions.
-Correctness is 0.633 (15 scored), 0.781, 0.750 and 0.813 for DK1 to DK4; only DK1 to DK4 is significant (+0.167, Holm p 0.036), and DK2 to DK3 is not (-0.031).
-Citation precision by character is 0.199, 0.320, 0.443 and 0.428, with DK1 to DK2 (+0.122, Holm p below 0.001), DK2 to DK3 (+0.122, Holm p 0.047) and DK1 to DK4 (+0.230, Holm p below 0.001) significant within this set.
+On the checked questions the declared variant no longer passes the gate: +0.067 (95% CI -0.026 to +0.179) on 13 questions and +0.086 (-0.005 to +0.188) on 16.
+The graph of the main design, which follows only reference neighbors that match the question, adds 0.125 to DK2 on the 16 questions (95% CI +0.036 to +0.234) and never loses one, but this comparison was not the declared one and the subset was fixed after the first result was known, so it shows a direction only.
+Answers on the 16 questions give the same picture: correctness differs significantly only from DK1 to DK4 (+0.167, Holm p 0.036), while citation precision rises from DK2 to DK3 (0.320 to 0.443, Holm p 0.047).
 So on questions that need a linked unit, the graph helps the model cite the right passages more than it helps it reach the right conclusion.
 
 **Query analysis for enumeration questions.**
-DK3-q and DK4-q analyze the question with a model into the normative nature and the actor it asks for and keep only the norms that match.
-On 12 draft enumeration questions on scope v1, labeled by one person against a provisional gold, their leaf-complete recall at 3,000 tokens was 0.375, against 0.783 for DK2 and 0.569 for DK1, because the filter by nature and actor drops the units whose norms were not extracted (the extraction covered about half of the needed units).
-The result is negative and the design was not adopted; the sample is too small for more than that.
+DK3-q and DK4-q analyze the question with a model and keep only the norms whose normative nature and actor match it.
+On 12 draft enumeration questions their recall was 0.375, against 0.783 for DK2, because the filter drops the units whose norms were not extracted; the design was not adopted.
 
 **Answer to RQ3.**
 Structure helps the verifiability of answers: DK2, DK3 and DK4 let the model cite more precise passages than DK1 (significant on the lookup set and, for DK2, on the pooled hard sets), at a lower verification load on the lookup set.

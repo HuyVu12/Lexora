@@ -66,17 +66,12 @@ We list three revenue hypotheses and no prices, because we have no evidence on w
 The cost drivers below come from the project itself.
 
 **Model calls.** Calls go through Claude Code or the 9Router provider, with one fixed model per run and a call budget.
-According to the project's decision log, the main run on the held-out questions cost 10.13 USD, the second generation run 9.92 USD, and together with the human-grading check the model spend of the main run and its checks was 20.05 USD, within a budget of about 30 USD set for the improvement phase.
-Building the scope v3 knowledge base with Sonnet 5.5 cost 16.97 USD.
-These are costs of a research run on a small corpus, not a forecast of production cost.
+The main run and its checks cost 20.05 USD and building the scope v3 knowledge base with Sonnet 5.5 cost 16.97 USD; these are research costs on a small corpus, not a forecast of production cost.
 One point matters for scaling: knowledge-base construction is a one-off cost per document version, while answer cost grows with usage.
 
-**Hosting.** The shared annotation deployment runs on one GCP e2-micro VM shared with other services, and the app used about 85 MB of memory when measured.
-Semantic search uses a BGE-M3 model served from a separate CPU studio over an SSH tunnel.
-We have not measured a production hosting cost, and none is claimed here.
+**Hosting.** The deployment of Section 4.1 runs on one small shared VM (about 85 MB of memory); we have not measured a production hosting cost.
 
-**Human review time.** This is the largest cost we expect, but we did not measure it per claim.
-We did not log reviewer minutes per Article.
+**Human review time.** This is the largest cost we expect, but we did not log reviewer minutes per claim.
 Reviewing 4,714 DK4 claims in the scope v3 base by hand would be a substantial effort, which is why review throughput is the first metric in Section 4.9.6.
 
 ### 4.9.6. Go-to-Market and Lean Startup Validation Plan
