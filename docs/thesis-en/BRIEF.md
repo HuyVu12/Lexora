@@ -21,7 +21,7 @@ Chapter 2. Literature Review and Theoretical Foundations
 2.1. Market and Industry Overview; 2.2. Market Need Analysis; 2.3. Competitor and Existing Solution Analysis; 2.4. System Requirements Analysis (2.4.1. Functional Requirements; 2.4.2. Non-Functional Requirements); 2.5. Theoretical Foundations (2.5.1. Large Language Models and Hallucination; 2.5.2. Retrieval-Augmented Generation; 2.5.3. Lexical Retrieval with BM25; 2.5.4. Dense Retrieval and BGE-M3; 2.5.5. Rank Fusion and Reranking; 2.5.6. Information Extraction with LLMs; 2.5.7. Structure of Legal Norms; 2.5.8. Knowledge Bases and Knowledge Graphs; 2.5.9. Knowledge Validation); 2.6. Evaluation Metrics (2.6.1. Retrieval; 2.6.2. Extraction; 2.6.3. Inter-Annotator Agreement; 2.6.4. Answer Quality; 2.6.5. Statistical Testing); 2.7. Related Work and Positioning
 
 Chapter 3. Product Design and Development
-3.1. Product Overview; 3.2. System Architecture; 3.3. System Analysis and Design (3.3.1. Actors and Use Cases; 3.3.2. Data Model; 3.3.3. Review Workflow); 3.4. Data Collection and Preparation; 3.5. Knowledge Schema and Ontology; 3.6. Knowledge Extraction; 3.7. Knowledge Validation; 3.8. Retrieval and Answer Generation; 3.9. Web Application; 3.10. Technologies Used
+3.1. Product Overview; 3.2. System Architecture; 3.3. System Analysis and Design (3.3.1. Actors and Use Cases, with use-case specifications; 3.3.2. Data Model, with the database design; 3.3.3. Review Workflow, with an activity diagram; 3.3.4. Question Answering Sequence); 3.4. Data Collection and Preparation; 3.5. Knowledge Schema and Ontology; 3.6. Knowledge Extraction; 3.7. Knowledge Validation; 3.8. Retrieval and Answer Generation; 3.9. Web Application; 3.10. Technologies Used
 
 Chapter 4. Implementation, Evaluation and Business Model
 4.1. Deployment Results; 4.2. Experimental Design; 4.3. Evaluation Datasets; 4.4. RQ1: Extraction Quality; 4.5. RQ2: Validation Effectiveness; 4.6. RQ3: Retrieval and Answer Quality; 4.7. Error Analysis; 4.8. Threats to Validity; 4.9. Entrepreneurial Orientation and Business Model
@@ -52,6 +52,7 @@ Achievements; Technical and Scientific Contributions; Limitations; Product Roadm
 - `figures/shot-lookup.png` the "Law at a date" tool on Article 49 of Law 84/2015 at 1 August 2025, Clause 3 amended by Law 41/2024
 - `figures/fig-usecase.png` use-case diagram (admin, reviewer, reader, dev)
 - `figures/fig-datamodel.png` data model (document, unit, evidence, claim, review decision, KB revision, chat session)
+- `figures/fig-activity.png` activity diagram of the review workflow; `figures/fig-sequence.png` sequence diagram of asking a cited question
 - `figures/shot-home.png`, `shot-review.png`, `shot-chat.png`, `shot-graph.png`, `shot-corpus.png`, `shot-questions.png`, `shot-audit.png`, `shot-results.png`, `shot-dev.png` app screenshots (home, claim review workbench, cited chat answer, KB graph, research corpus with parser review, question annotation, rejection audit labelling, results page T19 tab, dev monitoring)
 - `figures/chart-rq1.png` extraction F1 by model; `chart-rq2.png` detection rate by injected error group; `chart-rq3.png` pooled hard-set metrics by condition; `chart-validity.png` stale context and recall on the validity set; `chart-errors.png` error categories by condition
 

@@ -281,6 +281,112 @@
   </script>
 </section>
 
+<!-- 6b. Activity diagram: review and publish -->
+<section class="fig" id="fig-activity">
+  <svg viewBox="0 0 1136 500" width="1136" height="500" font-size="13"></svg>
+  <script>
+    (() => {
+      const svg = document.querySelector('#fig-activity svg'), ns = 'http://www.w3.org/2000/svg';
+      const el = (t, a, txt) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; };
+      const defs = el('defs', {}); defs.innerHTML = '<marker id="act-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f4347"/></marker>';
+      // swimlanes
+      el('rect', { x: 10, y: 10, width: 1116, height: 225, rx: 10, fill: '#f3faf5', stroke: '#1f7342', 'stroke-width': 1.3 });
+      el('rect', { x: 10, y: 235, width: 1116, height: 255, rx: 10, fill: '#fafafa', stroke: '#b6babb', 'stroke-width': 1.3 });
+      el('line', { x1: 120, y1: 10, x2: 120, y2: 490, stroke: '#b6babb', 'stroke-width': 1.3 });
+      el('text', { x: 65, y: 127, 'text-anchor': 'middle', 'font-weight': 600, fill: '#1f7342', 'font-size': 14 }, 'Reviewer');
+      el('text', { x: 65, y: 367, 'text-anchor': 'middle', 'font-weight': 600, fill: '#3f4347', 'font-size': 14 }, 'System');
+      const line = (d, lbl, lx, ly) => { el('path', { d, fill: 'none', stroke: '#3f4347', 'stroke-width': 1.4, 'marker-end': 'url(#act-arrow)' }); if (lbl) el('text', { x: lx, y: ly, fill: '#595e63', 'font-size': 12 }, lbl); };
+      // flows first, so shapes sit on top
+      line('M175 125 H210');                         // start -> import
+      line('M290 154 V321');                         // import -> parse
+      line('M370 350 H400');                         // parse -> propose
+      line('M480 321 V154');                         // propose -> decide
+      line('M560 125 H590');                         // decide -> gaps
+      line('M670 154 V300');                         // gaps -> all decided?
+      line('M610 350 H575 V200 H530 V154', 'No', 582, 222);   // not all decided -> decide
+      line('M730 350 H760 V125 H780', 'Yes', 736, 340);       // all decided -> confirm
+      line('M860 154 V300');                         // confirm -> base current?
+      line('M920 350 H950', 'Yes', 922, 340);                 // current -> create revision
+      line('M860 400 V462 H480 V379');               // stale -> rebase
+      el('text', { x: 500, y: 480, fill: '#595e63', 'font-size': 12 }, 'No: HTTP 409; the draft is rebased and the saved decisions are kept');
+      line('M1030 379 V418');                        // revision -> end
+      // nodes
+      el('circle', { cx: 160, cy: 125, r: 12, fill: '#2a2d30' });
+      el('circle', { cx: 1030, cy: 434, r: 15, fill: '#fff', stroke: '#2a2d30', 'stroke-width': 2 });
+      el('circle', { cx: 1030, cy: 434, r: 9, fill: '#2a2d30' });
+      const box = (cx, cy, lines, kind) => {
+        const w = 160, h = 58, fill = kind === 'review' ? '#fff' : kind === 'dark' ? '#2a2d30' : '#fff', stroke = kind === 'review' ? '#1f7342' : kind === 'dark' ? '#2a2d30' : '#b6babb';
+        el('rect', { x: cx - w / 2, y: cy - h / 2, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': 1.5 });
+        lines.forEach((t, i) => el('text', { x: cx, y: cy - (lines.length - 1) * 8 + i * 16 + 4, 'text-anchor': 'middle', fill: kind === 'dark' ? '#fff' : '#222426', 'font-weight': i === 0 ? 600 : 400, 'font-size': i === 0 ? 13 : 12 }, t));
+      };
+      const diamond = (cx, cy, lines) => {
+        el('path', { d: `M${cx} ${cy - 50} L${cx + 60} ${cy} L${cx} ${cy + 50} L${cx - 60} ${cy} z`, fill: '#eaf0fb', stroke: '#2f5fc4', 'stroke-width': 1.5 });
+        lines.forEach((t, i) => el('text', { x: cx, y: cy - (lines.length - 1) * 7 + i * 14 + 4, 'text-anchor': 'middle', fill: '#222426', 'font-size': 12 }, t));
+      };
+      box(290, 125, ['Import a source', 'catalog, vbpl.vn link,', 'file or pasted text'], 'review');
+      box(290, 350, ['Normalize and parse', 'units with offsets', 'and hashes']);
+      box(480, 350, ['Propose and validate', 'rules, or a model for', 'public bases only']);
+      box(480, 125, ['Decide every norm', 'approve, reject, or edit', 'on the exact quote'], 'review');
+      box(670, 125, ['Close coverage gaps', 'add a norm or mark', '"no norm"'], 'review');
+      diamond(670, 350, ['Every item', 'decided?']);
+      box(860, 125, ['Preview and confirm', 'state what was', 'checked'], 'review');
+      diamond(860, 350, ['Base revision', 'still current?']);
+      box(1030, 350, ['Create revision', 'immutable, with name,', 'time and reason'], 'dark');
+    })();
+  </script>
+</section>
+
+<!-- 6c. Sequence diagram: ask a cited question -->
+<section class="fig" id="fig-sequence">
+  <svg viewBox="0 0 1136 640" width="1136" height="640" font-size="13"></svg>
+  <script>
+    (() => {
+      const svg = document.querySelector('#fig-sequence svg'), ns = 'http://www.w3.org/2000/svg';
+      const halo = (y) => ({ 'data-bg': y > 352 && y < 542 ? '#fff9ef' : '#fff' });
+      const el = (t, a, txt) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; };
+      const defs = el('defs', {}); defs.innerHTML = '<marker id="seq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f4347"/></marker>';
+      const X = { reader: 80, ui: 270, api: 460, chat: 650, store: 840, model: 1040 };
+      const heads = [['reader', 'Reader', ''], ['ui', 'Web interface', 'SvelteKit'], ['api', 'Web API', 'FastAPI'], ['chat', 'Chat service', 'ChatService'], ['store', 'Review store', 'SQLite'], ['model', 'Model provider', '9Router']];
+      // alternative frame
+      el('rect', { x: 560, y: 352, width: 560, height: 190, fill: '#fff9ef', stroke: '#c47f17', 'stroke-width': 1.3, rx: 4 });
+      el('line', { x1: 560, y1: 474, x2: 1120, y2: 474, stroke: '#c47f17', 'stroke-dasharray': '6 4', 'stroke-width': 1.2 });
+      for (const [k, name, sub] of heads) {
+        el('line', { x1: X[k], y1: 70, x2: X[k], y2: 630, stroke: '#b6babb', 'stroke-dasharray': '5 4', 'stroke-width': 1.2 });
+        el('rect', { x: X[k] - 78, y: 14, width: 156, height: 50, rx: 8, fill: k === 'reader' ? '#f3faf5' : '#fff', stroke: k === 'reader' ? '#1f7342' : '#b6babb', 'stroke-width': 1.5 });
+        el('text', { x: X[k], y: 36, 'text-anchor': 'middle', 'font-weight': 600, fill: '#222426' }, name);
+        if (sub) el('text', { x: X[k], y: 54, 'text-anchor': 'middle', fill: '#595e63', 'font-size': 12 }, sub);
+      }
+      el('path', { d: 'M560 352 h48 v18 l-8 8 h-40 z', fill: '#c47f17' });
+      el('text', { x: 568, y: 366, fill: '#fff', 'font-weight': 600, 'font-size': 12 }, 'alt');
+      el('text', { x: 616, y: 368, fill: '#8a5a10', 'font-size': 12, ...halo(400) }, '[model-written mode, public bases, transfer confirmed]');
+      el('text', { x: 568, y: 491, fill: '#8a5a10', 'font-size': 12, ...halo(400) }, '[default mode, provider error or failed citation check]');
+      const msg = (a, b, y, t, back) => {
+        el('line', { x1: X[a], y1: y, x2: X[b] + (X[b] > X[a] ? -2 : 2), y2: y, stroke: '#3f4347', 'stroke-width': 1.4, 'stroke-dasharray': back ? '6 4' : 'none', 'marker-end': 'url(#seq-arrow)' });
+        el('text', { x: (X[a] + X[b]) / 2, y: y - 7, 'text-anchor': 'middle', fill: '#222426', 'font-size': 12, ...halo(y) }, t);
+      };
+      const self = (a, y, t) => {
+        el('path', { d: `M${X[a]} ${y} h34 v20 h-32`, fill: 'none', stroke: '#3f4347', 'stroke-width': 1.4, 'marker-end': 'url(#seq-arrow)' });
+        el('text', { x: X[a] + 42, y: y + 14, fill: '#222426', 'font-size': 12, ...halo(y) }, t);
+      };
+      msg('reader', 'ui', 100, 'Type a question');
+      msg('ui', 'api', 136, 'POST /api/chat/ask');
+      self('api', 152, 'Check session, role, chat owner');
+      msg('api', 'chat', 206, 'ask(question, mode)');
+      msg('chat', 'store', 242, 'Bound revisions');
+      msg('store', 'chat', 278, 'Evidence of approved claims only', true);
+      self('chat', 294, 'BM25, or BM25 + dense (RRF)');
+      msg('chat', 'model', 408, 'Question + numbered passages, JSON schema');
+      msg('model', 'chat', 440, 'Statements citing passage numbers', true);
+      self('chat', 448, 'Citation check');
+      self('chat', 506, 'Answer = the approved quotes');
+      msg('chat', 'api', 572, 'Answer, citations, status', true);
+      msg('api', 'ui', 600, 'JSON response', true);
+      msg('ui', 'reader', 626, 'Cited answer; a click opens the quote', true);
+      for (const t of svg.querySelectorAll('text[data-bg]')) { const b = t.getBBox(); const r = document.createElementNS(ns, 'rect'); for (const [a, v] of Object.entries({ x: b.x - 3, y: b.y, width: b.width + 6, height: b.height, fill: t.dataset.bg })) r.setAttribute(a, v); t.before(r); }
+    })();
+  </script>
+</section>
+
 <!-- 7-11 charts -->
 <section class="fig" id="chart-rq1"><div class="chart"></div></section>
 <section class="fig" id="chart-rq2"><div class="chart"></div></section>
