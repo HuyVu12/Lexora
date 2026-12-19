@@ -424,17 +424,15 @@ The sample has no cases or conflict questions, so the outcome judge is not cover
 The analyses in this section are outside the frozen sets and the Holm family of the main pairs, and they are reported as exploratory.
 
 **Link-dependent set (scope v3).**
-On 23 November 2026, before any question was written, we declared a test of the graph: 30 questions about a unit A that can be answered fully only with a unit B joined to A by a detail-guidance, sanction, internal-reference or amendment edge, plus five control questions that need no link.
-An agent drafted the questions, so the set tests what the graph was built for and is not a sample of user questions.
-The declared gate was that DK3 with the declared graph variant (resolved references in both directions from the top ten records) beats DK2 by at least 0.10 in leaf-complete recall at 3,000 tokens; on the drafts it passed (+0.146, 95% CI +0.066 to +0.231).
-Both authors then checked every question (kappa 0.65 on completeness) and kept 16, 13 by agreement and 3 after adjudication; the four amendment questions went because they rested on expiry statements the amendment rules leave unresolved (Section 3.7), and several sanction and authority questions had an incomplete reference answer.
+On 23 November 2026, before any question was written, we declared a test of the graph: 30 agent-drafted questions about a unit A that is answered fully only with a unit B joined to A by a reference, sanction or amendment edge, plus five controls, so the set tests what the graph was built for and is not a sample of user questions.
+The declared gate, DK3 with the declared variant (resolved references in both directions from the top ten records) at least 0.10 above DK2 in leaf-complete recall at 3,000 tokens, passed on the drafts (+0.146, 95% CI +0.066 to +0.231).
+Both authors then checked every question (kappa 0.65) and kept 16, 13 by agreement and 3 after adjudication; the amendment questions and those with an incomplete reference answer were dropped.
 
 Table: Leaf-complete recall at 3,000 tokens on the link questions; differences with wins and losses. {#tbl:rq3-link}
 
 | Questions | DK1 | DK2 | DK3 | DK3, declared variant | DK3 - DK2 | Variant - DK2 |
 |---|---|---|---|---|---|---|
 | 30 drafts | 0.558 | 0.740 | 0.857 | 0.886 | +0.117 (8/0) | +0.146 (10/2) |
-| 13 kept | 0.615 | 0.803 | 0.880 | 0.871 | +0.077 (3/0) | +0.067 (3/2) |
 | 16 adjudicated | 0.578 | 0.762 | 0.887 | 0.848 | +0.125 (5/0) | +0.086 (4/2) |
 
 On the checked questions the declared variant no longer passes the gate (+0.086, 95% CI -0.005 to +0.188, on 16).
@@ -442,8 +440,7 @@ The graph of the main design, which follows only reference neighbors that match 
 On the answers, correctness differs significantly only from DK1 to DK4 (+0.167, Holm p 0.036), while citation precision rises from DK2 to DK3 (0.320 to 0.443, Holm p 0.047): the graph helps the model cite the right passages more than it helps it reach the right conclusion.
 
 **Query analysis for enumeration questions.**
-DK3-q and DK4-q analyze the question with a model and keep only the norms whose normative nature and actor match it.
-On 12 draft enumeration questions their recall was 0.375, against 0.783 for DK2, because the filter drops the units whose norms were not extracted; the design was not adopted.
+Filtering norms by a model's analysis of the question (DK3-q and DK4-q) reached a recall of 0.375 on 12 draft enumeration questions, against 0.783 for DK2, because it drops units whose norms were not extracted; we did not adopt it.
 
 **Answer to RQ3.**
 Structure helps the verifiability of answers: DK2, DK3 and DK4 let the model cite more precise passages than DK1 (significant on the lookup set and, for DK2, on the pooled hard sets), at a lower verification load on the lookup set.
