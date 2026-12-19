@@ -46,7 +46,11 @@ The knowledge base page shows the immutable revision with the reviewer's name, t
 *Step 6: a cited answer.*
 An HR officer asks how long probation can last for a job that needs a college degree.
 The chat finds three approved passages and puts first Article 25, Clause 2, "no more than 60 days" for jobs that require a college degree or higher; one click opens the cited sentence highlighted inside its Article (@fig:shot-demo-6).
-In the default mode the answer is the approved quotes themselves; in the model-written mode every statement must cite one of these passages, and other citations are rejected.
+In the default mode the answer is the approved quotes themselves.
+In the model-written mode every statement must cite one of these passages, and other citations are rejected: asked the same question in Vietnamese, gpt-oss-120b answered "no more than 60 days" and cited passage 1, Article 25, Clause 2 (@fig:shot-demo-7).
+The first of two calls timed out at the provider, so the chat showed the three quotes instead, as it does whenever the model cannot answer.
+
+![Step 6, model-written mode: one cited statement above its sources; the note under it, in Vietnamese, says that the citations were checked against the bundle and the meaning and legal validity were not.](figures/shot-demo-7-llm-answer.png){#fig:shot-demo-7}
 
 ![Step 6: the cited answer with the source sentence opened beside it.](figures/shot-demo-6-answer.png){#fig:shot-demo-6}
 

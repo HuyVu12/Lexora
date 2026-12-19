@@ -48,6 +48,7 @@ Achievements; Technical and Scientific Contributions; Limitations; Product Roadm
 - `figures/fig-pipeline.png` knowledge-base construction pipeline from snapshot to published revision
 - `figures/fig-norm-example.png` one norm with its slots, each anchored to an exact quote with character offsets and the source hash
 - `figures/fig-conditions.png` the four representations DK1-DK4 side by side
+- `figures/shot-demo-7-llm-answer.png` model-written chat answer with one citation (gpt-oss-120b through 9Router, 19/12/2026)
 - `figures/shot-lookup.png` the "Law at a date" tool on Article 49 of Law 84/2015 at 1 August 2025, Clause 3 amended by Law 41/2024
 - `figures/fig-usecase.png` use-case diagram (admin, reviewer, reader, dev)
 - `figures/fig-datamodel.png` data model (document, unit, evidence, claim, review decision, KB revision, chat session)
