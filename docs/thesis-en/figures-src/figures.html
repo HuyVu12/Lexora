@@ -196,7 +196,7 @@
 
 <!-- 5. Use cases -->
 <section class="fig" id="fig-usecase">
-  <svg viewBox="0 0 1136 600" width="1136" height="600" font-size="14">
+  <svg viewBox="0 0 1136 622" width="1136" height="622" font-size="14">
     <defs>
       <marker id="gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#fff" stroke="#3f4347" stroke-width="1.2"/></marker>
       <g id="actor" stroke="#222426" stroke-width="2" fill="none"><circle cx="0" cy="-34" r="11"/><line x1="0" y1="-23" x2="0" y2="8"/><line x1="-16" y1="-12" x2="16" y2="-12"/><line x1="0" y1="8" x2="-13" y2="30"/><line x1="0" y1="8" x2="13" y2="30"/></g>
@@ -235,7 +235,7 @@
     <g stroke="#8d9399" stroke-width="1.3"><line x1="112" y1="124" x2="226" y2="124"/><line x1="112" y1="314" x2="226" y2="314"/><line x1="112" y1="504" x2="226" y2="504"/><line x1="914" y1="504" x2="1018" y2="504"/></g>
     <g stroke="#3f4347" stroke-width="1.4" fill="none" marker-end="url(#gen)"><line x1="90" y1="272" x2="90" y2="190"/><line x1="90" y1="462" x2="90" y2="380"/><path d="M1040 462 L1040 124 L114 124" marker-end="none" opacity="0"/></g>
     <text x="1040" y="584" text-anchor="middle" fill="#595e63" font-size="12">+ reader rights</text>
-    <text x="16" y="594" fill="#595e63" font-size="12">Hollow arrow: inherits every use case of the role above.</text>
+    <text x="16" y="614" fill="#595e63" font-size="12">Hollow arrow: inherits every use case of the role above.</text>
   </svg>
 </section>
 
@@ -249,8 +249,8 @@
         Unit: [40, 230, ['unit_id (path)', 'parent_id', 'type: chapter … point', 'source_start, source_end', 'normalized_sha256']],
         Claim: [318, 110, ['claim_id', 'modality', 'slots: subject, action,', '  object, condition, …', 'human_review.decision'], 'Claim (norm)'],
         Evidence: [318, 350, ['unit_id', 'start, end (characters)', 'quote = text[start:end]', 'text hash']],
-        KB: [600, 20, ['kb_id, name', 'data_class: public | private', 'current_revision'], 'Knowledge base'],
-        Revision: [600, 190, ['revision_id, parent', 'reviewer, reason', 'graph hash', 'immutable']],
+        KB: [600, 20, ['kb_id, name, description', 'data_class: public | private', 'archived_at'], 'Knowledge base'],
+        Revision: [600, 190, ['revision_id, parent', 'reviewer, reason', 'graph of claims', 'immutable']],
         Chat: [600, 370, ['owner account', 'binds 1-5 KB revisions', 'questions, citations'], 'Chat session'],
         Draft: [882, 190, ['draft_id, base_revision', 'target: new | merge', 'extraction: rules | llm']],
         Decision: [882, 370, ['item: claim or coverage gap', 'approved | rejected | edited', '  | no_norm', 'curated slot edits'], 'Review decision'],
@@ -261,15 +261,15 @@
       const label = (x, y, t, anchor = 'start') => el('text', { x, y, fill: '#595e63', 'font-size': 12, 'text-anchor': anchor }, t);
       // relations first so boxes sit on top
       lines('M155 154 V230'); label(161, 172, '1'); label(161, 224, '1..*');
-      lines('M40 290 H18 V350 H40'); label(4, 372, 'parent', 'start');
+      lines('M40 290 H24 V350 H40'); el('text', { x: 12, y: 320, fill: '#595e63', 'font-size': 12, 'text-anchor': 'middle', transform: 'rotate(-90 12 320)' }, 'parent');
       lines('M270 300 L318 200'); label(276, 296, '1'); label(262, 224, '0..*');
       lines('M433 254 V350'); label(439, 272, '1'); label(439, 344, '1..* (one per slot)');
       lines('M270 360 H318'); label(276, 354, '1'); label(300, 354, '*');
       lines('M715 124 V190'); label(721, 142, '1'); label(721, 184, '1..*');
-      lines('M600 240 H548'); label(574, 234, 'contains', 'middle');
-      lines('M882 240 H830'); label(856, 234, 'pins', 'middle');
+      lines('M600 240 H548'); label(574, 232, 'holds', 'middle'); label(554, 256, '*'); label(594, 256, '1', 'end');
+      lines('M882 240 H830'); label(856, 232, 'pins', 'middle'); label(834, 256, '0..1'); label(878, 256, '*', 'end');
       lines('M997 290 V370'); label(1003, 308, '1'); label(1003, 364, '0..*');
-      lines('M715 370 V290'); label(721, 364, '1..5'); label(721, 308, '*');
+      lines('M715 370 V290'); label(721, 364, '*'); label(721, 308, '1..5');
       for (const [key, [x, y, fields, title]] of Object.entries(ents)) {
         const h = 34 + fields.length * 20 + 10, blue = key === 'Claim' || key === 'Evidence';
         el('rect', { x, y, width: W, height: h, rx: 7, fill: '#fff', stroke: '#b6babb', 'stroke-width': 1.5 });
@@ -307,8 +307,8 @@
       line('M730 350 H760 V125 H780', 'Yes', 736, 340);       // all decided -> confirm
       line('M860 154 V300');                         // confirm -> base current?
       line('M920 350 H950', 'Yes', 922, 340);                 // current -> create revision
-      line('M860 400 V462 H480 V379');               // stale -> rebase
-      el('text', { x: 500, y: 480, fill: '#595e63', 'font-size': 12 }, 'No: HTTP 409; the draft is rebased and the saved decisions are kept');
+      line('M860 400 V462 H385 V200 H440 V154');     // stale -> rebase, back to decisions
+      el('text', { x: 500, y: 480, fill: '#595e63', 'font-size': 12 }, 'No: HTTP 409; the draft is rebased on the new revision and the saved decisions are kept');
       line('M1030 379 V418');                        // revision -> end
       // nodes
       el('circle', { cx: 160, cy: 125, r: 12, fill: '#2a2d30' });
@@ -329,7 +329,7 @@
       box(480, 125, ['Decide every norm', 'approve, reject, or edit', 'on the exact quote'], 'review');
       box(670, 125, ['Close coverage gaps', 'add a norm or mark', '"no norm"'], 'review');
       diamond(670, 350, ['Every item', 'decided?']);
-      box(860, 125, ['Preview and confirm', 'state what was', 'checked'], 'review');
+      box(860, 125, ['Preview and publish', 'give the reason', 'and confirm'], 'review');
       diamond(860, 350, ['Base revision', 'still current?']);
       box(1030, 350, ['Create revision', 'immutable, with name,', 'time and reason'], 'dark');
     })();
@@ -346,7 +346,7 @@
       const el = (t, a, txt) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; };
       const defs = el('defs', {}); defs.innerHTML = '<marker id="seq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f4347"/></marker>';
       const X = { reader: 80, ui: 270, api: 460, chat: 650, store: 840, model: 1040 };
-      const heads = [['reader', 'Reader', ''], ['ui', 'Web interface', 'SvelteKit'], ['api', 'Web API', 'FastAPI'], ['chat', 'Chat service', 'ChatService'], ['store', 'Review store', 'SQLite'], ['model', 'Model provider', '9Router']];
+      const heads = [['reader', 'Reader', ''], ['ui', 'Web interface', 'SvelteKit'], ['api', 'Web API', 'FastAPI'], ['chat', 'Chat service', 'ChatService'], ['store', 'Review store', 'SQLite'], ['model', 'Model provider', '9Router, gpt-oss-120b']];
       // alternative frame
       el('rect', { x: 560, y: 352, width: 560, height: 190, fill: '#fff9ef', stroke: '#c47f17', 'stroke-width': 1.3, rx: 4 });
       el('line', { x1: 560, y1: 474, x2: 1120, y2: 474, stroke: '#c47f17', 'stroke-dasharray': '6 4', 'stroke-width': 1.2 });
@@ -359,7 +359,7 @@
       el('path', { d: 'M560 352 h48 v18 l-8 8 h-40 z', fill: '#c47f17' });
       el('text', { x: 568, y: 366, fill: '#fff', 'font-weight': 600, 'font-size': 12 }, 'alt');
       el('text', { x: 616, y: 368, fill: '#8a5a10', 'font-size': 12, ...halo(400) }, '[model-written mode, public bases, transfer confirmed]');
-      el('text', { x: 568, y: 491, fill: '#8a5a10', 'font-size': 12, ...halo(400) }, '[default mode, provider error or failed citation check]');
+      el('text', { x: 568, y: 491, fill: '#8a5a10', 'font-size': 12, ...halo(400) }, '[otherwise: default mode, provider error or failed check]');
       const msg = (a, b, y, t, back) => {
         el('line', { x1: X[a], y1: y, x2: X[b] + (X[b] > X[a] ? -2 : 2), y2: y, stroke: '#3f4347', 'stroke-width': 1.4, 'stroke-dasharray': back ? '6 4' : 'none', 'marker-end': 'url(#seq-arrow)' });
         el('text', { x: (X[a] + X[b]) / 2, y: y - 7, 'text-anchor': 'middle', fill: '#222426', 'font-size': 12, ...halo(y) }, t);
@@ -378,11 +378,63 @@
       msg('chat', 'model', 408, 'Question + numbered passages, JSON schema');
       msg('model', 'chat', 440, 'Statements citing passage numbers', true);
       self('chat', 448, 'Citation check');
-      self('chat', 506, 'Answer = the approved quotes');
+      self('chat', 506, 'Answer = the approved quotes, or "not enough evidence" if none');
       msg('chat', 'api', 572, 'Answer, citations, status', true);
       msg('api', 'ui', 600, 'JSON response', true);
       msg('ui', 'reader', 626, 'Cited answer; a click opens the quote', true);
       for (const t of svg.querySelectorAll('text[data-bg]')) { const b = t.getBBox(); const r = document.createElementNS(ns, 'rect'); for (const [a, v] of Object.entries({ x: b.x - 3, y: b.y, width: b.width + 6, height: b.height, fill: t.dataset.bg })) r.setAttribute(a, v); t.before(r); }
+    })();
+  </script>
+</section>
+
+<!-- 6d. Deployment diagram -->
+<section class="fig" id="fig-deployment">
+  <svg viewBox="0 0 1136 430" width="1136" height="430" font-size="13"></svg>
+  <script>
+    (() => {
+      const svg = document.querySelector('#fig-deployment svg'), ns = 'http://www.w3.org/2000/svg';
+      const el = (t, a, txt) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; };
+      const defs = el('defs', {}); defs.innerHTML = '<marker id="dep-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3f4347"/></marker>';
+      const node = (x, y, w, h, title, sub, fill = '#fafafa', stroke = '#b6babb') => {
+        el('rect', { x, y, width: w, height: h, rx: 10, fill, stroke, 'stroke-width': 1.5 });
+        el('text', { x: x + 14, y: y + 22, 'font-weight': 600, fill: '#222426', 'font-size': 14 }, title);
+        if (sub) el('text', { x: x + 14, y: y + 40, fill: '#595e63', 'font-size': 12 }, sub);
+      };
+      const comp = (x, y, w, lines, kind) => {
+        const h = 22 + lines.length * 17, fill = kind === 'dark' ? '#2a2d30' : kind === 'check' ? '#eaf0fb' : '#fff', stroke = kind === 'dark' ? '#2a2d30' : kind === 'check' ? '#2f5fc4' : '#b6babb';
+        el('rect', { x, y, width: w, height: h, rx: 7, fill, stroke, 'stroke-width': 1.4 });
+        lines.forEach((t, i) => el('text', { x: x + 12, y: y + 21 + i * 17, fill: kind === 'dark' ? '#fff' : i ? '#595e63' : '#222426', 'font-weight': i ? 400 : 600, 'font-size': i ? 12 : 13 }, t));
+        return h;
+      };
+      const arrow = (d, t = '', tx = 0, ty = 0, both = false) => { el('path', { d, fill: 'none', stroke: '#3f4347', 'stroke-width': 1.4, 'marker-end': 'url(#dep-arrow)', ...(both ? { 'marker-start': 'url(#dep-arrow)' } : {}) }); if (t) el('text', { x: tx, y: ty, fill: '#595e63', 'font-size': 12, 'text-anchor': 'middle' }, t); };
+      // nodes: three rows inside the VM, externals aligned with the row that calls them
+      node(10, 150, 200, 110, 'Web browser', 'reader, reviewer, annotator', '#f3faf5', '#1f7342');
+      el('text', { x: 24, y: 214, fill: '#3f4347', 'font-size': 12 }, 'SvelteKit single-page app');
+      el('text', { x: 24, y: 232, fill: '#3f4347', 'font-size': 12 }, 'session cookie, POST token');
+      node(250, 10, 560, 410, 'GCP virtual machine', 'e2-micro, Debian 13, shared with other services');
+      comp(274, 62, 250, ['Caddy (Docker)', 'TLS for vlexora.duckdns.org,', 'reverse proxy']);
+      comp(548, 62, 240, ['lexora-embed-tunnel.service', 'SSH tunnel to the', 'embedding server']);
+      comp(274, 192, 250, ['.env', 'provider keys and endpoints,', 'never sent to the browser']);
+      comp(548, 192, 240, ['lexora.service (systemd)', 'FastAPI app and SPA build,', 'on the Docker bridge only'], 'check');
+      comp(274, 316, 250, ['backup.sh (cron 03:30)', 'consistent copy every day,', 'keeps 14 copies']);
+      comp(548, 316, 240, ['SQLite store', 'accounts, review, chat,', 'research, operations'], 'dark');
+      node(860, 10, 266, 110, 'Lightning Studio CPU', 'BGE-M3 embeddings');
+      el('text', { x: 874, y: 76, fill: '#3f4347', 'font-size': 12 }, 'semantic search, public bases only');
+      node(860, 160, 266, 110, '9Router', 'gpt-oss-120b, HTTPS');
+      el('text', { x: 874, y: 226, fill: '#3f4347', 'font-size': 12 }, 'answers and extraction, opt-in,');
+      el('text', { x: 874, y: 244, fill: '#3f4347', 'font-size': 12 }, 'call budget per start');
+      node(860, 310, 266, 110, 'vbpl.vn public gateway', 'HTTPS, JSON');
+      el('text', { x: 874, y: 376, fill: '#3f4347', 'font-size': 12 }, 'one confirmed document per request');
+      // links
+      arrow('M210 205 H240 V98 H274', 'HTTPS', 225, 92);
+      arrow('M524 98 H536 V210 H548');
+      arrow('M524 240 H548');
+      arrow('M668 192 V135', 'embed', 690, 168);
+      arrow('M788 98 H860');
+      arrow('M788 222 H860', 'model calls', 824, 214);
+      arrow('M788 250 H818 V365 H860', 'fetch', 840, 300);
+      arrow('M668 265 V316', 'SQL', 690, 296, true);
+      arrow('M548 352 H524');
     })();
   </script>
 </section>

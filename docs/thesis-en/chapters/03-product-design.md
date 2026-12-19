@@ -68,12 +68,12 @@ Accounts are created by an administrator; there is no self sign-up.
 
 Table: Actors and main use cases {#tbl:actors}
 
-| Actor | Main use cases | Restrictions |
-|---|---|---|
-| Reader | Ask questions over published knowledge bases; open the cited source passage; rename or hide own chats | Sees only published bases and own chats |
-| Reviewer | Everything a reader does; import sources; review, edit and decide norms; publish revisions; use the research tools | Publication records the reviewer's name and reason |
-| Administrator | Everything a reviewer does; manage accounts and roles | Cannot change model-call limits |
-| Developer (monitoring) | Everything a reader does; view model calls, usage and experiment results; set limits and switches | Sees counts and metadata only, never question or answer text |
+| Actor | Main use cases | Restrictions | Requirements |
+|---|---|---|---|
+| Reader | Ask questions over published knowledge bases; open the cited source passage; rename or hide own chats; use the HR tools (Section 3.9) | Sees only published bases and own chats | FR1, FR7, FR8 |
+| Reviewer | Everything a reader does; import sources; review, edit and decide norms; publish revisions; use the research tools | Publication records the reviewer's name and reason | FR2-FR6, FR9 |
+| Administrator | Everything a reviewer does; manage accounts and roles | Cannot change model-call limits | FR1 |
+| Developer (monitoring) | Everything a reader does; view model calls, usage and experiment results; set limits and switches | Sees counts and metadata only, never question or answer text | FR9 |
 
 ![Use-case diagram of Lexora for the four actors: reader, reviewer, administrator and developer.](figures/fig-usecase.png){#fig:usecase}
 
@@ -87,6 +87,7 @@ Table: Specification of the three main use cases {#tbl:ucspec}
 | | UC1 Import a source document | UC2 Review norms and publish a revision | UC3 Ask a cited question |
 |---|---|---|---|
 | Actor | Reviewer | Reviewer | Reader (and every other role) |
+| Requirements | FR2, FR3, FR4 | FR5, FR6 | FR7, FR8 |
 | Precondition | Signed in as reviewer or administrator | A draft exists with every claim proposed | Signed in; at least one published knowledge base |
 | Main flow | 1. Choose a source: catalog entry, one vbpl.vn link, file or pasted text. 2. Choose the target: a new base or the current revision of an existing one. 3. Choose rules or a model for extraction. 4. The system snapshots, normalizes and parses the text and proposes claims. | 1. Open the draft, filtered to claims that need attention. 2. Approve, reject or edit each claim on the exact quote. 3. Close each coverage gap with a new claim or "no norm". 4. Give a reason and publish. | 1. Start a chat bound to one to five published bases. 2. Type a question. 3. The system retrieves evidence of approved claims and shows the answer with numbered quotes. 4. Open a quote at its place in the source. |
 | Alternative flows | vbpl.vn fetch off or not confirmed: nothing is fetched. Scanned file: the reviewer proofreads the OCR text of every page first. Model extraction asked for a private base: refused. | A claim or gap left open: publish stays disabled. The base got a newer revision: HTTP 409, the draft is rebased and decisions are kept. | No approved evidence: "not enough evidence". Model mode with a private base or without confirmation: not sent. Model error or a citation outside the bundle: the quotes are shown instead. |
@@ -95,6 +96,7 @@ Table: Specification of the three main use cases {#tbl:ucspec}
 ### 3.3.2. Data Model
 
 The data model is summarized in @fig:datamodel.
+It takes the place of a class diagram: the pipeline is written as functions over these records, not as a class hierarchy, so the structure of the records is the design.
 
 ![Data model: document, unit, evidence, claim, review decision, knowledge-base revision and chat session.](figures/fig-datamodel.png){#fig:datamodel}
 
@@ -116,8 +118,9 @@ The corpus, question, gold and audit stores follow the same pattern of immutable
 The operations store records model-call metadata (feature, model, account, tokens, cost, duration, outcome) and never stores prompts, questions or answers.
 
 **Database design.**
-All stores are tables in one SQLite file per deployment, listed in @tbl:dbtables.
+All stores are tables in one SQLite file per deployment; @tbl:dbtables lists the main ones and leaves out helper tables such as summaries, settings, proposals and per-annotator labels.
 The review and chat tables keep each record as canonical JSON in a `body` column under a text key, so a revision is stored exactly as it was hashed; the account, corpus, question and operations tables use typed columns because the application filters and joins on them.
+The documents, units, claims and evidence of @fig:datamodel are therefore not tables of their own: they live in the JSON graph of a draft and of each revision, and the fields marked "(JSON)" in @tbl:dbtables are inside `body`.
 
 Table: Main tables of the application database {#tbl:dbtables}
 
@@ -126,12 +129,12 @@ Table: Main tables of the application database {#tbl:dbtables}
 | Accounts | `accounts` | `id` | username (unique), display name, role (admin, reviewer, reader, dev), scrypt password hash, active, failed attempts, locked until |
 | | `sessions` | `digest` | SHA-256 of the session token, account, expiry |
 | | `chat_owners` | `chat_id` | owning account |
-| Review store | `knowledge_bases` | `id` | name, description, data class (public or private), archive time |
-| | `revisions` | `id` | knowledge base, parent revision, reviewer, reason, the published graph of documents, units, claims and evidence |
-| | `drafts` | `id` | target (new base or pinned revision), raw and normalized text, parser audit, extraction mode, proposed graph, status |
-| | `review_decisions` | `draft_id`, `item_id` | decision (approved, rejected, edited, no norm), time, curated slots with their evidence |
-| | `source_checks` | `kb_id`, `document_id` | latest re-check against vbpl.vn: status, end date, claims to review again |
-| Chat | `chat_sessions` | `id` | bound revisions, questions, answers and citations |
+| Review store | `knowledge_bases` | `id` | (JSON) name, description, data class (public or private), archive time |
+| | `revisions` | `id`, `kb_id` | (JSON) parent revision, reviewer, reason, the published graph of documents, units, claims and evidence |
+| | `drafts` | `id` | (JSON) target (new base or pinned revision), raw and normalized text, parser audit, extraction mode, proposed graph, status |
+| | `review_decisions` | `draft_id`, `item_id` | (JSON) decision (approved, rejected, edited, no norm), time, curated slots with their evidence |
+| | `source_checks` | `kb_id`, `document_id` | (JSON) latest re-check against vbpl.vn: status, end date, claims to review again |
+| Chat | `chat_sessions` | `id` | (JSON) bound revisions, questions, answers and citations |
 | | `chat_session_meta` | `id` | title, hidden time |
 | Research | `corpora`, `corpus_documents`, `corpus_versions` | `id` | source bytes and hash, normalized text, units, parser report; frozen versions with a bundle hash |
 | | `question_sets`, `questions`, `question_labels` | `id`; set, question, annotator | frozen corpus version, paraphrase family, origin; one label per annotator with provenance |
@@ -365,6 +368,8 @@ Model-written retrieval keys, a larger graph expansion and query analysis for en
 
 ## 3.9. Web Application
 
+The screens of the main use cases are shown in the demo walkthrough of Section 4.1, from importing a source to a cited answer.
+
 **Stack and security.**
 FastAPI serves the static SvelteKit build.
 Passwords are hashed with scrypt, session cookies are HttpOnly and stored only as digests with expiry, an account is locked after five failed logins, every write needs a token and passes Host and Origin checks, role checks apply per route, and request logging is disabled.
@@ -407,4 +412,3 @@ Table: Technologies used {#tbl:tech}
 | Reranking | Qwen3-Reranker-0.6B | Rescoring of the top 30 candidates |
 | Extraction models | gpt-oss-120b through 9Router; Claude Sonnet 5.5 through Claude Code | Norm extraction per scope |
 | Generation and judging | Claude Haiku 5.5 (answers), Claude Sonnet 5.5 (judge) | Answers and supplementary grading in the main run |
-| Deployment | GCP e2-micro VM, systemd, Caddy, SSH tunnel | Shared instance for annotators |
