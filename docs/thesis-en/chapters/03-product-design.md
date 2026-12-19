@@ -25,7 +25,6 @@ The results are reported in Chapter 4.
 
 The minimum viable product, frozen on 27 November 2026, contains pinned-snapshot import, structure parsing, norm extraction, human review with publication of revisions, cited chat over approved evidence, a knowledge graph view, the research tools and role-based accounts.
 It runs on a local machine first and is also deployed on a small cloud VM for annotators (Section 4.1).
-Since early November 2026 the web layer, the interface and the graph view were migrated to a production-style stack, while the core pipeline remains standard-library Python for reproducibility.
 
 ## 3.2. System Architecture
 
@@ -375,13 +374,10 @@ FastAPI serves the static SvelteKit build.
 Passwords are hashed with scrypt, session cookies are HttpOnly and stored only as digests with expiry, an account is locked after five failed logins, every write needs a token and passes Host and Origin checks, role checks apply per route, and request logging is disabled.
 
 **Cited chat over approved evidence.**
-A chat session pins the current revisions of one to five knowledge bases.
-Retrieval uses only the evidence of claims whose review decision is approved, not whole units that may contain rejected sentences.
-Lexical retrieval is accent-insensitive BM25.
+Section 3.3.4 gives the flow of a question.
+Retrieval uses the evidence of approved claims, not whole units that may contain rejected sentences, and lexical retrieval is accent-insensitive BM25.
 A grounding gate rejects passages that share too few content words with the question; on a hand-written check set it raised refusals of out-of-scope questions from 1 of 20 to 13 of 20 while all 25 in-scope questions still had grounds (a technical check on one annotator's labels, not a research result).
-The default answer mode is extractive: the system returns the exact source passages.
-An opt-in LLM mode asks a model for statements with citation identifiers and rejects citations outside the supplied bundle; it is blocked for private knowledge bases and does not prove legal entailment, so the reader must still check the evidence.
-Each citation opens the quote inside the original unit.
+The model-written mode does not prove legal entailment, so the reader must still check the evidence, and each citation opens the quote inside the original unit.
 
 **Semantic search option.**
 A user can turn on search by meaning.

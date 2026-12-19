@@ -67,8 +67,6 @@ Each needs its own evaluation in phase 2, for example calculator results against
 
 ## Final Remarks
 
-Lexora shows that a labor-law question answering system can keep every statement tied to an exact, hashed quote and gate it behind human review.
-In our pilot, structure did not make answers significantly more correct.
-It did make citations more precise, and the amendment edges of the knowledge graph removed stale text from the context.
-The validator is reliable for technical errors and blind to semantic ones, and extraction remains modest, so human review is essential and not optional.
+Lexora shows that a labor-law question answering system can tie every statement to an exact, hashed quote and gate it behind human review.
+Structure made citations more precise and kept stale text out of the context, but it did not make answers significantly more correct, and the validator is blind to semantic errors, so human review stays essential.
 We therefore position Lexora as a review-first assistant for legal and HR staff, and the next step is to test it with real users and lawyers before any wider claim.

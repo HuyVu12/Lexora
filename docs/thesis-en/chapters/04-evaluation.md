@@ -58,7 +58,6 @@ The first of two calls timed out at the provider, so the chat showed the three q
 ![Step 6: the cited answer with the source sentence opened beside it.](figures/shot-demo-6-answer.png){#fig:shot-demo-6}
 
 The knowledge graph page (@fig:shot-graph) draws the norms, entities and resolved cross-references of a published base; unresolved references stay explicit.
-The application also has pages for the research corpus with parser review, question annotation, the blinded rejection audit and model-usage monitoring, and tools for HR staff such as looking up an Article at a given date with its validity status.
 
 ![Knowledge graph of a reviewed knowledge base.](figures/shot-graph.png){#fig:shot-graph}
 
@@ -69,11 +68,7 @@ A real-browser end-to-end script drives headless Chrome through sign-in, review,
 ## 4.2. Experimental Design
 
 **Conditions.**
-We compare four representations of the same corpus (DK1-DK4).
-DK1 uses fixed-size token chunks (128 tokens with an overlap of 21 in the main run).
-DK2 indexes structural leaf units (Point, Clause, or an Article without clauses) with the document name, the structural path and the lead-in sentence.
-DK3 adds the norms that a language model extracted from each unit, before validation.
-DK4 attaches only the norms that pass the validator.
+We compare the four representations DK1 to DK4 of Section 3.8 over the same corpus.
 DK3 and DK4 come from the same extraction run, DK4 is a subset of DK3, and their records keep the verbatim text of DK2, so any DK2 to DK3 difference comes from the structured knowledge and not from lost content.
 Every record maps back to canonical unit identifiers, so all metrics are computed in one common way.
 
@@ -82,7 +77,7 @@ The lookup set runs on scope v1 and the hard and validity sets on scope v3 (Sect
 
 **Shared settings.**
 All conditions share the corpus, the questions, the retrieval configuration, the answer generator, the token budget and the rubric.
-Retrieval combines BM25 and local BGE-M3 dense scores with reciprocal rank fusion over 100 candidates and the Qwen3-Reranker-0.6B reranker.
+Retrieval is the hybrid pipeline of Section 3.8 (BM25 and BGE-M3 fused over 100 candidates, then the Qwen3-Reranker-0.6B reranker).
 BGE-M3 was kept after two alternative embedding models did not meet a replacement rule declared beforehand on the development questions (25 November 2026).
 The answer model is Claude Haiku 5.5, which generates each answer once with the answer prompt of Section 3.8 under a context budget of 3,000 tokens.
 The judge is Claude Sonnet 5.5, a different model from the generator.

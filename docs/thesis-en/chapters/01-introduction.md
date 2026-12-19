@@ -50,9 +50,7 @@ Third, automatic extraction is useful only if its errors can be controlled.
 LLM extraction scales better than manual annotation, but legal staff will not accept an unreviewed knowledge base.
 We therefore combine automatic validation with a human review workflow, and we measure what validation can and cannot catch rather than assume that it works.
 
-There is also a practical motivation.
-From 6 November 2026 the project aims at real users, namely reviewers who build and publish knowledge bases and readers who ask questions.
-The system is first run on a local machine and then on a shared server, so the research pipeline had to be wrapped in a maintainable web application and not only in scripts for a demonstration.
+Finally, the intended users are reviewers and readers in companies, so the research pipeline is wrapped in a maintainable web application rather than in demonstration scripts.
 
 ## 1.3. Objectives
 
@@ -139,20 +137,17 @@ Building and validating knowledge, retrieving knowledge, cited question answerin
 - Detection of semantic contradictions between documents; the validator checks schema, integrity, verbatim quotes, modality words and duplicates, and Chapter 4 shows that it misses most semantic errors.
 
 **Limitations.**
-This is a thesis-scale pilot with a small team.
-The held-out sets are small (8 to 46 questions per set), so confidence intervals are wide.
-Labels are from a single annotator per question and a model review, and agreement between two human annotators is available only for part of the gold set.
-We detail these limits in Section 4.8 and in the Conclusion.
+This is a thesis-scale pilot with small held-out sets (8 to 46 questions per set) and labels mostly from one annotator; Section 4.8 and the Conclusion detail the limits.
 
 ## 1.6. Contributions
 
-1. **A legal knowledge schema with evidence for every slot:** each norm has a modality and slots (subject, action, object, condition, exception, deadline, quantity, outcome and others), and each slot is a verbatim quote with character offsets, so a program can check that no word was invented.
-2. **A validity-aware legal knowledge graph:** structural, reference and dated amendment edges between units, built by rules from pinned snapshots, let retrieval follow cross-references and keep provisions that are no longer in force out of the context.
-3. **A reproducible extraction and validation pipeline:** version-locked data, configuration and raw model answers are stored for every run, and the DK3 and DK4 knowledge bases are rebuilt deterministically from the stored outputs.
-4. **A four-step experimental design with automatic fairness checks:** a `preflight` command confirms that the conditions share the corpus, question sets, retrieval configuration and generation configuration before any result is reported.
-5. **Evaluation data for Vietnamese labor law:** a lookup set of 152 questions with paraphrase groups and out-of-scope questions, hard sets and a validity set on scope v3, a gold set of 290 sentences from 40 Articles, and an audit sheet of rejected norms.
-6. **An empirical comparison that reports negative results:** we show where structure helps (citation precision, stale provisions), where it does not (answer correctness, with small samples), and where automatic validation is blind (semantic errors).
-7. **A web application for real users:** reviewers import text, decide on each norm and publish immutable revisions, and readers ask questions over published knowledge bases, where only evidence of approved norms is used to answer.
+1. **An evidence-anchored legal knowledge schema:** each norm has a modality and typed slots, and each slot is a verbatim quote with character offsets that a program can check.
+2. **A validity-aware legal knowledge graph:** structural, reference and dated amendment edges between units, built by rules from pinned snapshots.
+3. **A reproducible extraction and validation pipeline:** version-locked data and stored raw model answers, from which the DK3 and DK4 knowledge bases are rebuilt deterministically.
+4. **A four-condition design with automatic fairness checks** (`preflight`) that run before any result is reported.
+5. **Evaluation data for Vietnamese labor law:** a 152-question lookup set, hard sets, a validity set, a 290-sentence gold set and a rejection-audit sheet.
+6. **An empirical comparison that reports negative results**, including where structure did not help and where validation is blind.
+7. **A web application for real users**, in which only evidence of approved norms is used to answer.
 
 ## 1.7. Report Structure
 
