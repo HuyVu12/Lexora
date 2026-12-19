@@ -336,6 +336,8 @@ def sect_pr(kind):
         edge = '<w:{0} w:val="thinThickSmallGap" w:sz="24" w:space="24" w:color="1F3864"/>'
         borders = "".join(edge.format(s) for s in ("top", "left", "bottom", "right"))
         return f'<w:sectPr>{size}<w:pgBorders w:offsetFrom="page">{borders}</w:pgBorders></w:sectPr>'
+    if kind == "inner":
+        return f"<w:sectPr>{size}</w:sectPr>"
     fmt = "lowerRoman" if kind == "front" else "decimal"
     return (f'<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/>{size}'
             f'<w:pgNumType w:fmt="{fmt}" w:start="1"/></w:sectPr>')
@@ -478,6 +480,8 @@ def main():
 
     report.cover()
     report.section("cover")
+    report.cover()  # inner title page (phu bia), same text without the border, added by Kha on 18/12
+    report.section("inner")
     report.supervisor_page()
     for _, text in before:
         report.markdown(text, front=True)
