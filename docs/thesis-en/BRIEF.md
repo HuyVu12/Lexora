@@ -26,8 +26,8 @@ Chapter 3. Product Design and Development
 Chapter 4. Implementation, Evaluation and Business Model
 4.1. Deployment Results; 4.2. Experimental Design; 4.3. Evaluation Datasets; 4.4. RQ1: Extraction Quality; 4.5. RQ2: Validation Effectiveness; 4.6. RQ3: Retrieval and Answer Quality; 4.7. Error Analysis; 4.8. Threats to Validity; 4.9. Entrepreneurial Orientation and Business Model
 
-Chapter 5. Conclusion and Product Roadmap
-5.1. Achievements; 5.2. Technical and Scientific Contributions; 5.3. Limitations; 5.4. Product Roadmap and Future Work; 5.5. Conclusion
+Conclusion and Product Roadmap (a separate part, not numbered as a chapter, as agreed with the supervisor on 17/11/2026)
+Achievements; Technical and Scientific Contributions; Limitations; Product Roadmap and Future Work; Final Remarks
 
 ## Markdown subset (build.py supports only this)
 
@@ -48,6 +48,7 @@ Chapter 5. Conclusion and Product Roadmap
 - `figures/fig-pipeline.png` knowledge-base construction pipeline from snapshot to published revision
 - `figures/fig-norm-example.png` one norm with its slots, each anchored to an exact quote with character offsets and the source hash
 - `figures/fig-conditions.png` the four representations DK1-DK4 side by side
+- `figures/shot-lookup.png` the "Law at a date" tool on Article 49 of Law 84/2015 at 1 August 2025, Clause 3 amended by Law 41/2024
 - `figures/fig-usecase.png` use-case diagram (admin, reviewer, reader, dev)
 - `figures/fig-datamodel.png` data model (document, unit, evidence, claim, review decision, KB revision, chat session)
 - `figures/shot-home.png`, `shot-review.png`, `shot-chat.png`, `shot-graph.png`, `shot-corpus.png`, `shot-questions.png`, `shot-audit.png`, `shot-results.png`, `shot-dev.png` app screenshots (home, claim review workbench, cited chat answer, KB graph, research corpus with parser review, question annotation, rejection audit labelling, results page T19 tab, dev monitoring)

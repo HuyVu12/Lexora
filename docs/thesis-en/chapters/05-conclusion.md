@@ -1,6 +1,6 @@
-# Chapter 5. Conclusion and Product Roadmap
+# Conclusion and Product Roadmap
 
-## 5.1. Achievements
+## Achievements
 
 @tbl:achievements compares the outcome with each specific objective of Section 1.3.
 
@@ -18,15 +18,15 @@ Table: Achievement against the specific objectives {#tbl:achievements}
 The objectives were met at pilot scale.
 The research findings are mixed, and Sections 4.4 to 4.6 give the detailed answers to RQ1 to RQ3: extraction is modest, the validator catches technical but not semantic errors, and structure improves citation precision and removes stale text without a significant gain in correctness.
 
-## 5.2. Technical and Scientific Contributions
+## Technical and Scientific Contributions
 
 1. **An evidence-anchored knowledge contract.** Every claim is tied to a quote with Unicode offsets and a SHA-256 of the normalized text, and a validator checks it.
 2. **A reproducible four-condition comparison.** DK1-DK4 share the same questions, retrieval settings, generator and judge, with preflight fairness checks and paired bootstrap statistics with Holm correction.
-3. **A validity-aware knowledge graph.** Structural, reference and dated amendment edges built by rules from pinned snapshots; the amendment edges produced the clearest effect of the study, removing stale units from the context on the validity set.
+3. **A validity-aware knowledge graph.** Structural, reference and dated amendment edges built by rules from pinned snapshots; the amendment edges kept stale units out of the context on all seven validity questions that have one, where DK1 to DK3 let them in for five.
 4. **A review-first web application.** Reviewers decide each claim and each uncovered sentence before publication, readers only see approved claims, and a monitoring page logs model use without storing prompts.
 5. **Negative results reported in full.** Structure improved citation precision and removed stale context but not correctness, and the validator misses semantic errors.
 
-## 5.3. Limitations
+## Limitations
 
 We list the limits that the reader must keep in mind.
 
@@ -40,7 +40,7 @@ We list the limits that the reader must keep in mind.
 - **Audit after the lock.** The 104-row rejection audit was labeled by both authors after the results lock (kappa 0.77) with model proposals visible (95 of 104 final labels equal them), and it covers validator v3, not v4.
 - **Model provider.** The scope v3 knowledge base was built with a closed model, which departs from the open-weight plan in the proposal.
 
-## 5.4. Product Roadmap and Future Work
+## Product Roadmap and Future Work
 
 The roadmap uses relative quarters from the end of this project and follows the target stack decided in November 2026, in which PostgreSQL was postponed until after the MVP freeze.
 It is a plan, not a commitment, and its order depends on the pilot results in Section 4.9.6.
@@ -65,7 +65,7 @@ Each needs its own evaluation in phase 2, for example calculator results against
 
 **Future research.** Next experiments should use labels from lawyers, larger held-out sets, a second human grader, and a re-run of extraction with prompts aligned to the gold conventions as a new, separately reported design.
 
-## 5.5. Conclusion
+## Final Remarks
 
 Lexora shows that a labor-law question answering system can keep every statement tied to an exact, hashed quote and gate it behind human review.
 In our pilot, structure did not make answers significantly more correct.

@@ -142,7 +142,7 @@ Building and validating knowledge, retrieving knowledge, cited question answerin
 This is a thesis-scale pilot with a small team.
 The held-out sets are small (8 to 46 questions per set), so confidence intervals are wide.
 Labels are from a single annotator per question and a model review, and agreement between two human annotators is available only for part of the gold set.
-We detail these limits in Sections 4.8 and 5.3.
+We detail these limits in Section 4.8 and in the Conclusion.
 
 ## 1.6. Contributions
 
@@ -159,4 +159,4 @@ We detail these limits in Sections 4.8 and 5.3.
 Chapter 2 reviews the market, existing solutions, requirements, theoretical foundations and related work.
 Chapter 3 describes the design and construction of Lexora, from data collection to the web application.
 Chapter 4 reports the deployment, the experiments for RQ1 to RQ3, the error analysis, the threats to validity and the business model.
-Chapter 5 summarizes the achievements and limitations and gives the product roadmap.
+The Conclusion, which is not numbered as a chapter, summarizes the achievements and limitations and gives the product roadmap.

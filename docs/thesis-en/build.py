@@ -55,6 +55,8 @@ class Report:
                 m = re.match(r"^# Chapter (\d+)\.", line)
                 if m:
                     chapter, figs, tbls = m.group(1), 0, 0
+                elif line.startswith("# Conclusion"):  # unnumbered final part: its tables are Table C.n
+                    chapter, figs, tbls = "C", 0, 0
                 if (m := FIGURE.match(line.strip())):
                     figs += 1
                     self.labels[m.group(3)] = f"Figure {chapter}.{figs}"
@@ -216,7 +218,7 @@ class Report:
         self.figs += 1
         file = ROOT / path
         if file.exists():
-            self.body.append(f'<w:p><w:pPr><w:pStyle w:val="FigureBody"/></w:pPr>{self.image(file)}</w:p>')
+            self.body.append(f'<w:p><w:pPr><w:pStyle w:val="FigureBody"/></w:pPr>{self.image(file, max_h_cm=11.0 if file.name.startswith("shot-") else 19.5)}</w:p>')
         else:
             self.problems.append(f"missing figure file: {path}")
             self.para(f"[[TBD: figure {path}]]", "FigureBody")
