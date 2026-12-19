@@ -315,7 +315,7 @@
   });
   C.grouped('#chart-rq3 .chart', {
     heading: 'RQ3 · Three hard sets pooled (cases, conflict, complex; held-out, scope v3)',
-    groups: ['Full-article recall @3,000 tokens', 'Correctness (judge, 0-1)', 'Fully correct (judge)', 'Character citation precision'],
+    groups: ['Evidence recall at 3,000 tokens', 'Correctness (judge, 0-1)', 'Fully correct (judge)', 'Citation precision by character'],
     series: [{ name: 'DK1', color: 'var(--dk1)', values: [0.578, 0.519, 0.185, 0.212] }, { name: 'DK2', color: 'var(--dk2)', values: [0.667, 0.574, 0.259, 0.335] },
              { name: 'DK3', color: 'var(--dk3)', values: [0.665, 0.611, 0.296, 0.328] }, { name: 'DK4', color: 'var(--dk4)', values: [0.668, 0.556, 0.185, 0.336] }],
     max: 0.8, ticks: [0, 0.2, 0.4, 0.6, 0.8], fs: 1.2, width: 1136, height: 460, fmt: (v) => v.toFixed(3),
@@ -324,11 +324,11 @@
   });
   C.grouped('#chart-validity .chart', {
     heading: 'RQ3 · Validity set (held-out, scope v3)',
-    groups: ['Full-article recall @3,000 tokens', 'Context contains a superseded unit (lower is better; 7 questions)'],
+    groups: ['Evidence recall at 3,000 tokens', 'Context with an outdated unit (lower is better; 7 questions)'],
     series: [{ name: 'DK1', color: 'var(--dk1)', values: [0.696, 0.714] }, { name: 'DK2', color: 'var(--dk2)', values: [0.756, 0.714] },
              { name: 'DK3', color: 'var(--dk3)', values: [0.867, 0.714] }, { name: 'DK4', color: 'var(--dk4)', values: [0.867, 0.000] }],
     max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], fs: 1.2, width: 1136, height: 440, fmt: (v) => v.toFixed(3),
-    marks: [{ group: 1, from: 2, to: 3, label: 'DK3 → DK4 -0.714, Holm p < 0.001' }],
+    marks: [{ group: 1, from: 2, to: 3, label: 'DK4: 0 of 7 questions, DK1 to DK3: 5 of 7' }],
   });
   C.stacked('#chart-errors .chart', {
     heading: 'Error analysis · 30 failures on the 18 held-out questions where conditions disagree',
