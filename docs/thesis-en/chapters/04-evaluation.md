@@ -10,6 +10,9 @@ Lexora runs on a shared deployment that the two annotators use to label question
 The server is a small GCP virtual machine (e2-micro, Debian 13) shared with other services; the Lexora process takes roughly 85 MB of memory.
 The application is published at `https://vlexora.duckdns.org` behind a Caddy reverse proxy that terminates HTTPS.
 The store is one SQLite file with a daily backup that keeps 14 copies, and every code update is preceded by a consistent backup.
+@fig:deployment shows the deployment: the application listens only on the Docker bridge of the VM, and its calls to the embedding server, the model provider and vbpl.vn are each opt-in.
+
+![Deployment diagram of the shared instance.](figures/fig-deployment.png){#fig:deployment}
 Semantic search in the chat uses BGE-M3 served from a separate CPU machine over an SSH tunnel.
 Because the server is reachable from the Internet, it uses the safeguards of Section 3.9 with random passwords, HTTPS-only cookies and an exact-origin check, and annotators cannot see which model wrote a claim in the rejection audit.
 
