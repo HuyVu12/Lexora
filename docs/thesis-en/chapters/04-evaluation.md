@@ -17,7 +17,7 @@ Because the server is reachable from the Internet, it uses the safeguards of Sec
 The figures below come from the recorded demo on the deployed application: a reviewer builds a knowledge base from Articles 24 to 27 of the Labor Code 2019 (probation), and an HR officer then asks a question against it.
 
 *Step 1: import.*
-The reviewer pastes the text of the four Articles, names the document and chooses to create a new knowledge base (@fig:shot-demo-1).
+The reviewer pastes the text of the four Articles, names the document and creates a new knowledge base with its own name (@fig:shot-demo-1).
 The document could also come from the offline catalog with the official text fetched from vbpl.vn, or from an uploaded TXT, HTML, DOCX or PDF file.
 The parser splits the text into Articles, Clauses and Points, and the rule-based extractor proposes norms on the same machine without calling a model.
 
@@ -28,7 +28,7 @@ The workbench lists 10 proposed norms and 2 sentences without a norm (@fig:shot-
 Each slot of a norm is highlighted on the source sentence in its own color, for example the subject in yellow and the action in green, and the validator's warnings are shown beside the norm, here that the normative nature needs confirmation.
 The reviewer approves, rejects or edits each norm, or approves the remaining norms of an Article at once.
 
-![Step 2: a proposed norm with its slots highlighted on the source sentence.](figures/shot-demo-2-highlight.png){#fig:shot-demo-2}
+![Step 2: a proposed norm with its slots highlighted on the source sentence (source text and validator warning in Vietnamese).](figures/shot-demo-2-highlight.png){#fig:shot-demo-2}
 
 *Step 3: every item decided.*
 Publishing stays blocked until every norm is decided and every sentence without a norm has a norm added by the reviewer or a "no norm" decision; in this run all 10 norms were approved and the 2 remaining sentences were marked as not a norm.
@@ -55,12 +55,8 @@ The application also has pages for the research corpus with parser review, quest
 
 ![Knowledge graph of a reviewed knowledge base.](figures/shot-graph.png){#fig:shot-graph}
 
-The results page (@fig:shot-results) presents the comparison of the four conditions in the main run as tables with the paired statistics, so the numbers of Sections 4.4 to 4.6 can also be browsed in the application.
-
-![Results page, main-run tab.](figures/shot-results.png){#fig:shot-results}
-
 **Automated checks.**
-The repository has 59 offline test modules that run with the Python standard library, plus web API tests that run when FastAPI is installed.
+The repository has 65 test modules; most run with the Python standard library alone, and the tests of optional parts such as the web API run when their packages are installed.
 A real-browser end-to-end script drives headless Chrome through sign-in, review, publish, chat and account management, captures the screenshots above, and fails on any console error.
 
 ## 4.2. Experimental Design
@@ -223,6 +219,7 @@ Our expectation was that it detects the technical error kinds it was designed fo
 We insert planted errors into clean DK4 norms, 30 per kind, and check each record on its own.
 The v3 column is the original gpt-oss base; the two v4 columns ran on 5 December 2026, offline, in exactly the configuration of the main run (validator v4 with lead-in inheritance) on the gpt-oss base (lookup set) and the Sonnet base (hard and validity sets).
 Validator v4 accepts modality words and values borrowed from the parent unit's lead-in, chosen to reject fewer correct norms.
+Each row of @tbl:rq2 groups related kinds, so it counts 30 for every kind it groups, less the norms where a kind could not be planted, for example a norm with no number to alter.
 
 Table: Share of planted errors rejected, by error kind. {#tbl:rq2}
 
@@ -343,30 +340,33 @@ Table: Lookup set, 46 questions. {#tbl:rq3-lookup}
 | Verification load (tokens per statement) | 206.2 | 141.1 | 140.1 | 137.3 |
 
 The lookup set is close to the ceiling (correctness 0.946 to 0.978, recall 0.970 to 0.987), so it cannot separate the conditions in answer quality.
-Citation precision of DK2 is higher than DK1 by 0.093 (Holm p 0.003), and DK4 is higher than DK1 by 0.105 (Holm p below 0.001).
+Citation precision of DK2 is higher than DK1 by 0.093, about 1.9 times (Holm p 0.003), and DK4 is higher than DK1 by 0.105 (Holm p below 0.001).
 The verification load drops from 206.2 tokens per statement for DK1 to 141.1 for DK2 (difference -65.1, Holm p below 0.001) and to 137.3 for DK4 (difference -69.3, Holm p below 0.001).
 Structured units let the model cite smaller, more exact passages, so a reader checks less text per claim.
 Evidence recall and correctness show no significant difference.
 
 ### 4.6.3. Validity Set (Scope v3)
 
-@tbl:rq3-validity gives the validity set.
+@tbl:rq3-validity and @fig:chart-validity give the validity set.
 
 Table: Validity set, 9 questions. {#tbl:rq3-validity}
 
 | Metric | DK1 | DK2 | DK3 | DK4 |
 |---|---|---|---|---|
 | Evidence recall at 3,000 tokens | 0.696 | 0.756 | 0.867 | 0.867 |
-| Context with an outdated unit, 7 questions that have one (lower is better) | 0.714 | 0.714 | 0.714 | 0.000 |
+| Context with an outdated unit (share of the 7 questions that have one; lower is better) | 0.714 | 0.714 | 0.714 | 0.000 |
 | Correctness (judge, 0-1) | 0.722 | 0.778 | 0.722 | 0.778 |
 | Fully correct (judge) | 0.556 | 0.667 | 0.667 | 0.667 |
 | Citation precision by character | 0.088 | 0.148 | 0.165 | 0.213 |
 | Verification load (tokens per statement) | 221.7 | 142.1 | 219.3 | 190.7 |
 
-The clearest effect of the whole study is here.
-The metric is computed over the seven of the nine validity questions that have an outdated unit.
+![Stale context and recall on the validity set.](figures/chart-validity.png){#fig:chart-validity}
+
+The outdated-unit metric is computed over the seven of the nine validity questions that have an outdated unit.
 For those seven questions, DK4 placed an outdated unit in the context for 0 of 7 questions, whereas DK1, DK2 and DK3 did so for 5 of 7 (difference -0.714, Holm p below 0.001 for DK3 to DK4 and for DK1 to DK4).
 This is a retrieval-side number that does not depend on the generation run; it reflects that DK4 is the only condition that uses the dated amendment edges of the knowledge graph to decide which units are in force.
+The evidence is thinner than the p value suggests: only five questions separate the conditions, all in the same direction, and an exact sign test on those five gives p = 0.06.
+We read the result as 5 of 7 against 0 of 7 on a set built from the same edges (Section 4.8.1), a check that the filter works rather than a precise estimate of its effect.
 The other validity metrics show no significant differences; the verification load differences between DK1, DK2, DK3 and DK4 are significant for three pairs (Holm p below 0.001, 0.028 and 0.047) but follow no consistent order of conditions.
 
 **Example.**
@@ -379,9 +379,14 @@ Table: One held-out validity question in the main run. {#tbl:rq3-example}
 |---|---|---|
 | Outdated unit in the context | Yes: Article 49, Clause 3 of the 2015 Law, original wording | No |
 | Answer | Article 75 of Law 41/2024, correct | Article 75 of Law 41/2024, correct |
-| Outdated unit cited | Yes, in every condition | No |
+| Outdated unit cited | Yes, in each of DK1, DK2 and DK3 | No |
 
-All four answers name the right article, so correctness does not differ, but DK1 to DK3 also put the replaced wording in front of the reader and DK4 does not.
+All four answers name the right article, so correctness does not differ.
+DK1 to DK3 also cite the replaced wording; here they use it to explain what changed, so no answer is wrong, but nothing in those conditions makes sure of that on another question.
+DK4 never shows the replaced wording.
+The same amendment edge drives the "Law at a date" tool of the application: on 1 August 2025 it marks Clause 3 of Article 49 as amended by Law 41/2024 from 1 July 2025 and shows the wording in force, which points to Article 75 (@fig:shot-lookup).
+
+![Article 49 of the Law on Occupational Safety and Health 2015 on 1 August 2025 in the "Law at a date" tool.](figures/shot-lookup.png){#fig:shot-lookup}
 
 ### 4.6.4. Generation Noise and Judge Reliability
 
@@ -412,11 +417,10 @@ The sample has no cases or conflict questions, so the outcome judge is not cover
 The analyses in this section are outside the frozen sets and the Holm family of the main pairs, and they are reported as exploratory.
 
 **Link-dependent set (scope v3).**
-On 23 November 2026, before any question was written, we declared a targeted test of the graph: 30 questions about a unit A that can be answered fully only with a unit B joined to A by a detail-guidance, sanction, internal-reference or amendment edge, plus five control questions that need no link.
-An agent drafted the questions, so the set tests a capability built from the graph and is not a sample of user questions.
-The declared gate was that DK3 with the declared graph variant (following resolved references in both directions from the top ten records) beats DK2 by at least 0.10 in leaf-complete recall at 3,000 tokens; on the drafts it passed (+0.146, 95% CI +0.066 to +0.231).
-Both authors then checked every question (kappa 0.65 on completeness) and removed 17 of the 30: all four amendment questions rested on provisions of Decree 152/2020 that expired by a statement naming their subject, which the amendment rules leave unresolved (Section 3.7), and several sanction and authority questions had an incomplete reference answer.
-Thirteen questions were kept by both authors and three more after adjudication (@tbl:rq3-link).
+On 23 November 2026, before any question was written, we declared a test of the graph: 30 questions about a unit A that can be answered fully only with a unit B joined to A by a detail-guidance, sanction, internal-reference or amendment edge, plus five control questions that need no link.
+An agent drafted the questions, so the set tests what the graph was built for and is not a sample of user questions.
+The declared gate was that DK3 with the declared graph variant (resolved references in both directions from the top ten records) beats DK2 by at least 0.10 in leaf-complete recall at 3,000 tokens; on the drafts it passed (+0.146, 95% CI +0.066 to +0.231).
+Both authors then checked every question (kappa 0.65 on completeness) and kept 16, 13 by agreement and 3 after adjudication; the four amendment questions went because they rested on expiry statements the amendment rules leave unresolved (Section 3.7), and several sanction and authority questions had an incomplete reference answer.
 
 Table: Leaf-complete recall at 3,000 tokens on the link questions; differences with wins and losses. {#tbl:rq3-link}
 
@@ -426,10 +430,9 @@ Table: Leaf-complete recall at 3,000 tokens on the link questions; differences w
 | 13 kept | 0.615 | 0.803 | 0.880 | 0.871 | +0.077 (3/0) | +0.067 (3/2) |
 | 16 adjudicated | 0.578 | 0.762 | 0.887 | 0.848 | +0.125 (5/0) | +0.086 (4/2) |
 
-On the checked questions the declared variant no longer passes the gate: +0.067 (95% CI -0.026 to +0.179) on 13 questions and +0.086 (-0.005 to +0.188) on 16.
-The graph of the main design, which follows only reference neighbors that match the question, adds 0.125 to DK2 on the 16 questions (95% CI +0.036 to +0.234) and never loses one, but this comparison was not the declared one and the subset was fixed after the first result was known, so it shows a direction only.
-Answers on the 16 questions give the same picture: correctness differs significantly only from DK1 to DK4 (+0.167, Holm p 0.036), while citation precision rises from DK2 to DK3 (0.320 to 0.443, Holm p 0.047).
-So on questions that need a linked unit, the graph helps the model cite the right passages more than it helps it reach the right conclusion.
+On the checked questions the declared variant no longer passes the gate (+0.086, 95% CI -0.005 to +0.188, on 16).
+The graph of the main design, which follows only reference neighbors that match the question, adds 0.125 to DK2 (95% CI +0.036 to +0.234) and never loses a question, but that comparison was not the declared one and the subset was fixed after the first result, so it shows a direction only.
+On the answers, correctness differs significantly only from DK1 to DK4 (+0.167, Holm p 0.036), while citation precision rises from DK2 to DK3 (0.320 to 0.443, Holm p 0.047): the graph helps the model cite the right passages more than it helps it reach the right conclusion.
 
 **Query analysis for enumeration questions.**
 DK3-q and DK4-q analyze the question with a model and keep only the norms whose normative nature and actor match it.
@@ -437,7 +440,7 @@ On 12 draft enumeration questions their recall was 0.375, against 0.783 for DK2,
 
 **Answer to RQ3.**
 Structure helps the verifiability of answers: DK2, DK3 and DK4 let the model cite more precise passages than DK1 (significant on the lookup set and, for DK2, on the pooled hard sets), at a lower verification load on the lookup set.
-The dated amendment edges of the knowledge graph, applied in DK4, remove outdated units from the context on the validity set, the only large and significant effect.
+The dated amendment edges of the knowledge graph, applied in DK4, remove outdated units from the context on the validity set (0 of 7 questions against 5 of 7).
 On a small link-dependent set checked by both authors, following reference edges raised evidence recall and citation precision over DK2, but the variant declared for that set did not pass its gate after the check, so this remains exploratory.
 We found no significant gain in answer correctness for any condition on any set, after correction for four comparisons and across two generations.
 DK3 and DK4 are almost the same as DK2 in retrieval on the hard sets, so the extracted knowledge adds no measured retrieval benefit beyond the structural units, and the order of DK3 and DK4 is within noise.
@@ -493,6 +496,7 @@ A manual review of the categories is still open.
 - **Record size differs between conditions.** DK1 chunks cover more units than DK2 to DK4 records, so any-fragment recall favors DK1; we therefore use leaf-complete recall under one token budget and character-level citation precision.
 - **Design choices made on dev data with model labels.** The packing variant, the DK1 chunk size, the prompt and the neighbor rule were chosen on dev data by a metric of one condition and then frozen. Ninety hard-set questions were used in pilot runs, so the hard-set held-out is not wholly unseen.
 - **Validator tuned on the experiment scope.** Versions v1 and v2 were too strict, and v3 and v4 were tuned after reading pilot outputs, before any RQ2 or RQ3 measurement; this is recorded in the decision log.
+- **Validity set built from the same edges.** The outdated and replacing units of each validity question come from the amendment edges that DK4 uses to filter, so the result for DK4 shows that the filter works as built on these questions; it is not an independent test of the edges, whose errors are discussed in Section 4.8.4.
 - **Generation and judge noise.** The second generation flips the order of DK3 and DK4, so differences of this size are not interpretable; the judge's own variation was not measured, and one human grader checked 32 answers.
 
 ### 4.8.2. Measurement Validity

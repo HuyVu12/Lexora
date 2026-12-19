@@ -82,19 +82,8 @@ We follow a build-measure-learn loop with three stages.
 2. **Pilot with a few HR teams (weeks 5-16).** Deploy on a local machine or a private VM, load the labor-law knowledge base, let one reviewer approve claims and let HR readers ask real questions.
 3. **Pricing and packaging test (weeks 17-24).** Offer subscription and on-premise options to pilot teams and record the responses.
 
-@tbl:metrics lists the pilot metrics.
-
-Table: Pilot metrics and decision thresholds {#tbl:metrics}
-
-| Metric | How measured | Threshold to proceed |
-|---|---|---|
-| Review throughput | Claims approved per reviewer hour | To be agreed after the first pilot week |
-| Answer acceptance | Share of answers that readers mark as useful and supported | To be agreed with pilot teams |
-| Time saved | Minutes per question compared with the current method | To be agreed with pilot teams |
-| Stale-answer rate | Answers citing a unit that is no longer in force | Zero tolerated; each case reviewed |
-| Willingness to pay | Stated and actual commitments | At least one paid pilot |
-
-We set the thresholds only after a baseline week, because choosing them now would be arbitrary.
+The pilot measures review throughput (claims approved per reviewer hour), answer acceptance by readers, minutes saved per question, the stale-answer rate (answers citing a unit no longer in force, each case reviewed, none tolerated) and willingness to pay (at least one paid pilot before going further).
+We set the other thresholds only after a baseline week, because choosing them now would be arbitrary.
 The first channel is direct contact, since the target group is small and trust matters more than reach.
 
 ### 4.9.7. Legal and Ethical Constraints
