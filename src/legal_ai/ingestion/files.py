@@ -15,6 +15,7 @@ from xml.etree import ElementTree
 from legal_ai.ingestion.vbpl_html import extract_paragraphs
 
 MAX_FILE_BYTES = 20_000_000
+MAX_DOCX_XML = 10_000_000  # Unzipped: a few KB of DOCX can expand to gigabytes, and each XML byte can cost ~20 bytes of memory.
 FORMATS = {".txt": "txt", ".html": "html", ".htm": "html", ".docx": "docx", ".pdf": "pdf"}
 _W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 _BLOCKS = {"p", "div", "br", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "table", "section", "article"}
@@ -72,11 +73,13 @@ def _html(data):
 def _docx(data):
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
-            xml = archive.read("word/document.xml")
-    except (zipfile.BadZipFile, KeyError) as exc:
+            if archive.getinfo("word/document.xml").file_size > MAX_DOCX_XML:
+                raise ValueError("Nội dung DOCX quá lớn sau khi giải nén (tối đa 10 MB)")
+            root = ElementTree.fromstring(archive.read("word/document.xml"))
+    except (zipfile.BadZipFile, KeyError, ElementTree.ParseError) as exc:
         raise ValueError("Tệp không phải DOCX hợp lệ") from exc
     paragraphs = []
-    for paragraph in ElementTree.fromstring(xml).iter(f"{_W}p"):
+    for paragraph in root.iter(f"{_W}p"):
         parts = []
         for node in paragraph.iter():
             if node.tag == f"{_W}t":
