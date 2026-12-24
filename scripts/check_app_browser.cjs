@@ -262,6 +262,13 @@ async function main() {
     await evaluate('__select("kết quả thử việc cho người lao động"); __click(".editor .btn.primary"); true');
     await waitFor('document.querySelector(".card").innerText.includes("Đã chỉnh sửa")', 'edited norm');
     await capture('review-edited');
+    // Pressing the taken decision again would drop the edit with it, so it asks first; keeping it changes nothing.
+    await evaluate('document.querySelector(".card .decide-approve").click(); true');
+    await waitFor('!!document.querySelector(".card dialog[open]")', 'question before an edited norm loses its edit');
+    await capture('review-undo-edited');
+    await evaluate('document.querySelector(".card dialog[open] .btn.quiet").click(); true');
+    await waitFor('!document.querySelector(".card dialog[open]")', 'question closed');
+    assert(await evaluate('document.querySelector(".card").innerText.includes("Đã chỉnh sửa") && document.querySelector(".card .decide-approve").getAttribute("aria-pressed") === "true"'), 'the edit and the approval stay');
     await evaluate('__select("chấm dứt thỏa thuận thử việc"); true');
     await waitFor('!!document.querySelector(".selection-add")', 'floating add-from-selection button');
     await capture('review-selection');

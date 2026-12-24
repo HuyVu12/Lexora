@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ConfirmDialog from './ConfirmDialog.svelte';
 	import Icon from './Icon.svelte';
 	import Term from './Term.svelte';
 	import type { Claim, Unit } from '#lib/types.js';
@@ -57,7 +58,14 @@
 		}
 	}
 
-	const decide = (value: 'approve' | 'reject') => run(() => review(claim.id, claim.decision === value ? 'clear' : value));
+	// Undoing a decision deletes its whole record, edits and note included, so it asks first when there is something to lose.
+	let undoOpen = $state(false);
+	const undo = () => run(() => review(claim.id, 'clear'));
+	const decide = (value: 'approve' | 'reject') => {
+		if (claim.decision !== value) return run(() => review(claim.id, value));
+		if (claim.edited || claim.reviewer_note) undoOpen = true;
+		else return undo();
+	};
 	const useSelection = () =>
 		run(async () => {
 			const anchor = selectionAnchor(units);
@@ -156,6 +164,9 @@
 			</div>
 		</div>
 	{/if}
+	<ConfirmDialog bind:open={undoOpen} title={t('review.undo.title')} confirmLabel={t('review.undo.go')} cancelLabel={t('review.undo.keep')} tone="danger" onconfirm={undo}>
+		<p>{t('review.undo.body')}</p>
+	</ConfirmDialog>
 </article>
 
 <style>
