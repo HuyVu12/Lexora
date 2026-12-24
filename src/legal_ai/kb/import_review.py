@@ -11,6 +11,7 @@ from copy import deepcopy
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import json
+import re
 from pathlib import Path
 import sqlite3
 import unicodedata
@@ -24,7 +25,7 @@ from legal_ai.ingestion.plain_parser import is_plain, join_wrapped, parse_plain
 from legal_ai.kb import source_check
 from legal_ai.kb.graph import GRAPH_VERSION, make_graph
 from legal_ai.normalization.text import normalize
-from legal_ai.schemas.contract import VERSION, validate_claim
+from legal_ai.schemas.contract import MODALITY_CUES, VERSION, validate_claim
 from legal_ai.schemas.ontology import ENTITY_KINDS as KINDS, MODALITIES, NORM_SLOTS as SLOTS
 from legal_ai.validation.evidence import check_evidence
 
@@ -102,19 +103,38 @@ def sentence_anchor(claim, evidence):
     return max(rows, key=lambda r: (r["end"] - r["start"], -r["start"])) if rows else None
 
 
+# What makes a sentence above a list a rule of its own (`lead_rules`).
+LEAD_LIMIT = re.compile(r"(?<!\w)(?:chỉ được|nhưng|không quá|không được quá|ít nhất|tối đa|tối thiểu|trong thời hạn \d+)(?!\w)", re.IGNORECASE)
+LEAD_CUE = re.compile(r"(?<!\w)(?:" + "|".join(sorted({cue for cues in MODALITY_CUES.values() for cue in cues}, key=len, reverse=True)) + r")(?!\w)", re.IGNORECASE)
+
+
+def lead_rules(unit):
+    """Sentences of a unit with children that state a rule of their own, so no child can carry it: a whole sentence with
+    a normative cue, or the line introducing a list that also sets a limit ("... nhưng chỉ được thử việc một lần ...:").
+    A line that only introduces its list ("Người lao động có các quyền sau đây:") is read with the list."""
+    if unit["unit_type"] not in {"article", "clause"}:
+        return []
+    return [(start, end, text) for start, end, text in sentences(unit)
+            if (LEAD_LIMIT if unit["text"][end:].lstrip().startswith(":") else LEAD_CUE).search(text)]
+
+
 def coverage_gaps(graph):
-    """Sentences of leaf units that no claim touches. Each must be covered or dismissed before publish."""
+    """Sentences no claim touches, in leaf units and in `lead_rules`. Each must be covered or dismissed before publish."""
     _, units, evidence, claims = graph_parts(graph)
     covered = {}
+    parents = {unit["parent_id"] for unit in units}
+    versions = {unit["unit_version_id"]: unit for unit in units}
     for claim in claims:
         for eid in claim["evidence_ids"]:
             row = evidence.get(eid)
-            if row:
+            # A child's claim quotes the lead-in as its scope; that does not cover the rule stated there.
+            if row and (row["unit_version_id"] == claim["source_unit_version_ids"][0]
+                        or versions[row["unit_version_id"]]["unit_id"] not in parents):
                 covered.setdefault(row["unit_version_id"], []).append((row["start"], row["end"]))
     gaps = []
-    for unit in leaf_units(units):
+    for unit in units:
         spans = covered.get(unit["unit_version_id"], [])
-        for start, end, text in sentences(unit):
+        for start, end, text in lead_rules(unit) if unit["unit_id"] in parents else sentences(unit):
             if not any(a < end and start < b for a, b in spans):
                 gaps.append({"id": f"gap:{unit['unit_version_id']}:{start}", "unit_version_id": unit["unit_version_id"],
                              "unit_id": unit["unit_id"], "start": start, "end": end, "text": text})
@@ -713,11 +733,11 @@ class ReviewStore:
     def _add_claim(self, db, draft, payload):
         """A reviewer-created claim anchored to an exact sentence; its slots are then filled with Sửa."""
         _, units, evidence, claims = graph_parts(draft["graph"])
-        leaves = {u["unit_version_id"]: u for u in leaf_units(units)}
+        leaves = {u["unit_version_id"] for u in leaf_units(units)}
         version, start, end = payload.get("unit_version_id"), payload.get("start"), payload.get("end")
-        unit = leaves.get(version)
-        if unit is None:
-            raise ValueError("Chỉ thêm quy phạm từ một khoản hoặc điểm không có đơn vị con")
+        unit = next((u for u in units if u["unit_version_id"] == version), None)
+        if unit is None or not (version in leaves or any((start, end) == row[:2] for row in lead_rules(unit))):
+            raise ValueError("Chỉ thêm quy phạm từ một khoản, điểm không có đơn vị con hoặc từ câu dẫn tự nêu quy tắc")
         if type(start) is not int or type(end) is not int or not 0 <= start < end <= len(unit["text"]):
             raise ValueError("Vị trí câu trích không hợp lệ")
         quote = unit["text"][start:end]
