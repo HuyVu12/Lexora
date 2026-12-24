@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from functools import lru_cache
 import json
 import math
+import re
 import threading
 import unicodedata
 from uuid import uuid4
@@ -19,6 +20,14 @@ from legal_ai.validation.evidence import check_evidence
 
 # This is a conservative lexical relevance gate, not a legal entailment test.
 STOP = set("tôi em mình bạn xin hỏi là thì mà và của cho với về được những các một có không phải gì nào bao nhiêu như thế nào trong theo hay hãy biết giúp đang cần ai người lao động sử dụng".split())
+# Phrases that ask for a value or name the two parties say nothing about the topic, so they are no missing evidence
+# either: "Thử việc được bao lâu?" asks about "thử việc" although no approved sentence holds the word "lâu".
+ASKING = re.compile(r"(?<!\w)(?:bao lâu|bao lau|phần trăm|phan tram|mấy|khi nào|khi nao|lúc nào|ra sao|thì sao|"
+                    r"tại sao|vì sao|công ty|cong ty|nhân viên|nhan vien)(?!\w)")
+# Everyday words and the statute wording that answers them: a passage holding the second also counts as holding the first.
+EVERYDAY = (("tối thiểu", "ít nhất"), ("tối đa", "không quá"), ("dài nhất", "không quá"), ("nghỉ phép", "nghỉ hằng năm"),
+            ("tăng ca", "làm thêm giờ"), ("nghỉ việc", "chấm dứt hợp đồng"), ("đuổi việc", "sa thải"), ("cưới", "kết hôn"),
+            ("trễ", "chậm"))
 MAX_CONTEXT_CHARS = 10_000
 MAX_SESSION_KBS = 5
 # Calibrated on gemini-embedding-001 (768 dims): related legal sentences ~0.8, unrelated ~0.6.
@@ -146,19 +155,19 @@ def word_key(word, exact):
 @lru_cache(maxsize=8192)
 def passage_index(text):
     """Key counts (accented and folded form of every word) and adjacent word pairs of one passage. Shared: read only."""
-    words = tokens(text)
-    counts = Counter()
-    for word in words:
-        counts[word_key(word, True)] += 1
-        counts[word_key(word, False)] += 1
-    pairs = frozenset((word_key(a, exact), word_key(b, exact)) for a, b in zip(words, words[1:]) for exact in (True, False))
-    return counts, pairs
+    counts, pairs, spaced = Counter(), set(), " " + " ".join(tokens(text.casefold())) + " "
+    for words in [spaced.split()] + [everyday.split() for everyday, statute in EVERYDAY if f" {statute} " in spaced]:
+        for exact in (True, False):
+            keys = [word_key(word, exact) for word in words]
+            counts.update(keys)
+            pairs.update(zip(keys, keys[1:]))
+    return counts, frozenset(pairs)
 
 
 def question_index(question):
     """The question's content keys (stopwords removed) and the adjacent pairs of content words in it."""
     keys, pairs, previous = set(), set(), None
-    for word in tokens(question.casefold()):
+    for word in tokens(ASKING.sub(" là ", unicodedata.normalize("NFC", question.casefold()))):
         folded = terms(word)
         if word in STOP or (word.isascii() and folded and folded[0] in STOP_FOLDED) or not folded:
             previous = None

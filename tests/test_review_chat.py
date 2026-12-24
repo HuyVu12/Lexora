@@ -206,6 +206,17 @@ class ReviewChatTests(unittest.TestCase):
         similar[0] = 0.9
         self.assertEqual(len(hybrid_retrieve(passages, "Giá xăng hôm nay?", similar)), 1)
 
+    def test_everyday_wording_finds_the_statute_wording(self):
+        passages = self.gate_passages()
+        for question in ("Lương thử việc tối thiểu là bao nhiêu phần trăm?", "Lương thử việc tối thiểu mấy phần trăm?",
+                         "luong thu viec toi thieu la bao nhieu phan tram"):
+            cited = retrieve(passages, question)
+            self.assertTrue(cited, question)
+            self.assertIn("85%", cited[0]["evidence"]["quote"], question)
+        self.assertTrue(retrieve(passages, "Thử việc được bao lâu?"), "\"bao lâu\" asks for a value, it is not the topic")
+        for question in ("Mua nhà trả góp lãi suất mấy phần trăm?", "Công ty cổ phần cần tối thiểu mấy cổ đông?", "Sổ đỏ bao lâu thì có?"):
+            self.assertEqual(retrieve(passages, question), [], question)
+
     def test_out_of_scope_chat_question_gets_the_no_evidence_answer(self):
         revision = self.publish(self.GATE_TEXT, reject_secret=False, name="Kho cổng căn cứ")
         session = self.chat.start([revision["kb_id"]])
