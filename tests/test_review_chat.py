@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+import threading
 import unittest
 from unittest.mock import patch
 
@@ -55,6 +56,30 @@ class ReviewChatTests(unittest.TestCase):
         self.assertIn("dong", query_terms("Hợp đồng của người lao động"))
         self.assertNotIn("toi", query_terms("Tôi muốn hỏi về hợp đồng"))
         self.assertNotIn("toi", query_terms("toi muon hoi ve hop dong"), "unaccented input still drops the folded stopword")
+
+    def test_a_slow_model_call_blocks_no_other_question_and_loses_no_turn(self):
+        entered, release = threading.Event(), threading.Event()
+
+        class Slow(FakeProvider):
+            def generate(self, question, citations):
+                entered.set()
+                release.wait(10)
+                return super().generate(question, citations)
+        session = ChatService(self.store, Slow()).start([self.publish()["kb_id"]])
+        chat = ChatService(self.store, Slow())
+        question = "thông báo kết quả thử việc"
+        slow = threading.Thread(target=chat.ask, args=(session["id"], question, "llm", True), daemon=True)
+        quick = threading.Thread(target=chat.ask, args=(session["id"], question), daemon=True)
+        slow.start()
+        try:
+            self.assertTrue(entered.wait(10))
+            quick.start()
+            quick.join(5)
+            self.assertFalse(quick.is_alive(), "a question without the model waited for another one's model call")
+        finally:
+            release.set()
+            slow.join(10)
+        self.assertEqual([t["mode"] for t in chat.session(session["id"])["turns"]], ["extractive", "llm"])
 
     def test_unconfirmed_baseline_and_draft_cannot_start_chat(self):
         seed = self.root / "seed.json"

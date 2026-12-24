@@ -559,44 +559,43 @@ class ChatService:
             raise ValueError("Câu hỏi cần có nội dung, tối đa 1500 ký tự")
         if mode not in {"extractive", "llm"}:
             raise ValueError("invalid_chat_mode")
-        # Serialize updates to avoid losing turns and never hold SQLite locks over network I/O.
-        with self._lock:
-            session = self.session(session_id)
-            passages, kbs = self._passages(session["bindings"])
-            citations, retrieval = self._retrieve(passages, kbs, question, semantic is True)
-            response = {"schema_version": "review-chat-v2", "mode": mode, "retrieval": retrieval,
-                        "bindings": [{k: b[k] for k in ("kb_id", "kb_name", "revision_id")} for b in session["bindings"]],
-                        "question": question.strip(), "citations": citations, "statements": [], "legal_status": "unknown",
-                        "status": "sources_found" if citations else "insufficient_evidence",
-                        "note": ("Tra cứu đoạn đã duyệt theo từ khóa và ngữ nghĩa" if retrieval["mode"] == "hybrid"
-                                 else "Tra cứu đoạn đã duyệt theo từ khóa (tìm theo ngữ nghĩa đang được chuẩn bị, hãy hỏi lại sau ít phút)"
-                                 if retrieval.get("reason") == "embedding_warming" else "Tra cứu đoạn đã duyệt theo từ khóa")
-                                + "; chưa phải câu trả lời tổng hợp. Hãy đối chiếu nguyên văn, không suy ra hiệu lực hiện hành."}
-            if mode == "llm":
-                if self.provider is None:
-                    response.update(status="provider_disabled", note="Chưa bật model. Bạn vẫn có thể tra cứu nguồn local.")
-                elif any(kb["data_class"] != "public" for kb in kbs):
-                    response.update(status="private_transfer_blocked", note="Cuộc trò chuyện có kho riêng tư nên không gửi dữ liệu sang model. Bạn vẫn có thể tra cứu nguồn local.")
-                elif allow_public_transfer is not True:
-                    response.update(status="transfer_not_approved", note="Cần xác nhận cho từng lượt gửi câu hỏi và trích đoạn công khai sang 9Router.")
-                elif citations:
-                    try:
-                        result = self.provider.generate(question.strip(), citations)
-                        validated = validate_generation(result["content"], citations)
-                        response.update(**validated, usage=result.get("usage", {}),
-                                        note="Câu trả lời do model tạo. Đã kiểm tra citation thuộc bundle, chưa xác minh ngữ nghĩa hoặc hiệu lực pháp luật.")
-                        if validated["status"] == "insufficient_evidence":
-                            # Passages were found; the model judged that they do not answer the question.
-                            response.update(status="model_insufficient",
-                                            note="Model cho rằng các đoạn tìm được chưa đủ để trả lời. Hãy xem nguyên văn bên dưới hoặc hỏi cụ thể hơn.")
-                    except ProviderError as exc:
-                        response.update(status="provider_error", error_code=exc.code, note="Model chưa trả lời được; có thể xem các đoạn nguồn local bên dưới.")
-                    except (ValueError, TypeError):
-                        response.update(status="answer_rejected", note="Đầu ra model không đạt schema/citation gate; không hiển thị câu trả lời chưa đạt. Có thể xem nguyên văn bên dưới.")
-            response["id"] = uuid4().hex
-            response["created_at"] = datetime.now(timezone.utc).isoformat()
-            with self.store.connect() as db:
-                body = json.loads(db.execute("SELECT body FROM chat_sessions WHERE id=?", (session_id,)).fetchone()[0])
-                body["turns"].append(response)
-                db.execute("UPDATE chat_sessions SET body=? WHERE id=?", (canonical(body), session_id))
+        session = self.session(session_id)
+        passages, kbs = self._passages(session["bindings"])
+        citations, retrieval = self._retrieve(passages, kbs, question, semantic is True)
+        response = {"schema_version": "review-chat-v2", "mode": mode, "retrieval": retrieval,
+                    "bindings": [{k: b[k] for k in ("kb_id", "kb_name", "revision_id")} for b in session["bindings"]],
+                    "question": question.strip(), "citations": citations, "statements": [], "legal_status": "unknown",
+                    "status": "sources_found" if citations else "insufficient_evidence",
+                    "note": ("Tra cứu đoạn đã duyệt theo từ khóa và ngữ nghĩa" if retrieval["mode"] == "hybrid"
+                             else "Tra cứu đoạn đã duyệt theo từ khóa (tìm theo ngữ nghĩa đang được chuẩn bị, hãy hỏi lại sau ít phút)"
+                             if retrieval.get("reason") == "embedding_warming" else "Tra cứu đoạn đã duyệt theo từ khóa")
+                            + "; chưa phải câu trả lời tổng hợp. Hãy đối chiếu nguyên văn, không suy ra hiệu lực hiện hành."}
+        if mode == "llm":
+            if self.provider is None:
+                response.update(status="provider_disabled", note="Chưa bật model. Bạn vẫn có thể tra cứu nguồn local.")
+            elif any(kb["data_class"] != "public" for kb in kbs):
+                response.update(status="private_transfer_blocked", note="Cuộc trò chuyện có kho riêng tư nên không gửi dữ liệu sang model. Bạn vẫn có thể tra cứu nguồn local.")
+            elif allow_public_transfer is not True:
+                response.update(status="transfer_not_approved", note="Cần xác nhận cho từng lượt gửi câu hỏi và trích đoạn công khai sang 9Router.")
+            elif citations:
+                try:
+                    result = self.provider.generate(question.strip(), citations)
+                    validated = validate_generation(result["content"], citations)
+                    response.update(**validated, usage=result.get("usage", {}),
+                                    note="Câu trả lời do model tạo. Đã kiểm tra citation thuộc bundle, chưa xác minh ngữ nghĩa hoặc hiệu lực pháp luật.")
+                    if validated["status"] == "insufficient_evidence":
+                        # Passages were found; the model judged that they do not answer the question.
+                        response.update(status="model_insufficient",
+                                        note="Model cho rằng các đoạn tìm được chưa đủ để trả lời. Hãy xem nguyên văn bên dưới hoặc hỏi cụ thể hơn.")
+                except ProviderError as exc:
+                    response.update(status="provider_error", error_code=exc.code, note="Model chưa trả lời được; có thể xem các đoạn nguồn local bên dưới.")
+                except (ValueError, TypeError):
+                    response.update(status="answer_rejected", note="Đầu ra model không đạt schema/citation gate; không hiển thị câu trả lời chưa đạt. Có thể xem nguyên văn bên dưới.")
+        response["id"] = uuid4().hex
+        response["created_at"] = datetime.now(timezone.utc).isoformat()
+        # Lock only the read-append-write, so turns are never lost and one slow model call never blocks other chats.
+        with self._lock, self.store.connect() as db:
+            body = json.loads(db.execute("SELECT body FROM chat_sessions WHERE id=?", (session_id,)).fetchone()[0])
+            body["turns"].append(response)
+            db.execute("UPDATE chat_sessions SET body=? WHERE id=?", (canonical(body), session_id))
         return response
