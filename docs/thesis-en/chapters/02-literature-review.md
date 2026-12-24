@@ -11,12 +11,9 @@ Legal information in Vietnam is therefore published as a layered and frequently 
 
 The official source is the National Database of Legal Documents at vbpl.vn, operated under the Ministry of Justice [@vbplweb2026].
 It publishes the authoritative text and the official metadata of each document, including its effect status.
-Around it, commercial legal portals have grown, such as Thu Vien Phap Luat and LuatVietnam.
-These portals aggregate documents, add search, notifications of new documents, consultation services and, more recently, assistants based on language models.
-LuatVietnam, for example, lists document lookup, document analysis, lawyer consultation, calculators and an assistant named "AI Luat" among its services, with some information restricted to subscribers of paid packages [@luatvietnamweb2026].
+Commercial portals such as Thu Vien Phap Luat and LuatVietnam add search, notices of new documents, consultation and, more recently, assistants based on language models: LuatVietnam lists document lookup, document analysis, lawyer consultation, calculators and an assistant named "AI Luat" among its services, with some information restricted to subscribers of paid packages [@luatvietnamweb2026].
 
-In parallel, general-purpose conversational assistants are widely available and are used by non-specialists to ask legal questions.
-Their answers are fluent but are not tied to a version of a Vietnamese legal text, and the literature on hallucination shows that this is a real risk in the legal domain (Section 2.5.1).
+General-purpose chat assistants are also used by non-specialists for legal questions; their answers are fluent but not tied to a version of a Vietnamese legal text (Section 2.5.1).
 At the international level, vendors such as LexisNexis, Thomson Reuters and Harvey market AI research assistants that link answers to source documents [@lexisweb2026; @harveyweb2026].
 We found no reliable public statistics on the size of the Vietnamese legal-information or legal-technology market, so we do not quote any and describe the market qualitatively.
 
@@ -55,22 +52,18 @@ Table: Comparison of existing solutions for Vietnamese labor-law questions {#tbl
 | International legal AI (Lexis+ AI, CoCounsel, Harvey) | Linked citations to source documents (vendor claim) | Lawyer in the loop by usage | Citator tools for their own jurisdictions | No; other jurisdictions | Yes |
 | Lexora | Exact quotes with character offsets and SHA-256 | Every claim approved before publication | Amendment edges at unit level (research scope) | Yes, Vietnamese labor law | Cited, only over approved evidence |
 
-The table shows a gap rather than a failure of existing products.
-Official and commercial databases give authoritative documents but leave reasoning to the reader.
-General chatbots answer fluently but cannot prove their statements.
+Official and commercial databases give authoritative documents but leave reasoning to the reader, and general chatbots cannot prove their statements.
 International tools provide citation links, yet independent testing found that three leading legal research tools, each of which uses retrieval, still produced incorrect or misgrounded answers between 17% and 33% of the time [@magesh2024hallucination].
 That study concerned United States law and does not describe Vietnamese tools, but it shows that retrieval alone does not remove the need for verification.
-Lexora occupies the position where every statement is traceable to the exact words of a source and a human accepts the knowledge first.
+Lexora takes the position where every statement is traceable to the exact words of a source and a human accepts the knowledge first.
 Its scope is far narrower than the commercial portals: one area of law, a small corpus, and no claim of legal advice.
 
 ## 2.4. System Requirements Analysis
 
 The requirements below are derived from what Lexora implements, as documented in the repository guide, the feature documents and the architecture document.
-Priority is M (must), S (should) or C (could).
+@tbl:fr and @tbl:nfr list them with a priority of M (must), S (should) or C (could).
 
 ### 2.4.1. Functional Requirements
-
-@tbl:fr lists the functional requirements.
 
 Table: Functional requirements {#tbl:fr}
 
@@ -87,8 +80,6 @@ Table: Functional requirements {#tbl:fr}
 | FR9 | Supporting features: knowledge graph view, research corpora and question annotation, model-call monitoring without prompts, optional semantic search | S |
 
 ### 2.4.2. Non-Functional Requirements
-
-@tbl:nfr lists the non-functional requirements.
 
 Table: Non-functional requirements {#tbl:nfr}
 
@@ -236,7 +227,7 @@ We compute recall over **canonical unit identifiers**: every record of every con
 Plain recall has a bias: a larger record covers more units and hits more easily without being more useful to the generator.
 We therefore report retrieval at a **fixed token budget** of the packed context.
 
-The primary retrieval metric is **leaf-complete recall** at a 3,000-token budget, called full-article recall in some tables.
+The primary retrieval metric is **leaf-complete recall** at a 3,000-token budget.
 Each answer unit is split into its leaf units plus the lead-in sentences of the nodes on its path, and a piece counts only if all its text lies inside the packed context.
 Only the text actually printed in the context is counted, so a fixed-token chunk is credited for its own span only.
 The older recall counts a unit as found when any record carries its identifier, so it measures whether some fragment got in, not whether the evidence is complete.
@@ -295,7 +286,7 @@ Later work trains Vietnamese legal retrievers on large sets of LLM-generated syn
 These resources evaluate whether the right provision is found or the right answer is given; they do not measure how the knowledge is represented, whether a generated statement is grounded in an exact quote, or whether a retrieved provision is still in force.
 
 **Norm extraction from legislation.**
-Rule extraction from regulations has a long tradition of linguistically oriented, rule-based methods, for example the extraction of conditional and deontic rules from the US Code of Federal Regulations with the GATE framework [@wyner2011rule].
+Rule extraction from regulations has long used rule-based methods, for example for conditional and deontic rules in the US Code of Federal Regulations [@wyner2011rule].
 Dragoni et al. combine lexical resources, syntax-based rules and logic-based dependencies between text chunks to extract machine-readable rules from an Australian consumer protection code [@dragoni2018combining].
 In requirements engineering, Sleimi et al. define a conceptual model of semantic legal metadata, such as actor, condition, exception and sanction, and extract it with NLP rules from Luxembourgish legislation [@sleimi2018metadata].
 Their metadata types are close to the slots of a Lexora norm.
@@ -304,12 +295,11 @@ These studies evaluate extraction as a task of its own on English or European te
 **RAG for law.**
 Legal RAG systems commonly index text by passage or by provision and let an LLM answer.
 Independent evaluation shows that even commercial tools with retrieval still produce incorrect or unsupported answers [@magesh2024hallucination].
-LegalBench-RAG traces the context used by LegalBench questions back to exact spans of the source documents and evaluates the retrieval step on its own, which shows that chunking and retrieval choices matter for legal RAG [@pipitone2024legalbenchrag]; its corpus covers contracts and other private-law documents, not statutes.
-Graph-based RAG builds an entity knowledge graph with an LLM and answers questions about a whole corpus from summaries of its communities [@edge2024graphrag]; it targets synthesis across sources, and we do not evaluate it here.
-Our leaf-complete recall is similar in spirit, since it also scores retrieval against exact spans, here the leaf units of a Vietnamese statute.
+LegalBench-RAG traces the context used by LegalBench questions back to exact spans of the source documents and evaluates the retrieval step on its own [@pipitone2024legalbenchrag], as our leaf-complete recall does for the leaf units of a statute; its corpus covers contracts and other private-law documents, not statutes.
+Graph-based RAG answers questions about a whole corpus from summaries of an LLM-built entity graph [@edge2024graphrag]; we do not evaluate it here.
 
 **Positioning.**
-Compared with these directions, this work differs in three ways.
+This work differs from these directions in three ways.
 1. Knowledge is extracted into norms with **verbatim evidence for every slot**, so it is partly machine-verifiable and traceable to character offsets.
 2. The effect of knowledge organization is measured with a **four-condition controlled design**, in which each condition changes one factor over the same corpus, questions, retriever and generator.
 3. Evaluation spans extraction (RQ1), validation (RQ2) and retrieval and answers (RQ3), on Vietnamese labor law.

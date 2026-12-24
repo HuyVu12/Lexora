@@ -25,7 +25,6 @@ The results are reported in Chapter 4.
 
 The minimum viable product, frozen on 27 November 2026, contains pinned-snapshot import, structure parsing, norm extraction, human review with publication of revisions, cited chat over approved evidence, a knowledge graph view, the research tools and role-based accounts.
 It runs on a local machine first and is also deployed on a small cloud VM for annotators (Section 4.1).
-Since early November 2026 the web layer, the interface and the graph view were migrated to a production-style stack, while the core pipeline remains standard-library Python for reproducibility.
 
 ## 3.2. System Architecture
 
@@ -68,21 +67,35 @@ Accounts are created by an administrator; there is no self sign-up.
 
 Table: Actors and main use cases {#tbl:actors}
 
-| Actor | Main use cases | Restrictions |
-|---|---|---|
-| Reader | Ask questions over published knowledge bases; open the cited source passage; rename or hide own chats | Sees only published bases and own chats |
-| Reviewer | Everything a reader does; import sources; review, edit and decide norms; publish revisions; use the research tools | Publication records the reviewer's name and reason |
-| Administrator | Everything a reviewer does; manage accounts and roles | Cannot change model-call limits |
-| Developer (monitoring) | Everything a reader does; view model calls, usage and experiment results; set limits and switches | Sees counts and metadata only, never question or answer text |
+| Actor | Main use cases | Restrictions | Requirements |
+|---|---|---|---|
+| Reader | Ask questions over published knowledge bases; open the cited source passage; rename or hide own chats; use the HR tools (Section 3.9) | Sees only published bases and own chats | FR1, FR7, FR8 |
+| Reviewer | Everything a reader does; import sources; review, edit and decide norms; publish revisions; use the research tools | Publication records the reviewer's name and reason | FR2-FR6, FR9 |
+| Administrator | Everything a reviewer does; manage accounts and roles | Cannot change model-call limits | FR1 |
+| Developer (monitoring) | Everything a reader does; view model calls, usage and experiment results; set limits and switches | Sees counts and metadata only, never question or answer text | FR9 |
 
 ![Use-case diagram of Lexora for the four actors: reader, reviewer, administrator and developer.](figures/fig-usecase.png){#fig:usecase}
 
 The research tools (corpus management, question labeling, gold labeling and the rejection audit) are used by reviewers, here the two authors acting as annotators.
 A reader never sees a norm that has not been approved.
 
+@tbl:ucspec specifies the three use cases that carry the main flow of the product: a reviewer imports a source, reviews it and publishes a revision, and a reader asks questions over the published revision.
+
+Table: Specification of the three main use cases {#tbl:ucspec}
+
+| | UC1 Import a source document | UC2 Review norms and publish a revision | UC3 Ask a cited question |
+|---|---|---|---|
+| Actor | Reviewer | Reviewer | Reader (and every other role) |
+| Requirements | FR2, FR3, FR4 | FR5, FR6 | FR7, FR8 |
+| Precondition | Signed in as reviewer or administrator | A draft exists with every claim proposed | Signed in; at least one published knowledge base |
+| Main flow | 1. Choose a source: catalog entry, one vbpl.vn link, file or pasted text. 2. Choose the target: a new base or the current revision of an existing one. 3. Choose rules or a model for extraction. 4. The system snapshots, normalizes and parses the text and proposes claims. | 1. Open the draft, filtered to claims that need attention. 2. Approve, reject or edit each claim on the exact quote. 3. Close each coverage gap with a new claim or "no norm". 4. Give a reason and publish. | 1. Start a chat bound to one to five published bases. 2. Type a question. 3. The system retrieves evidence of approved claims and shows the answer with numbered quotes. 4. Open a quote at its place in the source. |
+| Alternative flows | vbpl.vn fetch off or not confirmed: nothing is fetched. Scanned file: the reviewer proofreads the OCR text of every page first. Model extraction asked for a private base: refused. | A claim or gap left open: publish stays disabled. The base got a newer revision: HTTP 409, the draft is rebased and decisions are kept. | No approved evidence: "not enough evidence". Model mode with a private base or without confirmation: not sent. Model error or a citation outside the bundle: the quotes are shown instead. |
+| Postcondition | A draft pinned to the source hash | A new immutable revision with reviewer, time and reason | The question and answer are saved in the reader's own chat; model-call metadata is logged without text |
+
 ### 3.3.2. Data Model
 
 The data model is summarized in @fig:datamodel.
+It takes the place of a class diagram: the pipeline is written as functions over these records, not as a class hierarchy, so the structure of the records is the design.
 
 ![Data model: document, unit, evidence, claim, review decision, knowledge-base revision and chat session.](figures/fig-datamodel.png){#fig:datamodel}
 
@@ -95,28 +108,65 @@ A claim record holds the norm itself: modality and cue, typed slots, the source 
 The contract validator checks the schema, that every reference exists, and that the quote equals `unit.text[start:end]` and the hash matches, so a citation with a wrong offset or hash is blocked even when the answer looks plausible.
 
 **Review store.**
-It holds several knowledge bases.
-Each knowledge base is a chain of immutable revisions that record the reviewer and the reason.
-A draft targets either a new knowledge base or the current revision of an existing one.
-Review decisions are saved one by one, and an edited claim keeps the machine version unchanged and adds a curated layer, so the original extraction is never overwritten.
+It holds several knowledge bases, each a chain of immutable revisions that record the reviewer and the reason.
+Review decisions are saved one by one, and an edited claim keeps the machine version and adds a curated layer, so the original extraction is never overwritten.
 Chat sessions are bound to the current revisions of one to five knowledge bases, and private bases are never sent to an external model.
 
 **Research and operations stores.**
 The corpus, question, gold and audit stores follow the same pattern of immutable rows and frozen versions: a question set, for example, is bound to one frozen corpus version and is frozen itself with a development and held-out split by paraphrase family.
 The operations store records model-call metadata (feature, model, account, tokens, cost, duration, outcome) and never stores prompts, questions or answers.
 
+**Database design.**
+All stores are tables in one SQLite file per deployment; @tbl:dbtables lists the main ones and leaves out helper tables such as summaries, settings, proposals and per-annotator labels.
+The review and chat tables keep each record as canonical JSON in a `body` column under a text key, so a revision is stored exactly as it was hashed; the account, corpus, question and operations tables use typed columns because the application filters and joins on them.
+The documents, units, claims and evidence of @fig:datamodel are therefore not tables of their own: they live in the JSON graph of a draft and of each revision, and the fields marked "(JSON)" in @tbl:dbtables are inside `body`.
+
+Table: Main tables of the application database {#tbl:dbtables}
+
+| Group | Table | Key | Main fields |
+|---|---|---|---|
+| Accounts | `accounts` | `id` | username (unique), display name, role (admin, reviewer, reader, dev), scrypt password hash, active, failed attempts, locked until |
+| | `sessions` | `digest` | SHA-256 of the session token, account, expiry |
+| | `chat_owners` | `chat_id` | owning account |
+| Review store | `knowledge_bases` | `id` | (JSON) name, description, data class (public or private), archive time |
+| | `revisions` | `id`, `kb_id` | (JSON) parent revision, reviewer, reason, the published graph of documents, units, claims and evidence |
+| | `drafts` | `id` | (JSON) target (new base or pinned revision), raw and normalized text, parser audit, extraction mode, proposed graph, status |
+| | `review_decisions` | `draft_id`, `item_id` | (JSON) decision (approved, rejected, edited, no norm), time, curated slots with their evidence |
+| | `source_checks` | `kb_id`, `document_id` | (JSON) latest re-check against vbpl.vn: status, end date, claims to review again |
+| Chat | `chat_sessions` | `id` | (JSON) bound revisions, questions, answers and citations |
+| | `chat_session_meta` | `id` | title, hidden time |
+| Research | `corpora`, `corpus_documents`, `corpus_versions` | `id` | source bytes and hash, normalized text, units, parser report; frozen versions with a bundle hash |
+| | `question_sets`, `questions`, `question_labels` | `id`; set, question, annotator | frozen corpus version, paraphrase family, origin; one label per annotator with provenance |
+| | `gold_sets`, `audit_sets` | `id` | gold rows per article; blinded audit items and their key |
+| Operations | `model_calls` | `id` | time, feature, provider, model, account, status, tokens, cost, duration |
+| | `usage_events` | `id` | time, event (login, chat question), detail |
+
 ### 3.3.3. Review Workflow
 
-The review workflow turns a draft into a published revision in five steps.
+The review workflow turns a draft into a published revision in five steps; @fig:activity shows them as an activity diagram with the reviewer's and the system's actions in separate lanes.
 
-1. **Import.** A source comes from the local catalog, a single vbpl.vn link, an uploaded file (TXT, HTML, DOCX or a PDF with a text layer) or pasted text.
-2. **Parse and extract.** The text is normalized and parsed into units. Norms are proposed by rules or, for public knowledge bases only, by a language model in a background thread.
-3. **Decide.** The reviewer decides on every claim. The list can be filtered to claims that need attention and supports batch approval within one article. To edit a slot, the reviewer selects the exact phrase in the source text, and the server checks the quote, offsets and hash; free typing into a slot is not allowed.
-4. **Close coverage gaps.** Every leaf sentence without a claim is a coverage gap. The reviewer must either add a claim by selecting quotes or record that the sentence contains no norm.
-5. **Publish.** Publication is enabled only when every claim has a decision and every gap is closed. It creates a new immutable revision with the reviewer and the reason.
+![Activity diagram of the review workflow, from importing a source to publishing a revision.](figures/fig-activity.png){#fig:activity}
+
+A source comes from the local catalog, a single vbpl.vn link, an uploaded file or pasted text.
+The system normalizes and parses it into units and proposes norms by rules or, for public bases only, by a language model in a background thread.
+The reviewer then decides on every claim, with a filter for claims that need attention and batch approval within one article.
+To edit a slot, the reviewer selects the exact phrase in the source text, and the server checks the quote, offsets and hash; free typing into a slot is not allowed.
+Every leaf sentence without a claim is a coverage gap, which the reviewer closes by adding a claim from selected quotes or by recording that the sentence has no norm.
+Publication is enabled only when every claim has a decision and every gap is closed, and it creates an immutable revision with the reviewer and the reason.
 
 If the target knowledge base received a new revision after a draft was created, the draft is stale and publication fails with HTTP 409 instead of overwriting.
 Saved decisions are kept, so the reviewer can rebase and continue.
+
+### 3.3.4. Question Answering Sequence
+
+@fig:sequence follows one question of UC3 through the components.
+The web API checks the session, the role and that the chat belongs to the reader before it calls the chat service.
+The chat service reads only the evidence of approved claims in the revisions the chat is bound to, and ranks it with BM25, fused with dense similarity when semantic search is on.
+In the default mode the answer is the ranked quotes themselves.
+In the model-written mode the question and the numbered passages go to the model provider only when every bound base is public and the reader has confirmed the transfer; each returned statement must cite a passage of the bundle, and an answer that fails this check is not shown.
+If the provider fails or the check rejects the answer, the reader still gets the approved quotes.
+
+![Sequence diagram of asking a cited question.](figures/fig-sequence.png){#fig:sequence}
 
 ## 3.4. Data Collection and Preparation
 
@@ -268,7 +318,7 @@ A question without a date is read as asked on the freeze date of corpus v3, 11 N
 Known limits are stated: an instruction with its own effective date is not detected, subject-based expiry statements stay unresolved, and a document marked "partly expired" without an edge for the expired part stays in force at unit level.
 
 **Measuring validation.**
-Two measurements are used: error injection, which corrupts clean DK4 norms with twelve kinds of errors and counts how many are rejected, and a blinded rejection audit of 104 norms (80 rejected, 24 kept), labeled so far by one annotator.
+Two measurements are used: error injection, which corrupts clean DK4 norms with twelve kinds of errors and counts how many are rejected, and a blinded rejection audit of 104 norms (80 rejected, 24 kept), labeled by two annotators and adjudicated.
 Both are described in Section 4.3 and reported in Section 4.5.
 The validator is designed to catch technical errors, not semantic ones, and it does not test contradictions between documents.
 
@@ -313,22 +363,21 @@ Before RQ3 is reported, a preflight tool checks that the four conditions use the
 The primary metric and the statistics are defined in Section 4.2.
 
 **Designs that were tried and not adopted.**
-Model-written retrieval keys, a larger graph expansion and query analysis for enumeration questions were tested under rules declared in advance and left out, because they did not meet those rules.
+Model-written retrieval keys, a larger graph expansion and query analysis for enumeration questions were tested under rules declared in advance and left out, because they did not meet those rules (Section 4.6.5).
 
 ## 3.9. Web Application
+
+The screens of the main use cases are shown in the demo walkthrough of Section 4.1, from importing a source to a cited answer.
 
 **Stack and security.**
 FastAPI serves the static SvelteKit build.
 Passwords are hashed with scrypt, session cookies are HttpOnly and stored only as digests with expiry, an account is locked after five failed logins, every write needs a token and passes Host and Origin checks, role checks apply per route, and request logging is disabled.
 
 **Cited chat over approved evidence.**
-A chat session pins the current revisions of one to five knowledge bases.
-Retrieval uses only the evidence of claims whose review decision is approved, not whole units that may contain rejected sentences.
-Lexical retrieval is accent-insensitive BM25.
+Section 3.3.4 gives the flow of a question.
+Retrieval uses the evidence of approved claims, not whole units that may contain rejected sentences, and lexical retrieval is accent-insensitive BM25.
 A grounding gate rejects passages that share too few content words with the question; on a hand-written check set it raised refusals of out-of-scope questions from 1 of 20 to 13 of 20 while all 25 in-scope questions still had grounds (a technical check on one annotator's labels, not a research result).
-The default answer mode is extractive: the system returns the exact source passages.
-An opt-in LLM mode asks a model for statements with citation identifiers and rejects citations outside the supplied bundle; it is blocked for private knowledge bases and does not prove legal entailment, so the reader must still check the evidence.
-Each citation opens the quote inside the original unit.
+The model-written mode does not prove legal entailment, so the reader must still check the evidence, and each citation opens the quote inside the original unit.
 
 **Semantic search option.**
 A user can turn on search by meaning.
@@ -359,4 +408,3 @@ Table: Technologies used {#tbl:tech}
 | Reranking | Qwen3-Reranker-0.6B | Rescoring of the top 30 candidates |
 | Extraction models | gpt-oss-120b through 9Router; Claude Sonnet 5.5 through Claude Code | Norm extraction per scope |
 | Generation and judging | Claude Haiku 5.5 (answers), Claude Sonnet 5.5 (judge) | Answers and supplementary grading in the main run |
-| Deployment | GCP e2-micro VM, systemd, Caddy, SSH tunnel | Shared instance for annotators |
