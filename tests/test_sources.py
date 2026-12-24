@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from legal_ai.ingestion import vbpl_api
 from legal_ai.ingestion.catalog import Catalog, build_catalog, fold
-from legal_ai.ingestion.files import extract_text
+from legal_ai.ingestion.files import MAX_DOCX_XML, extract_text
 
 try:
     import pyarrow
@@ -169,6 +169,19 @@ def pdf(lines):
 
 
 class FileTests(unittest.TestCase):
+    def test_docx_that_expands_too_much_or_holds_broken_xml_is_refused(self):
+        def packed(xml):
+            buffer = io.BytesIO()
+            with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+                archive.writestr("word/document.xml", xml)
+            return buffer.getvalue()
+        bomb = packed(b"a" * (MAX_DOCX_XML + 1))
+        self.assertLess(len(bomb), 100_000)
+        with self.assertRaisesRegex(ValueError, "giải nén"):
+            extract_text("a.docx", bomb)
+        with self.assertRaisesRegex(ValueError, "DOCX hợp lệ"):
+            extract_text("a.docx", packed(b"<broken"))
+
     def test_txt_html_and_docx_keep_headings_on_their_own_lines(self):
         expected = "Điều 1. Phạm vi giả định\n1. Bên A phải báo trước 30 ngày.\n"
         self.assertEqual(extract_text("a.txt", ("﻿" + expected.replace("\n", "\r\n")).encode("utf-8"))["text"], expected)

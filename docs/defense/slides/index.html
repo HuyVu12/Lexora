@@ -153,7 +153,7 @@
 <!-- 5 -->
 <section class="slide" data-speaker="Kha">
   <div class="kicker" data-a><span class="n">02</span> Research questions</div>
-  <h2 data-a>Three questions, four conditions that change one factor at a time</h2>
+  <h2 data-a>Three questions, four conditions built step by step</h2>
   <div class="grid3" style="margin-bottom:34px">
     <div class="card" data-a><div class="pill">RQ1</div><h3 style="margin-top:16px">Extraction</h3><p>How accurately can an LLM extract structured norms, compared with rules?</p></div>
     <div class="card" data-a><div class="pill">RQ2</div><h3 style="margin-top:16px">Validation</h3><p>Which errors does the automatic validator catch, and which does it miss?</p></div>
@@ -163,7 +163,7 @@
     <div class="card" data-a><h3><span class="dk" style="background:var(--dk1);margin-right:12px"></span>DK1</h3><p>Fixed 128-token chunks</p></div>
     <div class="card" data-a><h3><span class="dk" style="background:var(--dk2);margin-right:12px"></span>DK2</h3><p>Structural leaf units with path and lead-in</p></div>
     <div class="card" data-a><h3><span class="dk" style="background:var(--dk3);margin-right:12px"></span>DK3</h3><p>+ LLM-extracted norms, before validation</p></div>
-    <div class="card" data-a><h3><span class="dk" style="background:var(--dk4);margin-right:12px"></span>DK4</h3><p>+ only validated norms, unit-level validity</p></div>
+    <div class="card" data-a><h3><span class="dk" style="background:var(--dk4);margin-right:12px"></span>DK4</h3><p>+ validation: accepted norms, and only units in force on the date</p></div>
   </div>
 </section>
 
@@ -182,7 +182,7 @@
       <div class="box dark"><b>KB revision</b><small>immutable</small></div>
     </div>
   </div>
-  <div class="lane" data-a><span class="tag">Question answering · approved evidence only</span>
+  <div class="lane" data-a><span class="tag">Question answering in the experiment · the four conditions share it; the validity filter is DK4 only</span>
     <div class="flow">
       <div class="box"><b>Question</b><small>Vietnamese</small></div><div class="arrow">→</div>
       <div class="box"><b>Retrieve</b><small>BM25 + BGE-M3, RRF, rerank</small></div><div class="arrow">→</div>
@@ -192,7 +192,7 @@
       <div class="box dark"><b>Cited answer</b><small>click to see the quote</small></div>
     </div>
   </div>
-  <div class="lane" data-a style="padding-bottom:20px"><span class="tag">Web application · FastAPI + SvelteKit · roles admin, reviewer, reader, dev · deployed on a GCP VM</span></div>
+  <div class="lane" data-a style="padding-bottom:20px"><span class="tag">Web application · FastAPI + SvelteKit · four roles · GCP VM</span><p style="font-size:22px;margin:0">Its chat is simpler than the experiment: it quotes approved norms only, found by BM25 (BGE-M3 optional). The reranker and the validity filter are not in the chat yet.</p></div>
 </section>
 
 <!-- 7 -->
@@ -209,7 +209,7 @@
     <div style="display:grid;gap:16px;align-content:start">
       <div class="box check" data-a style="font-size:25px"><b style="font-size:27px">5 · Validator v4</b><small style="font-size:21px">DK3 keeps every norm, DK4 keeps only accepted norms</small></div>
       <div class="box" data-a style="font-size:25px;border-style:dashed"><b style="font-size:27px">Amendment edges</b><small style="font-size:21px">replaces / amends / repeals, dated per unit, from pinned snapshots</small></div>
-      <div class="box human" data-a style="font-size:25px"><b style="font-size:27px">6 · Human review</b><small style="font-size:21px">approve, reject or edit on the exact quote; every sentence needs a norm or "no norm"</small></div>
+      <div class="box human" data-a style="font-size:25px"><b style="font-size:27px">6 · Human review</b><small style="font-size:21px">approve, reject or edit on the exact quote; every open sentence needs a norm or "no norm"</small></div>
       <div class="box dark" data-a style="font-size:25px"><b style="font-size:27px">7 · Published revision</b><small style="font-size:21px">named reviewer and reason; a stale draft is refused</small></div>
     </div>
   </div>
@@ -223,7 +223,7 @@
     <div class="card" data-a><div class="num" data-count="94">0</div><div class="label">Articles in scope v1 (5 documents) for the lookup set</div></div>
     <div class="card" data-a><div class="num" data-count="14">0</div><div class="label">documents in scope v3 for the hard sets and the validity set</div></div>
     <div class="card" data-a><div class="num" data-count="272">0</div><div class="label">frozen questions, 82 held out for the main run</div></div>
-    <div class="card" data-a><div class="num" data-count="290">0</div><div class="label">gold sentences from 40 Articles for RQ1, adjudicated by both of us</div></div>
+    <div class="card" data-a><div class="num" data-count="290">0</div><div class="label">gold sentences from 40 Articles for RQ1; 101 of them labeled by both of us</div></div>
   </div>
   <table class="t" data-a>
     <thead><tr><th>Set</th><th>Scope</th><th>Asks for</th><th class="r">Questions</th><th class="r">Held-out</th></tr></thead>
@@ -242,7 +242,7 @@
   <div class="kicker" data-a><span class="n">05</span> RQ1 · Extraction quality</div>
   <h2 data-a>LLMs beat rules by far, but strict norm-level F1 stays modest</h2>
   <div class="chart" id="c-rq1" data-a></div>
-  <p class="muted" data-a style="font-size:24px;margin-top:14px">Same prompt for every model. Sonnet's low strict norm F1 is mostly a convention mismatch with the gold guide (e.g. it merges the object into the action); its slot F1 is on par with gpt-oss.</p>
+  <p class="muted" data-a style="font-size:24px;margin-top:14px">Same prompt for every model. Sonnet's low strict norm F1 is mostly a convention mismatch with the gold guide (e.g. it merges the object into the action); its slot F1 is on par with gpt-oss. Bars show DK4, after the validator; before it (DK3), gpt-oss reaches 0.379.</p>
 </section>
 
 <!-- 10 -->
@@ -255,17 +255,17 @@
 
 <!-- 11 -->
 <section class="slide" data-speaker="Vu">
-  <div class="kicker" data-a><span class="n">06</span> RQ3 · Main run T19</div>
-  <h2 data-a>A fair comparison: only the representation changes</h2>
+  <div class="kicker" data-a><span class="n">06</span> RQ3 · Main run</div>
+  <h2 data-a>A fair comparison: same questions and pipeline, four representations</h2>
   <div class="grid2" style="grid-template-columns:1.1fr 1fr">
     <ul class="clean">
       <li data-a>Same corpus, questions, retriever (BM25 + BGE-M3, RRF k = 60, Qwen3 reranker) and a <b>3,000-token</b> budget.</li>
       <li data-a>Answers by <b>Claude Haiku 5.5</b>, judged blind by <b>Claude Sonnet 5.5</b>; held-out questions frozen on 05/12/2026.</li>
       <li data-a><b>Paired bootstrap</b>, 10,000 rounds clustered by paraphrase family, <b>Holm</b> correction over the four main pairs.</li>
-      <li data-a>Automatic <b>preflight</b> checks refuse a run whose conditions differ in anything else.</li>
+      <li data-a>Automatic <b>preflight</b> checks refuse a run whose shared settings differ. On scope v3, DK4 adds two things to DK3: validated norms and unit-level validity.</li>
     </ul>
     <div style="display:grid;gap:16px;align-content:start">
-      <div class="card" data-a><h3>Retrieval</h3><p>Full-article evidence recall at 3,000 tokens</p></div>
+      <div class="card" data-a><h3>Retrieval</h3><p>Leaf-complete evidence recall at 3,000 tokens</p></div>
       <div class="card" data-a><h3>Answers</h3><p>Judge correctness (0-1) and share fully correct</p></div>
       <div class="card" data-a><h3>Citations</h3><p>Character-level citation precision and verification load (tokens per claim)</p></div>
     </div>
@@ -289,7 +289,7 @@
       <div style="display:flex;gap:56px;align-items:flex-end;margin-top:26px">
         <div><div class="num" style="color:var(--muted)" data-count="0.714" data-dec="3">0</div><div class="label">DK1, DK2, DK3</div></div>
         <div class="arrow" style="font-size:60px;padding-bottom:40px">→</div>
-        <div><div class="num" style="color:var(--approve);font-size:140px">0.000</div><div class="label">DK4 · Holm p &lt; 0.001</div></div>
+        <div><div class="num" style="color:var(--approve);font-size:140px">0.000</div><div class="label">DK4 · 0 of 7 against 5 of 7</div></div>
       </div>
     </div>
     <div class="card" data-a>
@@ -314,7 +314,7 @@
   <div class="grid3">
     <div class="card" data-a><h3>Generation noise</h3><p>Haiku answered every question a second time. Hard-set correctness: run 1 <b>0.519 / 0.574 / 0.611 / 0.556</b>, run 2 <b>0.519 / 0.593 / 0.556 / 0.593</b>. DK3 and DK4 swap places.</p></div>
     <div class="card" data-a><h3>Human vs. judge</h3><div class="num" style="font-size:80px;margin:6px 0" data-count="0.70" data-dec="2">0</div><p>Cohen's kappa on correctness between Vu's blind grades of 32 answers and Sonnet. Sonnet is stricter on support.</p></div>
-    <div class="card" data-a><h3>What survives</h3><p>On the mean of both runs no correctness pair is significant; citation precision of DK2 and DK4 over DK1 stays significant.</p></div>
+    <div class="card" data-a><h3>What survives</h3><p>On the mean of both runs no correctness pair is significant; citation precision of DK2 and DK4 over DK1 is significant. In run 1 alone, DK4 over DK1 on the hard sets was not (Holm p 0.071).</p></div>
   </div>
 </section>
 
@@ -357,11 +357,11 @@
   <h2 data-a>A review-first assistant for corporate legal and HR teams</h2>
   <div class="grid3">
     <div class="card" data-a><h3>Customers</h3><p>In-house legal (reviewers) and HR staff (readers) of Vietnamese enterprises; later law firms and HR service providers.</p></div>
-    <div class="card" data-a><h3>Value</h3><p>Answers checkable in seconds against the exact wording; reviewed, dated knowledge; outdated provisions filtered out.</p></div>
+    <div class="card" data-a><h3>Value</h3><p>Answers checkable in seconds against the exact wording; knowledge approved by a named reviewer. Next: the validity filter in the chat.</p></div>
     <div class="card" data-a><h3>Revenue hypotheses</h3><p>Per-seat subscription, on-premise licence for firms that cannot send data out, lawyer-reviewed knowledge packs.</p></div>
   </div>
   <div class="grid2" style="margin-top:30px;gap:30px;flex:0">
-    <div class="card" data-a><h3><span class="dk" style="background:var(--approve);margin-right:12px"></span>Strengths</h3><p>Exact-quote evidence, human review gate, validity filtering, runs on a small VM.</p></div>
+    <div class="card" data-a><h3><span class="dk" style="background:var(--approve);margin-right:12px"></span>Strengths</h3><p>Exact-quote evidence, human review gate, amendments tracked per unit, runs on a small VM.</p></div>
     <div class="card" data-a><h3><span class="dk" style="background:var(--attention);margin-right:12px"></span>Risks</h3><p>No lawyer on the team yet, pilot scale, willingness to pay unvalidated: next step is a pilot with a few HR teams.</p></div>
   </div>
 </section>
@@ -379,7 +379,7 @@
     <ul class="clean">
       <li data-a><b>Main extraction model</b> gpt-oss-120b has the lowest strict norm F1 of the models checked; the prompt predates the gold guide.</li>
       <li data-a><b>Semantic errors</b> pass the validator.</li>
-      <li data-a><b>Rejection audit</b> (104 rows) still being labelled by both of us.</li>
+      <li data-a><b>Rejection audit</b> (104 rows, both of us, κ 0.77): validator v3 rejected many correct norms (56 of 80).</li>
     </ul>
   </div>
 </section>
@@ -390,7 +390,7 @@
   <h2 data-a>Structure buys precision and freshness, not yet correctness</h2>
   <div class="grid3" style="margin-bottom:34px">
     <div class="card" data-a><h3><span class="dk" style="background:var(--dk2);margin-right:12px"></span>Citations</h3><p>Structural units make cited passages about twice as precise and cut verification load by about a third on lookups.</p></div>
-    <div class="card" data-a><h3><span class="dk" style="background:var(--dk4);margin-right:12px"></span>Validity</h3><p>Unit-level validity removes superseded provisions from the context entirely.</p></div>
+    <div class="card" data-a><h3><span class="dk" style="background:var(--dk4);margin-right:12px"></span>Validity</h3><p>With unit-level validity, 0 of 7 questions had an outdated provision in the context, against 5 of 7 without it. A check that the filter works, on a small set.</p></div>
     <div class="card" data-a><h3><span class="dk" style="background:var(--dk3);margin-right:12px"></span>Honest negatives</h3><p>No significant gain in correctness; automatic validation is blind to meaning.</p></div>
   </div>
   <div class="card" data-a><h3>Roadmap</h3><p>Pilot with HR teams · lawyer review partners · semantic validation · extraction prompt aligned to the gold guide · PostgreSQL + pgvector · more legal domains · on-premise package.</p><p style="margin-top:14px">Prototyped after the results lock, not yet evaluated: benefit calculator · point-in-time lookup · contract and house-rules checks · source re-check · OCR · conversation export.</p></div>
@@ -422,9 +422,9 @@
   C.hbars('#c-rq2', { rows: ['Wrong unit or version', 'Edited quote or number', 'Fabricated actor / modality cue, bad form', 'Action from another sentence', 'Dropped negation, condition or exception'],
     series: [{ name: 'v3, gpt-oss KB', color: '#8d9399', values: [100, 100, 100, 100, 1.3] }, { name: 'v4 + inheritance, gpt-oss KB', color: '#2f5fc4', values: [100, 100, 97.2, 100, 1.3] }, { name: 'v4 + inheritance, Sonnet KB', color: '#1f7342', values: [100, 100, 95.0, 100, 1.1] }],
     width: 1680, height: 600, fs: 1.45 });
-  C.grouped('#c-rq3', { groups: ['Full-article recall', 'Correctness (0-1)', 'Fully correct', 'Citation precision'],
+  C.grouped('#c-rq3', { groups: ['Leaf-complete recall', 'Correctness (0-1)', 'Fully correct', 'Citation precision'],
     series: [{ name: 'DK1', color: 'var(--dk1)', values: [0.578, 0.519, 0.185, 0.212] }, { name: 'DK2', color: 'var(--dk2)', values: [0.667, 0.574, 0.259, 0.335] }, { name: 'DK3', color: 'var(--dk3)', values: [0.665, 0.611, 0.296, 0.328] }, { name: 'DK4', color: 'var(--dk4)', values: [0.668, 0.556, 0.185, 0.336] }],
-    max: 0.8, ticks: [0, 0.2, 0.4, 0.6, 0.8], width: 1680, height: 640, fs: 1.55, barMax: 90, fmt: (v) => v.toFixed(2), marks: [{ group: 3, from: 0, to: 1, label: '+0.123, Holm p = 0.008' }],
+    max: 0.8, ticks: [0, 0.2, 0.4, 0.6, 0.8], width: 1680, height: 640, fs: 1.55, barMax: 90, fmt: (v) => (Math.round(v * 100 + 1e-9) / 100).toFixed(2), marks: [{ group: 3, from: 0, to: 1, label: '+0.123, Holm p = 0.008' }],
     note: 'Not significant after Holm: recall, correctness, fully correct.' });
   C.stacked('#c-err', { groups: ['DK1', 'DK2', 'DK3', 'DK4'],
     series: [{ name: 'Retrieval miss', color: '#b3261e', values: [0, 1, 1, 1] }, { name: 'Cut context', color: '#c47f17', values: [8, 0, 0, 0] }, { name: 'Generation', color: '#2f5fc4', values: [4, 5, 2, 4] }, { name: 'Wrong refusal', color: '#8d9399', values: [1, 1, 1, 1] }],

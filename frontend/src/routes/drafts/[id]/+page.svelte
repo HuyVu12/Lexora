@@ -264,6 +264,14 @@
 						{#if !s.claims.length && !s.gaps.length}<p class="small muted">{t('review.article.none')}</p>{/if}
 					{/if}
 				{/each}
+				{#if draft.parser_audit.some((a) => a.code === 'plain_structure')}
+					{@const skipped = draft.parser_audit.filter((a) => a.code === 'number_not_in_sequence' || a.code === 'sequence_gap')}
+					<details class="unassigned">
+						<summary>{t('review.plain')}{#if skipped.length}{' '}{t('review.plain.numbers', { n: skipped.length })}{/if}</summary>
+						<p>{t('review.plain.detail')}</p>
+						{#if skipped.length}<ul class="small">{#each skipped as a (a.offset)}<li>{a.line}</li>{/each}</ul>{/if}
+					</details>
+				{/if}
 				{#if draft.unassigned_text.trim()}
 					<details class="unassigned"><summary>{t('review.unassigned')}</summary><p>{draft.unassigned_text}</p></details>
 				{/if}
@@ -564,6 +572,12 @@
 		position: fixed;
 		z-index: 30;
 		box-shadow: var(--shadow-pop);
+	}
+	.index .name {
+		display: inline-block;
+	}
+	.index .name::first-letter {
+		text-transform: uppercase;
 	}
 	.unassigned {
 		margin-top: 24px;

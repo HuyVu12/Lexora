@@ -45,6 +45,26 @@ Bảy câu ngoài phạm vi viết tay vẫn qua cổng vì dùng đúng từ c�
 Hai câu `answer` bị mất: "Em sắp cưới, em được nghỉ mấy ngày…" (luật dùng "kết hôn") và "Phiếu lương… phải có những thông tin gì?" (trước đó cũng không trúng đơn vị đúng).
 Số liệu là kiểm tra kỹ thuật trên nhãn của một người, không phải kết quả nghiên cứu.
 
+### Cách hỏi đời thường (24/12/2026)
+
+Cổng từng từ chối những câu như "Thử việc được bao lâu?" vì đòi luật phải có từ "lâu".
+Nay các cụm chỉ để hỏi giá trị hoặc gọi tên hai bên ("bao lâu", "mấy", "phần trăm", "khi nào", "công ty", "nhân viên") không còn bị tính là thiếu căn cứ (`ASKING`).
+Chín cặp từ đời thường và từ trong luật được coi là tương đương, ví dụ "tối thiểu" và "ít nhất", "tăng ca" và "làm thêm giờ" (`EVERYDAY`).
+
+Đo trên cùng kho 577 quy phạm, với 152 câu tra cứu đã khóa của báo cáo và các câu viết tay mới:
+
+| Bộ câu hỏi | Chỉ số | Trước | Sau |
+|---|---|---|---|
+| Tra cứu, `answer` (131) | có căn cứ | 129/131 | 130/131 |
+| Tra cứu, `answer` (131) | Hit@3 đúng đơn vị | 93/131 | 104/131 |
+| Tra cứu, `refuse` (21) | từ chối | 1/21 | 2/21 |
+| Viết tay, đời thường (16) | có căn cứ | 9/16 | 16/16 |
+| Viết tay, ngoài phạm vi (15) | từ chối | 13/15 | 10/15 |
+
+Đổi lại, trên kho lớn cổng để lọt thêm ba câu ngoài phạm vi ("Ly hôn thì chia tài sản ra sao?", "Mua nhà trả góp lãi suất mấy phần trăm?", "Phí gửi xe tối đa là bao nhiêu?").
+Có căn cứ không có nghĩa là đoạn đầu tiên đã trả lời đúng câu hỏi; người dùng vẫn phải đọc đoạn trích.
+Các câu này cũng được dùng để chọn cách sửa, nên đây là kiểm tra kỹ thuật, không phải kết quả độc lập.
+
 ## Chạy
 
 Lõi Python 3.11+ chỉ dùng thư viện chuẩn; lớp web cần virtualenv `.venv` có extra `web` và bản build `frontend/build` (xem [hướng dẫn chạy](../../apps/demo/README.md)). Chạy từ workspace root:

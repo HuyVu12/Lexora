@@ -69,22 +69,25 @@ We ask three research questions.
 RQ1: how accurately can a language model extract structured norms, compared with rules?
 RQ2: which errors does the automatic validator catch, and which does it miss?
 RQ3: does the way knowledge is represented change retrieval, answer correctness and citations?
-For RQ3 we compare four conditions that change one factor at a time.
+For RQ3 we compare four conditions, each built on the one before.
 DK1 uses fixed chunks of 128 tokens.
 DK2 uses the structural leaf units, with their path and lead-in.
 DK3 adds the norms extracted by the language model, before validation.
-DK4 keeps only validated norms and adds unit-level validity, so superseded units are filtered out.
+DK4 adds validation: it keeps only the accepted norms and, on the larger scope, only the units in force on the question date.
 
-> VN: DK = "điều kiện" (condition). Nếu bị hỏi vì sao 4 điều kiện: mỗi bước chỉ thay đổi một yếu tố để so sánh công bằng.
+> VN: DK = "điều kiện" (condition). Nếu bị hỏi vì sao 4 điều kiện: mỗi bước thêm một lớp tri thức lên bước trước.
+> Nói thật: ở scope v3, DK4 khác DK3 ở cả bộ kiểm chứng và lọc hiệu lực, nên không tách riêng được tác dụng từng phần; ở bộ tra cứu (scope v1) hai điều kiện chỉ khác bộ kiểm chứng.
 
 ## Slide 6. System architecture (Kha, 1:10, total 5:50)
 
 This is the architecture in three layers.
 The first layer builds the knowledge base offline: we take the official source, store an immutable snapshot with its hash, parse it into units, extract norms, validate them, and a human reviews them before an immutable revision is published.
-The second layer answers questions using approved evidence only: retrieval combines BM25 and BGE-M3 dense vectors with rank fusion and a reranker, a validity filter drops superseded units, the context is packed into a 3,000-token budget, and the generated answer may only cite quotes from that bundle.
-The third layer is the web application, with FastAPI and SvelteKit, four roles, and a deployment on a Google Cloud virtual machine for our annotators.
+The second layer is the question answering pipeline of our experiment: retrieval combines BM25 and BGE-M3 dense vectors with rank fusion and a reranker, in DK4 a validity filter drops superseded units, the context is packed into a 3,000-token budget, and the generated answer may only cite quotes from that bundle.
+The third layer is the web application, with FastAPI and SvelteKit, on a Google Cloud virtual machine.
+Its chat is simpler than the experiment: it searches only norms a human approved, and shows the exact quotes; the reranker and the validity filter are not in the chat yet.
 
 > VN: Chờ hai hàng hộp chạy xong animation. Không cần đọc từng hộp, chỉ nói luồng tổng thể.
+> Bắt buộc nói câu cuối: chat của app KHÔNG giống DK4 (chưa có reranker, chưa lọc hiệu lực). Đây là câu dễ bị hỏi xoáy nhất.
 
 ## Slide 7. Building the knowledge base (Kha, 0:50, total 6:40)
 
@@ -103,22 +106,24 @@ We evaluate on two frozen scopes.
 Scope v1 has 94 Articles from 5 documents, used for the lookup questions.
 Scope v3 has 14 documents, used for the hard sets and the validity set.
 In total we froze 272 questions, and 82 of them are held out for the main run.
-For RQ1 we built a gold set of 290 sentences from 40 Articles, which both of us labelled and adjudicated.
+For RQ1 we built a gold set of 290 sentences from 40 Articles: I labelled all of them, Vu labelled 101 independently, and we resolved the differences.
 The table shows the five question sets, from simple lookups to real cases, conflicts between provisions, complex questions across documents, and validity questions about the law in force on a date.
 
 > VN: Nếu hỏi "ai gán nhãn": hai thành viên nhóm, không có nền tảng luật; nói rõ đây là giới hạn (slide 19).
+> Gold: 171/290 câu chỉ một người gán; quyết định đối soát do Claude Code soạn nháp, Vũ chấp nhận cả gói (báo cáo mục 4.3). Bộ câu hỏi: Kha gán nhãn, không có kappa.
 
 ## Slide 9. RQ1: extraction quality (Kha, 1:10, total 8:40)
 
 For RQ1 we compare the rule baseline with four language models on the gold set, using the same prompt.
 The rules reach a strict slot F1 of only 0.050.
-The main extraction model, gpt-oss-120b, reaches 0.355, and Claude Opus 5.5 reaches 0.594.
+The main extraction model, gpt-oss-120b, reaches 0.379 before the validator and 0.355 after it, and Claude Opus 5.5 reaches 0.594.
 So language models are far better than rules.
 But strict norm-level F1, where every slot of a norm must match, stays modest: 0.130 for the main model and 0.315 for Opus.
 Sonnet has a low strict norm F1 of 0.038, but this is mostly a convention mismatch with our gold guide: for example, it merges the object into the action.
 This is why every extracted norm still goes through human review.
 
 > VN: Slot F1 = đúng từng phần; Norm F1 = đúng cả quy phạm.
+> 0,379 (DK3) là số trong tóm tắt báo cáo; 0,355 (DK4, sau kiểm chứng) là số trên cột biểu đồ. Cùng một model.
 > Nếu hỏi vì sao chọn gpt-oss-120b dù thấp nhất: đó là model chính khi bắt đầu (mã nguồn mở, chạy được qua 9Router); prompt viết trước khi có hướng dẫn gold; đã ghi là giới hạn.
 
 ## Slide 10. RQ2: validation effectiveness (Kha, 0:50, total 9:30)
@@ -128,21 +133,23 @@ Technical errors are caught almost completely: a wrong unit or version, an edite
 But semantic errors are not: when we drop a negation, a condition or an exception, the validator catches only 1 of 75.
 The quote is still exact, so the check passes, but the meaning has changed.
 That is exactly why human review stays in the loop.
+We also both labelled 104 real rejected and kept norms, with a Cohen's kappa of 0.77: only 24 of 80 rejected norms were really wrong, mostly because list items take their subject from the lead-in sentence, which the validator of the main run now accepts.
 Now Vu will present the retrieval and answer results.
 
 > VN: Câu chốt: "validator bắt lỗi kỹ thuật, không bắt lỗi ngữ nghĩa".
+> Kiểm định quy phạm bị loại: hai người gán, kappa 0,77, chỉ 24/80 bị loại là sai thật (Bảng 4.7 và 4.8 trong báo cáo); làm sau khi khóa kết quả và kiểm trên validator v3, không phải v4.
 > Chuyển lời: "Now Vu will present...", Vũ bước lên, Kha bấm sang slide 11 hoặc đưa remote.
 
 ---
 
-## Slide 11. RQ3: main run T19 (Vũ, 0:50, total 10:20)
+## Slide 11. RQ3: main run (Vũ, 0:50, total 10:20)
 
 Thank you, Kha.
-For RQ3 we designed a fair comparison where only the representation changes.
+For RQ3 we designed a fair comparison: the same questions and the same pipeline, with four representations of the knowledge.
 All four conditions share the same corpus, questions, retriever and a 3,000-token budget.
 Answers are generated by Claude Haiku 5.5 and graded blind by Claude Sonnet 5.5, on held-out questions frozen on 5 December 2026.
 We use a paired bootstrap with 10,000 rounds, clustered by paraphrase family, and Holm correction over the four main pairs.
-Automatic preflight checks refuse a run if the conditions differ in anything else.
+Automatic preflight checks refuse a run if the shared settings differ.
 We measure retrieval recall, answer correctness and citation precision with verification load.
 
 > VN: Nhấn mạnh "công bằng": chỉ thay đổi cách biểu diễn tri thức.
@@ -151,7 +158,7 @@ We measure retrieval recall, answer correctness and citation precision with veri
 ## Slide 12. RQ3: hard sets pooled (Vũ, 1:20, total 11:40)
 
 These are the pooled hard sets, 27 questions.
-Full-article recall rises from 0.578 for DK1 to about 0.67 for the structured conditions.
+Leaf-complete recall rises from 0.578 for DK1 to about 0.67 for the structured conditions.
 Correctness goes from 0.519 for DK1 to between 0.556 and 0.611 for the others.
 However, after Holm correction, the differences in recall and correctness are not significant.
 The one significant result here is citation precision: DK2 is 0.123 higher than DK1, with a Holm p-value of 0.008.
@@ -163,12 +170,14 @@ In other words, structure makes the passages we cite more precise, but on this s
 ## Slide 13. RQ3: lookup and validity sets (Vũ, 1:00, total 12:40)
 
 On the validity set, the clearest effect of the whole study appears.
-For seven questions, DK1, DK2 and DK3 put a superseded unit in the context in 71.4 percent of cases.
-DK4, with unit-level validity, brings this to zero, with a Holm p-value below 0.001.
+For seven questions, DK1, DK2 and DK3 put a superseded unit in the context for 5 of the 7 questions, 71.4 percent.
+DK4, with unit-level validity, brings this to zero.
+The set is small and built from the same amendment data, so we read it as proof that the filter works, not as the size of its effect.
 On the lookup set of 46 questions, correctness is near the ceiling for every condition.
 But citation precision doubles, from 0.103 for DK1 to 0.195 for DK2 and 0.208 for DK4, and the number of tokens a reader must check per claim drops from 206 to about 140.
 
-> VN: Đây là kết quả mạnh nhất: DK4 loại hoàn toàn văn bản hết hiệu lực khỏi ngữ cảnh.
+> VN: Đây là khác biệt rõ nhất, nhưng chỉ nói "0 trên 7 so với 5 trên 7", không nói "loại hoàn toàn".
+> Nếu bị hỏi về p < 0,001: chỉ năm câu tách được các điều kiện, kiểm định dấu chính xác cho p = 0,06 (báo cáo mục 4.6.3).
 > "Tokens per claim" = lượng chữ người đọc phải kiểm tra cho mỗi khẳng định.
 
 ## Slide 14. How much can we trust these numbers? (Vũ, 0:50, total 13:30)
@@ -176,7 +185,7 @@ But citation precision doubles, from 0.103 for DK1 to 0.195 for DK2 and 0.208 fo
 We measured the noise before drawing conclusions.
 First, Haiku answered every question a second time; DK3 and DK4 swap places between the two runs, so their order is generation noise.
 Second, I graded 32 answers blind myself, and the agreement with the Sonnet judge on correctness is a Cohen's kappa of 0.70, which is substantial; Sonnet is stricter on support.
-On the mean of both runs, no correctness pair is significant, while the citation precision gains of DK2 and DK4 over DK1 remain significant.
+On the mean of both runs, no correctness pair is significant, while the citation precision gains of DK2 and DK4 over DK1 are significant; for DK4 on the hard sets, the first run alone was not enough, with a p-value of 0.071.
 
 > VN: Kappa 0,70 = mức đồng thuận khá cao.
 > Câu chốt: kết luận về citation precision đứng vững, kết luận về correctness thì không.
@@ -207,7 +216,7 @@ It plays on the slide; P again pauses it, and the arrow keys still move between 
 
 After the video, say:
 What you just saw is the whole loop.
-Every part of a norm points to the exact source sentence, every sentence must be covered before publishing, and the answer cites Article 25, Clause 2 with one click to the exact quote.
+Every part of a norm points to the exact source sentence, every norm and every open sentence must be decided before publishing, and the answer cites Article 25, Clause 2 with one click to the exact quote.
 This is why the citation and validity gains in RQ3 can be checked by a reader, not only by us.
 
 > VN: Slide 17 phát video demo rút gọn có sẵn trên slide, bấm P để phát hoặc dừng, không cần mạng hay chạy app.
@@ -220,7 +229,8 @@ This is why the citation and validity gains in RQ3 can be checked by a reader, n
 
 Following the faculty's startup orientation, we see Lexora as a review-first assistant for corporate legal and HR teams.
 In-house legal staff review and publish the knowledge, and HR staff ask questions on it; later, law firms and HR service providers could reuse reviewed packs.
-The value is an answer that can be checked in seconds against the exact wording, with outdated provisions filtered out.
+The value is an answer that can be checked in seconds against the exact wording, from knowledge that a named person has reviewed.
+Filtering outdated provisions works in our experiment, and bringing it into the chat is the next step.
 Our revenue hypotheses are a per-seat subscription, an on-premise licence for firms that cannot send data out, and lawyer-reviewed knowledge packs.
 The main risks are that we have no lawyer on the team yet and that willingness to pay is not validated, so the next step is a pilot with a few HR teams.
 
@@ -231,8 +241,8 @@ The main risks are that we have no lawyer on the team yet and that willingness t
 We want to be clear about what these results do not show.
 The held-out sets are small, from 8 to 46 questions, so only large effects can reach significance.
 The labels were made by two non-lawyers, partly by one annotator, from drafts proposed by models.
-The judge is a model, and we have not measured judge noise.
-The main extraction model has the lowest strict norm F1 of the models we checked, semantic errors pass the validator, and the rejection audit of 104 rows is still being labelled.
+The judge is a model, and we have not measured how much it changes when it grades the same answer twice.
+The main extraction model has the lowest strict norm F1 of the models we checked, semantic errors pass the validator, and our rejection audit, labelled by both of us with a kappa of 0.77, shows that validator v3 rejected many correct norms.
 
 > VN: Đọc thẳng, không né. Hội đồng đánh giá cao việc tự nêu giới hạn.
 
@@ -240,7 +250,7 @@ The main extraction model has the lowest strict norm F1 of the models we checked
 
 To conclude: structure buys precision and freshness, but not yet correctness.
 Structural units make cited passages about twice as precise and cut the verification load by about a third on lookups.
-Unit-level validity removes superseded provisions from the context entirely.
+With unit-level validity, none of the seven validity questions had an outdated provision in the context, against five of seven without it.
 We found no significant gain in correctness, and automatic validation is blind to meaning.
 Our roadmap is a pilot with HR teams, lawyer review partners, semantic validation, an extraction prompt aligned with the gold guide, PostgreSQL with pgvector, more legal domains and an on-premise package.
 After the results lock we also built working prototypes of tools for HR staff, such as a benefit calculator, contract and house-rules checks and OCR for scans; they are not evaluated yet, so we make no claim about them.
@@ -263,7 +273,9 @@ We are happy to answer your questions.
 - Why is correctness not better with structure? The held-out sets are small, lookup questions are near the ceiling, and generation noise is as large as the differences (slide 14).
 - Can the system give legal advice? No. Outputs are review-only until approved, and the interface says it is not legal advice.
 - Who checks the reviewers? Publishing records the signed-in reviewer and a reason, revisions are immutable, and a stale draft is refused.
-- Personal data? Questions and private bases stay on the machine; AI extraction is allowed only for public bases and asks for confirmation.
+- Personal data? Questions and bases are stored on our own server. Private bases are never sent to a model; for public bases, a model is used only after the user confirms.
 - Cost? The main run and the noise check cost about 20 USD in model calls in total (thesis Section 4.9.5).
+- Does the knowledge graph help beyond validity? On a small link-dependent set that both of us checked (16 questions), following reference edges raised evidence recall over DK2 by 0.125 and citation precision by 0.122, but the variant declared for that set did not pass its gate after the check, so we report it as exploratory (thesis Section 4.6.5).
+- Why were 17 of 30 link questions dropped? Our check found drafts built on Decree 152/2020, whose foreign-worker part expired in August 2025 by Decree 219/2025, fines given for individuals where the question asked about a company, and authority questions that named only one of several bodies.
 
 > VN: Nếu không chắc một con số, nói "we report it in Chapter 4 of the thesis" thay vì đoán.

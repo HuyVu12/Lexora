@@ -55,6 +55,17 @@ class ContractCheckTests(unittest.TestCase):
         self.assertEqual([w["key"] for w in too_long], ["probation_too_long"])
         self.assertEqual(contract_check.check("Thử việc 30 ngày, hưởng 85% lương\n")["warnings"], [])
 
+    def test_dates_and_tax_rates_are_not_probation_terms(self):
+        def found(text):
+            return [(w["key"], w["value"]) for w in contract_check.check(text)["warnings"]]
+        for text in ("Thử việc từ ngày 15 tháng 3 năm 2026 đến ngày 14 tháng 5 năm 2026", "Thử việc từ 05 tháng 12 năm 2026",
+                     "Lương thử việc bằng 85% lương chính thức, khấu trừ thuế TNCN 10%",
+                     "Lương thử việc 100%, trừ bảo hiểm xã hội 8%, y tế 1,5%, thất nghiệp 1%", "Lương thử việc 90%, trừ 10% thuế"):
+            with self.subTest(text):
+                self.assertEqual(found(text), [])
+        self.assertEqual(found("Thử việc 3 tháng 15 ngày từ ngày 15 tháng 3 năm 2026"), [("probation_long", 90)])
+        self.assertEqual(found("Thử việc chưa đóng bảo hiểm và hưởng 70% lương, thuế TNCN 10%"), [("probation_pay", 70.0)])
+
     def test_cue_words_match_whole_words(self):
         self.assertFalse(contract_check._has("ben a", "ben an toan"))
         self.assertTrue(contract_check._has("bhxh", "dong bhxh day du"))

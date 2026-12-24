@@ -160,6 +160,7 @@ export interface Draft {
 	progress: Progress;
 	entities: EntityLink[];
 	unassigned_text: string;
+	parser_audit: { code: string; offset: number; line?: string }[];
 	extraction: { mode: string; state: string; model: string; done: number; total: number; checked: number; ai_claims: number; errors: string[] };
 	diff: {
 		approved: number;

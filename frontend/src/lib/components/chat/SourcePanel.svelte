@@ -4,7 +4,7 @@
 	import Term from '../Term.svelte';
 	import Skeleton from '../Skeleton.svelte';
 	import { api } from '#lib/api.js';
-	import { t, unitLabel } from '#lib/i18n/index.svelte.js';
+	import { t, unitLabel, unitName } from '#lib/i18n/index.svelte.js';
 	import { slideIn } from './chat.js';
 	import type { ChatSource, Citation } from '#lib/types.js';
 	import type { MessageKey } from '#lib/i18n/vi.js';
@@ -53,10 +53,7 @@
 	});
 
 	const crumb = (p: ChatSource['path'][number]) => {
-		const key = `unit.${p.unit_type}` as MessageKey;
-		// Chapter labels are stored in lower case ("iii"); statutes and unitLabel write Chương III.
-		const label = p.unit_type === 'chapter' ? (p.label ?? '').toUpperCase() : (p.label ?? '');
-		const name = `${t(key)} ${label}`.trim();
+		const name = unitName(p.unit_type, p.label ?? '');
 		const head = name.charAt(0).toUpperCase() + name.slice(1);
 		return p.heading ? `${head}. ${p.heading}` : head;
 	};

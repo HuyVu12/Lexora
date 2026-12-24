@@ -35,6 +35,9 @@ def is_semantic(run_id):
 
 def body_start(unit):
     text = unit["text"]
+    number = re.match(r"(?:phan|chuong|muc|diem)-(.+)", unit["label"])  # Units of plain_parser: "3.1 ...", "3) ...", "a. ..."
+    if number and (label := re.match(rf"\s*(?:(?:phần|chương|mục)\s+)?{re.escape(number.group(1))}[.):]?\s+", text, re.IGNORECASE)):
+        return label.end()
     heading = re.match(r"^Điều\s+\d+[^\n]*\n", text, re.IGNORECASE)
     if heading:
         return heading.end()

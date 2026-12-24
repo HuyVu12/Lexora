@@ -321,8 +321,8 @@ async function main() {
     // All norms at once, one row each.
     await evaluate('__click(".toolbar .segmented button", "Tất cả quy phạm"); true');
     await waitFor(`Number(document.querySelector(".stage .canvas").dataset.nodes) > ${oneCount}`, 'all-norms graph shows more nodes');
+    await waitFor('Number((document.querySelector(".stage .canvas").dataset.bounds || "-1").split(":")[0]) >= 0', 'all-norms rows start inside the canvas');
     await sleep(500);
-    assert.ok(Number((await evaluate('document.querySelector(".stage .canvas").dataset.bounds')).split(':')[0]) >= 0, 'all-norms rows start inside the canvas');
     await capture('graph-all');
     // Side columns hide and come back.
     await evaluate('__click(".toolbar .btn", "Danh sách"); __click(".toolbar .btn", "Chi tiết"); true');
@@ -334,8 +334,8 @@ async function main() {
     await evaluate('__click(".toolbar .segmented button", "Một quy phạm"); true');
     await evaluate('__click(".toolbar .segmented button", "Cấu trúc văn bản")');
     await waitFor('[...document.querySelectorAll(".segmented button")].some(b => b.getAttribute("aria-pressed") === "true" && b.textContent.includes("Cấu trúc"))', 'structure view');
-    await sleep(600);
-    assert.ok(Number((await evaluate('document.querySelector(".stage .canvas").dataset.bounds')).split(':')[0]) >= 0, 'structure tree starts inside the canvas');
+    await waitFor('Number((document.querySelector(".stage .canvas").dataset.bounds || "-1").split(":")[0]) >= 0', 'structure tree starts inside the canvas');
+    await sleep(500);
     await capture('graph-structure');
     await open(kbPath);
     await waitFor('!!document.querySelector(".page-head .facts")', 'knowledge base again');

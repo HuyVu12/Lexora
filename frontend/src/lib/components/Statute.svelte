@@ -102,6 +102,9 @@
 		return { own, holes, notes };
 	}
 
+	/** A part of an internal document (label "muc-3") that holds text, not only its title: set in the body weight. */
+	const isBody = (unit: Unit) => unit.label.includes('-') && (unit.label.startsWith('doan-') || unit.text.trim().includes('\n'));
+
 	function flagLabel(c: Claim) {
 		const state = c.decision === 'approve' ? t('review.approved') : c.decision === 'reject' ? t('review.rejected') : t('review.legend.undecided', { n: '' }).trim();
 		return `${t('review.flag', { n: numbers.get(c.id) ?? 0 })}, ${state}`;
@@ -111,7 +114,7 @@
 <section class="article" id="article-{article.id.split('/').pop()}" aria-label={article.label}>
 	{#each article.units as unit (unit.unit_version_id)}
 		{@const flags = flagsFor(unit)}
-		<div class="unit u-{unit.unit_type}" class:has-notes={flags.notes.length > 0}>
+		<div class="unit u-{unit.unit_type}" class:body={isBody(unit)} class:has-notes={flags.notes.length > 0}>
 			<!-- Clicks on highlights are a mouse shortcut; the margin flags are the keyboard path to every norm. -->
 			<!-- svelte-ignore a11y_click_events_have_key_events -->
 			<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
@@ -209,7 +212,7 @@
 		white-space: pre-wrap;
 		color: var(--ink);
 	}
-	.u-article .text {
+	.u-article:not(.body) .text {
 		font-weight: 600;
 	}
 	.u-point .text {

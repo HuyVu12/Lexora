@@ -69,17 +69,24 @@ export function formatDay(iso: string): string {
 	return new Date(iso).toLocaleDateString(tag(), { day: '2-digit', month: '2-digit', year: 'numeric' });
 }
 
+/** "Điều 27" or, for an internal document without Điều (label "muc-3.1"), what the document itself says: "mục 3.1". */
+export function unitName(type: string, label: string): string {
+	const plain = label.match(/^(phan|chuong|muc|diem|doan)-(.+)$/);
+	const key = (plain ? `unit.plain.${plain[1]}` : `unit.${type}`) as MessageKey;
+	// Unit IDs keep numerals in lower case; documents write them in capitals (Chương III, phần A).
+	const capitals = plain ? plain[1] === 'phan' || plain[1] === 'chuong' : type === 'chapter';
+	const name = plain ? plain[2] : label;
+	return `${key in vi ? t(key) : type} ${capitals ? name.toUpperCase() : name}`.trim();
+}
+
 /** "upload-…/article-27/clause-1" becomes "Điều 27, khoản 1" in the current locale. */
 export function unitLabel(unitId: string): string {
-	return unitId
-		.split('/')
-		.slice(1)
-		.map((part) => {
-			const [type, ...rest] = part.split('-');
-			const key = `unit.${type}` as MessageKey;
-			// Unit IDs keep chapter numerals in lower case; statutes write them in capitals (Chương III).
-			const label = type === 'chapter' ? rest.join('-').toUpperCase() : rest.join('-');
-			return `${key in vi ? t(key) : type} ${label}`;
-		})
+	const parts = unitId.split('/').slice(1).map((part) => {
+		const at = part.indexOf('-');
+		return at < 0 ? { type: part, label: '' } : { type: part.slice(0, at), label: part.slice(at + 1) };
+	});
+	return parts
+		.filter((p, i) => !(p.label.startsWith('muc-') && parts[i + 1]?.label.startsWith(`${p.label}.`))) // "mục 3.1" already says 3.
+		.map((p) => unitName(p.type, p.label))
 		.join(', ');
 }

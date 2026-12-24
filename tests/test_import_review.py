@@ -57,6 +57,30 @@ class ImportReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.publish(draft)
 
+    def test_a_rule_stated_above_a_list_must_be_reviewed(self):
+        text = ("Điều 1. Ví dụ tổng hợp, không phải luật thật\n"
+                "Hai bên thỏa thuận thời gian thử việc nhưng chỉ được thử việc một lần và bảo đảm điều kiện sau đây:\n"
+                "1. Người lao động phải nộp hồ sơ.\n"
+                "2. Người lao động có các quyền sau đây:\n"
+                "a) Người lao động có quyền nghỉ việc;\n")
+        draft = self.prepare(text)
+        view = self.store.draft_view(draft["id"])
+        [gap] = view["gaps"]
+        self.assertTrue(gap["text"].startswith("Hai bên thỏa thuận"), "a line that only introduces its list is no gap")
+        with self.assertRaisesRegex(ValueError, "chưa có quy phạm"):
+            self.publish(draft)
+        place = {k: gap[k] for k in ("unit_version_id", "start", "end")}
+        for wrong in ({"start": place["start"] + 1}, {"end": place["end"] - 1}):
+            with self.assertRaises(ValueError):
+                self.store.review(draft["id"], None, "add_claim", {**place, **wrong})
+        view = self.store.review(draft["id"], None, "add_claim", place)
+        self.assertEqual(view["gaps"], [])
+        added = next(c for c in view["claims"] if c["origin"] == "manual")
+        for claim in view["claims"]:
+            self.store.review(draft["id"], claim["id"], "approve")
+        graph = self.store.publish(draft["id"], "Reviewer", "Synthetic offline test")["graph"]
+        self.assertIn(added["id"], {n["id"] for n in graph["nodes"]})
+
     def test_requires_complete_review_and_nonempty_approval(self):
         draft = self.prepare()
         for decisions in ({}, self.decisions(draft, "reject"), self.decisions(draft, "accepted")):
@@ -225,8 +249,8 @@ class ImportReviewTests(unittest.TestCase):
 
     def test_input_failures_are_actionable(self):
         target = {"mode": "new", "name": "x"}
-        for title, text in (("", SOURCE), ("x", ""), ("x", "x" * 1_000_001), ("x", "Không có heading"),
-                            ("x", "Điều 1. Một\nNội dung\nĐiều 1. Trùng\nKhác"), ("x", "1. Khoản thiếu điều")):
+        for title, text in (("", SOURCE), ("x", ""), ("x", "x" * 1_000_001), ("x", "Điều 1 thiếu dấu chấm\n1. Khoản"),
+                            ("x", "Điều 1. Một\nNội dung\nĐiều 1. Trùng\nKhác"), ("x", "Chương I\nĐiều 2 thiếu dấu chấm\n1. Khoản thiếu điều")):
             with self.assertRaises(ValueError):
                 self.store.prepare(title, text, target=target)
 

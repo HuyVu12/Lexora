@@ -5,12 +5,14 @@ from datetime import datetime, timezone
 from functools import lru_cache
 import json
 import math
+import re
 import threading
 import unicodedata
 from uuid import uuid4
 
 from legal_ai.common.cache import BoundedCache
 from legal_ai.common.io import canonical, digest
+from legal_ai.extraction.norms import body_start
 from legal_ai.providers.pilot import ProviderError
 from legal_ai.rag.dense import DenseIndex, fuse
 from legal_ai.retrieval.bm25 import tokens
@@ -18,6 +20,14 @@ from legal_ai.validation.evidence import check_evidence
 
 # This is a conservative lexical relevance gate, not a legal entailment test.
 STOP = set("tôi em mình bạn xin hỏi là thì mà và của cho với về được những các một có không phải gì nào bao nhiêu như thế nào trong theo hay hãy biết giúp đang cần ai người lao động sử dụng".split())
+# Phrases that ask for a value or name the two parties say nothing about the topic, so they are no missing evidence
+# either: "Thử việc được bao lâu?" asks about "thử việc" although no approved sentence holds the word "lâu".
+ASKING = re.compile(r"(?<!\w)(?:bao lâu|bao lau|phần trăm|phan tram|mấy|khi nào|khi nao|lúc nào|ra sao|thì sao|"
+                    r"tại sao|vì sao|công ty|cong ty|nhân viên|nhan vien)(?!\w)")
+# Everyday words and the statute wording that answers them: a passage holding the second also counts as holding the first.
+EVERYDAY = (("tối thiểu", "ít nhất"), ("tối đa", "không quá"), ("dài nhất", "không quá"), ("nghỉ phép", "nghỉ hằng năm"),
+            ("tăng ca", "làm thêm giờ"), ("nghỉ việc", "chấm dứt hợp đồng"), ("đuổi việc", "sa thải"), ("cưới", "kết hôn"),
+            ("trễ", "chậm"))
 MAX_CONTEXT_CHARS = 10_000
 MAX_SESSION_KBS = 5
 # Calibrated on gemini-embedding-001 (768 dims): related legal sentences ~0.8, unrelated ~0.6.
@@ -145,19 +155,19 @@ def word_key(word, exact):
 @lru_cache(maxsize=8192)
 def passage_index(text):
     """Key counts (accented and folded form of every word) and adjacent word pairs of one passage. Shared: read only."""
-    words = tokens(text)
-    counts = Counter()
-    for word in words:
-        counts[word_key(word, True)] += 1
-        counts[word_key(word, False)] += 1
-    pairs = frozenset((word_key(a, exact), word_key(b, exact)) for a, b in zip(words, words[1:]) for exact in (True, False))
-    return counts, pairs
+    counts, pairs, spaced = Counter(), set(), " " + " ".join(tokens(text.casefold())) + " "
+    for words in [spaced.split()] + [everyday.split() for everyday, statute in EVERYDAY if f" {statute} " in spaced]:
+        for exact in (True, False):
+            keys = [word_key(word, exact) for word in words]
+            counts.update(keys)
+            pairs.update(zip(keys, keys[1:]))
+    return counts, frozenset(pairs)
 
 
 def question_index(question):
     """The question's content keys (stopwords removed) and the adjacent pairs of content words in it."""
     keys, pairs, previous = set(), set(), None
-    for word in tokens(question.casefold()):
+    for word in tokens(ASKING.sub(" là ", unicodedata.normalize("NFC", question.casefold()))):
         folded = terms(word)
         if word in STOP or (word.isascii() and folded and folded[0] in STOP_FOLDED) or not folded:
             previous = None
@@ -246,9 +256,18 @@ def default_title(session):
     return cut.rstrip(",;:.") + "…"
 
 
+def is_plain_unit(unit):
+    """A unit of an internal document without "Điều" (plain_parser): its label names the part, such as "muc-3"."""
+    return "-" in (unit.get("label") or "")
+
+
 def heading(unit):
     """First line of an article or chapter text without its number: "Điều 26. Thử việc" gives "Thử việc"."""
     line = unit["text"].splitlines()[0].strip() if unit.get("text") else ""
+    if is_plain_unit(unit):
+        # Only a short numbered title names a subject; a passage or a full sentence does not.
+        line = line[body_start(unit):] if unit["label"].startswith("muc-") else ""
+        return None if len(line) > 60 or line.endswith((".", ";", ":")) else line.strip() or None
     words = line.split(" ", 2)
     if len(words) >= 2 and words[0] in {"Điều", "Chương", "Mục"}:
         line = words[2] if len(words) == 3 else ""
@@ -457,9 +476,9 @@ class ChatService:
                     at = by_id.get(at["parent_id"]) if at.get("parent_id") else None
                 title = heading(at) if at is not None else None
                 if title and title.casefold() not in GENERIC_HEADINGS and not title.isupper() and len(title) <= 90:
-                    counts[title] += 1
-            for title, _ in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0])):
-                question = f"Pháp luật quy định thế nào về {title[0].lower() + title[1:]}?"
+                    counts[title, is_plain_unit(at)] += 1
+            for (title, internal), _ in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0])):
+                question = f"{'Tài liệu' if internal else 'Pháp luật'} quy định thế nào về {title[0].lower() + title[1:]}?"
                 if question not in picked:
                     picked.append(question)
                 if len(picked) == SUGGESTION_COUNT:
@@ -559,44 +578,43 @@ class ChatService:
             raise ValueError("Câu hỏi cần có nội dung, tối đa 1500 ký tự")
         if mode not in {"extractive", "llm"}:
             raise ValueError("invalid_chat_mode")
-        # Serialize updates to avoid losing turns and never hold SQLite locks over network I/O.
-        with self._lock:
-            session = self.session(session_id)
-            passages, kbs = self._passages(session["bindings"])
-            citations, retrieval = self._retrieve(passages, kbs, question, semantic is True)
-            response = {"schema_version": "review-chat-v2", "mode": mode, "retrieval": retrieval,
-                        "bindings": [{k: b[k] for k in ("kb_id", "kb_name", "revision_id")} for b in session["bindings"]],
-                        "question": question.strip(), "citations": citations, "statements": [], "legal_status": "unknown",
-                        "status": "sources_found" if citations else "insufficient_evidence",
-                        "note": ("Tra cứu đoạn đã duyệt theo từ khóa và ngữ nghĩa" if retrieval["mode"] == "hybrid"
-                                 else "Tra cứu đoạn đã duyệt theo từ khóa (tìm theo ngữ nghĩa đang được chuẩn bị, hãy hỏi lại sau ít phút)"
-                                 if retrieval.get("reason") == "embedding_warming" else "Tra cứu đoạn đã duyệt theo từ khóa")
-                                + "; chưa phải câu trả lời tổng hợp. Hãy đối chiếu nguyên văn, không suy ra hiệu lực hiện hành."}
-            if mode == "llm":
-                if self.provider is None:
-                    response.update(status="provider_disabled", note="Chưa bật model. Bạn vẫn có thể tra cứu nguồn local.")
-                elif any(kb["data_class"] != "public" for kb in kbs):
-                    response.update(status="private_transfer_blocked", note="Cuộc trò chuyện có kho riêng tư nên không gửi dữ liệu sang model. Bạn vẫn có thể tra cứu nguồn local.")
-                elif allow_public_transfer is not True:
-                    response.update(status="transfer_not_approved", note="Cần xác nhận cho từng lượt gửi câu hỏi và trích đoạn công khai sang 9Router.")
-                elif citations:
-                    try:
-                        result = self.provider.generate(question.strip(), citations)
-                        validated = validate_generation(result["content"], citations)
-                        response.update(**validated, usage=result.get("usage", {}),
-                                        note="Câu trả lời do model tạo. Đã kiểm tra citation thuộc bundle, chưa xác minh ngữ nghĩa hoặc hiệu lực pháp luật.")
-                        if validated["status"] == "insufficient_evidence":
-                            # Passages were found; the model judged that they do not answer the question.
-                            response.update(status="model_insufficient",
-                                            note="Model cho rằng các đoạn tìm được chưa đủ để trả lời. Hãy xem nguyên văn bên dưới hoặc hỏi cụ thể hơn.")
-                    except ProviderError as exc:
-                        response.update(status="provider_error", error_code=exc.code, note="Model chưa trả lời được; có thể xem các đoạn nguồn local bên dưới.")
-                    except (ValueError, TypeError):
-                        response.update(status="answer_rejected", note="Đầu ra model không đạt schema/citation gate; không hiển thị câu trả lời chưa đạt. Có thể xem nguyên văn bên dưới.")
-            response["id"] = uuid4().hex
-            response["created_at"] = datetime.now(timezone.utc).isoformat()
-            with self.store.connect() as db:
-                body = json.loads(db.execute("SELECT body FROM chat_sessions WHERE id=?", (session_id,)).fetchone()[0])
-                body["turns"].append(response)
-                db.execute("UPDATE chat_sessions SET body=? WHERE id=?", (canonical(body), session_id))
+        session = self.session(session_id)
+        passages, kbs = self._passages(session["bindings"])
+        citations, retrieval = self._retrieve(passages, kbs, question, semantic is True)
+        response = {"schema_version": "review-chat-v2", "mode": mode, "retrieval": retrieval,
+                    "bindings": [{k: b[k] for k in ("kb_id", "kb_name", "revision_id")} for b in session["bindings"]],
+                    "question": question.strip(), "citations": citations, "statements": [], "legal_status": "unknown",
+                    "status": "sources_found" if citations else "insufficient_evidence",
+                    "note": ("Tra cứu đoạn đã duyệt theo từ khóa và ngữ nghĩa" if retrieval["mode"] == "hybrid"
+                             else "Tra cứu đoạn đã duyệt theo từ khóa (tìm theo ngữ nghĩa đang được chuẩn bị, hãy hỏi lại sau ít phút)"
+                             if retrieval.get("reason") == "embedding_warming" else "Tra cứu đoạn đã duyệt theo từ khóa")
+                            + "; chưa phải câu trả lời tổng hợp. Hãy đối chiếu nguyên văn, không suy ra hiệu lực hiện hành."}
+        if mode == "llm":
+            if self.provider is None:
+                response.update(status="provider_disabled", note="Chưa bật model. Bạn vẫn có thể tra cứu nguồn local.")
+            elif any(kb["data_class"] != "public" for kb in kbs):
+                response.update(status="private_transfer_blocked", note="Cuộc trò chuyện có kho riêng tư nên không gửi dữ liệu sang model. Bạn vẫn có thể tra cứu nguồn local.")
+            elif allow_public_transfer is not True:
+                response.update(status="transfer_not_approved", note="Cần xác nhận cho từng lượt gửi câu hỏi và trích đoạn công khai sang 9Router.")
+            elif citations:
+                try:
+                    result = self.provider.generate(question.strip(), citations)
+                    validated = validate_generation(result["content"], citations)
+                    response.update(**validated, usage=result.get("usage", {}),
+                                    note="Câu trả lời do model tạo. Đã kiểm tra citation thuộc bundle, chưa xác minh ngữ nghĩa hoặc hiệu lực pháp luật.")
+                    if validated["status"] == "insufficient_evidence":
+                        # Passages were found; the model judged that they do not answer the question.
+                        response.update(status="model_insufficient",
+                                        note="Model cho rằng các đoạn tìm được chưa đủ để trả lời. Hãy xem nguyên văn bên dưới hoặc hỏi cụ thể hơn.")
+                except ProviderError as exc:
+                    response.update(status="provider_error", error_code=exc.code, note="Model chưa trả lời được; có thể xem các đoạn nguồn local bên dưới.")
+                except (ValueError, TypeError):
+                    response.update(status="answer_rejected", note="Đầu ra model không đạt schema/citation gate; không hiển thị câu trả lời chưa đạt. Có thể xem nguyên văn bên dưới.")
+        response["id"] = uuid4().hex
+        response["created_at"] = datetime.now(timezone.utc).isoformat()
+        # Lock only the read-append-write, so turns are never lost and one slow model call never blocks other chats.
+        with self._lock, self.store.connect() as db:
+            body = json.loads(db.execute("SELECT body FROM chat_sessions WHERE id=?", (session_id,)).fetchone()[0])
+            body["turns"].append(response)
+            db.execute("UPDATE chat_sessions SET body=? WHERE id=?", (canonical(body), session_id))
         return response
