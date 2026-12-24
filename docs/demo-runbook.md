@@ -1,74 +1,90 @@
 # Runbook demo Lexora
 
-Hướng dẫn dựng lại môi trường demo từ đầu, kịch bản trình diễn khoảng 15 phút và phương án dự phòng.
-Mọi bước dựng store đều chạy offline; chỉ các bước có ghi chú "cần mạng" mới gọi vbpl.vn hoặc model.
+Kịch bản trình diễn trực tiếp khoảng 10 phút, cách dựng môi trường và phương án dự phòng.
+Trong buổi bảo vệ, slide 17 phát video 59 giây; kịch bản dưới đây dùng khi hội đồng muốn xem tận tay hoặc khi demo cho người dùng.
+Mọi bước chính chạy offline; chỗ nào cần mạng hoặc model đều ghi rõ.
 
-## 1. Chuẩn bị (một lần trên mỗi máy)
+## 1. Câu chuyện
+
+Chị Lan làm nhân sự ở công ty An Phú (giả định), bị hỏi về lương thử việc.
+Anh Minh bên pháp chế có một bản quy định nội bộ đã scan.
+Buổi demo cho thấy ba điều: máy chỉ đề xuất và người quyết định; mỗi câu trả lời mở được đúng câu gốc; không có căn cứ thì Lexora nói không biết.
+
+## 2. Chuẩn bị (một lần trên mỗi máy)
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python -m pip install -e ".[web,web-test,catalog,embeddings]"
+.venv\Scripts\python -m pip install -e ".[web,web-test,catalog,embeddings,ocr]"
 cd frontend; npm install; npm run build; cd ..
 ```
 
-- Bản chụp văn bản phải có sẵn trong `data/raw/vbpl/` (năm văn bản của `configs/experiment-scope-v1.json`); trên máy mới, chép thư mục này từ máy đã tải hoặc tải lại bằng `cli vbpl-fetch` (cần mạng, cần duyệt).
-- Danh mục tìm kiếm `data/catalog/catalog-v1.sqlite` giúp màn Nhập văn bản tìm theo tên; lấy văn bản từ danh mục cần chạy app với `--allow-vbpl` (mỗi văn bản một lượt gọi vbpl.vn, có xác nhận).
-- Chuẩn bị sẵn một tệp TXT hoặc DOCX chứa nguyên văn Điều 24-27 Bộ luật Lao động (mỗi Điều bắt đầu bằng "Điều N." trên một dòng) để nhập khi không có mạng.
-- Tách quy phạm bằng AI cần Claude Code đã đăng nhập (`claude` trên PATH); không có thì dùng tách theo quy tắc.
+- Bản chụp văn bản phải có trong `data/raw/vbpl/`; trên máy mới, chép thư mục này từ máy đã tải.
+- OCR cần Tesseract 5 và dữ liệu `vie`; không có thì dùng bản DOCX ở bước 1.
+- Tài liệu mẫu nằm trong `docs/demo-assets/` (đọc README ở đó trước).
+- Chuẩn bị một tệp TXT chứa nguyên văn Điều 24-27 Bộ luật Lao động, mỗi Điều bắt đầu bằng "Điều N." trên một dòng.
 
-## 2. Dựng store demo mới
+## 3. Dựng store và chạy app
 
 ```powershell
 $env:PYTHONPATH = 'src'
 .venv\Scripts\python -m legal_ai.cli demo-build --store data/kb/demo-<ngày>.sqlite
-```
-
-- Lệnh tạo bốn tài khoản (`admin` quản trị, `phapche` người duyệt, `nhansu` người tra cứu, `dev` giám sát) với mật khẩu ngẫu nhiên in ra đúng một lần; ghi lại ngay.
-- Store có sẵn corpus "Phạm vi thực nghiệm v1" đã khóa phiên bản 1, chưa có kho tri thức nào.
-- Lệnh từ chối ghi vào tệp đã tồn tại, nên mỗi lần dựng là một store sạch.
-
-## 3. Chạy app
-
-```powershell
 .venv\Scripts\python -m legal_ai.web --store data/kb/demo-<ngày>.sqlite --port 8766
 ```
 
-Mở http://127.0.0.1:8766.
-Cờ tùy chọn (cần mạng, cần duyệt trước): `--allow-vbpl` để lấy văn bản từ vbpl.vn trong app; `--extract-claude-model claude-opus-5-5 --approve-claude --extract-claude-max-calls 30` để tách quy phạm bằng AI.
+- `demo-build` in ra bốn tài khoản (`admin`, `phapche`, `nhansu`, `dev`) với mật khẩu ngẫu nhiên, chỉ in một lần; ghi lại ngay.
+- Store mới chưa có kho tri thức, bộ câu hỏi hay bộ gold nào, nên không mở các trang Gold, Bộ câu hỏi và Kết quả khi demo.
+- Trước buổi demo, đăng nhập `phapche`, nhập tệp Điều 24-27, duyệt và công bố thành kho "Bộ luật Lao động - thử việc".
+  Khi duyệt, thêm quy phạm cho câu dẫn của Điều 25 ("chỉ được thử việc ... lần"), nếu không Lexora sẽ không trả lời được câu "Được thử việc mấy lần?".
+- Sau đó tắt app và sao lưu store (mục 6).
 
-## 4. Kịch bản trình diễn
+## 4. Kịch bản
 
-1. Đăng nhập `phapche`; ở Tổng quan giới thiệu ba vai trò và khung "Trang này là gì?".
-2. Nhập văn bản: nếu đã bật `--allow-vbpl`, tìm "bộ luật lao động" trong danh mục, xác nhận lấy văn bản, mở mục lục và tích Điều 24-27 (thử việc); nếu không, tải lên tệp đã chuẩn bị ở mục 1. Chọn tạo kho mới, tách theo quy tắc (hoặc AI nếu đã bật).
-3. Duyệt bản nháp: rê chuột vào "Chủ thể", "Tính quy phạm" để hiện giải thích; duyệt một quy phạm, sửa một ô bằng cách bôi đen cụm từ trong nguyên văn, ghi "không có quy phạm" cho một câu trống; chỉ ra rằng phải quyết định hết mới công bố được.
-4. Công bố revision; mở Sơ đồ tri thức của kho để xem Điều, quy phạm và chủ thể.
-5. Đăng nhập `nhansu` ở cửa sổ ẩn danh: chỉ thấy kho đã công bố; hỏi "Tiền lương thử việc ít nhất bằng bao nhiêu?" và mở trích dẫn về đúng câu trong luật.
-6. Quay lại `phapche`, khu Nghiên cứu: corpus phạm vi thực nghiệm, mở một văn bản và rê chuột vào cảnh báo parser (ví dụ "Trích dẫn sửa đổi").
-7. Mở Gold và Bộ câu hỏi để giới thiệu cách hai người gán nhãn độc lập rồi đối soát bằng kappa.
-8. Mở Kết quả: bảng so sánh model trích xuất (ĐK3/ĐK4, tỉ lệ bị loại, chèn lỗi), nhấn mạnh model yếu hơn thì kiểm chứng loại nhiều hơn.
+| Phút | Ai | Thao tác | Câu cần nói |
+|---|---|---|---|
+| 0-1 | - | Mở Tổng quan | "Chị Lan cần câu trả lời kiểm tra được, không chỉ nghe hợp lý." |
+| 1-3 | `phapche` | Nhập văn bản, chọn tệp scan An Phú, bấm đọc OCR, soát trang, sửa dấu sai, tích xác nhận, tạo kho riêng tư mới | "Đây là tài liệu ảnh. Máy đọc trên máy này, và người phải soát trước khi dùng." |
+| 3-5 | `phapche` | Trang duyệt: chỉ các ô màu, duyệt mục 2.2, sửa một ô bằng cách bôi đen, đánh dấu một câu không phải quy phạm; duyệt nhanh phần còn lại và công bố | "Máy đề xuất, người quyết định. Còn một mục chưa quyết định thì chưa công bố được." |
+| 5-7 | `nhansu` | Cửa sổ ẩn danh, hỏi kho An Phú "Lương thử việc được trả bao nhiêu phần trăm?", mở trích dẫn | "Trả lời là chính câu đã duyệt, bấm một lần là thấy chỗ của nó." |
+| 7-8 | `nhansu` | Cuộc trò chuyện mới với kho Bộ luật, hỏi "Lương thử việc tối thiểu là bao nhiêu phần trăm?" | "Quy định công ty ghi 80%, luật yêu cầu ít nhất 85%. Lexora đưa hai câu gốc, con người kết luận." |
+| 8-9 | `nhansu` | Hỏi "Thưởng Tết được bao nhiêu?" | "Không có căn cứ trong kho thì Lexora từ chối, không đoán." |
+| 9-10 | `nhansu` | Công cụ, Luật tại một ngày, mở Điều 26 (cần dữ liệu scope v3 trên máy) | "Luật thay đổi theo ngày; đây là phần nghiên cứu ĐK4 đang được đưa dần vào sản phẩm." |
 
-Bước 8 chỉ có số liệu khi thư mục `experiments/runs/` của máy demo có các lượt chạy; nếu không, trình chiếu `docs/results/extraction-models.md`.
+Phần thêm nếu đã bật `--rules-model <model> --approve-claude` và đã chạy thử: dán bản DOCX An Phú vào Kiểm tra nội quy.
+Tài liệu có bốn chỗ cố ý trái luật; công cụ gọi model nên có thể bỏ sót, và chưa được đánh giá.
 
-## 5. Sau buổi diễn tập: sao lưu và khôi phục
+## 5. Câu hỏi đã kiểm tra (24/12/2026, tách theo quy tắc, trích nguyên văn)
 
-- Tắt app (Ctrl+C) rồi chép tệp store: `Copy-Item data/kb/demo-<ngày>.sqlite data/kb/demo-<ngày>.backup.sqlite`.
-- Bản sao lưu chứa kho tri thức do chính người duyệt quyết định trong buổi diễn tập, không có nội dung tự duyệt.
-- Khôi phục trước giờ demo: chép bản sao lưu ra một tệp mới rồi chạy app với tệp đó; không chạy thẳng trên bản sao lưu.
-- Quay video dự phòng toàn bộ kịch bản ở mục 4 sau buổi diễn tập.
+| Kho | Câu hỏi | Kết quả |
+|---|---|---|
+| Điều 24-27 | Lương thử việc tối thiểu là bao nhiêu phần trăm? | Điều 26 |
+| Điều 24-27 | Thử việc tối đa bao lâu với công việc cần trình độ cao đẳng? | Điều 25 khoản 2 đứng đầu |
+| Điều 24-27 | Được thử việc mấy lần? | Câu dẫn Điều 25 (nếu đã thêm quy phạm) |
+| Điều 24-27 | Đang thử việc nghỉ ngang có phải báo trước không? | Điều 27 khoản 2 |
+| Điều 24-27 | Thưởng Tết được bao nhiêu? | Từ chối |
+| An Phú | Xem `docs/demo-assets/README.md` | |
 
-## 6. Dự phòng
+Tránh hai câu này: "Công ty có được cho thử việc 2 lần không?" bị từ chối, còn "Thử việc được bao lâu?" trả về Điều 24 trước, không phải Điều 25.
+
+## 6. Sao lưu và khôi phục
+
+- Tắt app (Ctrl+C) rồi chép store: `Copy-Item data/kb/demo-<ngày>.sqlite data/kb/demo-<ngày>.backup.sqlite`.
+- Trước giờ demo, chép bản sao lưu ra một tệp mới rồi chạy app với tệp đó; không chạy thẳng trên bản sao lưu.
+
+## 7. Dự phòng
 
 | Sự cố | Cách xử lý |
 |---|---|
-| Không có mạng | Bỏ `--allow-vbpl` và tải lên tệp TXT/DOCX đã chuẩn bị ở mục 1 |
-| Claude Code hoặc 9Router không trả lời | Tách theo quy tắc; mọi màn khác chạy không cần model |
-| Quên mật khẩu | Dựng store mới bằng `demo-build`, hoặc tạo quản trị mới bằng `python -m legal_ai.auth create-admin` |
-| App báo 503 | Chưa build giao diện: chạy `npm run build` trong `frontend` |
-| Mọi thứ hỏng | Khôi phục từ bản sao lưu (mục 5) hoặc phát video dự phòng |
+| OCR chậm hoặc không có Tesseract | Nhập bản DOCX của cùng tài liệu |
+| Không có mạng, Claude Code hoặc 9Router không trả lời | Kịch bản chính không cần mạng hay model |
+| Quên mật khẩu | Tạo quản trị mới: `python -m legal_ai.auth create-admin --store <store> --username <tên>` |
+| App báo 503 | Chạy `npm run build` trong `frontend` |
+| Bị hỏi về số liệu nghiên cứu | Dùng slide 9-15, không mở trang Kết quả |
+| Mọi thứ hỏng | Phát `docs/defense/video/lexora-demo-only-vi.mp4` |
 
-## 7. Kiểm tra nhanh trước giờ demo
+## 8. Kiểm tra trước giờ demo
 
-- `.venv\Scripts\python -m unittest discover -s tests` đạt.
-- Đăng nhập được cả ba tài khoản; kho đã công bố hiện với `nhansu`.
-- Một câu hỏi mẫu trả về trích dẫn mở đúng đoạn nguồn.
+- Đăng nhập được `phapche` và `nhansu`; `nhansu` thấy kho Bộ luật đã công bố.
+- Hỏi lại từng câu ở mục 5 trên đúng store sẽ dùng.
+- Đóng khung hướng dẫn trên các trang sẽ mở, để nội dung chính nằm ngay đầu màn hình.
 - Trình duyệt ở 100% zoom, cửa sổ rộng ít nhất 1280 px.
+- Tệp video MP4 không nằm trong Git: kiểm tra có trên máy chiếu.
