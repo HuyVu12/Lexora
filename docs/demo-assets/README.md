@@ -17,9 +17,8 @@ Dựng lại hai tệp: `.venv\Scripts\python scripts/build_demo_document.py`.
 | Lương thử việc được trả bao nhiêu phần trăm? | mục 2.2 |
 | Đi muộn bị phạt thế nào? | mục 5.1 |
 | Làm thêm giờ được trả bao nhiêu? | mục 4.2, rồi mục 4.1 |
+| Xin nghỉ phép phải báo trước mấy ngày? | mục 3.2 |
 | Công ty có hỗ trợ mua nhà không? | từ chối vì không có căn cứ |
-
-Tránh câu "Xin nghỉ phép phải báo trước mấy ngày?": tài liệu có mục 3.2 nhưng Lexora trả lời không đủ căn cứ.
 
 ## Bốn chỗ cố ý trái Bộ luật Lao động 2019
 
