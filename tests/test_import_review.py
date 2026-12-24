@@ -225,8 +225,8 @@ class ImportReviewTests(unittest.TestCase):
 
     def test_input_failures_are_actionable(self):
         target = {"mode": "new", "name": "x"}
-        for title, text in (("", SOURCE), ("x", ""), ("x", "x" * 1_000_001), ("x", "Không có heading"),
-                            ("x", "Điều 1. Một\nNội dung\nĐiều 1. Trùng\nKhác"), ("x", "1. Khoản thiếu điều")):
+        for title, text in (("", SOURCE), ("x", ""), ("x", "x" * 1_000_001), ("x", "Điều 1 thiếu dấu chấm\n1. Khoản"),
+                            ("x", "Điều 1. Một\nNội dung\nĐiều 1. Trùng\nKhác"), ("x", "Chương I\nĐiều 2 thiếu dấu chấm\n1. Khoản thiếu điều")):
             with self.assertRaises(ValueError):
                 self.store.prepare(title, text, target=target)
 

@@ -20,6 +20,7 @@ from legal_ai.common.cache import BoundedCache
 from legal_ai.common.io import canonical, digest
 from legal_ai.extraction.norms import ClaimBuilder, leaf_units, sentences
 from legal_ai.ingestion.parser import parse
+from legal_ai.ingestion.plain_parser import is_plain, join_wrapped, parse_plain
 from legal_ai.kb import source_check
 from legal_ai.kb.graph import GRAPH_VERSION, make_graph
 from legal_ai.normalization.text import normalize
@@ -494,11 +495,18 @@ class ReviewStore:
             raise ValueError("Kho riêng tư không gửi nội dung ra dịch vụ AI bên ngoài; hãy dùng cách tách theo quy tắc")
         base_graph = base["graph"] if base else empty_graph()
         normalized = normalize(text.lstrip("﻿"), "upload/source.txt")
+        parsed = parse(normalized, "upload", "upload")
+        plain = is_plain(normalized["text"], parsed)
+        if plain:  # An internal document without "Điều": its own numbering or passages, on text with wrapped lines rejoined.
+            joined, wrapped = join_wrapped(text.lstrip("﻿"))
+            normalized = normalize(joined, "upload/source.txt")
         version = normalized["normalized_sha256"]
         document_id = "upload-" + version
         if any(n["kind"] == "Document" and n["payload"]["document_id"] == document_id for n in base_graph["nodes"]):
             raise ValueError("Tài liệu này đã có trong kho đích; không nhập trùng")
-        parsed = parse(normalized, document_id, version)
+        parsed = (parse_plain if plain else parse)(normalized, document_id, version)
+        if plain:
+            parsed["audit"].insert(0, {"code": "plain_structure", "offset": 0, "parser": parsed["parser_version"], "lines_joined": wrapped})
         if not parsed["units"]:
             raise ValueError("Chưa nhận diện được cấu trúc. TXT cần tiêu đề như ‘Điều 1. …’ trên một dòng riêng")
         # Reject malformed structure rather than publishing an incomplete source map.

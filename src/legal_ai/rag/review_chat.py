@@ -11,6 +11,7 @@ from uuid import uuid4
 
 from legal_ai.common.cache import BoundedCache
 from legal_ai.common.io import canonical, digest
+from legal_ai.extraction.norms import body_start
 from legal_ai.providers.pilot import ProviderError
 from legal_ai.rag.dense import DenseIndex, fuse
 from legal_ai.retrieval.bm25 import tokens
@@ -246,9 +247,18 @@ def default_title(session):
     return cut.rstrip(",;:.") + "…"
 
 
+def is_plain_unit(unit):
+    """A unit of an internal document without "Điều" (plain_parser): its label names the part, such as "muc-3"."""
+    return "-" in (unit.get("label") or "")
+
+
 def heading(unit):
     """First line of an article or chapter text without its number: "Điều 26. Thử việc" gives "Thử việc"."""
     line = unit["text"].splitlines()[0].strip() if unit.get("text") else ""
+    if is_plain_unit(unit):
+        # Only a short numbered title names a subject; a passage or a full sentence does not.
+        line = line[body_start(unit):] if unit["label"].startswith("muc-") else ""
+        return None if len(line) > 60 or line.endswith((".", ";", ":")) else line.strip() or None
     words = line.split(" ", 2)
     if len(words) >= 2 and words[0] in {"Điều", "Chương", "Mục"}:
         line = words[2] if len(words) == 3 else ""
@@ -457,9 +467,9 @@ class ChatService:
                     at = by_id.get(at["parent_id"]) if at.get("parent_id") else None
                 title = heading(at) if at is not None else None
                 if title and title.casefold() not in GENERIC_HEADINGS and not title.isupper() and len(title) <= 90:
-                    counts[title] += 1
-            for title, _ in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0])):
-                question = f"Pháp luật quy định thế nào về {title[0].lower() + title[1:]}?"
+                    counts[title, is_plain_unit(at)] += 1
+            for (title, internal), _ in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0])):
+                question = f"{'Tài liệu' if internal else 'Pháp luật'} quy định thế nào về {title[0].lower() + title[1:]}?"
                 if question not in picked:
                     picked.append(question)
                 if len(picked) == SUGGESTION_COUNT:
