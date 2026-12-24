@@ -43,7 +43,12 @@ PROBATION_LIMITS = {
 }
 PERCENT = re.compile(r"(\d{1,3}(?:[.,]\d+)?)\s*%")
 DAYS = re.compile(r"(\d{1,3})\s*ngay")
-MONTHS = re.compile(r"(\d{1,2})\s*thang")
+# A length ("3 thang"), not a date ("ngay 15 thang 3", "15 thang 3 nam 2026").
+MONTHS = re.compile(r"(?<!\d)(?<!ngay )(\d{1,2})\s*thang(?!\s*\d{1,2}\s*(?:nam|/))")
+# Tax and insurance rates written on the pay line are not the pay rate: "thue TNCN 10%", "8% BHXH".
+_LEVY = r"(?:thue|tncn|bao hiem|bhxh|bhyt|bhtn|y te|that nghiep)"
+_RATE = r"\d{1,3}(?:[.,]\d+)?\s*%"
+LEVIES = re.compile(rf"\b{_LEVY}\b(?:(?!luong|huong)[^\d,;.%])*{_RATE}|{_RATE}\s*{_LEVY}\b")
 
 
 def _has(cue, folded):
@@ -92,7 +97,7 @@ def check(text):
 def _probation(lines):
     warnings = []
     for line in (line for line in lines if "thu viec" in line[3]):
-        for value in PERCENT.findall(line[3]):
+        for value in PERCENT.findall(LEVIES.sub(" ", line[3])):
             percent = float(value.replace(",", "."))
             if percent < 85:
                 warnings.append({"key": "probation_pay", "value": percent, "evidence": _quote(line),
