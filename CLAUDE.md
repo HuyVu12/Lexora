@@ -74,7 +74,7 @@ cd frontend; npm install; npm run build; cd ..                          # static
 .venv\Scripts\python -m legal_ai.auth create-admin --store <store.sqlite> --username admin   # first admin, prompts for a password
 .venv\Scripts\python -m legal_ai.web --store <store.sqlite> --port 8766  # serves frontend/build with the POST token injected
 cd frontend; npx svelte-check --tsconfig ./tsconfig.json; cd ..          # types and Svelte a11y warnings
-node scripts/check_app_browser.cjs http://127.0.0.1:<port> <screenshot-dir>   # real-browser E2E; needs a NEW store seeded with admin/phapche/nhansu (see the script header)
+node scripts/check_app_browser.cjs http://127.0.0.1:<port> <screenshot-dir>   # real-browser E2E; needs a NEW store seeded with admin/phapche/nhansu: python scripts/make_browser_store.py <new store>
 ```
 
 Kit 3 notes: options go to `sveltekit({...})` in `vite.config.ts` (no svelte.config.js); `$lib` is replaced by the `#lib` subpath import from `package.json`, and TypeScript modules are imported with a `.js` suffix (`#lib/api.js`). Interface strings live in `frontend/src/lib/i18n/vi.ts` (source of keys) and `en.ts` (typed `Record<MessageKey, string>`, so a missing key fails the build); Paraglide was rejected because its build fetches and runs a plugin from a CDN. A variable must not be named `state` in a component (it collides with the `$state` rune).
@@ -84,6 +84,7 @@ Question sets live under `frontend/src/routes/research/questions` (list and pack
 `legal_ai.web` without a build answers 503 with build instructions; `tests/test_web_api.py` skips without FastAPI.
 Test files insert `src/` into `sys.path` themselves, so tests run without `PYTHONPATH`.
 There is no linter or formatter.
+GitHub Actions (`.github/workflows/ci.yml`) runs these checks on every push: core tests on Python 3.11 with nothing installed, web/catalog/OCR tests, then `npm run check`, the build and the browser E2E.
 Optional Node DOM smokes (no npm deps): `scripts/check_graph_viewer.cjs`, `scripts/check_entity_graph_viewer.cjs`.
 Always write graph/app outputs to a new directory or new SQLite store; an existing store keeps its data and ignores `--seed`.
 The shared deployment for annotators runs on the GCP VM at https://vlexora.duckdns.org behind the existing Caddy (`--public-host`, `--bind`); see `docs/deploy-gcp.md`. Its store is the one labels go to.

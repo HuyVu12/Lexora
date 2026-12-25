@@ -43,8 +43,12 @@ Hướng dẫn đầy đủ: [apps/demo/README.md](apps/demo/README.md).
 ```powershell
 .venv\Scripts\python -m unittest discover -s tests -v      # toàn bộ test offline
 python -m unittest discover -s tests -v                    # chỉ thư viện chuẩn (test web và danh mục tự bỏ qua)
-node scripts/check_app_browser.cjs http://127.0.0.1:<port> <thư mục ảnh>   # kiểm thử trên trình duyệt thật, store mới
+.venv\Scripts\python scripts/make_browser_store.py <store mới.sqlite>   # store mới có ba tài khoản thử
+node scripts/check_app_browser.cjs http://127.0.0.1:<port> <thư mục ảnh>   # kiểm thử trên trình duyệt thật, app đang chạy với store đó
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) chạy các kiểm tra này mỗi lần push: test lõi trên Python 3.11 không cài gói nào, test web, danh mục và OCR, rồi `svelte-check`, build và kiểm thử trình duyệt.
+CI không gọi model, không lấy văn bản luật và không dùng khóa bí mật nào.
 
 ## Cấu trúc
 

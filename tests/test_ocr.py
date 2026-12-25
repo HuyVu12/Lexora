@@ -14,12 +14,14 @@ try:
 except ImportError:  # The ocr extra is optional.
     ocr = None
 
+FONTS = (Path(r"C:\Windows\Fonts\arial.ttf"), Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+         Path("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"))
+FONT = next((path for path in FONTS if path.is_file()), None)  # Pillow's own font has no Vietnamese letters.
 LINES = ["Điều 1. Thử việc", "Người lao động được hưởng lương thử việc.", "Thời gian thử việc không quá 60 ngày."]
 
 
 def page_image(lines=LINES):
-    font_path = Path(r"C:\Windows\Fonts\arial.ttf")
-    font = ImageFont.truetype(str(font_path), 40) if font_path.is_file() else ImageFont.load_default(size=40)
+    font = ImageFont.truetype(str(FONT), 40) if FONT else ImageFont.load_default(size=40)
     image = Image.new("RGB", (1400, 120 + 70 * len(lines)), "white")
     draw = ImageDraw.Draw(image)
     for i, line in enumerate(lines):
@@ -72,7 +74,7 @@ class OcrTests(unittest.TestCase):
         with mock.patch.object(ocr, "engine", return_value=None), self.assertRaises(RuntimeError):
             ocr.ocr("anh.png", encoded(page_image(), "PNG"))
 
-    @unittest.skipUnless(ocr is not None and ocr.engine(), "local Tesseract with vie data needed")
+    @unittest.skipUnless(FONT and ocr is not None and ocr.engine(), "local Tesseract with vie data and a Vietnamese font needed")
     def test_real_tesseract_reads_a_clean_vietnamese_page(self):
         result = ocr.ocr("trang.png", encoded(page_image(), "PNG"))
         self.assertIn("Điều 1", result["text"])

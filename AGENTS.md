@@ -30,7 +30,8 @@ Adding any other dependency still needs explicit user approval. From the workspa
 - `python -m unittest discover -s tests -v`: offline tests, no network/model calls; web, catalog and PDF tests skip without their packages.
 - `.venv\Scripts\python -m pip install -e ".[web,web-test,catalog]"`: the virtualenv for the web layer and the full test suite (`.venv\Scripts\python -m unittest discover -s tests -v`).
 - `cd frontend; npm install; npm run build` then `.venv\Scripts\python -m legal_ai.auth create-admin --store <store> --username admin` and `.venv\Scripts\python -m legal_ai.web --store <store> --port 8766`: build the UI, create the first admin, run the app.
-- `node scripts/check_app_browser.cjs http://127.0.0.1:<port> <dir>`: real-browser E2E on a NEW store with the three accounts the script header names; it makes no network or model calls.
+- `node scripts/check_app_browser.cjs http://127.0.0.1:<port> <dir>`: real-browser E2E on a NEW store with the three accounts the script header names (`python scripts/make_browser_store.py <new store>`); it makes no network or model calls.
+- `.github/workflows/ci.yml` runs the core tests (no package installed), the web, catalog and OCR tests, `svelte-check`, the build and the browser E2E on every push, without secrets, models or legal sources.
 - `cd frontend; npx svelte-check --tsconfig ./tsconfig.json`: types and accessibility warnings of the UI.
 - `$env:PYTHONPATH = 'src'` then `python -m legal_ai.cli --help`: snapshot, parse, validate, build-pilot, search, graph-build, catalog-build, catalog-search, vbpl-fetch, corpus-export, run-retrieval.
 - `python -m legal_ai.cli run-retrieval <bundle> --condition configs/experiments/dk2.json --output experiments/runs/<new>`: a DK1/DK2 retrieval run into a new directory.

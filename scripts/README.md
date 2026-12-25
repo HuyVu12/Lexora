@@ -2,7 +2,7 @@
 
 Kiểm thử trên trình duyệt thật (Chrome hoặc Edge headless qua DevTools, không cần npm, báo lỗi nếu console có lỗi):
 
-- `node scripts/check_app_browser.cjs http://127.0.0.1:<port> <thư mục ảnh>`: luồng chính của app (đăng nhập, nhập và duyệt, sơ đồ, hỏi đáp, corpus, bộ câu hỏi, quyền người tra cứu, hướng dẫn); cần store mới có ba tài khoản ghi trong đầu script; không gọi mạng hay model.
+- `node scripts/check_app_browser.cjs http://127.0.0.1:<port> <thư mục ảnh>`: luồng chính của app (đăng nhập, nhập và duyệt, sơ đồ, hỏi đáp, corpus, bộ câu hỏi, quyền người tra cứu, hướng dẫn); cần store mới có ba tài khoản thử, tạo bằng `python scripts/make_browser_store.py <store mới.sqlite>`; không gọi mạng hay model.
 - `node scripts/check_graph_viewer.cjs <index.html>` và `node scripts/check_entity_graph_viewer.cjs <index.html>`: kiểm tra DOM của hai trang sơ đồ tự chứa do `cli graph-build` xuất.
 
 Tiện ích:
