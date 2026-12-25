@@ -28,7 +28,9 @@ async function main() {
   const port = 9300 + Math.floor(Math.random() * 500);
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'lexora-app-'));
   const chrome = spawn(chromePath, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
-    '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--lang=vi-VN', 'about:blank'], { stdio: 'ignore' });
+    '--no-first-run', '--no-default-browser-check', '--disable-extensions',
+    // Chrome on Linux ignores --lang for the page's languages; it refuses its sandbox to root (containers).
+    '--lang=vi-VN', '--accept-lang=vi-VN', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), 'about:blank'], { stdio: 'ignore' });
   const errors = [];
   let ws;
   try {
