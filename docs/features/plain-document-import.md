@@ -30,7 +30,8 @@ Trước đây trang Nhập văn bản từ chối các tài liệu này vì kh�
 
 ## Giới hạn
 
-- Số thứ tự tự động của Word không nằm trong chữ của tệp DOCX, nên tài liệu đó được tách theo đoạn.
+- Số thứ tự tự động của Word không nằm trong chữ của tệp DOCX. Từ 25/12/2026 Lexora tính lại các số này như Word hiển thị (`ingestion/docx_text.py`: nhiều cấp, theo style, bắt đầu lại, danh sách dùng chung định nghĩa) và ghi vào trước mỗi dòng; dấu đầu dòng và kiểu số lạ được để trống, không đoán.
+- Tải lại một tệp Word đã nhập trước đó sẽ cho chữ khác (có thêm số), nên Lexora coi là tài liệu mới và chỉ cảnh báo trùng tên.
 - Bảng biểu được đọc thành các dòng chữ, không giữ cột.
 - Dòng ngắt trước một chữ viết hoa không được nối.
 - Kho riêng tư vẫn không gửi nội dung cho AI, chỉ tách bằng quy tắc.

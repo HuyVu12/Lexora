@@ -168,7 +168,67 @@ def pdf(lines):
     return out.encode("latin-1")
 
 
+def word(body, numbering="", styles=""):
+    """A DOCX with automatic numbering; `body` holds (text, numId, level, style) rows or raw XML."""
+    space = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    rows = []
+    for row in body:
+        if isinstance(row, str):
+            rows.append(row)
+            continue
+        text, number, level, style = (*row, None, None, None)[:4]
+        style = f'<w:pStyle w:val="{style}"/>' if style else ""
+        level = f'<w:ilvl w:val="{level}"/>' if level is not None else ""
+        numbered = f'<w:numPr>{level}<w:numId w:val="{number}"/></w:numPr>' if number is not None else ""
+        rows.append(f"<w:p><w:pPr>{style}{numbered}</w:pPr><w:r><w:t>{text}</w:t></w:r></w:p>")
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr("word/document.xml", f"<w:document {space}><w:body>{''.join(rows)}</w:body></w:document>")
+        if numbering:
+            archive.writestr("word/numbering.xml", f"<w:numbering {space}>{numbering}</w:numbering>")
+        if styles:
+            archive.writestr("word/styles.xml", f"<w:styles {space}>{styles}</w:styles>")
+    return buffer.getvalue()
+
+
+def level(at, form, text, extra=""):
+    return f'<w:lvl w:ilvl="{at}"><w:start w:val="1"/><w:numFmt w:val="{form}"/>{extra}<w:lvlText w:val="{text}"/></w:lvl>'
+
+
+# List 1: "Điều 1." / "1." / "a)", its first level carried by the style "Dieu". Lists 2 and 3 share one definition; 3 starts over.
+NUMBERING = ('<w:abstractNum w:abstractNumId="7">' + level(0, "decimal", "Điều %1.", '<w:pStyle w:val="Dieu"/>') + level(1, "decimal", "%2.")
+             + level(2, "lowerLetter", "%3)") + '</w:abstractNum><w:abstractNum w:abstractNumId="8">' + level(0, "decimal", "%1.")
+             + level(1, "decimal", "%1.%2") + level(2, "bullet", "\uf0b7") + level(3, "chineseCounting", "%4.") + '</w:abstractNum>'
+             '<w:num w:numId="1"><w:abstractNumId w:val="7"/></w:num><w:num w:numId="2"><w:abstractNumId w:val="8"/></w:num>'
+             '<w:num w:numId="3"><w:abstractNumId w:val="8"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>')
+STYLES = ('<w:style w:type="paragraph" w:styleId="Dieu"><w:pPr><w:numPr><w:numId w:val="1"/></w:numPr></w:pPr></w:style>'
+          '<w:style w:type="paragraph" w:styleId="DieuCon"><w:basedOn w:val="Dieu"/></w:style>')
+
+
 class FileTests(unittest.TestCase):
+    def test_docx_automatic_numbers_are_counted_as_word_shows_them(self):
+        def lines(*body):
+            result = extract_text("a.docx", word(body, NUMBERING, STYLES))
+            return result["text"].splitlines(), "docx_auto_numbers" in result["warnings"]
+        # Style-based articles, clauses that restart under each one, points, and a style based on the numbered one.
+        self.assertEqual(lines(("Giờ làm việc", None, None, "Dieu"), ("Làm 8 giờ.", 1, 1), ("Chấm công:", 1, 1), ("Khi vào;", 1, 2),
+                               ("Khi ra.", 1, 2), ("Nghỉ phép", None, None, "DieuCon"), ("Nghỉ 12 ngày.", 1, 1)),
+                         (["Điều 1. Giờ làm việc", "1. Làm 8 giờ.", "2. Chấm công:", "a) Khi vào;", "b) Khi ra.", "Điều 2. Nghỉ phép",
+                           "1. Nghỉ 12 ngày."], True))
+        # Shared definition, a list that starts over, an empty numbered paragraph that counts, numbering switched off.
+        self.assertEqual(lines(("A", 2, 0), ("B", 2, 1), ("", 2, 0), ("C", 2, 0), ("D", 3, 0), ("E", 3, 0), ("F", 0, 0)),
+                         (["1. A", "1.1 B", "3. C", "1. D", "2. E", "F"], True))
+        # Bullets and unknown formats are never guessed, and a list ID without a definition is plain text.
+        self.assertEqual(lines(("A", 2, 2), ("B", 2, 3), ("C", 99, 0)), (["A", "B", "C"], False))
+
+    def test_docx_text_is_read_as_shown(self):
+        box = "<w:txbxContent><w:p><w:r><w:t>Trong hộp</w:t></w:r></w:p></w:txbxContent>"
+        paragraph = ('<w:p xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"><w:pPr><w:tabs><w:tab w:val="left"/></w:tabs></w:pPr>'
+                     '<w:r><w:t>Số 145/2020/NĐ</w:t><w:noBreakHyphen/><w:t>CP</w:t></w:r><w:del><w:r><w:delText>bỏ</w:delText></w:r></w:del>'
+                     '<w:moveFrom><w:r><w:t>đã chuyển đi</w:t></w:r></w:moveFrom><w:ins><w:r><w:t> mới</w:t></w:r></w:ins>'
+                     f"<w:r><mc:AlternateContent><mc:Choice>{box}</mc:Choice><mc:Fallback>{box}</mc:Fallback></mc:AlternateContent></w:r></w:p>")
+        self.assertEqual(extract_text("a.docx", word([paragraph]))["text"], "Số 145/2020/NĐ-CP mới\nTrong hộp\n")
+
     def test_docx_that_expands_too_much_or_holds_broken_xml_is_refused(self):
         def packed(xml):
             buffer = io.BytesIO()

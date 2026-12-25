@@ -1,7 +1,7 @@
 """Plain statute text from an uploaded file: TXT, HTML, DOCX or a PDF with a text layer.
 
-TXT, HTML and DOCX use the standard library; PDF needs `pypdf` (the `web` extra) and is imported only when a
-PDF arrives. A scanned PDF has no text layer and is refused with a message asking for OCR or another format.
+TXT, HTML and DOCX (with Word's automatic numbers, see `docx_text`) use the standard library; PDF needs `pypdf`
+(the `web` extra) and is imported only when a PDF arrives. A scanned PDF has no text layer and is refused with a message asking for OCR or another format.
 The returned text still goes through `normalization.text.normalize`, which all evidence offsets anchor to.
 """
 
@@ -12,12 +12,12 @@ import re
 import zipfile
 from xml.etree import ElementTree
 
+from legal_ai.ingestion.docx_text import paragraphs
 from legal_ai.ingestion.vbpl_html import extract_paragraphs
 
 MAX_FILE_BYTES = 20_000_000
 MAX_DOCX_XML = 10_000_000  # Unzipped: a few KB of DOCX can expand to gigabytes, and each XML byte can cost ~20 bytes of memory.
 FORMATS = {".txt": "txt", ".html": "html", ".htm": "html", ".docx": "docx", ".pdf": "pdf"}
-_W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 _BLOCKS = {"p", "div", "br", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "table", "section", "article"}
 
 
@@ -71,25 +71,19 @@ def _html(data):
 
 
 def _docx(data):
+    """(text, automatic numbers written into it) of a Word file."""
+    def part(archive, name):
+        if archive.getinfo(name).file_size > MAX_DOCX_XML:
+            raise ValueError("Nội dung DOCX quá lớn sau khi giải nén (tối đa 10 MB)")
+        return ElementTree.fromstring(archive.read(name))
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
-            if archive.getinfo("word/document.xml").file_size > MAX_DOCX_XML:
-                raise ValueError("Nội dung DOCX quá lớn sau khi giải nén (tối đa 10 MB)")
-            root = ElementTree.fromstring(archive.read("word/document.xml"))
-    except (zipfile.BadZipFile, KeyError, ElementTree.ParseError) as exc:
+            names = set(archive.namelist())
+            optional = [part(archive, name) if name in names else None for name in ("word/numbering.xml", "word/styles.xml")]
+            texts, labels = paragraphs(part(archive, "word/document.xml"), *optional)
+    except (zipfile.BadZipFile, KeyError, ElementTree.ParseError, RecursionError) as exc:
         raise ValueError("Tệp không phải DOCX hợp lệ") from exc
-    paragraphs = []
-    for paragraph in root.iter(f"{_W}p"):
-        parts = []
-        for node in paragraph.iter():
-            if node.tag == f"{_W}t":
-                parts.append(node.text or "")
-            elif node.tag == f"{_W}tab":
-                parts.append(" ")
-            elif node.tag in {f"{_W}br", f"{_W}cr"}:
-                parts.append("\n")
-        paragraphs.append("".join(parts))
-    return _lines("\n".join(paragraphs))
+    return _lines("\n".join(texts)), labels
 
 
 def _pdf(data):
@@ -120,12 +114,18 @@ def extract_text(filename, data):
     kind = FORMATS.get(PurePath(filename or "").suffix.lower())
     if kind is None:
         raise ValueError("Chỉ nhận TXT, HTML, DOCX và PDF có lớp chữ")
-    text = {"txt": lambda d: _lines(_decode(d)), "html": _html, "docx": _docx, "pdf": _pdf}[kind](bytes(data))
+    labels = 0
+    if kind == "docx":
+        text, labels = _docx(bytes(data))
+    else:
+        text = {"txt": lambda d: _lines(_decode(d)), "html": _html, "pdf": _pdf}[kind](bytes(data))
     if not text.strip():
         raise ValueError("Không tìm thấy chữ trong tệp")
     warnings = []
     if kind == "pdf":
         warnings.append("pdf_line_breaks")  # PDF lines wrap mid-sentence; check headings in the parser report.
+    if labels:
+        warnings.append("docx_auto_numbers")  # Word counts these numbers; Lexora worked them out and wrote them in.
     if not re.search(r"(?m)^Điều\s+\d+", text):
         warnings.append("no_article_headings")
     return {"format": kind, "text": text, "warnings": warnings}

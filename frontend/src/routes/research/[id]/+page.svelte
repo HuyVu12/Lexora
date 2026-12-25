@@ -208,6 +208,7 @@
 											{#if d.metadata.effect_status?.name}<span class="status {statusTone(d.metadata.effect_status.name)}"><Term key="effect_status">{d.metadata.effect_status.name}</Term></span>{/if}
 											{#if d.audit_count}<a class="chip warn" href="/research/{corpus.id}/document/{d.id}#audit"><Icon name="warn" size={14} /><Term key="parser_warning" focusable={false}>{t('corpus.doc.audit', { n: d.audit_count })}</Term></a>{/if}
 											{#if d.warnings.includes('pdf_line_breaks')}<span class="chip warn">{t('corpus.doc.pdf')}</span>{/if}
+											{#if d.warnings.includes('docx_auto_numbers')}<span class="chip warn">{t('corpus.doc.docx')}</span>{/if}
 										</span>
 									</div>
 									<button type="button" class="btn quiet small" onclick={() => remove(d)} aria-label={t('corpus.remove', { title: d.title })}><Icon name="x" size={16} /></button>

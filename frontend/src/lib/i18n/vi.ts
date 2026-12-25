@@ -563,6 +563,7 @@ const vi = {
 	'corpus.doc.audit': '{n} cảnh báo parser',
 	'corpus.doc.audit.one': '1 cảnh báo parser',
 	'corpus.doc.pdf': 'PDF: kiểm tra ngắt dòng',
+	'corpus.doc.docx': 'Word: đối chiếu số thứ tự tự động',
 	'corpus.remove': 'Bỏ “{title}” khỏi corpus',
 	'corpus.removeGo': 'Bỏ khỏi corpus',
 	'corpus.versions': 'Phiên bản',

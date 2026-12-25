@@ -565,6 +565,7 @@ const en: Record<MessageKey, string> = {
 	'corpus.doc.audit': '{n} parser warnings',
 	'corpus.doc.audit.one': '1 parser warning',
 	'corpus.doc.pdf': 'PDF: check line breaks',
+	'corpus.doc.docx': 'Word: check the automatic numbers',
 	'corpus.remove': 'Remove “{title}” from the corpus',
 	'corpus.removeGo': 'Remove from corpus',
 	'corpus.versions': 'Versions',
