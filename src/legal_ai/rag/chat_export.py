@@ -11,6 +11,8 @@ from io import BytesIO
 from docx import Document
 from docx.shared import Pt, RGBColor
 
+from legal_ai.common.clock import vietnam_now
+
 VERSION = "chat-export-v1"
 DISCLAIMER = ("Các trích đoạn dưới đây đã được người duyệt phê duyệt trong kho tri thức Lexora, nhưng hiệu lực pháp luật "
               "chưa được xác minh. Tài liệu này không phải ý kiến tư vấn pháp lý; hãy đối chiếu văn bản gốc trước khi sử dụng.")
@@ -40,7 +42,7 @@ def docx_bytes(session, exported_at):
     for number, turn in enumerate(session["turns"], 1):
         doc.add_heading(f"Câu hỏi {number}: {turn['question']}", level=2)
         if turn.get("created_at"):
-            _muted(doc.add_paragraph(), turn["created_at"][:16].replace("T", " ") + " UTC")
+            _muted(doc.add_paragraph(), f"{vietnam_now(turn['created_at']):%H:%M %d/%m/%Y}")
         if turn.get("note"):
             _muted(doc.add_paragraph(), turn["note"], italic=True)
         index = {c["id"]: i for i, c in enumerate(turn.get("citations") or [], 1)}

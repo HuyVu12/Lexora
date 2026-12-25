@@ -15,7 +15,8 @@ def canonical(value) -> str:
 
 def read_jsonl(path):
     records = []
-    for number, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
+    # Only "\n" ends a record: splitlines() would also cut at U+2028 or U+0085, which JSON strings may hold as they are.
+    for number, line in enumerate(Path(path).read_text(encoding="utf-8").split("\n"), 1):
         if line.strip():
             try:
                 records.append(json.loads(line))

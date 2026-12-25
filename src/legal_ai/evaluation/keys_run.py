@@ -377,7 +377,7 @@ def materialize(output):
     """Rebuild keys.jsonl, gaps.jsonl and the manifest's usage block from raw.jsonl (offline, deterministic)."""
     output = Path(output)
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
-    planned = [json.loads(line) for line in (output / "requests.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    planned = read_jsonl(output / "requests.jsonl")
     raw_rows = read_jsonl(output / "raw.jsonl") if (output / "raw.jsonl").exists() else []
     latest = {}
     for row in raw_rows:  # The last answer per batch wins; a later success replaces an earlier error.

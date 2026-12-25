@@ -33,6 +33,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from legal_ai import calculators, contract_check, rules_check
 from legal_ai.auth import SESSION_HOURS, AccountStore, AuthError
 from legal_ai.common.cache import BoundedCache
+from legal_ai.common.clock import vietnam_now, vietnam_today
 from legal_ai.common.io import canonical
 from legal_ai.glossary import bilingual, embed_terms
 from legal_ai.guides import Guides
@@ -668,7 +669,7 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
 
     @app.post("/api/rules/plan")
     def rules_plan(body: RulesBody, _=Depends(current)):
-        return rules_check.plan(statute_lookup(), pasted_or_uploaded(body), date.today(), rules.model if rules else None)
+        return rules_check.plan(statute_lookup(), pasted_or_uploaded(body), vietnam_today(), rules.model if rules else None)
 
     @app.post("/api/rules/check")
     def rules_run(body: RulesBody, _=Depends(current)):
@@ -677,7 +678,7 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
             raise Denied(503, "Chưa bật kiểm tra nội quy bằng model cho phiên chạy này (khởi động với --rules-model và --approve-claude)")
         if not body.confirm:
             raise ValueError("Hãy xác nhận trước khi Lexora gọi model")
-        return rules_check.check(rules, statute_lookup(), pasted_or_uploaded(body), date.today())
+        return rules_check.check(rules, statute_lookup(), pasted_or_uploaded(body), vietnam_today())
 
     @app.get("/api/sources")
     def sources(_=Depends(reviewer)):
@@ -772,7 +773,7 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
         except OSError as exc:
             raise ValueError(f"Không kết nối được vbpl.vn ({exc.__class__.__name__})") from exc
         text = vbpl_text(manifest, Path(manifest["local_path"]).read_bytes())
-        return store.check_source(body.kb_id, body.document_id, text, manifest, account["username"], date.today().isoformat())
+        return store.check_source(body.kb_id, body.document_id, text, manifest, account["username"], vietnam_today().isoformat())
 
     ocr_found = []
 
@@ -872,7 +873,7 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
             from legal_ai.rag.chat_export import docx_bytes
         except ImportError as exc:
             raise Denied(503, "Máy chủ chưa cài python-docx (pip install -e \".[web]\"); hãy dùng bản in thay thế") from exc
-        moment = datetime.now().astimezone()
+        moment = vietnam_now()
         content = docx_bytes(chat.session(id), moment.strftime("%H:%M %d/%m/%Y"))
         return Response(content, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                         headers={"Content-Disposition": f'attachment; filename="lexora-hoi-dap-{moment:%Y%m%d-%H%M}.docx"'})
@@ -1206,7 +1207,7 @@ def create_app(store, port, *, provider=None, source_catalog=None, extractor=Non
 
     @app.get("/api/dev/report.html")
     def dev_report_html(_=Depends(monitor)):
-        name = f"lexora-bao-cao-{datetime.now().astimezone():%Y-%m-%d}.html"
+        name = f"lexora-bao-cao-{vietnam_now():%Y-%m-%d}.html"
         return Response(results_report.render_html(report()), media_type="text/html; charset=utf-8",
                         headers={"Content-Disposition": f'attachment; filename="{name}"'})
 

@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from legal_ai import auth
 from legal_ai.auth import AccountStore
+from legal_ai.common.clock import vietnam_now
 from legal_ai.common.io import digest
 from legal_ai.kb.import_review import ReviewStore
 
@@ -366,6 +367,8 @@ class WebApiTests(unittest.TestCase):
         self.assertEqual(exported.status_code, 200, exported.text)
         self.assertIn('attachment; filename="lexora-hoi-dap-', exported.headers["content-disposition"])
         body = zipfile.ZipFile(io.BytesIO(exported.content)).read("word/document.xml").decode("utf-8")
+        self.assertIn(f"{vietnam_now(answer['created_at']):%H:%M %d/%m/%Y}", body)
+        self.assertNotIn(" UTC", body)
         for text in ("Câu hỏi 1: thông báo kết quả thử việc", "không phải ý kiến tư vấn pháp lý", answer["citations"][0]["evidence"]["quote"]):
             self.assertIn(text, body)
 
