@@ -19,14 +19,14 @@ from uuid import uuid4
 
 from legal_ai.common.cache import BoundedCache
 from legal_ai.common.io import canonical, digest
-from legal_ai.extraction.norms import ClaimBuilder, leaf_units, sentences
+from legal_ai.extraction.norms import ClaimBuilder, is_semantic, leaf_units, sentences
 from legal_ai.ingestion.parser import parse
 from legal_ai.ingestion.plain_parser import is_plain, join_wrapped, parse_plain
 from legal_ai.kb import source_check
 from legal_ai.kb.graph import GRAPH_VERSION, make_graph
 from legal_ai.normalization.text import normalize
 from legal_ai.schemas.contract import MODALITY_CUES, VERSION, validate_claim
-from legal_ai.schemas.ontology import ENTITY_KINDS as KINDS, MODALITIES, NORM_SLOTS as SLOTS
+from legal_ai.schemas.ontology import ENTITY_KINDS as KINDS, MODALITIES, NORM_SLOTS as SLOTS, SLOT_GRAPH
 from legal_ai.validation.evidence import check_evidence
 
 STORE_VERSION = "kb-store-v1"
@@ -144,6 +144,21 @@ def coverage_gaps(graph):
 def entity_suggestions(graph, existing):
     return {n["id"]: [e["id"] for e in existing if e["kind"] == n["kind"] and label_key(e["label"]) == label_key(n["label"])]
             for n in graph["nodes"] if n["kind"] in KINDS}
+
+
+def entity_mentions(graph, saved):
+    """{entity node ID: {"kind", "claim_id", "slot"}} of the draft's claims as they stand after the reviewer's edits,
+    which are the entity nodes publish will write. The draft graph keeps the machine's slots, so an edited slot must be
+    read here: its old text, and what that text matched in the base, no longer count."""
+    mentions = {}
+    for node in graph["nodes"]:
+        if node["kind"] != "NormClaim" or not is_semantic(node["payload"]["extraction_run_id"]):
+            continue
+        claim = saved.get(node["id"], {}).get("curated") or node["payload"]
+        for name, slot in claim["slots"].items():
+            if slot["state"] == "present" and SLOT_GRAPH[name][0] in KINDS:
+                mentions[node["id"] + "/slot/" + name] = {"kind": SLOT_GRAPH[name][0], "claim_id": node["id"], "slot": slot}
+    return mentions
 
 
 def evidence_map(graph_nodes):
@@ -477,7 +492,8 @@ class ReviewStore:
             # A draft saved after the fill by code that bypassed summaries has none yet: summarize its body directly.
             drafts = [json.loads(body) if body is not None else draft_summary(self._draft(db, draft_id)) for draft_id, body in db.execute(
                 "SELECT d.id, s.body FROM drafts d LEFT JOIN draft_summaries s ON s.id = d.id ORDER BY d.rowid DESC").fetchall()]
-            counts = {d: n for d, n in db.execute("SELECT draft_id, COUNT(*) FROM review_decisions WHERE item_id LIKE 'claim:%' AND item_id NOT LIKE '%/slot/%' GROUP BY draft_id")}
+            counts = {d: n for d, n in db.execute("SELECT draft_id, COUNT(*) FROM review_decisions WHERE item_id LIKE 'claim:%' AND item_id NOT LIKE '%/slot/%' "
+                                                    "AND json_extract(body, '$.decision') IS NOT NULL GROUP BY draft_id")}  # A note alone is no decision.
         return {"schema_version": STORE_VERSION, "knowledge_bases": kbs,
                 "drafts": [{"id": d["id"], "title": d["title"], "status": d["status"], "created_at": d["created_at"],
                             "target": d["target"], "kb_name": names.get(d["kb_id"]) or d["target"].get("name"),
@@ -670,8 +686,8 @@ class ReviewStore:
                 if article not in units or units[article]["unit_type"] != "article":
                     raise ValueError("Không tìm thấy Điều cần duyệt")
                 for node in graph["nodes"]:
-                    if node["kind"] == "NormClaim" and node["id"] not in saved and self._article_of(units, self._unit_by_version(units, node["payload"]["source_unit_version_ids"][0])) == article:
-                        put(node["id"], {"decision": "approve", "decision_mode": "batch"})
+                    if node["kind"] == "NormClaim" and "decision" not in saved.get(node["id"], {}) and self._article_of(units, self._unit_by_version(units, node["payload"]["source_unit_version_ids"][0])) == article:
+                        put(node["id"], {**saved.get(node["id"], {}), "decision": "approve", "decision_mode": "batch"})
             elif decision == "no_norm_article":
                 article = (payload or {}).get("article_id")
                 units = self._units(graph)
@@ -706,21 +722,26 @@ class ReviewStore:
                     put(item_id, {**current, "decision": decision, "decision_mode": "single"})
                 elif decision == "edit":
                     body = self._apply_edit(graph, nodes[item_id], current, payload or {}, stamp)
-                    put(item_id, body)
+                    if body:
+                        put(item_id, body)
+                    else:  # An emptied note on an undecided claim leaves nothing to keep.
+                        db.execute("DELETE FROM review_decisions WHERE draft_id=? AND item_id=?", (draft_id, item_id))
                     # A link decided on the old slot text is no longer reviewed for the new text.
-                    field = (payload or {}).get("slot")
-                    if field:
-                        db.execute("DELETE FROM review_decisions WHERE draft_id=? AND item_id=?", (draft_id, item_id + "/slot/" + field))
+                    machine = nodes[item_id]["payload"]
+                    before, after = ((b.get("curated") or machine)["slots"] for b in (current, body))
+                    for name in before.keys() | after.keys():
+                        if before.get(name) != after.get(name):
+                            db.execute("DELETE FROM review_decisions WHERE draft_id=? AND item_id=?", (draft_id, item_id + "/slot/" + name))
                 else:
                     raise ValueError("Quyết định không hợp lệ cho quy phạm")
-            elif item_id in nodes and nodes[item_id]["kind"] in KINDS:
+            elif item_id in (mentions := entity_mentions(graph, saved)):
                 if decision == "clear":
                     db.execute("DELETE FROM review_decisions WHERE draft_id=? AND item_id=?", (draft_id, item_id))
                 elif decision == "no_link":
                     put(item_id, {"decision": "no_link"})
                 elif decision == "link":
                     target = (payload or {}).get("target")
-                    allowed = {e["id"] for e in draft["existing_entities"] if e["kind"] == nodes[item_id]["kind"]}
+                    allowed = {e["id"] for e in draft["existing_entities"] if e["kind"] == mentions[item_id]["kind"]}
                     if target not in allowed:
                         raise ValueError("Chỉ liên kết với thực thể cùng loại trong kho đích")
                     put(item_id, {"decision": "link", "target": target})
@@ -769,7 +790,8 @@ class ReviewStore:
         machine = machine_claim(node["payload"])
         field = payload.get("field")
         if field == "restore":
-            return {"decision": current.get("decision", "approve"), "decision_mode": "single"}
+            return {"decision": current.get("decision", "approve"), "decision_mode": "single",
+                    **({"reviewer_note": current["reviewer_note"]} if current.get("reviewer_note") else {})}
         curated = deepcopy(current.get("curated") or machine)
         new_evidence = dict(current.get("new_evidence") or {})
         edits = list(current.get("edits") or [])
@@ -838,7 +860,10 @@ class ReviewStore:
         else:
             raise ValueError("Kiểu chỉnh sửa không hợp lệ")
         validate_claim(curated)
-        body = {"decision": "approve", "decision_mode": "single"}
+        if field == "note":  # Writing a note is not a decision: a rejected claim stays rejected, an undecided one undecided.
+            body = {k: current[k] for k in ("decision", "decision_mode") if k in current}
+        else:
+            body = {"decision": "approve", "decision_mode": "single"}
         if curated != machine:
             body.update(curated=curated, new_evidence=new_evidence, edits=edits)
         if note:
@@ -924,19 +949,20 @@ class ReviewStore:
             return anchor["quote"] if anchor else None
 
         entities = []
-        for node in graph["nodes"]:
-            if node["kind"] not in KINDS:
-                continue
-            owner = node["id"].split("/slot/")[0]
-            decision = saved.get(node["id"], {})
-            entities.append({"id": node["id"], "kind": node["kind"], "label": node["label"], "claim_id": owner,
+        same_name = {}  # Suggestions follow the slot text after edits, so they are matched here, not when the draft was made.
+        for e in draft["existing_entities"]:
+            same_name.setdefault((e["kind"], label_key(e["label"])), []).append(e["id"])
+        for entity_id, mention in sorted(entity_mentions(graph, saved).items()):
+            owner, slot = mention["claim_id"], mention["slot"]
+            decision = saved.get(entity_id, {})
+            entities.append({"id": entity_id, "kind": mention["kind"], "label": slot["text"], "claim_id": owner,
                              "claim_decision": claim_by_id.get(owner, {}).get("decision"),
-                             "quote": quote_of(evidence, node["payload"]["evidence_ids"]),
+                             "quote": quote_of(evidence, slot["evidence_ids"]) or quote_of(saved.get(owner, {}).get("new_evidence") or {}, slot["evidence_ids"]),
                              "context": (claim_by_id.get(owner, {}).get("quote") or {}).get("quote"),
                              "decision": decision.get("decision"), "target": decision.get("target"),
                              "suggestions": [{"id": t, "label": base_nodes[t]["label"], "quote": quote_of(base_evidence, base_nodes[t]["payload"]["evidence_ids"]),
                                               "context": base_context(t)}
-                                             for t in draft["suggestions"].get(node["id"], []) if t in base_nodes]})
+                                             for t in same_name.get((mention["kind"], label_key(slot["text"])), []) if t in base_nodes]})
         articles = []
         for unit in sorted(units.values(), key=lambda u: order[u["unit_id"]]):
             article = self._article_of(units, unit)
@@ -1051,7 +1077,7 @@ class ReviewStore:
             approved = {key for key, value in effective.items() if value == "approve"}
             if not approved:
                 raise ValueError("Chưa duyệt quy phạm nào; kho chưa thay đổi")
-            entity_ids = {n["id"] for n in graph["nodes"] if n["kind"] in KINDS}
+            entity_ids = entity_mentions(graph, saved)
             stored_links = {k: v["target"] for k, v in saved.items() if k in entity_ids and v.get("decision") == "link"
                             and k.split("/slot/")[0] in approved}
             curated = {k: v for k, v in saved.items() if k in approved and "curated" in v}

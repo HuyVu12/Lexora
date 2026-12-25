@@ -229,6 +229,61 @@ class ImportReviewTests(unittest.TestCase):
         content = {k: revision["graph"][k] for k in ("graph_version", "nodes", "edges", "references", "extraction_report")}
         self.assertEqual(digest(canonical(content)), revision["graph"]["graph_hash"])
 
+    def test_entity_links_follow_the_edited_slot(self):
+        kb = self.publish(self.prepare())["kb_id"]
+        draft = self.prepare(OTHER, {"mode": "merge", "kb_id": kb})
+        view = self.store.draft_view(draft["id"])
+        mention = next(e for e in view["entities"] if e["id"].endswith("/slot/actor") and e["suggestions"])
+        claim, target = mention["claim_id"], mention["suggestions"][0]["id"]
+        self.store.review(draft["id"], mention["id"], "link", {"target": target})
+
+        def entity(view):
+            return next((e for e in view["entities"] if e["id"] == mention["id"]), None)
+
+        # Another text in the slot: the old link and the suggestions made for the old text are gone.
+        quote = next(c for c in view["claims"] if c["id"] == claim)["quote"]
+        unit = next(u for a in view["articles"] for u in a["units"] if u["unit_version_id"] == quote["unit_version_id"])
+        start = unit["text"].index("người sử dụng lao động")
+        edit = {"field": "slot", "slot": "actor", "state": "present", "unit_version_id": unit["unit_version_id"],
+                "start": start, "end": start + len("người sử dụng lao động")}
+        edited = entity(self.store.review(draft["id"], claim, "edit", edit))
+        self.assertEqual((edited["label"], edited["quote"], edited["decision"]), ("người sử dụng lao động",) * 2 + (None,))
+        self.assertEqual(edited["suggestions"], [])
+        # Restoring the machine's text drops the link decided on the edited one.
+        self.store.review(draft["id"], mention["id"], "link", {"target": target})
+        restored = entity(self.store.review(draft["id"], claim, "edit", {"field": "restore"}))
+        self.assertEqual((restored["decision"], restored["suggestions"]), (None, mention["suggestions"]))
+        # An emptied slot has no entity to link, so it can never block publishing.
+        self.assertIsNone(entity(self.store.review(draft["id"], claim, "edit", {"field": "slot", "slot": "actor", "state": "unknown"})))
+        with self.assertRaises(ValueError):
+            self.store.review(draft["id"], mention["id"], "link", {"target": target})
+        for key in self.decisions(draft):
+            if key != claim:
+                self.store.review(draft["id"], key, "approve")
+        self.assertEqual(self.store.publish(draft["id"], "Reviewer", "edited").get("kb_id"), kb)
+
+    def test_a_note_never_decides_a_claim(self):
+        draft = self.prepare()
+        first, second = sorted(self.decisions(draft))[:2]
+
+        def note(claim, text):
+            view = self.store.review(draft["id"], claim, "edit", {"field": "note", "text": text})
+            row = next(c for c in view["claims"] if c["id"] == claim)
+            return row["decision"], row["reviewer_note"]
+
+        self.store.review(draft["id"], first, "reject")
+        self.assertEqual(note(first, "Loại vì trùng"), ("reject", "Loại vì trùng"))
+        self.assertEqual(note(second, "Xem lại"), (None, "Xem lại"))
+        self.assertEqual(self.store.state()["drafts"][0]["decided"], 1)
+        with self.assertRaisesRegex(ValueError, "Phải duyệt hoặc loại"):
+            self.store.publish(draft["id"], "Reviewer", "not all decided")
+        article = self.store.draft_view(draft["id"])["articles"][0]["id"]
+        view = self.store.review(draft["id"], None, "approve_article", {"article_id": article})
+        rows = {c["id"]: (c["decision"], c["reviewer_note"]) for c in view["claims"]}
+        self.assertEqual((rows[first], rows[second]), (("reject", "Loại vì trùng"), ("approve", "Xem lại")))
+        view = self.store.review(draft["id"], second, "edit", {"field": "restore"})
+        self.assertEqual(next(c for c in view["claims"] if c["id"] == second)["reviewer_note"], "Xem lại")
+
     def test_invalid_entity_target_cannot_publish(self):
         draft = self.prepare()
         source = next(n for n in draft["graph"]["nodes"] if n["kind"] == "Entity")
