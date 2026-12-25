@@ -1,4 +1,4 @@
-"""Labour contract checklist (contract-check-v1): which of the main contents Điều 21.1 Bộ luật Lao động 2019 requires a
+"""Labour contract checklist (contract-check-v2): which of the main contents Điều 21.1 Bộ luật Lao động 2019 requires a
 contract text appears to cover, and probation terms outside Điều 25 and 26. Fixed accent-insensitive cue words, no model.
 
 A review aid, never a verdict: cue words only show where a topic seems to be written, not that it is written lawfully.
@@ -13,7 +13,7 @@ import unicodedata
 from legal_ai import calculators
 from legal_ai.ingestion.catalog import fold
 
-VERSION = "contract-check-v1"
+VERSION = "contract-check-v2"  # v2: probation terms as contracts write them, "03 (ba) tháng" and numbers under a "Thử việc" heading
 MAX_CHARS = 200_000
 ART21 = "45-2019-qh14/chapter-iii/section-1/article-21/clause-1/point-"
 ART25 = "45-2019-qh14/chapter-iii/section-1/article-25/clause-"
@@ -41,14 +41,25 @@ PROBATION_LIMITS = {
     "manager": (ART25 + "1", "Không quá 180 ngày đối với công việc của người quản lý doanh nghiệp"),
     "college": (ART25 + "2", "Không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên"),
 }
-PERCENT = re.compile(r"(\d{1,3}(?:[.,]\d+)?)\s*%")
-DAYS = re.compile(r"(\d{1,3})\s*ngay")
+_SPELLED = r"\s*(?:\([^)\d]{1,40}\)\s*)?"  # Contracts repeat a number in words: "03 (ba) tháng".
+_RATE = rf"\d{{1,3}}(?:[.,]\d+)?{_SPELLED}(?:%|phan tram)"
+PERCENT = re.compile(rf"(?<!\d)(\d{{1,3}}(?:[.,]\d+)?){_SPELLED}(?:%|phan tram)")
+DAYS = re.compile(rf"(?<!\d)(\d{{1,3}}){_SPELLED}ngay\b")
 # A length ("3 thang"), not a date ("ngay 15 thang 3", "15 thang 3 nam 2026").
-MONTHS = re.compile(r"(?<!\d)(?<!ngay )(\d{1,2})\s*thang(?!\s*\d{1,2}\s*(?:nam|/))")
+MONTHS = re.compile(rf"(?<!\d)(?<!ngay )(\d{{1,2}}){_SPELLED}thang\b(?!\s*\d{{1,2}}\s*(?:nam|/))")
+# Only in words; matched with accents, since "sau tháng" and "sáu tháng" fold alike.
+WORDS = {"một": 1, "hai": 2, "ba": 3, "bốn": 4, "năm": 5, "sáu": 6, "bảy": 7, "bẩy": 7, "tám": 8, "chín": 9, "mười": 10}
+WORD_MONTHS = re.compile(rf"(?<!\w)(?<!ngày )({'|'.join(WORDS)})\s+tháng\b(?!\s*\d)")
 # Tax and insurance rates written on the pay line are not the pay rate: "thue TNCN 10%", "8% BHXH".
 _LEVY = r"(?:thue|tncn|bao hiem|bhxh|bhyt|bhtn|y te|that nghiep)"
-_RATE = r"\d{1,3}(?:[.,]\d+)?\s*%"
 LEVIES = re.compile(rf"\b{_LEVY}\b(?:(?!luong|huong)[^\d,;.%])*{_RATE}|{_RATE}\s*{_LEVY}\b")
+CUE = re.compile(r"\bthu viec\b")
+_PART = re.compile(r"[;,](?!\d)|\.(?=\s|$)|\n")
+# What a number in the same line is about when it is not the probation term.
+OTHER_LENGTH = re.compile(r"\b(?:hop dong(?! thu viec)|thoi han(?! thu viec)|bao truoc|thong bao|nang luong|tang luong|xet|nghi|thanh toan|tra luong|dao tao)\b")
+OTHER_RATE = re.compile(r"\b(?:phu cap|thuong(?! xuyen)|hoa hong|phat|boi thuong|dat coc|tang luong|nang luong)\b")
+_NUMBERED = re.compile(r"\s*(?:(dieu)\s+\d+|\d+[.)](?=\s))")
+HEADING_CHARS, SECTION_LINES = 80, 8
 
 
 def _has(cue, folded):
@@ -94,15 +105,56 @@ def check(text):
             "found": sum(item["found"] for item in items), "total": len(items)}
 
 
+def _about_probation(folded, matches, other, under_heading):
+    """Values among `matches` [(start, value)] of one folded line that belong to probation: after the words "thu viec"
+    (or anywhere under a "Thử việc" heading), unless their part of the sentence is about something else. Only when
+    there is none, the nearest value before the words ("hưởng 70% lương trong thời gian thử việc")."""
+    cues = ([0] if under_heading else []) + [m.end() for m in CUE.finditer(folded)]
+    breaks = [0] + [m.end() for m in _PART.finditer(folded)] + [len(folded) + 1]
+    after, before = [], []
+    for start, value in matches:
+        begin = max(b for b in breaks if b <= start)
+        end = min(b for b in breaks if b > start)
+        cue = max((c for c in cues if c <= start), default=None)
+        if cue is None:
+            if not other.search(folded[begin:start]):
+                before.append(value)
+        elif not other.search(folded[cue:start] if cue > begin else folded[begin:end]):
+            after.append(value)
+    return after or before[-1:]
+
+
+def _under_headings(lines):
+    """Indexes of the lines under a heading such as "Điều 3. Thử việc", whose own words need not name probation."""
+    under = set()
+    for at, line in enumerate(lines):
+        folded, mark = line[3], _NUMBERED.match(line[3])
+        title = folded[mark.end():] if mark else folded
+        if not CUE.search(title) or len(title) > HEADING_CHARS or re.search(r"\d", title) or not (mark or title.rstrip().endswith(":")):
+            continue
+        for below in range(at + 1, min(at + 1 + SECTION_LINES, len(lines))):
+            numbered = _NUMBERED.match(lines[below][3])
+            # Under "Điều 3." the clauses are "1.", "2."; only the next Điều ends it.
+            if numbered and (numbered.group(1) or not (mark and mark.group(1))):
+                break
+            under.add(below)
+    return under
+
+
 def _probation(lines):
-    warnings = []
-    for line in (line for line in lines if "thu viec" in line[3]):
-        for value in PERCENT.findall(LEVIES.sub(" ", line[3])):
-            percent = float(value.replace(",", "."))
+    warnings, under = [], _under_headings(lines)
+    for at, line in enumerate(lines):
+        folded = line[3]
+        if at not in under and not CUE.search(folded):
+            continue
+        rates = [(m.start(), float(m.group(1).replace(",", "."))) for m in PERCENT.finditer(LEVIES.sub(lambda m: " " * len(m.group()), folded))]
+        for percent in _about_probation(folded, rates, OTHER_RATE, at in under):
             if percent < 85:
                 warnings.append({"key": "probation_pay", "value": percent, "evidence": _quote(line),
                                  "cite": _cite(*calculators.CITES["probation"])})
-        days = max([int(v) for v in DAYS.findall(line[3])] + [int(v) * 30 for v in MONTHS.findall(line[3])], default=0)
+        lengths = sorted([(m.start(), int(m.group(1))) for m in DAYS.finditer(folded)] + [(m.start(), int(m.group(1)) * 30) for m in MONTHS.finditer(folded)]
+                         + [(m.start(), WORDS[m.group(1)] * 30) for m in WORD_MONTHS.finditer(line[2].lower())])
+        days = max(_about_probation(folded, lengths, OTHER_LENGTH, at in under), default=0)
         # Over 180 days is never allowed; over 60 only for an enterprise manager.
         if days > 180:
             warnings.append({"key": "probation_too_long", "value": days, "evidence": _quote(line), "cite": _cite(*PROBATION_LIMITS["manager"])})

@@ -1,4 +1,4 @@
-"""contract-check-v1: Điều 21.1 checklist and probation warnings on a synthetic contract (not a real one)."""
+"""contract-check-v2: Điều 21.1 checklist and probation warnings on a synthetic contract (not a real one)."""
 
 from pathlib import Path
 import sys
@@ -65,6 +65,31 @@ class ContractCheckTests(unittest.TestCase):
                 self.assertEqual(found(text), [])
         self.assertEqual(found("Thử việc 3 tháng 15 ngày từ ngày 15 tháng 3 năm 2026"), [("probation_long", 90)])
         self.assertEqual(found("Thử việc chưa đóng bảo hiểm và hưởng 70% lương, thuế TNCN 10%"), [("probation_pay", 70.0)])
+
+    def test_terms_are_read_as_contracts_write_them(self):
+        for text, expected in (
+                ("Thời gian thử việc: 03 (ba) tháng", [("probation_long", 90)]),
+                ("Thời gian thử việc là 200 (hai trăm) ngày", [("probation_too_long", 200)]),
+                ("Thời gian thử việc: ba tháng", [("probation_long", 90)]),
+                ("Lương thử việc bằng 70 phần trăm lương chính thức", [("probation_pay", 70.0)]),
+                ("Lương thử việc: 80 (tám mươi) % mức lương", [("probation_pay", 80.0)]),
+                ("Hưởng 70% lương trong thời gian thử việc", [("probation_pay", 70.0)]),
+                ("Thử việc 60 (sáu mươi) ngày, hưởng 85 (tám mươi lăm) % lương", []),
+                ("Sau tháng thử việc đầu tiên, Bên A đánh giá", [])):
+            with self.subTest(text):
+                self.assertEqual([(w["key"], w["value"]) for w in contract_check.check(text)["warnings"]], expected)
+
+    def test_other_numbers_on_the_line_are_not_the_probation_term(self):
+        for text in ("Hợp đồng 12 tháng, trong đó thử việc 2 tháng", "Thử việc 02 tháng; sau 6 tháng xét nâng lương",
+                     "Thử việc theo quy định, hợp đồng 12 tháng", "Lương thử việc 85%, phụ cấp 10%, thưởng 20%"):
+            with self.subTest(text):
+                self.assertEqual(contract_check.check(text)["warnings"], [])
+
+    def test_lines_under_a_probation_heading(self):
+        result = contract_check.check("Điều 3. Thử việc\n1. Thời gian: 03 tháng\n2. Mức lương: 70%\nĐiều 4. Lương\nPhụ cấp 10%, thời hạn 12 tháng\n")
+        self.assertEqual([(w["key"], w["value"], w["evidence"]["text"]) for w in result["warnings"]],
+                         [("probation_long", 90, "1. Thời gian: 03 tháng"), ("probation_pay", 70.0, "2. Mức lương: 70%")])
+        self.assertEqual([w["value"] for w in contract_check.check("3. Thử việc:\n- 03 tháng\n4. Lương\n- 50%, 12 tháng\n")["warnings"]], [90])
 
     def test_cue_words_match_whole_words(self):
         self.assertFalse(contract_check._has("ben a", "ben an toan"))
