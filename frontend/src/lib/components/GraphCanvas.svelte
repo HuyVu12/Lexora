@@ -27,6 +27,7 @@
 
 	let host = $state<HTMLDivElement | null>(null);
 	let cy: Core | null = null;
+	let size = { w: 0, h: 0 }; // the canvas size the current view was placed for
 
 	const HL: Record<string, string> = {
 		'hl-actor': '#ffe36e', 'hl-action': '#b4ecbe', 'hl-object': '#cfe0ff', 'hl-party': '#ffc6da',
@@ -69,7 +70,11 @@
 	const READABLE = 0.9; // below this the 12.5px labels stop being legible
 
 	function apply() {
-		if (!cy) return;
+		if (!cy || !host) return;
+		// Side panels may have just opened or closed: place the new view in the size the canvas has now, or the
+		// resize observer below would shift it, sometimes out of sight, by the difference.
+		size = { w: host.clientWidth, h: host.clientHeight };
+		cy.resize();
 		cy.batch(() => {
 			cy!.elements().remove();
 			cy!.add(elements);
@@ -84,7 +89,7 @@
 				cy.pan({ x: 40 - box.x1 * floor, y: 40 - box.y1 * floor });
 			} else cy.center(cy.nodes('.norm').length ? cy.nodes('.norm') : cy.elements());
 		} else cy.center();
-		if (host) host.dataset.nodes = String(cy.nodes().length);
+		host.dataset.nodes = String(cy.nodes().length);
 		record();
 		mark();
 	}
@@ -115,7 +120,6 @@
 			apply();
 			// The canvas changes size when side panels are shown or hidden, or the window resizes:
 			// keep the same model point at the centre so nothing the reader was looking at moves away.
-			let size = { w: host.clientWidth, h: host.clientHeight };
 			observer = new ResizeObserver(() => {
 				if (!cy || !host) return;
 				const next = { w: host.clientWidth, h: host.clientHeight };
